@@ -1,6 +1,12 @@
 # Proposal: World-bound Character, first playable campaign, and Save/resume
 
-**Prepared:** 2026-12-02. **Repository:** `vagabond1215/Lineage_Reforged`. **Inspected `master`:** `ba28ff4cb2d63b3e83ab00931facaea1abd5d9d2`. **Status:** `PROPOSED / SOURCE_INSPECTED / NO_IMPLEMENTATION_OR_PRODUCT_ACCEPTANCE`. **Game:** `0.1.1-prealpha`, currently `INTEGRATED_LOOP` through the prior Classic route. **This proposal does not change any gameplay, account, World, Save, feature gates, or game version.**
+**Prepared:** 2026-12-02. **Repository:** `vagabond1215/Lineage_Reforged`. **Inspected `master`:** `ba28ff4cb2d63b3e83ab00931facaea1abd5d9d2`. **Status:** `OWNER_SCOPE_APPROVED / P0–P2_IMPLEMENTATION_AUTHORIZED / NOT_IMPLEMENTED_OR_PLAYABILITY_ACCEPTED`. **Game:** `0.1.1-prealpha`, currently `INTEGRATED_LOOP` through the prior Classic route. **This proposal does not change any gameplay, account, World, Save, feature gates, or game version.**
+
+## Owner decision record (2026-12-02)
+
+The owner explicitly accepted all three proposed product defaults: **(1)** restrict initial playable geography to one verified supported Starfall locality; **(2)** permit one active playable founder/POV per Individual World initially, without foreclosing later terminal/heir history; **(3)** allow the first ordinary World Entry choice to remain reversible, editorial and pre-publication, without mandatory mechanical effects. Retain truthful unsupported-feature states, the disposable experimental-data posture and the deferred gameplay expansion scope. These three questions are resolved; do not ask them again.
+
+The owner authorized preparation of the implementation work order. [Codex P0–P2 work order](../dev/codex-world-bound-founder-publication-work-order-2026-12-02.md) is the next execution route. P3–P5 remain subsequent implementation/acceptance packages, not completed work. The exact schema version, binding representation, transaction participants and legal starting-site ID remain engineering decisions to resolve from source. No hosted deployment or game-version acceptance is granted.
 
 ## 1. Executive decision
 
@@ -136,13 +142,13 @@ For a first publish that requires existing account/profile side consumers after 
 
 ## 9. Product questions and recommended defaults
 
-**No question below should delay P0/P1 investigation.** Owner can override defaults before P2/P3 activation.
+**Owner decision recorded 2026-12-02:** The first three recommendations are explicitly accepted. The remaining recommendations stand as bounded implementation defaults consistent with prior owner direction; technical questions are resolved from source during P0. Historical question wording below is preserved for rationale.
 
 | Question | Recommended default | Requires owner input to proceed? |
 | --- | --- | --- |
-| **Where may the founder actually begin?** Should the full geography cards be selectable before simulation of every location exists? | **Starfall supported locality only** for this slice. Retain full atlas visuals where informative, disable unsupported spawn options rather than ignore the choice. Expand after actual start-site authority exists. | **Product confirmation helpful**, not needed for source/schema work |
-| **How many new founders may be playable per Individual World initially?** | **One active founder/POV** while proving World binding. Reserve roster/status model for future terminal characters and legitimate heirs. No simultaneous Living World. | Default sufficient |
-| **Must the first ordinary story choice have a mechanical consequence?** | **No for Step 1.** It must be eligible, reversible pre-publication and truthfully editorial. The first real consequential choice belongs to the following gameplay slice. | Default sufficient |
+| **Where may the founder actually begin?** Should the full geography cards be selectable before simulation of every location exists? | **Starfall supported locality only** for this slice. Retain full atlas visuals where informative, disable unsupported spawn options rather than ignore the choice. Expand after actual start-site authority exists. | **OWNER APPROVED (2026-12-02)** |
+| **How many new founders may be playable per Individual World initially?** | **One active founder/POV** while proving World binding. Reserve roster/status model for future terminal characters and legitimate heirs. No simultaneous Living World. | **OWNER APPROVED (2026-12-02)** |
+| **Must the first ordinary story choice have a mechanical consequence?** | **No for Step 1.** It must be eligible, reversible pre-publication and truthfully editorial. The first real consequential choice belongs to the following gameplay slice. | **OWNER APPROVED (2026-12-02)** |
 | **Should unsupported Creator identity/attribute/appearance fields be saved as effective game mechanics?** | **No.** Only accepted native creator fields enter the campaign; unsupported visual choices may be retained as non-authoritative presentation metadata if identity-safe. Never invent stat effects. | Default sufficient, field-by-field source audit required |
 | **Do old unassociated test Saves/accounts require import into a new World?** | **No**, per owner clarification. Use clean disposable test account/origin. Keep existing source and Classic fallback, not a migration delivery track. | Already answered |
 | **Do we need multiple Worlds, Hardcore, Living World, heir succession or external deployment now?** | **No.** Keep existing one-World pilot quota and feature limits truthful. | Already effectively answered for first slice |
@@ -158,6 +164,6 @@ For a first publish that requires existing account/profile side consumers after 
 - **Highest UX risk:** allowing a broad geographic/ability choice that the playable starting state cannot honor. **Mitigation:** one supported start, explicit unavailable states, no simulated preview value posing as gameplay.
 - **Highest schedule risk:** enlarging Step 1 into the intended full vertical slice. **Mitigation:** stop at a real World-bound founder reaching existing gameplay and resuming correctly; then separately prioritize combat choice and resource/economy depth.
 
-**Recommended decision:** accept the scope/defaults above for a focused implementation work order. Keep documentation truthful, but drop an unnecessary owner approval at every intermediate patch. **No previous `MERGE_HELD` for PR #104 is resurrected by this proposal.** The actual World-bound publication is incomplete as of this source review and must pass new end-to-end acceptance before being described as playable.
+**Decision recorded:** owner accepted the three product defaults and directed preparation of the focused P0–P2 implementation work order. Keep documentation truthful, but drop an unnecessary owner approval at every intermediate patch. **No previous `MERGE_HELD` for PR #104 is resurrected by this proposal.** The actual World-bound publication is incomplete as of this source review and must pass new end-to-end acceptance before being described as playable.
 
 **Final definition of done:** A tester with a new local profile can use the *normal New UI development entry* to create and reopen an authored World, finalize one legitimate Character into it, enter existing engine-backed gameplay, make a real stateful choice/action, Save, restart, and resume the same accepted World and Character. Any unsupported feature is honestly unavailable, and no writer can silently fork the World or Save head.
