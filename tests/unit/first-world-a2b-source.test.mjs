@@ -14,6 +14,6 @@ test('the World owner identity composes the unchanged browser algorithm pins and
   assert.notEqual(successor.runtimeFingerprint, parent.runtimeFingerprint);
   assert.throws(() => verifyWorldOwnerSource(historicalWorldSourceReader(path => {
     const bytes = readFileSync(resolve(repository, path));
-    return path.endsWith('cleanEpochAccountAdapter.ts') ? Buffer.concat([bytes, Buffer.from(' ')]) : bytes;
+    return path.endsWith('cleanEpochAccountAdapter.ts.source') ? Buffer.concat([bytes, Buffer.from(' ')]) : bytes;
   })), /does not match its pin/);
 });

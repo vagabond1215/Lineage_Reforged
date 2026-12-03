@@ -63,25 +63,29 @@ function toV7Archive(v8) {
 async function assertRejectsArchive(owner, input) {
   await assert.rejects(owner.restoreArchive(input), err => err?.code === 'invalid_record');
 }
-test('L3a additive schema is 8 with 16 exact families and no World rows', async () => {
-  assert.equal(CLEAN_EPOCH_DATABASE_VERSION, 8);
+test('Playable World additive schema is 9 with 17 exact families and no World rows', async () => {
+  assert.equal(CLEAN_EPOCH_DATABASE_VERSION, 9);
   const name=unique('fresh');
   const owner=await openCleanEpochAccountStore({ name, factory:indexedDB });
   const exported=JSON.parse(await owner.exportArchive());
-  assert.equal(exported.archiveVersion,2);
-  assert.equal(exported.databaseVersion,8);
-  assert.equal(exported.families.length,16);
+  assert.equal(exported.archiveVersion,3);
+  assert.equal(exported.databaseVersion,9);
+  assert.equal(exported.families.length,17);
   assert.equal(exported.families[14].name,CLEAN_EPOCH_WORLD_STORE);
   assert.deepEqual(exported.families[14].keyPath,['accountId','worldInstanceId']);
   assert.equal(exported.families[15].name,CLEAN_EPOCH_WORLD_CREATION_RECEIPT_STORE);
   assert.deepEqual(exported.families[15].keyPath,['accountId','creationIntentId']);
+  assert.equal(exported.families[16].name,'worldPlayableHeadsV9');
+  assert.deepEqual(exported.families[16].keyPath,['accountId','worldInstanceId']);
   assert.ok(exported.families.every(f=>f.count===0));
   owner.close();
-  const raw=await openRaw(name,8);
-  assert.equal(raw.objectStoreNames.length,16);
-  const tx=raw.transaction([CLEAN_EPOCH_WORLD_STORE,CLEAN_EPOCH_WORLD_CREATION_RECEIPT_STORE]);
+  const raw=await openRaw(name,9);
+  assert.equal(raw.objectStoreNames.length,17);
+  const tx=raw.transaction([CLEAN_EPOCH_WORLD_STORE,CLEAN_EPOCH_WORLD_CREATION_RECEIPT_STORE,'worldPlayableHeadsV9']);
   assert.ok(tx.objectStore(CLEAN_EPOCH_WORLD_STORE).indexNames.contains('byAccount'));
   assert.ok(tx.objectStore(CLEAN_EPOCH_WORLD_CREATION_RECEIPT_STORE).indexNames.contains('byAccount'));
+  assert.equal(tx.objectStore('worldPlayableHeadsV9').index('byCharacter').unique,true);
+  assert.equal(tx.objectStore('worldPlayableHeadsV9').index('byCampaign').unique,true);
   raw.close();
 });
 
@@ -92,13 +96,13 @@ test('L3a preexisting empty version-7 epoch upgrades without losing any old stor
   original.close();
   const owner=await openCleanEpochAccountStore({ name, factory:indexedDB });
   const current=JSON.parse(await owner.exportArchive());
-  assert.equal(current.databaseVersion,8);
+  assert.equal(current.databaseVersion,9);
   assert.deepEqual(current.families.slice(0,14).map(f=>f.name),names.map(x=>x[0]));
   assert.ok(current.families.every(f=>f.count===0));
   owner.close();
 });
 
-test('L3a verified v7 archive restores only to an empty v8 target with original 14 digests', async () => {
+test('L3a verified v7 archive restores only to an empty v9 target with original 14 digests', async () => {
   const source=await openCleanEpochAccountStore({ name:unique('source'), factory:indexedDB });
   const v8=JSON.parse(await source.exportArchive());
   source.close();
@@ -106,10 +110,10 @@ test('L3a verified v7 archive restores only to an empty v8 target with original 
   const owner=await openCleanEpochAccountStore({ name:unique('target'), factory:indexedDB });
   await owner.restoreArchive(legacy);
   const read=JSON.parse(await owner.exportArchive());
-  assert.equal(read.families.length,16);
+  assert.equal(read.families.length,17);
   assert.deepEqual(read.families.slice(0,14).map(f=>f.sha256),
     v8.families.slice(0,14).map(f=>f.sha256));
-  assert.deepEqual(read.families.slice(14).map(f=>f.count),[0,0]);
+  assert.deepEqual(read.families.slice(14).map(f=>f.count),[0,0,0]);
   await assertRejectsArchive(owner,legacy.replace('"archiveVersion":1','"archiveVersion":99'));
   owner.close();
 });
@@ -118,7 +122,7 @@ test('L3a rejects invalid and orphan World records rather than calling them dura
   const name=unique('orphan');
   const owner=await openCleanEpochAccountStore({ name, factory:indexedDB });
   owner.close();
-  const raw=await openRaw(name,8);
+  const raw=await openRaw(name,9);
   const tx=raw.transaction(CLEAN_EPOCH_WORLD_STORE,'readwrite');
   tx.objectStore(CLEAN_EPOCH_WORLD_STORE).put({
     version:1,accountId:'account.synthetic.orphan',
@@ -244,7 +248,7 @@ test('L3b durable creation writes one source-derived World and one receipt, with
   t.diagnostic(JSON.stringify({ rowBytes, receiptBytes, archiveDeltaBytes }));
   assert.equal(archive.families[14].count,1);
   assert.equal(archive.families[15].count,1);
-  assert.equal(archive.databaseVersion,8);
+  assert.equal(archive.databaseVersion,9);
   owner.close();
   const reopened=await openCleanEpochAccountStore({name,factory:indexedDB});
   assert.deepEqual(await reopened.listChronicleWorlds(request.account.accountId),[first.world]);
@@ -324,7 +328,7 @@ test('L3b interruption after one World write rolls back both World and receipt',
   const retry=await openCleanEpochAccountStore({name,factory:indexedDB});
   assert.deepEqual(await retry.listChronicleWorlds('account.synthetic.world'),[]);
   const archive=JSON.parse(await retry.exportArchive());
-  assert.deepEqual(archive.families.slice(14).map(f=>f.count),[0,0]);
+  assert.deepEqual(archive.families.slice(14).map(f=>f.count),[0,0,0]);
   assert.equal((await retry.createChronicleWorld(worldInput())).status,'committed');
   retry.close();
 });
@@ -335,7 +339,7 @@ test('L3b malformed or missing retained receipt fails closed for list, archive a
   const account=await syntheticAccount(owner);
   await owner.createChronicleWorld(worldInput());
   owner.close();
-  const raw=await openRaw(name,8);
+  const raw=await openRaw(name,9);
   const tx=raw.transaction(CLEAN_EPOCH_WORLD_CREATION_RECEIPT_STORE,'readwrite');
   tx.objectStore(CLEAN_EPOCH_WORLD_CREATION_RECEIPT_STORE)
     .delete([account.accountId,'world.create.synthetic.alpha']);
@@ -401,6 +405,6 @@ test('L3b stale account generation refuses an earlier create even if its source 
   await assert.rejects(owner.createChronicleWorld(staleInput),e=>e?.code==='stale_head');
   assert.deepEqual(await owner.listChronicleWorlds(account.accountId),[]);
   const archive=JSON.parse(await owner.exportArchive());
-  assert.deepEqual(archive.families.slice(14).map(f=>f.count),[0,0]);
+  assert.deepEqual(archive.families.slice(14).map(f=>f.count),[0,0,0]);
   owner.close();
 });

@@ -14,12 +14,17 @@ const configPath = 'apps/rpg-ui/vite.config.ts';
 const archivedPaths = new Set([...enginePaths, workerPath, configPath]);
 const successorPaths = [...archivedPaths, 'apps/rpg-ui/build/first-world-source-v4.mjs',
   'packages/shared/types/src/contracts.ts'].sort();
+const v3OwnerPaths = new Set([
+  'apps/rpg-ui/src/game-shell/cleanEpochAccountAdapter.ts',
+  'apps/rpg-ui/src/game-shell/cleanEpochAccountStore.ts',
+]);
 
 const readCurrent = path => readFileSync(resolve(repository, path));
 
 /** Versions 1–3 verify the original bytes at their original logical paths. */
 export function historicalWorldSourceReader(read = readCurrent) {
-  return path => read(archivedPaths.has(path) ? `${historyRoot}/${basename(path)}.source` : path);
+  return path => read(archivedPaths.has(path) || v3OwnerPaths.has(path)
+    ? `${historyRoot}/${basename(path)}.source` : path);
 }
 
 export function verifyWorldSourceV4(read = readCurrent) {
@@ -39,7 +44,10 @@ export function verifyWorldSourceV4(read = readCurrent) {
   const bytes = new Map(historicalSource.bytes);
   const workerPaths = new Set([...enginePaths, workerPath]);
   for (const pin of pins) {
-    const canonical = verifyPinnedBytes(pin, read(pin.path));
+    const path = pin.path === configPath ? `${historyRoot}/vite.config.v4.ts.source` :
+      pin.path === 'apps/rpg-ui/build/first-world-source-v4.mjs'
+        ? `${historyRoot}/first-world-source-v4.mjs.source` : pin.path;
+    const canonical = verifyPinnedBytes(pin, read(path));
     if (workerPaths.has(pin.path)) bytes.set(pin.path, canonical);
   }
 

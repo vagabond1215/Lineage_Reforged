@@ -8,6 +8,7 @@ import { createDefaultStartingBundleChoiceSelections, getLineageIdentityCatalog 
 import { getDefaultWorldSelection } from './game-shell/worldSelectionCatalog.js';
 import { createCredentialRecord, type LauncherRuntimeSession } from './game-shell/launcherAuthManager.js';
 import type { WorldPilotCreateInput } from './game-shell/world-source/pilot.js';
+import type { WorldFounderScope } from './game-shell/worldFounderContract.js';
 
 const password = 'disposable-world-owner-review';
 const fixtures = import.meta.glob('./game-shell/cleanEpochAccountStoreV7Qa.ts');
@@ -127,6 +128,7 @@ export async function openWorldOwnerReview(name: string) {
     create: (input: WorldPilotCreateInput) => owner.createChronicleWorld(input, auth()),
     forged: (input: WorldPilotCreateInput) => owner.createChronicleWorld(input, { adapter, session: { ...getSession() } }),
     reopen: () => owner.reopenChronicleWorld(auth()),
+    readFounder: (scope: WorldFounderScope) => owner.readWorldFounder(auth(), scope),
     list: () => owner.listChronicleWorlds(getSession().accountId),
     arm: (kind: typeof fault) => { fault = kind; },
     exportArchive: () => owner.exportArchive(),

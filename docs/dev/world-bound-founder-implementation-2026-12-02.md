@@ -12,3 +12,10 @@
 - Baseline Node-config typecheck and direct Vite build passed. Broad UI typecheck reported 118 diagnostics. Initial direct focused Node run passed 55/59; four existing harness failures were missing TS-to-JS resolution, JSON loader support or the test-only fake IndexedDB dependency. Native browser checks use the compiled review origin. Broad Node sweep was launched separately for baseline evidence.
 
 Next operation at this checkpoint is the P1 schema, reader, graph validation and archive/lifecycle integration. P2 publication and Chromium acceptance were not run at P0.
+
+## P1 durable playable World authority
+
+- P0 contract committed at `2b7b759c`. Implemented the v9 playable-head family, source/receipt validation, account-generation fence, Classic slot isolation, and the archive/reset/delete graph checks in the clean-epoch owner. Archived the exact historical pinned owner and verifier bytes. Version 8 archives are explicitly refused and the live v8 database upgrades additively.
+- P0 broad default Node sweep completed at 3,831 of 3,855 passing. It reported 24 failures across pre-existing engine, presentation, asset and harness cases. This was the broad unit/integration glob with the current default Node loader.
+- P1 compiled Chromium passed the empty World, immutable clock, wrong World and generation, archive restore, incompatible format, missing head, missing creation receipt, and corrupt-graph deletion denial checks. Direct review build, focused source pins (4/4), and diff check passed. Broad UI diagnostics remained at 118.
+- Next operation is P2 prepared candidate and same-transaction native publication/consumer completion. P1 makes no founder activation or New UI entry claim.
