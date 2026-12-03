@@ -1,11 +1,12 @@
 import { listLegalPlayerCombatCommands } from '../../../../packages/engines/game-engine/src/combat/index.js';
 import { resolveNearbyExplorationPlan } from '../../../../packages/engines/game-engine/src/player-nearby-exploration.js';
 import { resolvePlayerQuestAcceptancePlan } from '../../../../packages/engines/game-engine/src/player-quest-acceptance.js';
-import { getCurrentPlayerTravelLocationId, getPlayerPassengerTravelDestinationFacts,
+import { getCurrentPlayerTravelLocationId, getCurrentPlayerTravelLocationLabel, getPlayerPassengerTravelDestinationFacts,
   resolvePlayerTravelPlan } from '../../../../packages/engines/game-engine/src/player-travel-rules.js';
 import type { SaveSnapshot } from '../../../../packages/shared/types/src/index.js';
 import type { NativeFreshCampaignSnapshot } from '../../../../packages/engines/game-engine/src/native-campaign-rules.js';
 import { resolveNativeSoundingsTurnIn } from '../../../../packages/engines/game-engine/src/native-soundings-turn-in.js';
+import { canStageWorldAction, SOUNDINGS_QUEST } from './worldGameplayProgress.js';
 
 export type NativeCandidateAction =
   | { kind: 'quest'; id: string }
@@ -39,11 +40,12 @@ export function NativeSelectedCandidatePanel({ snapshot, mode, onAction, hasUnpu
           <h3 className="font-semibold">{quest.title}</h3>
           <p>{quest.summary}</p>
           <p className="text-xs">{quest.category} · {quest.statusLabel}</p>
-          {plan?.accepted && <button className={buttonClass} type="button"
+          {plan?.accepted && (!worldEntry || quest.id === SOUNDINGS_QUEST) && <button className={buttonClass} type="button"
+            disabled={worldEntry && hasUnpublishedState}
             onClick={() => onAction({ kind: 'quest', id: quest.id })}>Accept quest</button>}
         </article>;
       })}
-      {!worldEntry && snapshot.playerState.activeQuestIds.includes('quest.ashen_reef_survey') &&
+      {snapshot.playerState.activeQuestIds.includes(SOUNDINGS_QUEST) &&
         (snapshot.nativeSurvey?.results.length ?? 0) < 4 &&
         <button className={buttonClass} type="button"
           disabled={hasUnpublishedState || getCurrentPlayerTravelLocationId(source) !== 'location.ashen_reef'}
@@ -52,7 +54,7 @@ export function NativeSelectedCandidatePanel({ snapshot, mode, onAction, hasUnpu
           onClick={() => onAction({ kind: 'survey' })}>
           Advance Ashen Reef survey shift
         </button>}
-      {!worldEntry && snapshot.nativeSurvey?.results.length === 4 && !snapshot.nativeSoundingsTurnIn &&
+      {snapshot.nativeSurvey?.results.length === 4 && !snapshot.nativeSoundingsTurnIn &&
         <button className={buttonClass} type="button"
           disabled={hasUnpublishedState || !resolveNativeSoundingsTurnIn(snapshot).accepted}
           title={hasUnpublishedState ? 'Save the current campaign stage first.' :
@@ -72,13 +74,14 @@ export function NativeSelectedCandidatePanel({ snapshot, mode, onAction, hasUnpu
       : knownDestinations;
     return <section className="space-y-3 p-3" aria-label="World">
       <h2 className="text-lg font-semibold">World</h2>
-      <p>Current location: {snapshot.playerState.location.siteLabel ??
-        snapshot.playerState.location.settlementId ?? 'Unknown'}</p>
+      <p>Current location: {worldEntry ? getCurrentPlayerTravelLocationLabel(source) :
+        snapshot.playerState.location.siteLabel ?? snapshot.playerState.location.settlementId ?? 'Unknown'}</p>
       <div className="flex flex-wrap gap-2">
-        {!worldEntry && destinations.map(location => {
+        {destinations.map(location => {
+          if (worldEntry && !canStageWorldAction(source, { kind: 'travel', id: location.id })) return null;
           const plan = resolvePlayerTravelPlan(source, location.id);
           return <button className={buttonClass} type="button" key={location.id}
-            disabled={!plan.accepted} title={plan.accepted ? undefined : plan.reason}
+            disabled={!plan.accepted || (worldEntry && hasUnpublishedState)} title={plan.accepted ? undefined : plan.reason}
             onClick={() => onAction({ kind: 'travel', id: location.id })}>
             {passenger?.id === location.id ? `Board passenger passage to ${location.name}` :
               `Travel to ${location.name}`}

@@ -123,7 +123,7 @@ def schema_checks(context, origin, name):
     expect(upgraded, "authenticate", account, False)
     assert expect(upgraded, "readFounder", scope) == empty
     assert json.loads(expect(upgraded, "exportArchive"))["families"][:-1] == old_families
-    change_row(restore, name + "-schema-restore", "worldPlayableHeadsV9", [account, scope["worldInstanceId"]], {"version": 2})
+    change_row(restore, name + "-schema-restore", "worldPlayableHeadsV9", [account, scope["worldInstanceId"]], {"version": 99})
     deny(restore, "unavailable", "readFounder", scope)
     change_row(restore, name + "-schema-restore", "worldPlayableHeadsV9", [account, scope["worldInstanceId"]])
     deny(restore, "invalid_record", "readFounder", scope)

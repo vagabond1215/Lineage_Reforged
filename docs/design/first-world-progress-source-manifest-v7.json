@@ -1,0 +1,27 @@
+{
+  "format": "lineage.first-world-progress-source.v7",
+  "parentFingerprint": "sha256:edfcb51a8b30a30d9116e6664006f1a1c4d41a1012e285b7bde2d2897ff16cb1",
+  "pins": [
+    {
+      "path": "apps/rpg-ui/build/first-world-progress-source-v7.mjs",
+      "gitBlobSha1": "7a2ca00696d4694c7711bd60fdb49e8b2e40d183"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/cleanEpochAccountStore.ts",
+      "gitBlobSha1": "549739db6cd09c814b94cf7988b4de0b2da080f9"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/worldFounderContract.ts",
+      "gitBlobSha1": "b4279c249da1aae11c4436deadc1b4f0ecb2a306"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/worldGameplayProgress.ts",
+      "gitBlobSha1": "91dc433fb083e272abd77e720771690e22919908"
+    },
+    {
+      "path": "apps/rpg-ui/vite.config.ts",
+      "gitBlobSha1": "cef373419c851efaae00fcc33b435de5e489292b"
+    }
+  ],
+  "sourceFingerprint": "sha256:c80c28b2e5be72d564f833f386ac12fe55410fece0461add444e9ca5a2b18de9"
+}

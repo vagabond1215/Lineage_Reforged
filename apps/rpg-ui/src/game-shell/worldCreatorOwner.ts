@@ -3,6 +3,8 @@ import type { CompactPilotWorld, WorldPilotCreateInput } from './world-source/pi
 import type { CleanEpochAccountStore } from './cleanEpochAccountStore.js';
 import type { WorldFounderScope } from './worldFounderContract.js';
 import type { SelectedWorld, WorldFounderRoster, WorldLibraryCard } from './worldPresentationState.js';
+import { getCurrentPlayerTravelLocationLabel } from '../../../../packages/engines/game-engine/src/player-travel-rules.js';
+import { SOUNDINGS_QUEST } from './worldGameplayProgress.js';
 
 const scenario = 'world_scenario.first_world.chronicle_default_v1';
 type World = Awaited<ReturnType<CleanEpochAccountStore['listChronicleWorlds']>>[number];
@@ -67,7 +69,8 @@ export function projectWorldFounder(read: Awaited<ReturnType<CleanEpochAccountSt
       loaded.snapshot.playerState.playerId !== receipt.characterId)
     throw new Error('The roster Character does not match the selected World.');
   return { status: 'ready', characterId: receipt.characterId, characterName: loaded.snapshot.playerState.coreData.playerName,
-    location: loaded.snapshot.playerState.location.siteLabel ?? 'Location unavailable' };
+    location: getCurrentPlayerTravelLocationLabel(loaded.snapshot), tick: loaded.snapshot.clock.tick,
+    soundings: loaded.snapshot.sessionState.questJournal.find(quest => quest.id === SOUNDINGS_QUEST)?.statusLabel ?? null };
 }
 
 export function confirmWorldCreation(

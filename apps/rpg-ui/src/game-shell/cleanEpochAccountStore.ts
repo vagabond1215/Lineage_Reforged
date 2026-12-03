@@ -11,10 +11,10 @@ import { consumeRetiredRunInheritanceUse, resolveHeirSourceById } from "./runLif
 import { createDefaultAccountProfileState } from "../../../../packages/engines/game-engine/src/legacy-account.js";
 import { projectRetirementSettlement, retirementSettlementFingerprint, RETIREMENT_CONSUMERS } from "./cleanEpochTerminalProjection.js";
 import { deserializeSnapshot } from "../../../../packages/shared/persistence/src/index.js";
-import { isTargetCampaignSnapshot } from "../../../../packages/engines/game-engine/src/campaign-rules.js";
+import { createAuthorityId, isTargetCampaignSnapshot } from "../../../../packages/engines/game-engine/src/campaign-rules.js";
 import { isNativeTargetCampaignSnapshot } from "../../../../packages/engines/game-engine/src/native-campaign-rules.js";
 import { hasPendingNormalDefeat, validatePendingNormalDefeatRecoveryProvenance } from "../../../../packages/engines/game-engine/src/normal-defeat.js";
-import { isStoredCampaignControl, isStoredSaveEnvelope, isStoredNativeGearEnvelope, type CampaignPublicationConsumerPlan, type LoadedCampaignSave, type StoredSaveEnvelope, type StoredNativeGearEnvelope } from "./saveManager.js";
+import { buildNativeGearArtifactPublication, isStoredCampaignControl, isStoredSaveEnvelope, isStoredNativeGearEnvelope, type CampaignPublicationConsumerPlan, type LoadedCampaignSave, type StoredSaveEnvelope, type StoredNativeGearEnvelope } from "./saveManager.js";
 import { SAVE_SLOT_ORDER, type SaveSlotId, type SaveSlotMetadata } from "./state.js";
 import type { ChronicleWorldCreationInput } from "./firstWorldCreationContract.js";
 import {
@@ -26,8 +26,11 @@ import {
 } from "./world-source/pilot.js";
 import {
   checkedWorldPlayableHead, emptyWorldPlayableHead, founderAttempt, WORLD_FOUNDER_STORE, WORLD_FOUNDER_ATTEMPT_PREFIX,
-  type WorldFounderRequest, type WorldFounderIntent, type WorldFounderScope, type WorldPlayableHead,
+  type WorldFounderRequest, type WorldFounderIntent, type WorldFounderScope, type WorldPlayableHead, type AdvancedWorldHead,
 } from "./worldFounderContract.js";
+import { createNativeSelectedSession } from "./nativeSelectedSession.js";
+import { canStageWorldAction, stageWorldProgress, worldElapsedSeconds, worldProgressFingerprint,
+  type WorldProgressRequest } from "./worldGameplayProgress.js";
 import { buildWorldFounderIntent, normalizeWorldFounderRequest } from "./worldFounderCandidate.js";
 import { validateCharacterCreationForm } from "./characterCreationForm.js";
 import {
@@ -229,7 +232,7 @@ async function checkedArchive(text: string): Promise<EpochArchive> {
 
 function accountDataRowVersion(name: string, version: unknown): boolean {
   return version === 1 || (version === 2 &&
-    (name === CLEAN_EPOCH_WORLD_STORE || name === CLEAN_EPOCH_WORLD_CREATION_RECEIPT_STORE));
+    (name === CLEAN_EPOCH_WORLD_STORE || name === CLEAN_EPOCH_WORLD_CREATION_RECEIPT_STORE || name === WORLD_FOUNDER_STORE));
 }
 
 export type CleanEpochAccountRecord = {
@@ -795,6 +798,56 @@ function descendantReceiptsMatch(account: CleanEpochAccountRecord, recovery: Cle
     receipt.payloadFingerprint === plan.payloadFingerprint && receipt.status === "applied" &&
     receipt.appliedAt === recovery.createdAt).length === 1);
 }
+
+function completeDescendantProjection(account: CleanEpochAccountRecord, recovery: CleanEpochDescendantRecovery) {
+  const snapshot = deserializeSnapshot(envelopeFromRaw(recovery.envelopeRaw).snapshot);
+  const evaluated = evaluateAchievementProgress(snapshot, account.profile,
+    { slotId: recovery.slotId, touchHistory: true, recordedAt: recovery.createdAt });
+  if (!exactEqual(evaluated.nextSnapshot, snapshot))
+    fail("invalid_record", "Descendant consumer projection changes accepted artifact.");
+  const publication = publicationFor(snapshot, { ...recovery, updatedAt: recovery.createdAt });
+  let profile: AccountProfileState = { ...evaluated.nextAccountProfile, lastPlayedAt: recovery.createdAt };
+  for (const plan of recovery.consumerPlans)
+    profile = recordCampaignPublicationConsumer(profile, publication, plan.kind, plan.payloadFingerprint, { status: "applied" });
+  if (!validProfile(profile, account.accountId)) fail("invalid_record", "Projected descendant account is malformed.");
+  const nextAccount = { ...account, revision: account.revision + 1, profile };
+  const completed: CleanEpochDescendantRecovery = { ...recovery, status: "consumers_completed",
+    completedConsumerKinds: recovery.consumerPlans.map(plan => plan.kind), completedAccountRevision: nextAccount.revision };
+  if (!validDescendantRecovery(completed, account.accountId, recovery.campaignId, recovery.publicationId))
+    fail("invalid_record", "Completed descendant recovery is malformed.");
+  return { account: nextAccount, recovery: completed };
+}
+
+function checkWorldProgressBinding(head: AdvancedWorldHead, account: CleanEpochAccountRecord, raw: unknown,
+  control: unknown, artifactRaw: unknown, slotRaw: unknown) {
+  const { intent, progress } = head;
+  const recovery = checkedDescendantRecovery(raw, account.accountId, intent.campaignId, progress.publicationId);
+  const envelope = envelopeFromRaw(recovery.envelopeRaw);
+  const snapshot = deserializeSnapshot(envelope.snapshot);
+  let source: unknown;
+  try { source = JSON.parse(progress.inputFingerprint); }
+  catch { fail("invalid_record", "World Save command evidence is malformed."); }
+  if (!Array.isArray(source) || source.length !== 7 || source[0] !== recovery.expectedHead.revision ||
+      source[1] !== intent.characterId || source[2] !== recovery.sourceArtifactId ||
+      source[3] !== recovery.sourcePublicationId || source[4] !== recovery.expectedAccountRevision ||
+      !canStageWorldAction(deserializeSnapshot(recovery.sourceSnapshotRaw),
+        source[6] === null ? { kind: source[5] } : { kind: source[5], id: source[6] }))
+    fail("invalid_record", "World Save command evidence differs from its retained source.");
+  if (!isStoredCampaignControl(control) || control.closed || control.headRevision !== head.revision ||
+      control.headPublicationId !== progress.publicationId || control.headArtifactId !== progress.artifactId ||
+      recovery.artifactId !== progress.artifactId || recovery.headRevision !== head.revision ||
+      recovery.sourceSlotId !== intent.attempt.slotId || recovery.slotId !== intent.attempt.slotId ||
+      recovery.sourceArtifactId !== recovery.expectedHead.artifactId ||
+      recovery.sourcePublicationId !== recovery.expectedHead.publicationId ||
+      recovery.expectedSlotAddress?.artifactId !== recovery.sourceArtifactId ||
+      recovery.expectedSlotAddress.publicationId !== recovery.sourcePublicationId ||
+      envelope.version !== 8 || envelope.characterId !== intent.characterId || envelope.continuityId !== intent.continuityId ||
+      artifactRaw !== recovery.envelopeRaw || slotRaw !== recovery.envelopeRaw ||
+      head.clock.elapsedWorldSeconds !== worldElapsedSeconds(snapshot.clock.tick) ||
+      head.clock.lastAuthoritativeUpdateAt !== envelope.savedAt || !descendantReceiptsMatch(account, recovery))
+    fail("invalid_record", "Playable World, clock and campaign descendant disagree.");
+  return recovery;
+}
 function validTerminalRecovery(value: unknown, accountId: string, campaignId: string,
   publicationId: string): value is CleanEpochTerminalRecovery {
   if (!object(value) || value.version !== 1 || value.accountId !== accountId ||
@@ -942,10 +995,25 @@ function validateDestructiveGraph(account: CleanEpochAccountRecord, rows: Map<st
     const pointer = checkedSlotGeneration(pointers.get(attempt.slotId), accountId, attempt.slotId);
     if (boundAttempts.length !== 1 || !exactEqual(attempt, boundAttempts[0]) ||
         pointer.status !== "published" || pointer.slotGenerationId !== slotGenerationId ||
-        recovery.envelopeRaw !== publication.artifactRaw || recovery.status !== "consumers_completed" ||
-        !exactEqual(controls.get(attempt.campaignId)?.value, publication.control) ||
-        addresses.get(attempt.slotId)?.raw !== publication.artifactRaw)
+        recovery.envelopeRaw !== publication.artifactRaw || recovery.status !== "consumers_completed")
       fail("invalid_record", "Published founder is inconsistent with native campaign ownership.");
+    const control = controls.get(attempt.campaignId)?.value;
+    const slotRaw = addresses.get(attempt.slotId)?.raw;
+    if (worldHead.version === 2) {
+      const related = family(CLEAN_EPOCH_DESCENDANT_RECOVERY_STORE)
+        .filter(row => object(row) && row.campaignId === attempt.campaignId);
+      checkWorldProgressBinding(worldHead, account, related.find(row =>
+        object(row) && row.publicationId === worldHead.progress.publicationId), control,
+      artifacts.get(worldHead.progress.artifactId)?.raw, slotRaw);
+      if (related.length !== worldHead.revision - 1 || related.some(raw => {
+        const row = raw as CleanEpochDescendantRecovery;
+        return row.status !== "consumers_completed" || row.slotId !== attempt.slotId ||
+          row.sourceSlotId !== attempt.slotId || row.sourceArtifactId !== row.expectedHead?.artifactId ||
+          row.sourcePublicationId !== row.expectedHead?.publicationId;
+      })) fail("invalid_record", "World descendant history must use the original slot and a linear source.");
+    } else if (!exactEqual(control, publication.control) || slotRaw !== publication.artifactRaw) {
+      fail("invalid_record", "Initial World head disagrees with native campaign ownership.");
+    }
   } else if (boundAttempts.length || (worldHead?.status === "prepared" &&
       attempts.has(worldHead.intent.campaignId))) {
     fail("invalid_record", "World founder attempt exists without a committed World binding.");
@@ -1655,9 +1723,16 @@ export class CleanEpochAccountStore {
     if (pointer.status !== "published" || pointer.slotGenerationId !== intent.slotGenerationId ||
         pointer.campaignId !== intent.campaignId || pointer.attemptId !== attempt.attemptId ||
         recovery.status !== "consumers_completed" || !completedReceiptsMatch(account, recovery) ||
-        recovery.envelopeRaw !== publication.artifactRaw || !publicationMatchesRecovery(published, recovery) ||
-        !exactEqual(published?.control, publication.control))
+        recovery.envelopeRaw !== publication.artifactRaw)
       fail("invalid_record", "The World binding and native publication disagree.");
+    if (head.version === 2) {
+      const raw = await requestValue(tx.objectStore(CLEAN_EPOCH_DESCENDANT_RECOVERY_STORE)
+        .get([head.accountId, intent.campaignId, head.progress.publicationId]));
+      return { pointer, recovery: checkWorldProgressBinding(head, account, raw, published?.control,
+        published?.artifactRaw, published?.slotRaw) };
+    }
+    if (!publicationMatchesRecovery(published, recovery) || !exactEqual(published?.control, publication.control))
+      fail("invalid_record", "The initial World head and native publication disagree.");
     return { pointer, recovery };
   }
 
@@ -1686,7 +1761,8 @@ export class CleanEpochAccountStore {
       if (!accepted || slot.status !== "ready") fail("readback_failed", "The published founder is not ready.");
       const envelope = envelopeFromRaw(accepted.recovery.envelopeRaw);
       return { status: "ready" as const, worldInstanceId: head.worldInstanceId, worldRevision: head.revision,
-        clock: head.clock, accountRevision: account.revision, loaded: slot.loaded, receipt: {
+        clock: head.clock, accountRevision: account.revision, loaded: slot.loaded,
+        progress: head.version === 2 ? head.progress : null, receipt: {
           version: 1 as const, accountId: head.accountId, accountLifecycleGeneration: head.accountLifecycleGeneration,
           worldInstanceId: head.worldInstanceId, worldRevision: head.revision, creationIntentId: head.creationIntentId,
           sourceFingerprint: head.sourceFingerprint, projectionFingerprint: head.projectionFingerprint,
@@ -1710,6 +1786,87 @@ export class CleanEpochAccountStore {
     if (inputFingerprint !== intent.attempt.inputFingerprint)
       fail("invalid_record", "The retained founder request is not canonical.");
     return request;
+  }
+
+  private checkWorldProgressSource(read: Awaited<ReturnType<CleanEpochAccountStore["readWorldFounder"]>>,
+    request: WorldProgressRequest) {
+    if (read.status !== "ready" || read.worldRevision !== request.worldRevision ||
+        read.receipt.characterId !== request.characterId || read.receipt.artifactId !== request.artifactId ||
+        read.receipt.publicationId !== request.sourcePublicationId || read.accountRevision !== request.accountRevision)
+      fail("stale_head", "The selected World Save changed. Reopen the Character to use its current head.");
+    return read;
+  }
+
+  private replayWorldProgress(read: ReturnType<CleanEpochAccountStore["checkWorldProgressSource"]>,
+    request: WorldProgressRequest) {
+    const session = createNativeSelectedSession({ snapshot: read.loaded.snapshot, control: read.loaded.sessionControl,
+      sourceSlotId: read.receipt.slotId, accountRevision: read.accountRevision });
+    return stageWorldProgress({
+      readSelected: accountId => this.readSelected(accountId),
+      readSlot: async (accountId, slotId) => {
+        if (accountId !== read.receipt.accountId || slotId !== read.receipt.slotId)
+          fail("conflict", "The native gameplay source is outside the selected World.");
+        return { status: "ready", slotId, loaded: read.loaded, metadata: null };
+      },
+    }, session, request.action, request.publicationId);
+  }
+
+  async previewWorldProgress(authorization: WorldAuthorization, scope: WorldFounderScope, input: WorldProgressRequest) {
+    const request = structuredClone(input);
+    const read = await this.readWorldFounder(authorization, scope);
+    return this.replayWorldProgress(this.checkWorldProgressSource(read, request), request);
+  }
+
+  /** The caller supplies a command and its source identity. Only owner replay can generate Save bytes. */
+  async saveWorldProgress(authorization: WorldAuthorization, scope: WorldFounderScope, input: WorldProgressRequest) {
+    scope = { ...scope };
+    const request = structuredClone(input);
+    if (!request || typeof request.publicationId !== "string" || !/^world[.]save[.][0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(request.publicationId) ||
+        !request.action || typeof request.action.kind !== "string")
+      fail("invalid_record", "World Save command identity is invalid.");
+    const fingerprint = worldProgressFingerprint(request);
+    type Read = Awaited<ReturnType<CleanEpochAccountStore["readWorldFounder"]>>;
+    const retry = (read: Read) => {
+      if (read.status !== "ready" || read.progress?.publicationId !== request.publicationId) return null;
+      if (read.progress.inputFingerprint !== fingerprint)
+        fail("conflict", "The World Save identifier already belongs to another command.");
+      return read;
+    };
+    const initial = await this.readWorldFounder(authorization, scope);
+    const accepted = retry(initial);
+    if (accepted) return accepted;
+    try {
+      const read = this.checkWorldProgressSource(initial, request);
+      const session = await this.replayWorldProgress(read, request);
+      const verified = await this.verifiedFounderWorld(authorization, scope);
+      const account = verified.account;
+      if (account.revision !== request.accountRevision) fail("stale_head", "The account changed before Save.");
+      const { slotId, artifactId, publicationId, campaignRevision } = read.receipt;
+      const savedAt = new Date().toISOString();
+      const snapshot = evaluateAchievementProgress(session.snapshot as unknown as SaveSnapshot, account.profile,
+        { slotId, touchHistory: true, recordedAt: savedAt }).nextSnapshot;
+      if (!isNativeTargetCampaignSnapshot(snapshot)) fail("invalid_record", "World Save failed native snapshot admission.");
+      const publication = await buildNativeGearArtifactPublication(snapshot, slotId, {
+        artifactId: createAuthorityId("artifact"), generationId: createAuthorityId("generation"),
+        publicationId: request.publicationId, savedAt,
+        expectedHead: { artifactId, publicationId, revision: campaignRevision },
+        expectedSlotAddress: { artifactId, publicationId },
+      });
+      const projected = deserializeSnapshot(envelopeFromRaw(publication.artifactRaw).snapshot);
+      const payloadFingerprint = JSON.stringify({ slotId, capturedAtTick: projected.capturedAtTick,
+        characterAchievementIds: projected.playerState.achievements.unlocked.map(entry => entry.achievementId) });
+      await this.publishDescendantInternal({ publication, expectedAccountRevision: request.accountRevision,
+        sourceSlotId: slotId, sourceArtifactId: artifactId, sourcePublicationId: publicationId,
+        sourceSnapshotRaw: JSON.stringify(read.loaded.snapshot),
+        consumerPlans: ORDINARY_DESCENDANT_CONSUMERS.map(kind => ({ kind, payloadFingerprint })),
+      }, { verified, request, fingerprint });
+    } catch (error) {
+      const retained = retry(await this.readWorldFounder(authorization, scope));
+      if (retained) return retained;
+      throw error;
+    }
+    return retry(await this.readWorldFounder(authorization, scope)) ??
+      fail("readback_failed", "World Save did not read back as its exact accepted publication.");
   }
 
   /** A restarted caller identifies the exact retained attempt. The owner reloads its form and candidate. */
@@ -3394,6 +3551,14 @@ export class CleanEpochAccountStore {
 
   /** Ordinary-save entry point. The accepted head remains nonplayable until its consumers complete. */
   async publishDescendant(request: CleanEpochDescendantRequest): Promise<CleanEpochDescendantResult> {
+    return this.publishDescendantInternal(request);
+  }
+
+  private async publishDescendantInternal(request: CleanEpochDescendantRequest, world?: {
+    verified: Awaited<ReturnType<CleanEpochAccountStore["verifiedFounderWorld"]>>;
+    request: WorldProgressRequest;
+    fingerprint: string;
+  }): Promise<CleanEpochDescendantResult> {
     const { publication: input, sessionWitness, expectedAccountRevision, sourceSlotId,
       sourceArtifactId, sourcePublicationId, sourceSnapshotRaw, consumerPlans } = request;
     if (!object(input) || !input.expectedHead || !validSlotId(input.slotId) || !validSlotId(sourceSlotId) ||
@@ -3432,11 +3597,13 @@ export class CleanEpochAccountStore {
     if (!validDescendantRecovery(proposed, input.accountId, input.campaignId, envelope.publicationId))
       fail("invalid_record", "Descendant consumer plans or recovery are invalid.");
     let destinationPointerToPublish: CleanEpochSlotGeneration | null = null;
+    let worldWrite: { head: AdvancedWorldHead; account: CleanEpochAccountRecord; recovery: CleanEpochDescendantRecovery } | undefined;
     const publicationStore = new CampaignIndexedDbStore(this.db,
       (_, tx) => this.beforeWrite?.(tx), (_, tx) => this.afterWrite?.(tx));
     const publication = await publicationStore.publish(input, {
       storeNames: [CLEAN_EPOCH_ACCOUNT_STORE, CLEAN_EPOCH_CAMPAIGN_ATTEMPT_STORE, CLEAN_EPOCH_CAMPAIGN_RECOVERY_STORE, CLEAN_EPOCH_SLOT_GENERATION_STORE, CLEAN_EPOCH_ADDRESS_DELETION_STORE,
-        CLEAN_EPOCH_DESCENDANT_RECOVERY_STORE, CLEAN_EPOCH_TERMINAL_RECOVERY_STORE],
+        CLEAN_EPOCH_DESCENDANT_RECOVERY_STORE, CLEAN_EPOCH_TERMINAL_RECOVERY_STORE,
+        ...(world ? WORLD_FOUNDER_SCOPE_STORES.filter(name => name !== CLEAN_EPOCH_ACCOUNT_STORE) : [])],
       ...(sessionWitness ? { firstSessionWitness: sessionWitness } : {}),
       verify: async (tx, current) => {
         const [accountRaw, sourceAddress, destinationAddress, retainedRaw, sourceRaw, predecessorRaw] = await Promise.all([
@@ -3450,6 +3617,20 @@ export class CleanEpochAccountStore {
         if (accountRaw === undefined || !current)
           fail("invalid_record", "Descendant lacks retained account, first publication or predecessor.");
         const account = checkedAccount(accountRaw, input.accountId);
+        let worldHead: Extract<WorldPlayableHead, { status: "published" }> | undefined;
+        if (world) {
+          const checked = await this.checkFounderScope(tx, world.verified);
+          const { head } = checked;
+          if (head.status !== "published" || head.revision !== world.request.worldRevision ||
+              head.intent.characterId !== world.request.characterId || head.intent.campaignId !== input.campaignId ||
+              head.intent.attempt.slotId !== input.slotId || sourceSlotId !== input.slotId ||
+              current.headRevision !== head.revision || current.headArtifactId !== world.request.artifactId ||
+              current.headPublicationId !== world.request.sourcePublicationId ||
+              account.revision !== world.request.accountRevision || retainedRaw !== undefined)
+            fail("stale_head", "The World, campaign or account changed before Save.");
+          await this.readFounderPublication(tx, account, head);
+          worldHead = head;
+        }
         await this.assertNoPendingTerminal(tx, input.accountId);
         const [sourcePointerRaw, destinationPointerRaw] = await Promise.all([
           requestValue(tx.objectStore(CLEAN_EPOCH_SLOT_GENERATION_STORE)
@@ -3471,7 +3652,7 @@ export class CleanEpochAccountStore {
             fail("invalid_record", "Deleted destination lacks verified prior occupancy.");
         } else if (destinationAddress === undefined && destinationPointer)
           fail("conflict", "Unaddressed destination still owns a slot generation.");
-        const attempt = await this.campaignAttempt(tx, input.accountId, input.campaignId);
+        const attempt = await this.campaignAttempt(tx, input.accountId, input.campaignId, !!world);
         const firstRaw = await requestValue(tx.objectStore(CLEAN_EPOCH_CAMPAIGN_RECOVERY_STORE)
           .get([input.accountId, attempt.campaignId]) as IDBRequest<unknown>);
         const first = checkedRecovery(firstRaw, attempt);
@@ -3574,6 +3755,21 @@ export class CleanEpochAccountStore {
             { slotId: input.slotId, touchHistory: true, recordedAt: input.control.updatedAt });
           if (!exactEqual(evaluated.nextSnapshot, snapshot))
             fail("invalid_record", "Descendant account projection would change accepted artifact.");
+          if (world && worldHead) {
+            const elapsedWorldSeconds = worldElapsedSeconds(snapshot.clock.tick);
+            if (!Number.isSafeInteger(elapsedWorldSeconds) || elapsedWorldSeconds < worldHead.clock.elapsedWorldSeconds ||
+                snapshot.clock.tick !== snapshot.capturedAtTick || sourceArtifactId !== current.headArtifactId ||
+                sourcePublicationId !== current.headPublicationId || destinationAddress === undefined)
+              fail("invalid_record", "The World Save cannot fork or move the clock backward.");
+            const head: AdvancedWorldHead = { ...worldHead, version: 2, revision: envelope.headRevision,
+              clock: { elapsedWorldSeconds, paused: false, lastAuthoritativeUpdateAt: envelope.savedAt },
+              progress: { artifactId: envelope.artifactId, publicationId: envelope.publicationId,
+                inputFingerprint: world.fingerprint } };
+            checkedWorldPlayableHead(world.verified.pair, [head]);
+            worldWrite = { head, ...completeDescendantProjection(account, proposed) };
+            checkWorldProgressBinding(head, worldWrite.account, worldWrite.recovery, input.control,
+              input.artifactRaw, input.artifactRaw);
+          }
           if (destinationAddress === undefined)
             destinationPointerToPublish = { version: 1, accountId: input.accountId,
               slotId: input.slotId as SaveSlotId,
@@ -3582,6 +3778,15 @@ export class CleanEpochAccountStore {
         }
       },
       write: async tx => {
+        if (world) {
+          if (!worldWrite) fail("invalid_record", "World Save lacks verified atomic writes.");
+          this.assertFounderSession(world.verified.authorization, worldWrite.account);
+          await this.writeFounderRow(tx, CLEAN_EPOCH_DESCENDANT_RECOVERY_STORE, worldWrite.recovery, true);
+          await this.writeFounderRow(tx, CLEAN_EPOCH_ACCOUNT_STORE, worldWrite.account);
+          await this.writeFounderRow(tx, WORLD_FOUNDER_STORE, worldWrite.head);
+          this.assertFounderSession(world.verified.authorization, worldWrite.account);
+          return;
+        }
         this.beforeWrite?.(tx);
         await requestValue(tx.objectStore(CLEAN_EPOCH_DESCENDANT_RECOVERY_STORE).put(proposed));
         this.afterWrite?.(tx);
@@ -3592,7 +3797,8 @@ export class CleanEpochAccountStore {
         }
       }
     });
-    const recovery = await this.readDescendantRecovery(input.accountId, input.campaignId, envelope.publicationId);
+    const recovery = world ? worldWrite?.recovery :
+      await this.readDescendantRecovery(input.accountId, input.campaignId, envelope.publicationId);
     if (!recovery || !sameDescendantSource(recovery, proposed))
       fail("readback_failed", "Descendant recovery failed exact readback.");
     return { publication, recovery };
@@ -3730,24 +3936,9 @@ export class CleanEpochAccountStore {
         await this.assertNoPendingTerminal(tx, accountId);
         if (account.revision !== recovery.expectedAccountRevision)
           fail("stale_head", "Descendant consumer account revision changed.");
-        const snapshot = deserializeSnapshot(envelopeFromRaw(recovery.envelopeRaw).snapshot);
-        const evaluated = evaluateAchievementProgress(snapshot, account.profile,
-          { slotId: recovery.slotId, touchHistory: true, recordedAt: recovery.createdAt });
-        if (!exactEqual(evaluated.nextSnapshot, snapshot))
-          fail("invalid_record", "Descendant consumer projection changes accepted artifact.");
-        const publication = publicationFor(snapshot, { ...recovery, updatedAt: recovery.createdAt });
-        let profile: AccountProfileState = { ...evaluated.nextAccountProfile, lastPlayedAt: recovery.createdAt };
-        for (const plan of recovery.consumerPlans) {
-          profile = recordCampaignPublicationConsumer(profile, publication, plan.kind,
-            plan.payloadFingerprint, { status: "applied" });
-        }
-        if (!validProfile(profile, accountId)) fail("invalid_record", "Projected descendant account is malformed.");
-        expectedAccount = { ...account, revision: account.revision + 1, profile };
-        expectedRecovery = { ...recovery, status: "consumers_completed",
-          completedConsumerKinds: recovery.consumerPlans.map(plan => plan.kind),
-          completedAccountRevision: expectedAccount.revision };
-        if (!validDescendantRecovery(expectedRecovery, accountId, campaignId, publicationId))
-          fail("invalid_record", "Completed descendant recovery is malformed.");
+        const completed = completeDescendantProjection(account, recovery);
+        expectedAccount = completed.account;
+        expectedRecovery = completed.recovery;
         this.beforeWrite?.(tx);
         await requestValue(tx.objectStore(CLEAN_EPOCH_ACCOUNT_STORE).put(expectedAccount));
         this.afterWrite?.(tx);

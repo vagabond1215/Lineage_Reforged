@@ -99,7 +99,7 @@ def check_founder(page, genesis, full_name):
     gameplay = page.locator("[data-world-gameplay='true']")
     expect(gameplay).to_be_visible(timeout=60000)
     expect(gameplay.get_by_role("heading", name=full_name, exact=True)).to_be_visible()
-    expect(button(page, "Save")).to_have_count(0)
+    expect(button(page, "Save")).to_be_disabled()
     expect(button(page, "Quick Save")).to_have_count(0)
     expect(button(page, "Retire Character")).to_have_count(0)
     return graph, intent

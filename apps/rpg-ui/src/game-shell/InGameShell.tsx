@@ -198,7 +198,8 @@ export function InGameShell({
   if (snapshot.snapshotVersion === 'lineage.save_snapshot.v3') {
     return isNativeTargetCampaignSnapshot(snapshot)
       ? <NativeCharacterReviewShell snapshot={snapshot} onReturnToMainMenu={onReturnToMainMenu}
-          {...(worldEntry ? { worldEntry, ...(onNativeAction ? { onNativeAction } : {}) } :
+          {...(worldEntry ? { worldEntry, onSave, worldSavePending: hasUnsavedChanges, worldNotice: notice,
+            ...(onNativeAction ? { onNativeAction } : {}) } :
             nativeCandidate ? { control: campaignSessionControl as CampaignSessionControl<NativeFreshCampaignSnapshot>,
             onSnapshotChange: onSnapshotChange as (nextSnapshot: NativeFreshCampaignSnapshot,
               control: CampaignSessionControl<NativeFreshCampaignSnapshot>) => void,

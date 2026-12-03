@@ -63,6 +63,8 @@ export function WorldCharactersScreen({ world, busy, themeMode, onToggleTheme, o
             aria-pressed={selectedCharacterId === roster.characterId}
             onClick={() => onSelectCharacter(roster.characterId)}>{roster.characterName}</button>
           <span>{roster.location}</span>
+          <span>Tick {roster.tick}</span>
+          {roster.soundings && <span>Soundings · {roster.soundings}</span>}
           <button type="button" className={buttonClass} disabled={busy || selectedCharacterId !== roster.characterId}
             onClick={() => onContinue(roster.characterId)}>Continue</button>
         </div>

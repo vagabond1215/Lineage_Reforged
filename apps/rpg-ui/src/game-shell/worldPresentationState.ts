@@ -18,7 +18,7 @@ export type SelectedWorld = Pick<WorldLibraryCard, 'worldInstanceId' | 'displayN
 export type WorldFounderRoster =
   | { status: 'loading' | 'empty' }
   | { status: 'pending'; attemptId: string; characterName: string; accountRevisionChanged: boolean }
-  | { status: 'ready'; characterId: string; characterName: string; location: string }
+  | { status: 'ready'; characterId: string; characterName: string; location: string; tick: number; soundings: string | null }
   | { status: 'blocked' | 'incompatible' | 'stale'; message: string };
 
 export type WorldLibraryState =

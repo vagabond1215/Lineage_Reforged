@@ -29,6 +29,7 @@ import { confirmWorldCreation, projectWorldCard, projectWorldFounder, selectVeri
 import type { SelectedWorld, WorldCreationIntent, WorldCreationResult, WorldFounderRoster,
   WorldLibraryState } from './game-shell/worldPresentationState.js';
 import { WORLD_FOUNDER_OPENING, type WorldFounderRequest } from './game-shell/worldFounderContract.js';
+import type { WorldProgressRequest } from './game-shell/worldGameplayProgress.js';
 import type { WorldPilotCreateInput } from './game-shell/world-source/pilot.js';
 import { WelcomeScreen } from './game-shell/components/WelcomeScreen.js';
 import { MainMenuScreen, type LauncherSectionId } from './game-shell/components/MainMenuScreen.js';
@@ -235,6 +236,8 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
   const accountIdForRegistration = useRef<string | null>(null);
   const sourceSlot = useRef<SaveSlotId | null>(null);
   const observedAccountRevision = useRef<number | null>(null);
+  const worldSaveSource = useRef<Omit<WorldProgressRequest, 'publicationId' | 'action'> | null>(null);
+  const stagedWorldSave = useRef<WorldProgressRequest | null>(null);
   const menuAccountRevision = useRef<number | null>(null);
   const observedAddresses = useRef<Partial<Record<SaveSlotId, Address | null>>>({});
   const menuDeletionSources = useRef<Partial<Record<SaveSlotId, MenuDeletionSource>>>({});
@@ -495,7 +498,30 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
     }, undefined);
 
   const save = (destinationSlotId: SaveSlotId) => guarded(async () => {
-    if (state.screen !== 'IN_GAME' || !services || state.world) return;
+    if (state.screen !== 'IN_GAME' || !services) return;
+    if (state.world) {
+      const request = stagedWorldSave.current;
+      if (!request || destinationSlotId !== state.activeSlotId) return;
+      const { world, launcherSession: session } = state;
+      const epoch = worldUiEpoch.current;
+      try {
+        const read = await services.owner.saveWorldProgress({ adapter: services.accounts, session },
+          worldFounderScope(world), request);
+        const account = await readWorldAccount(services, session, world.accountId, true);
+        if (epoch !== worldUiEpoch.current || activeOwner.current !== services.owner) return;
+        if (account.revision !== read.accountRevision) throw new Error('The account changed during readback. Reopen this Character.');
+        rememberWorldSaveSource(read);
+        setWorldRoster(projectWorldFounder(read, world));
+        dispatch({ type: 'COMPLETE_IN_GAME_SAVE', launcherSession: session, accountProfile: account.profile,
+          slots: state.slots, activeSlotId: read.receipt.slotId, snapshot: read.loaded.snapshot,
+          campaignSessionControl: read.loaded.sessionControl,
+          notice: { tone: 'success', title: 'World Saved', detail: `World revision ${read.worldRevision} saved.` } });
+      } catch (error) {
+        if (epoch === worldUiEpoch.current)
+          failed('World Save Unavailable', error instanceof Error ? error.message : String(error));
+      }
+      return;
+    }
     if (state.snapshot.snapshotVersion === 'lineage.save_snapshot.v3') {
       const session = readNativeEpochAppSession({ snapshot: state.snapshot,
         campaignSessionControl: state.campaignSessionControl, sourceSlotId: sourceSlot.current,
@@ -553,10 +579,20 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
     if (state.screen !== 'IN_GAME' || !services || (!nativeCandidate && !state.world)) return;
     try {
       if (state.world) {
-        if (action.kind !== 'quest') return;
+        if (action.kind !== 'quest' && action.kind !== 'travel' && action.kind !== 'survey' && action.kind !== 'turn_in') return;
+        if (stagedWorldSave.current || !worldSaveSource.current) return;
         const epoch = worldUiEpoch.current;
-        await readWorldAccount(services, state.launcherSession, state.world.accountId, true);
+        const request: WorldProgressRequest = { ...worldSaveSource.current, action,
+          publicationId: `world.save.${crypto.randomUUID()}` };
+        const staged = await services.owner.previewWorldProgress({ adapter: services.accounts, session: state.launcherSession },
+          worldFounderScope(state.world), request);
         if (epoch !== worldUiEpoch.current || activeOwner.current !== services.owner) return;
+        stagedWorldSave.current = request;
+        dispatch({ type: 'UPDATE_IN_GAME_SNAPSHOT', launcherSession: state.launcherSession,
+          accountProfile: state.accountProfile, slots: state.slots, snapshot: staged.snapshot as unknown as SaveSnapshot,
+          campaignSessionControl: staged.control as unknown as CampaignSessionControl });
+        dispatch({ type: 'SET_NOTICE', notice: null });
+        return;
       }
       const session = readNativeEpochAppSession({ snapshot: state.snapshot,
         campaignSessionControl: state.campaignSessionControl, sourceSlotId: sourceSlot.current,
@@ -904,6 +940,7 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
       sourceSlot.current = slotId;
       observedAccountRevision.current = account.revision;
       observedAddresses.current = { [slotId]: source };
+      rememberWorldSaveSource(read);
       dispatch({ type: 'ENTER_GAME', world, launcherSession: session, accountProfile: account.profile,
         slots: state.slots, slotId, snapshot: read.loaded.snapshot,
         campaignSessionControl: read.loaded.sessionControl, notice: null });
@@ -912,6 +949,14 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
         failed('Founder Could Not Be Opened', error instanceof Error ? error.message : String(error));
     }
   }, undefined, false);
+
+  const rememberWorldSaveSource = (read: Extract<Awaited<ReturnType<CleanEpochAccountStore['readWorldFounder']>>,
+    { status: 'ready' }>) => {
+    worldSaveSource.current = { worldRevision: read.worldRevision, accountRevision: read.accountRevision,
+      characterId: read.receipt.characterId, artifactId: read.receipt.artifactId,
+      sourcePublicationId: read.receipt.publicationId };
+    stagedWorldSave.current = null;
+  };
 
   const continueToWorlds = () => void guarded(async () => {
     if (!welcomeEnabled || !services || (state.screen !== 'WELCOME_AUTHENTICATED' &&
@@ -1254,8 +1299,14 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
     onRetireCharacter={retire}
     onReturnToMainMenu={() => {
       if (current.world) {
-        if (current.hasUnsavedChanges && !window.confirm('Leave this visit and discard its temporary progress?')) return;
+        if (current.hasUnsavedChanges && !window.confirm('Leave and discard the unsaved action?')) return;
+        const { world, launcherSession } = current;
+        const epoch = ++worldUiEpoch.current;
+        setWorldRoster({ status: 'loading' });
         dispatch({ type: 'RETURN_TO_WORLD_CHARACTER_ROSTER' });
+        if (services) void guarded(async () => {
+          await readSelectedRoster(services, launcherSession, world, epoch);
+        }, undefined, false);
         return;
       }
       if (current.hasUnsavedChanges && !window.confirm('Discard unsaved in-memory changes and return to the menu?')) return;

@@ -41,21 +41,29 @@ export type WorldFounderIntent = {
 };
 
 type HeadIdentity = {
-  version: 1;
   accountId: string;
   accountLifecycleGeneration: number;
   worldInstanceId: string;
   creationIntentId: string;
   sourceFingerprint: string;
   projectionFingerprint: string;
-  clock: PilotPair['world']['clock'];
 };
 
-export type WorldPlayableHead = HeadIdentity & (
+type InitialWorldHead = HeadIdentity & { version: 1; clock: PilotPair['world']['clock'] } & (
   | { status: 'empty'; revision: 0; intent: null }
   | { status: 'prepared'; revision: 0; intent: WorldFounderIntent }
   | { status: 'published'; revision: 1; intent: WorldFounderIntent }
 );
+export type AdvancedWorldHead = HeadIdentity & {
+  version: 2;
+  status: 'published';
+  revision: number;
+  intent: WorldFounderIntent;
+  clock: { elapsedWorldSeconds: number; paused: false; lastAuthoritativeUpdateAt: string };
+  progress: { artifactId: string; publicationId: string; inputFingerprint: string };
+};
+
+export type WorldPlayableHead = InitialWorldHead | AdvancedWorldHead;
 
 export function emptyWorldPlayableHead(world: PilotPair['world']): WorldPlayableHead {
   return {
@@ -85,17 +93,26 @@ export function checkedWorldPlayableHead(pair: PilotPair, rows: unknown[]): Worl
   const head = rows[0] as WorldPlayableHead | undefined;
   const invalid = () => new CampaignStoreError('invalid_record', 'The playable World head or its founder binding is incomplete.');
   if (rows.length !== 1 || !head || typeof head !== 'object') throw invalid();
-  if (head.version !== 1) throw new CampaignStoreError('unavailable', 'The playable World head format is incompatible.');
+  if (head.version !== 1 && head.version !== 2)
+    throw new CampaignStoreError('unavailable', 'The playable World head format is incompatible.');
   const genesis = emptyWorldPlayableHead(pair.world);
   if (head.accountId !== genesis.accountId || head.accountLifecycleGeneration !== genesis.accountLifecycleGeneration ||
       head.worldInstanceId !== genesis.worldInstanceId || head.creationIntentId !== genesis.creationIntentId ||
-      head.sourceFingerprint !== genesis.sourceFingerprint || head.projectionFingerprint !== genesis.projectionFingerprint ||
-      JSON.stringify(head.clock) !== JSON.stringify(genesis.clock)) throw invalid();
+      head.sourceFingerprint !== genesis.sourceFingerprint || head.projectionFingerprint !== genesis.projectionFingerprint)
+    throw invalid();
+  if (head.version === 2) {
+    if (head.status !== 'published' || !Number.isSafeInteger(head.revision) || head.revision < 2 ||
+        !head.progress || !validIdentity(head.progress.artifactId) || !validIdentity(head.progress.publicationId) ||
+        !validIdentity(head.progress.inputFingerprint) || !head.clock ||
+        !Number.isSafeInteger(head.clock.elapsedWorldSeconds) || head.clock.elapsedWorldSeconds < 0 ||
+        head.clock.paused !== false || !validIdentity(head.clock.lastAuthoritativeUpdateAt)) throw invalid();
+  } else if (JSON.stringify(head.clock) !== JSON.stringify(genesis.clock)) throw invalid();
   if (head.status === 'empty') {
     if (head.revision !== 0 || head.intent !== null) throw invalid();
     return head;
   }
-  if ((head.status === 'prepared' ? head.revision !== 0 : head.status !== 'published' || head.revision !== 1)) throw invalid();
+  if (head.version === 1 && (head.status === 'prepared' ? head.revision !== 0 :
+      head.status !== 'published' || head.revision !== 1)) throw invalid();
   const intent = head.intent;
   const attempt = intent?.attempt;
   const publication = intent?.publication;
