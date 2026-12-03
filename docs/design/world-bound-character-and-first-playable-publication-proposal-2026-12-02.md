@@ -1,6 +1,8 @@
 # Proposal: World-bound Character, first playable campaign, and Save/resume
 
-**Prepared:** 2026-12-02. **Repository:** `vagabond1215/Lineage_Reforged`. **Inspected `master`:** `ba28ff4cb2d63b3e83ab00931facaea1abd5d9d2`. **Status:** `OWNER_SCOPE_APPROVED / P0–P2_IMPLEMENTATION_AUTHORIZED / NOT_IMPLEMENTED_OR_PLAYABILITY_ACCEPTED`. **Game:** `0.1.1-prealpha`, currently `INTEGRATED_LOOP` through the prior Classic route. **This proposal does not change any gameplay, account, World, Save, feature gates, or game version.**
+**Prepared** 2026-12-02 · **Repository** `vagabond1215/Lineage_Reforged` · **Proposal source** `ba28ff4cb2d63b3e83ab00931facaea1abd5d9d2` · **Game** `0.1.1-prealpha`, `INTEGRATED_LOOP` through Classic.
+
+**Implementation update** `WORLD_FOUNDER_P0_P2_ACCEPTED_OWNER_PATH / P3_P5_PENDING`. The [verified implementation receipt](../dev/world-bound-founder-implementation-2026-12-02.md) supersedes the proposal's engineering candidates for schema, exact Starfall locality and first publication. The proposal's selected New UI playability acceptance sentence still requires P3–P5.
 
 ## Owner decision record (2026-12-02)
 
