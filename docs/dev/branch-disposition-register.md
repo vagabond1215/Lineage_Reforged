@@ -1,3 +1,7 @@
+## 2026-12-02 — World-linked gameplay Save and resume
+
+P4 used synchronized `master` at `235b259e1ad038a40593b1aa9c2fae84201e1451` and verified runtime `e52a04b88ebe0595c074e0bf690b7ec82b9f5329`. Fetched and pruned local/remote refs and checked GitHub open PRs #6–#73, #76–#80 and #82–#87. The canonical route advanced on `master`. Existing UI refs and Connector review refs retain the triggers from the founder publication review below. No non-default ref, PR or worktree was integrated, retargeted or removed. The [P4 receipt](world-bound-gameplay-save-p4-2026-12-02.md) records the validation and P5 boundary.
+
 ## 2026-12-02 — Selected-World founder entry
 
 P3 used synchronized `master` at `38fb0314185d9c62d542e896e2b871010c0732ef` and produced runtime `575a6e1014225efe7864d77cc80a2c7890f8e72b`. Fetch/prune and GitHub open PR inventory showed the same #6–#73, #76–#80 and #82–#87 set as the publication checkpoint. The selected-World predecessor and Connector ref review below still applies. No ref or worktree was integrated or removed. Retained refs keep their current triggers. The [P3 receipt](world-bound-founder-entry-p3-2026-12-02.md) records ordinary New UI, Classic and owner validation.

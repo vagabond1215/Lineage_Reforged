@@ -20,9 +20,9 @@ Strategic continuity lives in:
 - `docs/design/future-system-design-ledger.md` for durable system criteria and vocabulary.
 - `docs/dev/project-vision-and-continuity-brief.md` for the strategic source map.
 
-## Current development UI (2026-11-28)
+## Current development UI (2026-12-02)
 
-From the repository root, `npm run ui:dev` starts the **New UI** on loopback. It supports creating a Chronicle World, finalizing or recovering a Starfall founder, and entering gameplay from that World’s roster. Continue opens the original published starting point. Quest progress lasts for the visit. P4 owns gameplay Save/resume and durable clock advancement. Use `npm run ui:dev:classic` for the Classic fallback. See the [local entry receipt](docs/dev/world-bound-founder-entry-p3-2026-12-02.md).
+From the repository root, `npm run ui:dev` starts the **New UI** on loopback. Create a Chronicle World, finalize or recover a Starfall founder, and open that Character from the World roster. The supported gameplay route is Soundings of Ashen Reef. Save each action to the founder’s existing slot. Continue opens the latest accepted Character state and World clock. Use `npm run ui:dev:classic` for the Classic fallback. See the [World Save and resume receipt](docs/dev/world-bound-gameplay-save-p4-2026-12-02.md).
 
 The inherited broad TypeScript baseline remains red: the reviewed candidate had 118 existing diagnostics against the former master baseline of 119, with no new normalized entries. `npm run ui:build` **still fails**; direct Vite builds were previously tested separately. See [mainline cutover and cleanup register](docs/dev/development-mainline-cutover-and-cleanup-2026-11-28.md). Existing experimental local accounts/Saves are disposable; versioned historical source manifests are preserved for reproducibility.
 

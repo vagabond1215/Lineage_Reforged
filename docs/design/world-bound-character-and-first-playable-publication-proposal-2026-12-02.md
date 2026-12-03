@@ -2,13 +2,13 @@
 
 **Prepared** 2026-12-02 · **Repository** `vagabond1215/Lineage_Reforged` · **Proposal source** `ba28ff4cb2d63b3e83ab00931facaea1abd5d9d2` · **Game** `0.1.1-prealpha`, `INTEGRATED_LOOP` through Classic.
 
-**Implementation update** `WORLD_FOUNDER_P3_ACCEPTED_LOCAL_ENTRY / P4_P5_PENDING`. The [publication receipt](../dev/world-bound-founder-implementation-2026-12-02.md) records the actual schema, Starfall locality and first publication. The [P3 receipt](../dev/world-bound-founder-entry-p3-2026-12-02.md) records normal local entry and recovery. The full playability acceptance sentence requires P4 and P5.
+**Implementation update** `WORLD_FOUNDER_P4_ACCEPTED_LOCAL_SAVE_RESUME / P5_PENDING`. The [publication receipt](../dev/world-bound-founder-implementation-2026-12-02.md) records the actual schema, Starfall locality and first publication. The [P3 receipt](../dev/world-bound-founder-entry-p3-2026-12-02.md) records normal local entry and recovery. The [P4 receipt](../dev/world-bound-gameplay-save-p4-2026-12-02.md) records the supported Soundings journey, atomic original-slot Save and exact cold resume. P5 owns integrated acceptance.
 
 ## Owner decision record (2026-12-02)
 
 The owner explicitly accepted all three proposed product defaults: **(1)** restrict initial playable geography to one verified supported Starfall locality; **(2)** permit one active playable founder/POV per Individual World initially, without foreclosing later terminal/heir history; **(3)** allow the first ordinary World Entry choice to remain reversible, editorial and pre-publication, without mandatory mechanical effects. Retain truthful unsupported-feature states, the disposable experimental-data posture and the deferred gameplay expansion scope. These three questions are resolved; do not ask them again.
 
-The owner authorized the [P0–P2 work order](../dev/codex-world-bound-founder-publication-work-order-2026-12-02.md). P3 subsequently connected the accepted publication owner to the normal local New UI. P4 is the next implementation package, followed by integrated P5 acceptance.
+The owner authorized the [P0–P2 work order](../dev/codex-world-bound-founder-publication-work-order-2026-12-02.md). P3 connected the publication owner to the normal local New UI. P4 advanced the playable World and campaign through the bounded Soundings journey. P5 integrated acceptance is next.
 
 ## 1. Executive decision
 

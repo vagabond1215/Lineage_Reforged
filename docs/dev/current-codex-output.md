@@ -1,3 +1,11 @@
+## 2026-12-02 — World-linked gameplay Save and resume
+
+`WORLD_FOUNDER_P4_ACCEPTED_LOCAL_SAVE_RESUME / P5_PENDING`. Primary development milestone `DEV-0.7.5 - World-linked gameplay Save and resume`, no parent. Game `0.1.1-prealpha`, posture `INTEGRATED_LOOP`, development impact `advances_current_band`, game-version impact `none`. Verified runtime `e52a04b88ebe0595c074e0bf690b7ec82b9f5329` on `master` from `235b259e1ad038a40593b1aa9c2fae84201e1451`. Runtime commit message `feat: publish World-linked Soundings gameplay saves atomically`.
+
+- **Files and behavior.** The existing campaign and clean-epoch owner, World contracts, EpochApp, gameplay shell and roster now support the original slot progressing through Soundings. The runtime commit also contains the v7 source manifest, historical v6 source pins, browser harness and focused Node test updates. The README, proposal and handoffs reflect actual local availability.
+- **Checks.** Soundings reached revision 9, tick 16 and one five-gold payment. The normal New UI passed rollback, retry, wrong-World and stale-tab checks and resumed the same artifact after a fresh browser process. P3 and Classic browser regressions, 37 focused Node checks, Node-config typecheck and direct build passed. UI typecheck retains 118 inherited diagnostics. The [P4 receipt](world-bound-gameplay-save-p4-2026-12-02.md) records exact evidence, limits and applied failure-pattern IDs.
+- **Branch and follow-up.** No retained branch or PR disposition changed. The [branch register](branch-disposition-register.md) records the inventory and review triggers. P5 integrated acceptance is the next package. P4 enabled one manual Save slot and the bounded Soundings journey. Quick Save, alternative slots and unrelated gameplay remain unavailable on the World route.
+
 ## 2026-12-02 — Selected-World founder entry
 
 `WORLD_FOUNDER_P3_ACCEPTED_LOCAL_ENTRY / P4_P5_PENDING`. Primary milestone `DEV-0.7.4 - Selected-World founder entry`, no parent. Game `0.1.1-prealpha`, posture `INTEGRATED_LOOP`, development impact `advances_current_band`, game-version impact `none`. Runtime `575a6e1014225efe7864d77cc80a2c7890f8e72b` on `master`, based on `38fb0314185d9c62d542e896e2b871010c0732ef`. Runtime commit message `feat: open verified World founders in the local New UI`.
