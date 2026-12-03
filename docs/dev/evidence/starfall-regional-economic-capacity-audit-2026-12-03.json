@@ -1,0 +1,3899 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "classification": "Unversioned documentation and source audit",
+  "repository": "vagabond1215/Lineage_Reforged",
+  "masterSource": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+  "connectorHead": "21b9b617612430276250a8b41bb1c8ee9d561c23",
+  "connectorCommits": [
+    "f7e1bac4f23299daf929e15e89656398e2b822ad",
+    "4c390fbd7acee24a0b1fb496a460a777c7c92ffe",
+    "21b9b617612430276250a8b41bb1c8ee9d561c23"
+  ],
+  "verification": {
+    "status": "STATIC_AUDIT_AND_FOCUSED_REPOSITORY_CHECKS",
+    "runtimeAcceptance": "NOT_RUN",
+    "p5": "PENDING_AT_SOURCE",
+    "method": "Git blob verification, exact source record and nested ID joins, scoped absence checks, caller inspection and independently recomputed scenario arithmetic",
+    "unknown": null,
+    "baseline": {
+      "contentLint": {
+        "status": "PASS",
+        "files": 72
+      },
+      "focusedNodeTests": {
+        "tests": 304,
+        "passed": 297,
+        "failed": 7,
+        "executedAt": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba"
+      },
+      "rasterAudit": {
+        "status": "FAIL",
+        "actualBiomePx": [
+          4096,
+          2355
+        ],
+        "expectedPx": [
+          2048,
+          1152
+        ]
+      }
+    }
+  },
+  "statusDefinitions": {
+    "VERIFIED": "Relationship exists at the stated source layer",
+    "LOCALIZATION_REQUIRED": "Reusable definition or authored posture exists; local site, applicability, access or admission still required",
+    "MISSING": "Required relationship absent from the scoped owning collection",
+    "CONFLICT": "Inspected layers do not support the same interpretation without a decision",
+    "DEFERRED": "Existing authority expressly holds the executable relationship",
+    "UNKNOWN": "Source cannot establish this value, quantity, existence or schedule"
+  },
+  "ownerTerms": {
+    "cpPerDenomination": {
+      "copper_penny": 1,
+      "silver_shard": 12,
+      "gold_crown": 240,
+      "platinum_solar": 2400
+    },
+    "physicalCoinPolicy": "Preserve delivered denomination counts; exchange only by legitimate explicit transaction",
+    "eightDayBudgetCp": {
+      "shared": 232,
+      "independentModest": 352,
+      "higherComfort": 608
+    },
+    "ordinaryCpPerPaidHour": 9,
+    "demandingPhysicalCpPerPaidHour": 12,
+    "startingWealthValuationsAndSoundings": "Preserve existing terms",
+    "localWork": "Finite contextual requests allowed without permanent NPC identities or guild membership"
+  },
+  "settlements": [
+    {
+      "id": "settlement.starfall_port",
+      "residents": 28000,
+      "previewRole": "home",
+      "posture": "Interregional trade, shipbuilding and customs"
+    },
+    {
+      "id": "settlement.harbormast_quay",
+      "residents": 5200,
+      "previewRole": "preview-local",
+      "posture": "Pearls, salted fish and rope to Starfall"
+    },
+    {
+      "id": "settlement.foammarket_ferry",
+      "residents": 430,
+      "previewRole": "preview-local",
+      "posture": "Fish landing and trade with Pearlwake"
+    },
+    {
+      "id": "settlement.pearlwake",
+      "residents": 9600,
+      "previewRole": "preview-external",
+      "posture": "Pearls, salted fish and sea salt to Starfall"
+    },
+    {
+      "id": "settlement.chainlight_bastion",
+      "residents": 1200,
+      "previewRole": "preview-external",
+      "posture": "Imports grain, rope, pitch and beacon oil from Starfall"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "fish.regional_origin",
+      "priority": 1,
+      "status": "VERIFIED",
+      "relationship": "Regional fauna and authored cured-fish/salt flow into Starfall",
+      "refs": [
+        "ecology:regional_ecology.myridian_chain",
+        "fauna:fauna.cod",
+        "fauna:fauna.oyster",
+        "fauna:fauna.crab",
+        "fauna:fauna.reef_lobster",
+        "settlements:settlement.harbormast_quay",
+        "settlements:settlement.pearlwake",
+        "items:salted_fish",
+        "items:salt_crystal",
+        "regions:region.starfall_isle",
+        "localities:region_locality.myridian_ports",
+        "regions:region.myridian_chain"
+      ],
+      "limit": "Species presence is regional. Flows do not specify landed quantity or stock."
+    },
+    {
+      "id": "fish.generic_preservation",
+      "priority": 1,
+      "status": "VERIFIED",
+      "relationship": "Generic and cod smoke-curing definitions, separately from salted fish",
+      "refs": [
+        "chains:chain.food.preserved_fish",
+        "recipes:recipe.fish_raw_and_salt_crystal_to_smoked_fish",
+        "workplaces:workplace.smokehouse",
+        "items:fish_raw",
+        "items:smoked_fish",
+        "items:cod_meat",
+        "items:cod_smoked_fish",
+        "items:drippings",
+        "items:cod_bone",
+        "items:cod_liver"
+      ],
+      "limit": "The planned generic recipe is 1 raw fish + 1 salt crystal -> 1 smoked fish. Variants do not prove quantities or edible shelf life."
+    },
+    {
+      "id": "fish.marine_harvest",
+      "priority": 1,
+      "status": "CONFLICT",
+      "relationship": "River netter named in generic chain versus marine habitat and cod variant",
+      "refs": [
+        "extraction:extract.fishing.river_netter",
+        "extraction:extract.salt.brine_evaporator",
+        "workplaces:workplace.anglers_camp",
+        "workplaces:workplace.salt_pans",
+        "fauna:fauna.cod",
+        "chains:chain.food.preserved_fish"
+      ],
+      "limit": "No approved marine origin, fish landing, fishing access, salt equivalence or salted-fish conversion follows. River reed is an upstream byproduct candidate, not automatic smoke waste."
+    },
+    {
+      "id": "fish.local_capacity",
+      "priority": 1,
+      "status": "LOCALIZATION_REQUIRED",
+      "relationship": "Landing, clean/prep, cure, cool and storage need local inputs and a timed process",
+      "refs": [
+        "workplaces:workplace.smokehouse",
+        "guilds:guild.fishers_guild",
+        "buildings:building.harbor_quay",
+        "items:salted_fish"
+      ],
+      "limit": "Consumers are households, inns, provisioning and export. Limit by perishable landing window, racks, fuel, salt, containers and competent hours."
+    },
+    {
+      "id": "grain.import_posture",
+      "priority": 1,
+      "status": "VERIFIED",
+      "relationship": "Starfall grain import/demand posture, Valtherion surplus and a connected lane",
+      "refs": [
+        "settlements:settlement.starfall_port",
+        "settlements:settlement.blueflow",
+        "ecology:regional_ecology.valtherion",
+        "network:lane.starfall_port_blueflow",
+        "items:grain",
+        "items:grain_bundle",
+        "resources:resource.grain",
+        "commodities:commodity.grain_bundles"
+      ],
+      "limit": "Commodity and resource are planned declarations. Specific Starfall supplier, cargo form, storage, reserve and delivery are unverified."
+    },
+    {
+      "id": "grain.processing",
+      "priority": 1,
+      "status": "VERIFIED",
+      "relationship": "Global mill, mix and bake chain and three planned matched recipes",
+      "refs": [
+        "chains:chain.food.bread",
+        "recipes:recipe.grain_bundle_to_flour",
+        "recipes:recipe.flour_to_bread_dough",
+        "recipes:recipe.bread_dough_to_bread_loaf",
+        "workplaces:workplace.millhouse",
+        "workplaces:workplace.bakery",
+        "workplaces:workplace.bakehouse",
+        "items:flour",
+        "items:bread_dough",
+        "items:bread_loaf",
+        "items:bran",
+        "items:hardtack"
+      ],
+      "limit": "Recipe counts are definition units. Workplace flour sack, flour item and dough batch require explicit bridges. Bran and hardtack saleable yields need validation."
+    },
+    {
+      "id": "grain.rank_and_yield",
+      "priority": 1,
+      "status": "CONFLICT",
+      "relationship": "Chain estimates milling with cooking rank 20, planned milling recipe declares milling rank 1",
+      "refs": [
+        "chains:chain.food.bread",
+        "recipes:recipe.grain_bundle_to_flour",
+        "skills:skill.crafting.cooking",
+        "skills:skill.crafting.milling"
+      ],
+      "limit": "Keep both meanings. Granular eligibility and alternative hardtack output require the production owner."
+    },
+    {
+      "id": "grain.local_reserves",
+      "priority": 1,
+      "status": "UNKNOWN",
+      "relationship": "Grain to flour stock and reserve runway through interruption",
+      "refs": [
+        "buildings:building.warehouse_block",
+        "services:service.storage_warehouse",
+        "settlements:settlement.starfall_port",
+        "settlements:settlement.chainlight_bastion"
+      ],
+      "limit": "Households, inns, ships and bastion compete. Exact opening stock, import cadence, power availability, storage loss and demand unknown."
+    },
+    {
+      "id": "fiber.preparation",
+      "priority": 1,
+      "status": "VERIFIED",
+      "relationship": "Flax or imported fiber and cloth have generic processing and planned weaving records",
+      "refs": [
+        "ecology:regional_ecology.myridian_chain",
+        "flora:flora.flax",
+        "extraction:extract.flax.reaper",
+        "workplaces:workplace.flax_stead",
+        "workplaces:workplace.loomhouse",
+        "chains:chain.textile.cloth_grades",
+        "recipes:recipe.flax_bundle_to_linen_thread",
+        "recipes:recipe.linen_thread_to_fine_cloth",
+        "recipes:recipe.fiber_to_cloth",
+        "items:fiber",
+        "items:flax_bundle",
+        "items:linen_thread",
+        "items:coarse_cloth",
+        "items:fine_cloth"
+      ],
+      "limit": "Regional flax does not prove field, water, retting, season or local stock. Fine cloth is an authored chain byproduct label and a separate planned primary product."
+    },
+    {
+      "id": "fiber.rope_and_nets",
+      "priority": 1,
+      "status": "MISSING",
+      "relationship": "Exact cordage, net assembly, splice and rigging output chain is absent in audited chain/recipe/workplace lists",
+      "refs": [
+        "items:rope",
+        "items:netting",
+        "items:net_needle",
+        "workplaces:workplace.anglers_camp",
+        "workplaces:workplace.tailors_hall",
+        "settlements:settlement.starfall_port"
+      ],
+      "limit": "Rope and netting are items; ship_rigging is posture. Fishing and fleets demand net/rope repair; sorting frees inspection setup only if measured."
+    },
+    {
+      "id": "timber.material",
+      "priority": 1,
+      "status": "LOCALIZATION_REQUIRED",
+      "relationship": "Import-biased timber and generic log-to-plank transform",
+      "refs": [
+        "settlements:settlement.starfall_port",
+        "ecology:regional_ecology.myridian_chain",
+        "items:timber",
+        "items:ship_timber",
+        "items:log",
+        "items:plank",
+        "extraction:extract.logging.gatherer",
+        "recipes:recipe.log_to_plank",
+        "workplaces:workplace.sawmill"
+      ],
+      "limit": "Bulk timber is a posture key. Source lot conversion, species, moisture, milling capacity and load path unproved. Retain offcuts and loss only with exact yield."
+    },
+    {
+      "id": "timber.cask",
+      "priority": 1,
+      "status": "VERIFIED",
+      "relationship": "Generic cask chain and planned stave and assembly recipes",
+      "refs": [
+        "chains:chain.cooperage.cask",
+        "chains:chain.cooperage.components",
+        "recipes:recipe.plank_to_barrel_stave",
+        "recipes:recipe.barrel_stave_metal_ring_and_resin_pitch_to_cask",
+        "workplaces:workplace.coopers_shop",
+        "items:barrel_stave",
+        "items:metal_ring",
+        "items:resin_pitch",
+        "items:cask",
+        "items:pitch_seal"
+      ],
+      "limit": "4 staves + 2 rings + 1 resin pitch -> 1 planned cask. Unknown bench and seal wait. Count pitch residues and offcuts only if separable; fish, brewers, warehouses and fleets compete."
+    },
+    {
+      "id": "timber.repair",
+      "priority": 1,
+      "status": "MISSING",
+      "relationship": "Repair, leak test and seal cure capacity per accepted cask order",
+      "refs": [
+        "workplaces:workplace.coopers_shop",
+        "items:cask",
+        "items:pitch_seal"
+      ],
+      "limit": "Repair/reuse can displace new casks. No accepted repair protocol or time data located."
+    },
+    {
+      "id": "ship.institution",
+      "priority": 1,
+      "status": "VERIFIED",
+      "relationship": "Shipbuilding/customs posture, Shipwrights Guildhouse functions and harbor archetype",
+      "refs": [
+        "settlements:settlement.starfall_port",
+        "guilds:guild.shipwrights_guild",
+        "buildings:building.harbor_quay",
+        "items:ship_timber",
+        "items:rope",
+        "items:resin_pitch"
+      ],
+      "limit": "Harbor quay archetype has no hosted workplaces. Same settlement/port function does not confer dry berth, crew, access or contracts."
+    },
+    {
+      "id": "ship.assembly_repair",
+      "priority": 1,
+      "status": "MISSING",
+      "relationship": "Scoped hull work, caulking, sail/rigging assembly, dock occupancy and inspection schedule",
+      "refs": [
+        "workplaces:workplace.sawmill",
+        "workplaces:workplace.tailors_hall",
+        "workplaces:workplace.armorers_forge",
+        "items:cloth",
+        "items:metal_plate"
+      ],
+      "limit": "Hull construction/repair draw on common qualified labor, inputs, berths and weather windows. There is no verified bill of materials or staffed shipyard."
+    },
+    {
+      "id": "ship.passenger_boundary",
+      "priority": 1,
+      "status": "DEFERRED",
+      "relationship": "Published passenger and Soundings route versus general maritime freight and production",
+      "refs": [
+        "network:route.starfall_port_harbormast_quay",
+        "settlements:settlement.harbormast_quay",
+        "settlements:settlement.starfall_port"
+      ],
+      "limit": "Retain P4 route, exact valid player journey and separate cargo admission. No repeats or freight funding inferred."
+    },
+    {
+      "id": "metal.import_split",
+      "priority": 1,
+      "status": "LOCALIZATION_REQUIRED",
+      "relationship": "Metal import pressure needs separate categories for ore, bars, parts and finished tools",
+      "refs": [
+        "settlements:settlement.starfall_port",
+        "settlements:settlement.harbormast_quay",
+        "ecology:regional_ecology.valtherion",
+        "resources:resource.iron_ore",
+        "commodities:commodity.iron_ore_lots",
+        "items:iron_ore",
+        "items:iron_ingot",
+        "items:steel_tools",
+        "items:hammer"
+      ],
+      "limit": "No Starfall mine or smelter follows. An arrived finished tool would bypass forge labor but use actual cargo and inventory capacity."
+    },
+    {
+      "id": "metal.fabrication",
+      "priority": 1,
+      "status": "VERIFIED",
+      "relationship": "Generic ingot, rod and hammer paths with planned component recipes",
+      "refs": [
+        "chains:chain.metal.iron_ingot",
+        "chains:chain.utility.tools",
+        "recipes:recipe.iron_ore_to_iron_ingot",
+        "recipes:recipe.iron_ingot_to_metal_rod",
+        "recipes:recipe.metal_rod_and_tool_handle_to_hammer",
+        "recipes:recipe.plank_to_tool_handle",
+        "workplaces:workplace.weaponsmith_forge",
+        "items:metal_rod",
+        "items:tool_handle",
+        "items:slag",
+        "items:forge_scale"
+      ],
+      "limit": "Chain assumptions differ from planned recipe skill and inputs. Do not assign all alternate tool products as incidental hammer yield."
+    },
+    {
+      "id": "metal.maintenance",
+      "priority": 1,
+      "status": "UNKNOWN",
+      "relationship": "Sharpening, handles, downtime and forge or imported spare-tool coverage",
+      "refs": [
+        "workplaces:workplace.weaponsmith_forge",
+        "skills:skill.crafting.blacksmithing",
+        "items:hammer"
+      ],
+      "limit": "No accepted maintenance rates, hours, shops or stock witness. Critical tool loss can stop an otherwise staffed workplace."
+    },
+    {
+      "id": "scribe.stationery",
+      "priority": 1,
+      "status": "VERIFIED",
+      "relationship": "Scribes presence and generic paper/ink/record book stages",
+      "refs": [
+        "settlements:settlement.starfall_port",
+        "guilds:guild.scribes_guild",
+        "chains:chain.stationery.paper_sheet",
+        "chains:chain.stationery.writing_ink",
+        "chains:chain.stationery.record_book",
+        "workplaces:workplace.scriptorium",
+        "items:paper_sheet",
+        "items:writing_ink",
+        "items:record_book"
+      ],
+      "limit": "Generic record-book crafting is not signature eligibility. Pages spoiled by errors and rejected copies are losses."
+    },
+    {
+      "id": "scribe.certified_commission",
+      "priority": 1,
+      "status": "DEFERRED",
+      "relationship": "A certified cargo-ledger copy would need admitted archives/access, signer, work result and accepted commission",
+      "refs": [
+        "services:service.archives",
+        "guilds:guild.scribes_guild",
+        "workplaces:workplace.scriptorium"
+      ],
+      "limit": "Scarcity is scenario-only. Copyists can collate supervised material, cannot certify. Merchants, harbour/customs and charter customers compete."
+    },
+    {
+      "id": "land.food_and_gathering",
+      "priority": 2,
+      "status": "LOCALIZATION_REQUIRED",
+      "relationship": "Gardens, orchard, wild resource and hunting pathways are generic; crop/game coverage limited",
+      "refs": [
+        "ecology:regional_ecology.myridian_chain",
+        "flora:flora.orange_tree",
+        "flora:flora.river_reed",
+        "flora:flora.coconut_palm",
+        "workplaces:workplace.garden_plots",
+        "workplaces:workplace.gatherers_hut",
+        "workplaces:workplace.hunters_camp",
+        "chains:chain.farming.mixed_crop",
+        "chains:chain.hunting.game_supply.camp",
+        "items:crop_bundle",
+        "items:herbs_raw",
+        "items:butchered_meat",
+        "items:hide_raw",
+        "items:bone_raw"
+      ],
+      "limit": "Need species and safe access, water/land, soil, seasonal growth/admission, harvest/regrowth and food-safety evidence before production."
+    },
+    {
+      "id": "related.port_inputs",
+      "priority": 2,
+      "status": "LOCALIZATION_REQUIRED",
+      "relationship": "Fuel, leather, chandlery and lamp oil candidates support industry",
+      "refs": [
+        "chains:chain.fuel.firewood_bundle",
+        "chains:chain.leather.cured",
+        "chains:chain.alchemy.lamp_oil",
+        "workplaces:workplace.chandlery",
+        "items:fuel_bundle",
+        "items:oil_flask",
+        "items:spent_reagent"
+      ],
+      "limit": "Oil flask not proven equivalent to beacon_oil; assess fit and return residues before Chainlight resupply."
+    },
+    {
+      "id": "monster.source",
+      "priority": 3,
+      "status": "VERIFIED",
+      "relationship": "Existing monster drop table associates reef lobster meat and shell",
+      "refs": [
+        "monsters:monster.myridian_reef_lobster",
+        "items:reef_lobster_meat",
+        "items:reef_lobster_shell"
+      ],
+      "limit": "Authored drop identity only. Fauna and monster identity, locality, yields, recovery and edible handling are separate."
+    },
+    {
+      "id": "monster.production",
+      "priority": 3,
+      "status": "DEFERRED",
+      "relationship": "New food or shell processing from monster recovery is out of scope",
+      "refs": [
+        "monsters:monster.myridian_reef_lobster",
+        "fauna:fauna.reef_lobster"
+      ],
+      "limit": "Needs drop, recovery, safety, processing and locality gate."
+    },
+    {
+      "id": "geography.ferry",
+      "priority": 1,
+      "status": "CONFLICT",
+      "relationship": "Foammarket sea exchange and ferry crossing versus separate legacy foot/wagon edge",
+      "refs": [
+        "settlements:settlement.foammarket_ferry",
+        "settlements:settlement.pearlwake",
+        "edges:world_hex_edge.myridian_ports_myridian_pearl_shoals"
+      ],
+      "limit": "Terminals and executable route unresolved. Keep aggregate populations and inventories distinct.",
+      "sourceAliases": [
+        "mapDesign",
+        "map",
+        "network"
+      ]
+    },
+    {
+      "id": "geography.raster",
+      "priority": 1,
+      "status": "CONFLICT",
+      "relationship": "Reference coordinate frame 2048x1152 versus live installed biome PNG 4096x2355",
+      "refs": [],
+      "limit": "Verified raw dimensions only; no pixel-to-place or elevation conversion. Chaparral source geometry remains a distinct layer from the macro label.",
+      "sourceAliases": [
+        "mapDesign",
+        "map",
+        "oldMap",
+        "biomeRaster",
+        "elevationRaster",
+        "rasterCheck"
+      ]
+    }
+  ],
+  "occupationCoverage": [
+    {
+      "occupation": "fishing",
+      "workplaceId": "workplace.anglers_camp",
+      "jobId": "job.fisher",
+      "role": "primary",
+      "gap": "Marine authority, access, suitable gear, crew and safety",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "fish prep",
+      "workplaceId": "workplace.anglers_camp",
+      "jobId": "job.fish_cleaner",
+      "role": "support",
+      "gap": "Food-safe work and supervision; no boat handling",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "net repair",
+      "workplaceId": "workplace.anglers_camp",
+      "jobId": "job.net_mender",
+      "role": "specialist",
+      "gap": "Repair output and local tool/station",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "preservation",
+      "workplaceId": "workplace.smokehouse",
+      "jobId": "job.smoker",
+      "role": "primary",
+      "gap": "Cooking rank 35 is estimator input; rack/fuel and inspection",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "preservation support",
+      "workplaceId": "workplace.smokehouse",
+      "jobId": "job.fire_tender",
+      "role": "support",
+      "gap": "Account for supervision; fuel tasks only after authorization",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "milling",
+      "workplaceId": "workplace.millhouse",
+      "jobId": "job.miller",
+      "role": "primary",
+      "gap": "Milling rank vs chain costing, power and grain access",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "grain preparation",
+      "workplaceId": "workplace.millhouse",
+      "jobId": "job.grain_sorter",
+      "role": "support",
+      "gap": "Supervised dry sorting can free miller time",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "baking",
+      "workplaceId": "workplace.bakehouse",
+      "jobId": "job.baker",
+      "role": "primary",
+      "gap": "Oven access and productive vs elapsed baking",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "textile",
+      "workplaceId": "workplace.loomhouse",
+      "jobId": "job.spinner",
+      "role": "specialist",
+      "gap": "Weaving cross-reference, spindle plus fiber grade",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "wood milling",
+      "workplaceId": "workplace.sawmill",
+      "jobId": "job.sawyer",
+      "role": "primary",
+      "gap": "Saw constraint; supervised material staging separately",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "stacking",
+      "workplaceId": "workplace.sawmill",
+      "jobId": "job.stacker",
+      "role": "support",
+      "gap": "Ground-level handling, no powered sawing or grading",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "casks",
+      "workplaceId": "workplace.coopers_shop",
+      "jobId": "job.cooper",
+      "role": "primary",
+      "gap": "Competent fitting and leak inspection",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "hoops",
+      "workplaceId": "workplace.coopers_shop",
+      "jobId": "job.hoop_smith",
+      "role": "specialist",
+      "gap": "Tool and tier gate; may share smith availability",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "smithing",
+      "workplaceId": "workplace.weaponsmith_forge",
+      "jobId": "job.weaponsmith",
+      "role": "primary",
+      "gap": "Relevant tooling, forge and fuel; maintenance competes",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "metal finishing",
+      "workplaceId": "workplace.weaponsmith_forge",
+      "jobId": "job.grinder",
+      "role": "specialist",
+      "gap": "Grinding station, exact skill and safety",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "records",
+      "workplaceId": "workplace.scriptorium",
+      "jobId": "job.scribe",
+      "role": "primary",
+      "gap": "A signer's certification authority is unresolved",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "records prep",
+      "workplaceId": "workplace.scriptorium",
+      "jobId": "job.copyist",
+      "role": "support",
+      "gap": "Collation and supervised draft copying",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "port handling",
+      "workplaceId": null,
+      "jobId": null,
+      "role": null,
+      "gap": "Authored harbor/guild function, eligible requester and safe worksite needed",
+      "starfallStaff": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "occupation": "shipwrights, riggers and caulkers",
+      "workplaceId": null,
+      "jobId": null,
+      "role": null,
+      "gap": "Authored institution and demand. Local roles, staffing and competence unproven",
+      "starfallStaff": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "occupation": "garden and orchard",
+      "workplaceId": "workplace.garden_plots",
+      "jobId": "job.orchard_tender",
+      "role": "specialist",
+      "gap": "Area, soil, season and water needed",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "gathering",
+      "workplaceId": "workplace.gatherers_hut",
+      "jobId": "job.forager",
+      "role": "primary",
+      "gap": "Site, species, access and regrowth",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "hunting",
+      "workplaceId": "workplace.hunters_camp",
+      "jobId": "job.trapper",
+      "role": "specialist",
+      "gap": "Access and fauna; ecology and harvest authorization",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "chandlery",
+      "workplaceId": "workplace.chandlery",
+      "jobId": "job.chandler",
+      "role": "primary",
+      "gap": "Oil/fuel attribution and tools",
+      "starfallStaff": null,
+      "status": "LOCALIZATION_REQUIRED"
+    },
+    {
+      "occupation": "cargo and stores",
+      "workplaceId": null,
+      "jobId": null,
+      "role": null,
+      "gap": "Warehouse/quay functions. Access, transport and accepted custody unresolved",
+      "starfallStaff": null,
+      "status": "UNKNOWN"
+    }
+  ],
+  "absences": [
+    {
+      "source": "items",
+      "field": "itemKey",
+      "values": [
+        "ship_rigging",
+        "shipbuilding",
+        "bulk_timber",
+        "metal",
+        "iron_tools",
+        "pearls",
+        "beacon_oil"
+      ]
+    },
+    {
+      "source": "workplaces",
+      "field": "id",
+      "pattern": "ropewalk|sail_loft|shipyard|drydock|customs_house|jeweler|warehouse"
+    },
+    {
+      "source": "chains",
+      "field": "id",
+      "pattern": "rope|rigging|netting|shipbuild|ship_repair"
+    },
+    {
+      "source": "recipes",
+      "field": "id",
+      "pattern": "rope|rigging|netting|shipbuild|ship_repair"
+    },
+    {
+      "source": "extraction",
+      "field": "id",
+      "pattern": "fishing.*(marine|coastal|sea)"
+    },
+    {
+      "source": "sites",
+      "field": "parentSettlementId",
+      "values": [
+        "settlement.starfall_port",
+        "settlement.harbormast_quay",
+        "settlement.foammarket_ferry",
+        "settlement.pearlwake",
+        "settlement.chainlight_bastion"
+      ]
+    },
+    {
+      "source": "districts",
+      "field": "parentSettlementId",
+      "values": [
+        "settlement.starfall_port",
+        "settlement.harbormast_quay",
+        "settlement.foammarket_ferry",
+        "settlement.pearlwake",
+        "settlement.chainlight_bastion"
+      ]
+    }
+  ],
+  "counts": {
+    "productionChains": 121,
+    "workplaces": 58,
+    "jobEntries": 208,
+    "plannedRecipes": 28,
+    "plannedResources": 2,
+    "plannedCommodities": 2,
+    "tierProfiles": 5,
+    "efficiencyProfiles": 10,
+    "progressionProfiles": 21,
+    "upgradeProfiles": 25,
+    "workplaceWorkerCapsEmpty": 58,
+    "workplaceCycleHoursEmpty": 58,
+    "jobRatesEmpty": 208,
+    "jobRequiredTierEmpty": 208,
+    "jobLimitsEmpty": 208,
+    "jobDiminishingStartsEmpty": 208,
+    "jobDiminishingFactorsEmpty": 208,
+    "ioQuantitiesNumeric": 18,
+    "ioQuantitiesEmpty": 831
+  },
+  "capacity": {
+    "status": "UNKNOWN",
+    "method": "Illustrative cohort capacities only. No employees, rates, accepted demand or facilities are asserted.",
+    "units": {
+      "window": "in-world days",
+      "paid": "paid worker-hours per person",
+      "active": "active qualified worker-hours",
+      "station": "station-occupancy hours",
+      "support": "support worker-hours",
+      "material": "complete sets for one saleable cask",
+      "logistics": "saleable casks moved",
+      "result": "whole commission units"
+    },
+    "dayWindow": 8,
+    "paidHoursPerWorker": 48,
+    "cooperScenarios": [
+      {
+        "id": "low",
+        "qualified": 2,
+        "productiveFraction": 0.625,
+        "maintenanceAndSupervisionHours": 4,
+        "bookedRepairHours": 18,
+        "supportHours": 30,
+        "stationHours": 48,
+        "materialSets": 18,
+        "logisticsUnits": 24,
+        "demand": 30,
+        "qualifiedHoursPerCask": 3,
+        "supportHoursPerCask": 1,
+        "stationHoursPerCask": 2,
+        "activeHours": 60,
+        "freeHours": 38,
+        "ceilings": {
+          "qualified": 12,
+          "support": 30,
+          "station": 24,
+          "material": 18,
+          "logistics": 24
+        },
+        "capacity": 12,
+        "served": 12,
+        "unfilled": 18
+      },
+      {
+        "id": "reference",
+        "qualified": 3,
+        "productiveFraction": 0.75,
+        "maintenanceAndSupervisionHours": 6,
+        "bookedRepairHours": 18,
+        "supportHours": 48,
+        "stationHours": 72,
+        "materialSets": 40,
+        "logisticsUnits": 36,
+        "demand": 30,
+        "qualifiedHoursPerCask": 3,
+        "supportHoursPerCask": 1,
+        "stationHoursPerCask": 2,
+        "activeHours": 108,
+        "freeHours": 84,
+        "ceilings": {
+          "qualified": 28,
+          "support": 48,
+          "station": 36,
+          "material": 40,
+          "logistics": 36
+        },
+        "capacity": 28,
+        "served": 28,
+        "unfilled": 2
+      },
+      {
+        "id": "high",
+        "qualified": 4,
+        "productiveFraction": 0.8125,
+        "maintenanceAndSupervisionHours": 8,
+        "bookedRepairHours": 18,
+        "supportHours": 64,
+        "stationHours": 96,
+        "materialSets": 55,
+        "logisticsUnits": 48,
+        "demand": 30,
+        "qualifiedHoursPerCask": 3,
+        "supportHoursPerCask": 1,
+        "stationHoursPerCask": 2,
+        "activeHours": 156,
+        "freeHours": 130,
+        "ceilings": {
+          "qualified": 43,
+          "support": 64,
+          "station": 48,
+          "material": 55,
+          "logistics": 48
+        },
+        "capacity": 43,
+        "served": 30,
+        "unfilled": 0
+      },
+      {
+        "id": "reference-convoy",
+        "qualified": 3,
+        "productiveFraction": 0.75,
+        "maintenanceAndSupervisionHours": 6,
+        "bookedRepairHours": 18,
+        "supportHours": 48,
+        "stationHours": 72,
+        "materialSets": 40,
+        "logisticsUnits": 36,
+        "demand": 42,
+        "qualifiedHoursPerCask": 3,
+        "supportHoursPerCask": 1,
+        "stationHoursPerCask": 2,
+        "activeHours": 108,
+        "freeHours": 84,
+        "ceilings": {
+          "qualified": 28,
+          "support": 48,
+          "station": 36,
+          "material": 40,
+          "logistics": 36
+        },
+        "capacity": 28,
+        "served": 28,
+        "unfilled": 14
+      },
+      {
+        "id": "reference-bench-outage",
+        "qualified": 3,
+        "productiveFraction": 0.75,
+        "maintenanceAndSupervisionHours": 6,
+        "bookedRepairHours": 18,
+        "supportHours": 48,
+        "stationHours": 32,
+        "materialSets": 40,
+        "logisticsUnits": 36,
+        "demand": 30,
+        "qualifiedHoursPerCask": 3,
+        "supportHoursPerCask": 1,
+        "stationHoursPerCask": 2,
+        "activeHours": 108,
+        "freeHours": 84,
+        "ceilings": {
+          "qualified": 28,
+          "support": 48,
+          "station": 16,
+          "material": 40,
+          "logistics": 36
+        },
+        "capacity": 16,
+        "served": 16,
+        "unfilled": 14
+      },
+      {
+        "id": "reference-supervised-prep",
+        "qualified": 3,
+        "productiveFraction": 0.75,
+        "maintenanceAndSupervisionHours": 10,
+        "bookedRepairHours": 18,
+        "supportHours": 48,
+        "stationHours": 72,
+        "materialSets": 40,
+        "logisticsUnits": 36,
+        "demand": 30,
+        "qualifiedHoursPerCask": 2.5,
+        "supportHoursPerCask": 1.5,
+        "stationHoursPerCask": 2,
+        "activeHours": 108,
+        "freeHours": 80,
+        "ceilings": {
+          "qualified": 32,
+          "support": 32,
+          "station": 36,
+          "material": 40,
+          "logistics": 36
+        },
+        "capacity": 32,
+        "served": 30,
+        "unfilled": 0
+      }
+    ],
+    "scribe": {
+      "qualifiedHours": 36,
+      "priorCommitments": 22,
+      "convoyExtraHours": 8,
+      "certifiedHoursPerCommission": 6,
+      "supportHours": 6,
+      "copyHoursPerCommission": 2,
+      "baselineCapacity": 2,
+      "convoyCapacity": 1,
+      "assumption": "Desk, records access and stationery sufficient in this illustration"
+    },
+    "grain": {
+      "openingUsableBundleEquivalents": 80,
+      "onTimeArrivalBundleEquivalents": 40,
+      "interruptedArrivalBundleEquivalents": 0,
+      "bakeryBundleEquivalentCeiling": 100,
+      "requestBundleEquivalents": 100,
+      "onTimeUnfilled": 0,
+      "interruptedUnfilled": 20,
+      "assumption": "Agreed stock units and one-to-one bundles to batch-equivalent assumed for arithmetic only"
+    },
+    "constraintsByChain": [
+      {
+        "chain": "fish",
+        "constraints": [
+          "landed safe cuts",
+          "salt",
+          "fuel",
+          "prep hours",
+          "qualified curing hours",
+          "rack occupancy",
+          "cold storage",
+          "transport"
+        ],
+        "consumerSectors": [
+          "household",
+          "inn",
+          "fleet",
+          "export"
+        ],
+        "shock": "spoilage before release",
+        "status": "UNKNOWN",
+        "acceptedDemand": null,
+        "localStations": null,
+        "qualifiedHours": null,
+        "elapsedHours": null
+      },
+      {
+        "chain": "grain",
+        "constraints": [
+          "usable grain",
+          "storage and accepted deliveries",
+          "mill power and hours",
+          "baker hours",
+          "oven slots",
+          "fuel"
+        ],
+        "consumerSectors": [
+          "household",
+          "inn",
+          "fleet",
+          "institutional bastion"
+        ],
+        "shock": "grain interruption",
+        "status": "UNKNOWN",
+        "acceptedDemand": null,
+        "localStations": null,
+        "qualifiedHours": null,
+        "elapsedHours": null
+      },
+      {
+        "chain": "fiber",
+        "constraints": [
+          "rope length and grade",
+          "qualified splicing and assembly hours",
+          "frames or workspace",
+          "inspection"
+        ],
+        "consumerSectors": [
+          "fishing fleet",
+          "rigging and sail work",
+          "merchants"
+        ],
+        "shock": "repair and fitting overlap",
+        "status": "UNKNOWN",
+        "acceptedDemand": null,
+        "localStations": null,
+        "qualifiedHours": null,
+        "elapsedHours": null
+      },
+      {
+        "chain": "timber",
+        "constraints": [
+          "usable material sets",
+          "qualified coopering and shared hoop-smith hours",
+          "support",
+          "bench occupancy",
+          "passive cure",
+          "transport"
+        ],
+        "consumerSectors": [
+          "fish curing",
+          "brewers",
+          "warehouse",
+          "fleet"
+        ],
+        "shock": "convoy spike and bench outage",
+        "status": "UNKNOWN",
+        "acceptedDemand": null,
+        "localStations": null,
+        "qualifiedHours": null,
+        "elapsedHours": null
+      },
+      {
+        "chain": "ship",
+        "constraints": [
+          "material kits",
+          "berth and weather",
+          "carpenter",
+          "rigger",
+          "inspection and clearance"
+        ],
+        "consumerSectors": [
+          "fleet",
+          "patrol",
+          "merchant"
+        ],
+        "shock": "storm repairs during convoy refits",
+        "status": "UNKNOWN",
+        "acceptedDemand": null,
+        "localStations": null,
+        "qualifiedHours": null,
+        "elapsedHours": null
+      },
+      {
+        "chain": "metal",
+        "constraints": [
+          "accepted finished-tool imports",
+          "bar stock",
+          "forge fuel",
+          "smith hours",
+          "anvil",
+          "grinder",
+          "spares"
+        ],
+        "consumerSectors": [
+          "all tool-using trades",
+          "shipwrights",
+          "Harbormast"
+        ],
+        "shock": "critical tool or station downtime",
+        "status": "UNKNOWN",
+        "acceptedDemand": null,
+        "localStations": null,
+        "qualifiedHours": null,
+        "elapsedHours": null
+      },
+      {
+        "chain": "scribe",
+        "constraints": [
+          "authorized signer hours",
+          "copy support",
+          "records access",
+          "desk",
+          "stationery"
+        ],
+        "consumerSectors": [
+          "factors",
+          "customs",
+          "charter customers"
+        ],
+        "shock": "manifest backlog",
+        "status": "UNKNOWN",
+        "acceptedDemand": null,
+        "localStations": null,
+        "qualifiedHours": null,
+        "elapsedHours": null
+      }
+    ]
+  },
+  "evidenceLimits": [
+    "No local population-by-proficiency, available roster, staff schedules or accepted order ledger established.",
+    "No normalized commodity mass, station occupancy, sanitation process, local validated wage purchasing power or actual supplier lead-time evidence.",
+    "Formula ceilings omit interactions and sequence. Do not infer an ETA before batch, shift, drying and logistics schedules.",
+    "No active staffed facility or economic command accepted. P4 covers Soundings and original-slot save/resume; P5 remains separate."
+  ],
+  "sources": {
+    "settlements": {
+      "path": "packages/content/base/world/settlements.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "7e00f4243e96909e161ec09a2e8a4c3395f89216"
+    },
+    "regions": {
+      "path": "packages/content/base/world/regions.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "04516952ad97d830d2f49d915137197947e22b3a"
+    },
+    "localities": {
+      "path": "packages/content/base/world/region_localities.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "99189f9d18e4b0bd08d1264c8a0d2a9a7e058f76"
+    },
+    "ecology": {
+      "path": "packages/content/base/world/regional_ecology_profiles.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "c12bf6f372216e3fc1c8a0bee45bceea7a4f7914"
+    },
+    "flora": {
+      "path": "packages/content/base/world/flora.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "535c165f08802560c655df8ebcafb739a314defa"
+    },
+    "fauna": {
+      "path": "packages/content/base/world/fauna.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "cbdcd27ee6aafd1862906636e71a4ea28e3e758e"
+    },
+    "minerals": {
+      "path": "packages/content/base/world/minerals.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "2e6a59fdce687932f4923e7bb43b4110a3ef9fca"
+    },
+    "monsters": {
+      "path": "packages/content/base/world/monsters.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "b27e5f2dd422ef4272e31433c799281d8e6dd1bf"
+    },
+    "habitats": {
+      "path": "packages/content/base/world/habitats.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "f71907f3214c402f57a62b9e30909fd87693634b"
+    },
+    "spawn": {
+      "path": "packages/content/base/world/spawn_profiles.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "871312eb0b57546b3b6e2c54f28f6fdbe4dd3517"
+    },
+    "districts": {
+      "path": "packages/content/base/world/settlement_districts.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "26cc988639eed57185325b5184e7cb8f3fd325bc"
+    },
+    "sites": {
+      "path": "packages/content/base/world/settlement_sites.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "3cfd0fd8dafc99c61f3be076cfd955b5d69def78"
+    },
+    "network": {
+      "path": "packages/content/base/world/travel_networks.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "8a6fbf39292b83280307d7a73f2aa6207bffa0cc"
+    },
+    "edges": {
+      "path": "packages/content/base/world/world_hex_edges.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "d844906fcd7265281af2317a8c7f60025177a8be"
+    },
+    "map": {
+      "path": "packages/content/base/world/world_map_features.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "9cd6752e9dbca00796e5f7c013066bb0e5a96175"
+    },
+    "oldMap": {
+      "path": "packages/content/base/world/map_features.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "1442e834a5dc38f0fd32db5cea66e4de170881e8"
+    },
+    "biomeRaster": {
+      "path": "packages/content/base/world/map_assets/First World Biome.png",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "aad25d02340e3794df0495a1c79bc5a1929eae23"
+    },
+    "elevationRaster": {
+      "path": "packages/content/base/world/map_assets/First World Elevation.png",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "40a42dcd10d72e31c93f48fe5dd0c1f593784ac1"
+    },
+    "template": {
+      "path": "packages/content/base/world/templates/starfall_port_chronicle_v1.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "e6d90c1e47756b364d2af8b50bfcd0b34981cb79"
+    },
+    "resources": {
+      "path": "packages/content/base/world/resources.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "37f1955db03dac954f96e54f3e13be636cafff33"
+    },
+    "commodities": {
+      "path": "packages/content/base/world/commodities.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "8d71788f2e89e4304824ab9ae205637977d4af71"
+    },
+    "items": {
+      "path": "packages/content/base/items/items.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "3ebc6aef15878e0c9dca1d53627b2ed7d4ede281"
+    },
+    "values": {
+      "path": "packages/content/base/civilization/market_item_values.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "4879a5e6a0c54dcd22ed50f64a6c0dcefaea6637"
+    },
+    "currency": {
+      "path": "packages/content/base/civilization/currency_system.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "9c559b574434ebb95d4a44475b7b1b46fa497b89"
+    },
+    "wealth": {
+      "path": "packages/content/base/player/starting_bundles.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "89474705708d9c35987cfd76c95fbfa36e53da70"
+    },
+    "quests": {
+      "path": "packages/content/base/civilization/quest_definitions.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "c499553b86055a8b52bb71ded0318bcaf93a7531"
+    },
+    "workplaces": {
+      "path": "packages/content/base/civilization/workplaces.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "70f179eaa9926aa5d72451215ba33afd4acc10a4"
+    },
+    "abstractions": {
+      "path": "packages/content/base/civilization/workplace_abstractions.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "2e6d5fd582e0aa56ed5fd00685fb22d63331688b"
+    },
+    "extraction": {
+      "path": "packages/content/base/civilization/extraction_methods.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "14250b5b06e482a4cad49060daf16b91a21d1d8b"
+    },
+    "buildings": {
+      "path": "packages/content/base/civilization/buildings.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "3919ee03aa0438210e4e15ed576cc7b637b3f36b"
+    },
+    "services": {
+      "path": "packages/content/base/civilization/services.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "5d51279090663810589b3a94a86b82a0f42fda9e"
+    },
+    "guilds": {
+      "path": "packages/content/base/civilization/guilds.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "41530d41d0e5c6d92900099bd27fc58bca73c9e8"
+    },
+    "chains": {
+      "path": "packages/content/base/civilization/production_chains.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "a4182827ee6c18e00a7b963656f416c8967584cb"
+    },
+    "recipes": {
+      "path": "packages/content/base/crafting/recipes.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "ce08f1b42ddab90c73381974c15a591261bae825"
+    },
+    "skills": {
+      "path": "packages/content/base/player/skills.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "d473f29132bb7f92aaf2752f10a017d2a567a666"
+    },
+    "effects": {
+      "path": "packages/content/base/player/skill_effects.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "9645f1a2a0addbcb8e37a93862748a63e8e19681"
+    },
+    "workplaceSchema": {
+      "path": "packages/schemas/civilization/workplace.schema.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "d9dd4803a554f2ae1e6339dea36ee73c5350a304"
+    },
+    "recipeSchema": {
+      "path": "packages/schemas/crafting/recipe.schema.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "3d28b77bc8e5da07bd0a566e2301117819ab3e85"
+    },
+    "dictionary": {
+      "path": "docs/data-dictionary/economy.md",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "c28e04744d2fc04c48efd2950650e946e7825e01"
+    },
+    "resourceGate": {
+      "path": "docs/design/resource-commodity-next-expansion-gate.md",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "4a8640d4c41de265968d69ad10751cbd73ab6bd6"
+    },
+    "serviceGate": {
+      "path": "docs/design/service-authority-boundary-decision.md",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "4fb50ace0aa5e1efcab98bcf07f2c2a3d288927e"
+    },
+    "productionGate": {
+      "path": "docs/design/production-chain-workplace-runtime-authority-audit-trigger.md",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "5568997f245302776b8dcf2e853b5718b8e67008"
+    },
+    "settlementGate": {
+      "path": "docs/design/settlement-economy-schema-decision.md",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "5925f4e3094109bdcfbb244b786c2a1dc6ed81ca"
+    },
+    "recipeGate": {
+      "path": "docs/design/recipe-and-production-schema-decision.md",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "fd175a26c569085467695bb8735bd6a7e2b6294a"
+    },
+    "mapDesign": {
+      "path": "docs/design/starfall-base-economy-and-map-alignment-2026-11-12.md",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "d0300991499bf204ef5408f74b37acddc313ee77"
+    },
+    "economyOwner": {
+      "path": "docs/design/starfall-geography-to-world-economy-owner-contract-2026-11-12.md",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "fe7845570d67926a22b0f46825e97a2418ffd4dd"
+    },
+    "livelihood": {
+      "path": "docs/design/crown-standard-livelihood-and-compensation-model-2026-12-03.md",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "9644a332c33a2bcecbab66e59ef482a55abcfc4d"
+    },
+    "authoring": {
+      "path": "docs/design/starfall-beginner-local-work-authoring-pack-2026-12-03.md",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "4a7fc3c2ebfb8abff51ba1f94af91f320d6d0e52"
+    },
+    "issuer": {
+      "path": "docs/design/starfall-local-work-issuer-and-wage-readiness-2026-12-03.md",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "26931d8c84df7b9a9077ef2cbcf9e190b70b58e1"
+    },
+    "connectorPlan": {
+      "path": "docs/design/starfall-regional-economy-occupations-and-craft-capacity-2026-12-03.md",
+      "commit": "21b9b617612430276250a8b41bb1c8ee9d561c23",
+      "blob": "e8729798222401d8368b9719183e0c4e02a1be2b"
+    },
+    "preview": {
+      "path": "packages/engines/civilization-engine/src/starfall-base-economy.ts",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "1b3a52621ce97916493416b98ba661c08357b590"
+    },
+    "population": {
+      "path": "packages/engines/civilization-engine/src/settlement-simulation.ts",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "348c5d79f5fa12b1308c1a5c614f1aa07634d8b5"
+    },
+    "estimator": {
+      "path": "packages/engines/civilization-engine/src/runtime-economy.ts",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "7e04f0155b3fa4b5680e590758f45d49e4491a68"
+    },
+    "ledger": {
+      "path": "packages/engines/civilization-engine/src/economy.ts",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "c4414087c750334077116ec998bdd01901a7498c"
+    },
+    "engine": {
+      "path": "packages/engines/civilization-engine/src/index.ts",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "ab8aca30a5f690026400b2633d699aae1fb92ca7"
+    },
+    "trade": {
+      "path": "packages/engines/civilization-engine/src/trade-runtime.ts",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "2dc1d1d5991a2dbacc59eae72cc4c80e18cac870"
+    },
+    "transport": {
+      "path": "packages/engines/civilization-engine/src/transport-runtime.ts",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "0c43a346d14571765057f891887f52e73d861568"
+    },
+    "world": {
+      "path": "apps/rpg-ui/src/game-shell/firstWorldDurableRegistry.ts",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "cf58c82d4703b6fbc209e7701233881cdad415f3"
+    },
+    "worldPilot": {
+      "path": "apps/rpg-ui/src/game-shell/world-source/pilot.ts",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "0a651074445819b4d7564a0970bf36c31e9ffe7d"
+    },
+    "store": {
+      "path": "apps/rpg-ui/src/game-shell/cleanEpochAccountStore.ts",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "549739db6cd09c814b94cf7988b4de0b2da080f9"
+    },
+    "ui": {
+      "path": "apps/rpg-ui/src/game-shell/economyClarityPresentation.ts",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "af2e2a49c9a9004acab348c48459488f48a3d978"
+    },
+    "lint": {
+      "path": "tools/content-lint/index.mjs",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "bac05bf5c3c84f2a97568d79bf002d69db82d7eb"
+    },
+    "rasterCheck": {
+      "path": "scripts/audit-starfall-raster.mjs",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "b86d9b431a4f9c37a00ba40265a4b8df863b7c61"
+    },
+    "p4": {
+      "path": "docs/dev/world-bound-gameplay-save-p4-2026-12-02.md",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "45ce1d710ff6fa52c3f926852955a77b4dec6a05"
+    },
+    "p5": {
+      "path": "docs/design/world-bound-character-and-first-playable-publication-proposal-2026-12-02.md",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "edd8eb162a36bafb490cec0b5ba75703c06d5778"
+    },
+    "prompt": {
+      "path": "docs/dev/current-codex-prompt.md",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "eb261f44ff12cfc4145a5d8702e96f8d6cb7c3de"
+    },
+    "handoff": {
+      "path": "docs/dev/current-gpt-handoff.md",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "f9b42e2d92776b89d866ed116daef978a30a422f"
+    },
+    "output": {
+      "path": "docs/dev/current-codex-output.md",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "7497393cc102c85baf208132c2364f71d0fa0a6f"
+    },
+    "register": {
+      "path": "docs/dev/branch-disposition-register.md",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "aca96ebbf9623f4d38de6f740ac8b8e2ad2834df"
+    },
+    "version": {
+      "path": "GAME_VERSION",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "629025b4680970a7ca677cbf41f682765d45435d"
+    },
+    "economyBoundary": {
+      "path": "docs/design/economy-authority-boundary-decision.md",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "89fe1bd10a14b24580633f3d5a3aea757e931383"
+    },
+    "worldSourceManifest": {
+      "path": "docs/design/first-world-economy-source-manifest-v3.json",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "25477117764ad35a91ffab1526f1ae810344c98d"
+    },
+    "nativeWallet": {
+      "path": "apps/rpg-ui/src/game-shell/nativeNewGameSnapshot.ts",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "6e0e47d3d13f2a615b50618c516e96bea174222b"
+    },
+    "soundingsPay": {
+      "path": "packages/engines/game-engine/src/native-soundings-turn-in.ts",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "791f4b5cd223a60eaa9431f41c39058e87f9f37b"
+    },
+    "contentRecipesLint": {
+      "path": "tools/content-lint/crafting-recipes.mjs",
+      "commit": "270fb0e982b6c98df972b7d725d4fdbc0ddd5bba",
+      "blob": "d9dd2c3f28d9570fde9fd4c65b4d1ab5e173b0c4"
+    }
+  },
+  "marketWitnesses": [
+    {
+      "itemKey": "fish",
+      "id": "market.item.fish",
+      "baseValueCp": 4,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "fish_raw",
+      "id": "market.item.fish_raw",
+      "baseValueCp": 8,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "cod_meat",
+      "id": "market.item.cod_meat",
+      "baseValueCp": 7,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "cod_smoked_fish",
+      "id": "market.item.cod_smoked_fish",
+      "baseValueCp": 9,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "smoked_fish",
+      "id": "market.item.smoked_fish",
+      "baseValueCp": 10,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "salted_fish",
+      "id": "market.item.salted_fish",
+      "baseValueCp": 5,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "salt",
+      "id": "market.item.salt",
+      "baseValueCp": 3,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "salt_crystal",
+      "id": "market.item.salt_crystal",
+      "baseValueCp": 5,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "grain",
+      "id": "market.item.grain",
+      "baseValueCp": 4,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "grain_bundle",
+      "id": "market.item.grain_bundle",
+      "baseValueCp": 5,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "flour",
+      "id": "market.item.flour",
+      "baseValueCp": 8,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "bread_dough",
+      "id": "market.item.bread_dough",
+      "baseValueCp": 9,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "bread_loaf",
+      "id": "market.item.bread_loaf",
+      "baseValueCp": 8,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "bran",
+      "id": "market.item.bran",
+      "baseValueCp": 10,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "hardtack",
+      "id": "market.item.hardtack",
+      "baseValueCp": 8,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "trail_meal",
+      "id": "market.item.trail_meal",
+      "baseValueCp": 9,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "cloth",
+      "id": "market.item.cloth",
+      "baseValueCp": 10,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "rope",
+      "id": "market.item.rope",
+      "baseValueCp": 20,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "netting",
+      "id": "market.item.netting",
+      "baseValueCp": 4,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "log",
+      "id": "market.item.log",
+      "baseValueCp": 5,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "plank",
+      "id": "market.item.plank",
+      "baseValueCp": 14,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "ship_timber",
+      "id": "market.item.ship_timber",
+      "baseValueCp": 9,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "cask",
+      "id": "market.item.cask",
+      "baseValueCp": 36,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "metal_ring",
+      "id": "market.item.metal_ring",
+      "baseValueCp": 8,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "iron_ore",
+      "id": "market.item.iron_ore",
+      "baseValueCp": 7,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "iron_ingot",
+      "id": "market.item.iron_ingot",
+      "baseValueCp": 22,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "hammer",
+      "id": "market.item.hammer",
+      "baseValueCp": 12,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "barrel_stave",
+      "id": "market.item.barrel_stave",
+      "baseValueCp": 8,
+      "valueUnit": "copper_penny"
+    },
+    {
+      "itemKey": "resin_pitch",
+      "id": "market.item.resin_pitch",
+      "baseValueCp": 6,
+      "valueUnit": "copper_penny"
+    }
+  ],
+  "routeWitnesses": [
+    {
+      "id": "route.starfall_port_harbormast_quay",
+      "from": "settlement.starfall_port",
+      "to": "settlement.harbormast_quay",
+      "distanceMiles": 508.72,
+      "expectedDays": 5.02,
+      "varianceDays": 0.6
+    },
+    {
+      "id": "lane.brineharbor_starfall_port",
+      "from": "settlement.brineharbor",
+      "to": "settlement.starfall_port",
+      "distanceMiles": 2883.83,
+      "expectedDays": 28.47,
+      "varianceDays": 3.42
+    },
+    {
+      "id": "lane.starfall_port_blueflow",
+      "from": "settlement.starfall_port",
+      "to": "settlement.blueflow",
+      "distanceMiles": 4208.69,
+      "expectedDays": 41.54,
+      "varianceDays": 4.98
+    }
+  ],
+  "plannedRecipeWitnesses": [
+    {
+      "id": "recipe.bread_dough_to_bread_loaf",
+      "status": "planned",
+      "inputs": [
+        {
+          "itemKey": "bread_dough",
+          "quantity": 1,
+          "role": "ingredient"
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "bread_loaf",
+          "quantity": 1,
+          "role": "primary"
+        }
+      ],
+      "requiredWorkplaceIds": [
+        "workplace.bakehouse"
+      ],
+      "requiredToolItemKeys": [
+        "bread_peel"
+      ],
+      "skillRequirements": [
+        {
+          "skillId": "skill.crafting.cooking",
+          "minimumRank": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe.fiber_to_cloth",
+      "status": "planned",
+      "inputs": [
+        {
+          "itemKey": "fiber",
+          "quantity": 2,
+          "role": "material"
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "cloth",
+          "quantity": 1,
+          "role": "primary"
+        }
+      ],
+      "requiredWorkplaceIds": [
+        "workplace.loomhouse"
+      ],
+      "requiredToolItemKeys": [],
+      "skillRequirements": [
+        {
+          "skillId": "skill.crafting.weaving",
+          "minimumRank": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe.grain_bundle_to_flour",
+      "status": "planned",
+      "inputs": [
+        {
+          "itemKey": "grain_bundle",
+          "quantity": 1,
+          "role": "ingredient"
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "flour",
+          "quantity": 1,
+          "role": "primary"
+        }
+      ],
+      "requiredWorkplaceIds": [
+        "workplace.millhouse"
+      ],
+      "requiredToolItemKeys": [
+        "mill_rake"
+      ],
+      "skillRequirements": [
+        {
+          "skillId": "skill.crafting.milling",
+          "minimumRank": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe.iron_ingot_to_metal_rod",
+      "status": "planned",
+      "inputs": [
+        {
+          "itemKey": "iron_ingot",
+          "quantity": 1,
+          "role": "material"
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "metal_rod",
+          "quantity": 2,
+          "role": "primary"
+        }
+      ],
+      "requiredWorkplaceIds": [
+        "workplace.weaponsmith_forge"
+      ],
+      "requiredToolItemKeys": [
+        "blacksmith_hammer"
+      ],
+      "skillRequirements": [
+        {
+          "skillId": "skill.crafting.blacksmithing",
+          "minimumRank": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe.iron_ore_to_iron_ingot",
+      "status": "planned",
+      "inputs": [
+        {
+          "itemKey": "iron_ore",
+          "quantity": 2,
+          "role": "material"
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "iron_ingot",
+          "quantity": 1,
+          "role": "primary"
+        }
+      ],
+      "requiredWorkplaceIds": [
+        "workplace.bloomery_forge"
+      ],
+      "requiredToolItemKeys": [
+        "blacksmith_hammer"
+      ],
+      "skillRequirements": [
+        {
+          "skillId": "skill.crafting.smelting",
+          "minimumRank": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe.log_to_plank",
+      "status": "planned",
+      "inputs": [
+        {
+          "itemKey": "log",
+          "quantity": 1,
+          "role": "material"
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "plank",
+          "quantity": 2,
+          "role": "primary"
+        }
+      ],
+      "requiredWorkplaceIds": [
+        "workplace.sawmill"
+      ],
+      "requiredToolItemKeys": [
+        "saw"
+      ],
+      "skillRequirements": [
+        {
+          "skillId": "skill.crafting.carpentry",
+          "minimumRank": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe.metal_rod_and_tool_handle_to_hammer",
+      "status": "planned",
+      "inputs": [
+        {
+          "itemKey": "metal_rod",
+          "quantity": 1,
+          "role": "material"
+        },
+        {
+          "itemKey": "tool_handle",
+          "quantity": 1,
+          "role": "material"
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "hammer",
+          "quantity": 1,
+          "role": "primary"
+        }
+      ],
+      "requiredWorkplaceIds": [
+        "workplace.weaponsmith_forge"
+      ],
+      "requiredToolItemKeys": [
+        "blacksmith_hammer"
+      ],
+      "skillRequirements": [
+        {
+          "skillId": "skill.crafting.basic_crafting",
+          "minimumRank": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe.plank_to_tool_handle",
+      "status": "planned",
+      "inputs": [
+        {
+          "itemKey": "plank",
+          "quantity": 1,
+          "role": "material"
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "tool_handle",
+          "quantity": 2,
+          "role": "primary"
+        }
+      ],
+      "requiredWorkplaceIds": [
+        "workplace.sawmill"
+      ],
+      "requiredToolItemKeys": [
+        "wood_plane"
+      ],
+      "skillRequirements": [
+        {
+          "skillId": "skill.crafting.carpentry",
+          "minimumRank": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe.flax_bundle_to_linen_thread",
+      "status": "planned",
+      "inputs": [
+        {
+          "itemKey": "flax_bundle",
+          "quantity": 1,
+          "role": "material"
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "linen_thread",
+          "quantity": 2,
+          "role": "primary"
+        }
+      ],
+      "requiredWorkplaceIds": [
+        "workplace.loomhouse"
+      ],
+      "requiredToolItemKeys": [
+        "spindle"
+      ],
+      "skillRequirements": [
+        {
+          "skillId": "skill.crafting.weaving",
+          "minimumRank": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe.linen_thread_to_fine_cloth",
+      "status": "planned",
+      "inputs": [
+        {
+          "itemKey": "linen_thread",
+          "quantity": 2,
+          "role": "material"
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "fine_cloth",
+          "quantity": 1,
+          "role": "primary"
+        }
+      ],
+      "requiredWorkplaceIds": [
+        "workplace.loomhouse"
+      ],
+      "requiredToolItemKeys": [
+        "weaving_shuttle"
+      ],
+      "skillRequirements": [
+        {
+          "skillId": "skill.crafting.weaving",
+          "minimumRank": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe.flour_to_bread_dough",
+      "status": "planned",
+      "inputs": [
+        {
+          "itemKey": "flour",
+          "quantity": 1,
+          "role": "ingredient"
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "bread_dough",
+          "quantity": 1,
+          "role": "primary"
+        }
+      ],
+      "requiredWorkplaceIds": [
+        "workplace.bakery"
+      ],
+      "requiredToolItemKeys": [
+        "mixing_spoon"
+      ],
+      "skillRequirements": [
+        {
+          "skillId": "skill.crafting.cooking",
+          "minimumRank": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe.fish_raw_and_salt_crystal_to_smoked_fish",
+      "status": "planned",
+      "inputs": [
+        {
+          "itemKey": "fish_raw",
+          "quantity": 1,
+          "role": "ingredient"
+        },
+        {
+          "itemKey": "salt_crystal",
+          "quantity": 1,
+          "role": "ingredient"
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "smoked_fish",
+          "quantity": 1,
+          "role": "primary"
+        }
+      ],
+      "requiredWorkplaceIds": [
+        "workplace.smokehouse"
+      ],
+      "requiredToolItemKeys": [
+        "smoking_rack"
+      ],
+      "skillRequirements": [
+        {
+          "skillId": "skill.crafting.cooking",
+          "minimumRank": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe.plank_to_barrel_stave",
+      "status": "planned",
+      "inputs": [
+        {
+          "itemKey": "plank",
+          "quantity": 1,
+          "role": "material"
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "barrel_stave",
+          "quantity": 2,
+          "role": "primary"
+        }
+      ],
+      "requiredWorkplaceIds": [
+        "workplace.coopers_shop"
+      ],
+      "requiredToolItemKeys": [
+        "cooper_adze"
+      ],
+      "skillRequirements": [
+        {
+          "skillId": "skill.crafting.carpentry",
+          "minimumRank": 1
+        }
+      ]
+    },
+    {
+      "id": "recipe.barrel_stave_metal_ring_and_resin_pitch_to_cask",
+      "status": "planned",
+      "inputs": [
+        {
+          "itemKey": "barrel_stave",
+          "quantity": 4,
+          "role": "material"
+        },
+        {
+          "itemKey": "metal_ring",
+          "quantity": 2,
+          "role": "material"
+        },
+        {
+          "itemKey": "resin_pitch",
+          "quantity": 1,
+          "role": "material"
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "cask",
+          "quantity": 1,
+          "role": "primary"
+        }
+      ],
+      "requiredWorkplaceIds": [
+        "workplace.coopers_shop"
+      ],
+      "requiredToolItemKeys": [
+        "cooper_adze",
+        "hoop_anvil"
+      ],
+      "skillRequirements": [
+        {
+          "skillId": "skill.crafting.carpentry",
+          "minimumRank": 1
+        }
+      ]
+    }
+  ],
+  "rasterDimensions": {
+    "mapReferencePx": [
+      2048,
+      1152
+    ],
+    "biomePx": [
+      4096,
+      2355
+    ],
+    "elevationPx": [
+      4096,
+      2355
+    ]
+  },
+  "chainWitnesses": [
+    {
+      "id": "chain.alchemy.lamp_oil",
+      "stages": [
+        "workplace.alchemists_atelier"
+      ],
+      "primaryOutput": "oil_flask",
+      "byProducts": [
+        "spent_reagent"
+      ],
+      "primarySkillId": "skill.crafting.alchemy",
+      "activeWorkerHours": null,
+      "elapsedStationHours": null,
+      "steps": [
+        {
+          "id": "step_1_compound",
+          "stageRef": "workplace.alchemists_atelier",
+          "operation": "compound",
+          "inputs": [],
+          "outputs": [
+            "oil_flask",
+            "spent_reagent"
+          ],
+          "laborIntensity": "moderate",
+          "processingIntensity": "precision",
+          "skillCheck": {
+            "skillId": "skill.crafting.alchemy",
+            "minimumRank": 60,
+            "efficiencyRank": 95,
+            "qualityRank": 125,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain.cooperage.cask",
+      "stages": [
+        "extract.logging.gatherer",
+        "workplace.sawmill",
+        "workplace.charcoal_kiln",
+        "workplace.armorers_forge",
+        "workplace.coopers_shop"
+      ],
+      "primaryOutput": "cask",
+      "byProducts": [
+        "pitch_seal"
+      ],
+      "primarySkillId": "skill.crafting.carpentry",
+      "activeWorkerHours": null,
+      "elapsedStationHours": null,
+      "steps": [
+        {
+          "id": "step_1_gather",
+          "stageRef": "extract.logging.gatherer",
+          "operation": "gather",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "light",
+          "processingIntensity": "minimal",
+          "skillCheck": null
+        },
+        {
+          "id": "step_2_shape_wood",
+          "stageRef": "workplace.sawmill",
+          "operation": "shape_wood",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.carpentry",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        },
+        {
+          "id": "step_3_process",
+          "stageRef": "workplace.charcoal_kiln",
+          "operation": "process",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.carpentry",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        },
+        {
+          "id": "step_4_forge_assemble",
+          "stageRef": "workplace.armorers_forge",
+          "operation": "forge_assemble",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "heavy",
+          "processingIntensity": "precision",
+          "skillCheck": {
+            "skillId": "skill.crafting.blacksmithing",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        },
+        {
+          "id": "step_5_coop",
+          "stageRef": "workplace.coopers_shop",
+          "operation": "coop",
+          "inputs": [],
+          "outputs": [
+            "cask",
+            "pitch_seal"
+          ],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.carpentry",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain.cooperage.components",
+      "stages": [
+        "workplace.sawmill",
+        "workplace.coopers_shop"
+      ],
+      "primaryOutput": "barrel_stave",
+      "byProducts": [
+        "resin_pitch"
+      ],
+      "primarySkillId": "skill.crafting.carpentry",
+      "activeWorkerHours": null,
+      "elapsedStationHours": null,
+      "steps": [
+        {
+          "id": "step_1_shape_wood",
+          "stageRef": "workplace.sawmill",
+          "operation": "shape_wood",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.carpentry",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        },
+        {
+          "id": "step_2_coop",
+          "stageRef": "workplace.coopers_shop",
+          "operation": "coop",
+          "inputs": [],
+          "outputs": [
+            "barrel_stave",
+            "resin_pitch"
+          ],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.carpentry",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain.farming.mixed_crop",
+      "stages": [
+        "extract.farming.mixed_plot",
+        "workplace.garden_plots"
+      ],
+      "primaryOutput": "crop_bundle",
+      "byProducts": [
+        "herbs_raw",
+        "flower_bloom"
+      ],
+      "primarySkillId": "skill.crafting.cooking",
+      "activeWorkerHours": null,
+      "elapsedStationHours": null,
+      "steps": [
+        {
+          "id": "step_1_gather",
+          "stageRef": "extract.farming.mixed_plot",
+          "operation": "gather",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "light",
+          "processingIntensity": "minimal",
+          "skillCheck": null
+        },
+        {
+          "id": "step_2_process",
+          "stageRef": "workplace.garden_plots",
+          "operation": "process",
+          "inputs": [],
+          "outputs": [
+            "crop_bundle",
+            "herbs_raw",
+            "flower_bloom"
+          ],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.cooking",
+            "minimumRank": 20,
+            "efficiencyRank": 60,
+            "qualityRank": 100,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain.food.bread",
+      "stages": [
+        "extract.grain.harvest",
+        "workplace.millhouse",
+        "workplace.bakery",
+        "workplace.bakehouse"
+      ],
+      "primaryOutput": "bread_loaf",
+      "byProducts": [
+        "bran",
+        "hardtack"
+      ],
+      "primarySkillId": "skill.crafting.cooking",
+      "activeWorkerHours": null,
+      "elapsedStationHours": null,
+      "steps": [
+        {
+          "id": "harvest_grain",
+          "stageRef": "extract.grain.harvest",
+          "operation": "harvest",
+          "inputs": [],
+          "outputs": [
+            "grain_bundle"
+          ],
+          "laborIntensity": "light",
+          "processingIntensity": "minimal",
+          "skillCheck": null
+        },
+        {
+          "id": "mill_flour",
+          "stageRef": "workplace.millhouse",
+          "operation": "mill",
+          "inputs": [
+            "grain_bundle"
+          ],
+          "outputs": [
+            "flour",
+            "bran"
+          ],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.cooking",
+            "minimumRank": 20,
+            "efficiencyRank": 60,
+            "qualityRank": 100,
+            "lowSkillOutcome": "higher_labor_and_waste",
+            "allowedDimensions": [
+              "timeEfficiency",
+              "waste",
+              "quality"
+            ]
+          }
+        },
+        {
+          "id": "mix_bread_dough",
+          "stageRef": "workplace.bakery",
+          "operation": "mix",
+          "inputs": [
+            "flour"
+          ],
+          "outputs": [
+            "bread_dough"
+          ],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.cooking",
+            "minimumRank": 20,
+            "efficiencyRank": 60,
+            "qualityRank": 100,
+            "lowSkillOutcome": "higher_labor_and_waste",
+            "allowedDimensions": [
+              "timeEfficiency",
+              "waste"
+            ]
+          }
+        },
+        {
+          "id": "bake_loaf",
+          "stageRef": "workplace.bakehouse",
+          "operation": "bake",
+          "inputs": [
+            "bread_dough"
+          ],
+          "outputs": [
+            "bread_loaf",
+            "hardtack"
+          ],
+          "laborIntensity": "moderate",
+          "processingIntensity": "fuel_heavy",
+          "skillCheck": {
+            "skillId": "skill.crafting.cooking",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste",
+            "allowedDimensions": [
+              "timeEfficiency",
+              "waste",
+              "quality"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain.food.preserved_fish",
+      "stages": [
+        "extract.fishing.river_netter",
+        "extract.salt.brine_evaporator",
+        "workplace.smokehouse"
+      ],
+      "primaryOutput": "smoked_fish",
+      "byProducts": [
+        "drippings",
+        "river_reed"
+      ],
+      "primarySkillId": "skill.crafting.cooking",
+      "activeWorkerHours": null,
+      "elapsedStationHours": null,
+      "steps": [
+        {
+          "id": "season_for_cure",
+          "stageRef": "workplace.smokehouse",
+          "operation": "preserve",
+          "inputs": [
+            "salt_crystal"
+          ],
+          "outputs": [],
+          "laborIntensity": "moderate",
+          "processingIntensity": "fuel_heavy",
+          "skillCheck": {
+            "skillId": "skill.crafting.cooking",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        },
+        {
+          "id": "smoke_and_finish",
+          "stageRef": "workplace.smokehouse",
+          "operation": "smoke_cure",
+          "inputs": [],
+          "outputs": [
+            "smoked_fish",
+            "drippings",
+            "river_reed"
+          ],
+          "laborIntensity": "moderate",
+          "processingIntensity": "fuel_heavy",
+          "skillCheck": {
+            "skillId": "skill.crafting.cooking",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain.fuel.firewood_bundle",
+      "stages": [
+        "extract.logging.gatherer",
+        "workplace.woodcutters_camp",
+        "workplace.fuel_yard"
+      ],
+      "primaryOutput": "fuel_bundle",
+      "byProducts": [
+        "bark",
+        "kindling",
+        "ash"
+      ],
+      "primarySkillId": "skill.crafting.cooking",
+      "activeWorkerHours": null,
+      "elapsedStationHours": null,
+      "steps": [
+        {
+          "id": "step_1_gather",
+          "stageRef": "extract.logging.gatherer",
+          "operation": "gather",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "light",
+          "processingIntensity": "minimal",
+          "skillCheck": null
+        },
+        {
+          "id": "step_2_process",
+          "stageRef": "workplace.woodcutters_camp",
+          "operation": "process",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.carpentry",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        },
+        {
+          "id": "step_3_process",
+          "stageRef": "workplace.fuel_yard",
+          "operation": "process",
+          "inputs": [],
+          "outputs": [
+            "fuel_bundle",
+            "bark",
+            "kindling",
+            "ash"
+          ],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.carpentry",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain.hunting.game_supply.camp",
+      "stages": [
+        "extract.hunting.trapper",
+        "workplace.hunters_camp",
+        "workplace.butchers_block"
+      ],
+      "primaryOutput": "butchered_meat",
+      "byProducts": [
+        "hide_raw",
+        "bone_raw",
+        "blood"
+      ],
+      "primarySkillId": "skill.crafting.cooking",
+      "activeWorkerHours": null,
+      "elapsedStationHours": null,
+      "steps": [
+        {
+          "id": "step_1_gather",
+          "stageRef": "extract.hunting.trapper",
+          "operation": "gather",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "light",
+          "processingIntensity": "minimal",
+          "skillCheck": null
+        },
+        {
+          "id": "step_2_process",
+          "stageRef": "workplace.hunters_camp",
+          "operation": "process",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.cooking",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        },
+        {
+          "id": "step_3_butcher",
+          "stageRef": "workplace.butchers_block",
+          "operation": "butcher",
+          "inputs": [],
+          "outputs": [
+            "butchered_meat",
+            "hide_raw",
+            "bone_raw",
+            "blood"
+          ],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.cooking",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain.leather.cured",
+      "stages": [
+        "extract.hunting.trapper",
+        "workplace.tannery"
+      ],
+      "primaryOutput": "cured_leather",
+      "byProducts": [
+        "tallow_scrap",
+        "rendered_tallow",
+        "bone_raw"
+      ],
+      "primarySkillId": "skill.crafting.leatherworking",
+      "activeWorkerHours": null,
+      "elapsedStationHours": null,
+      "steps": [
+        {
+          "id": "step_1_gather",
+          "stageRef": "extract.hunting.trapper",
+          "operation": "gather",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "light",
+          "processingIntensity": "minimal",
+          "skillCheck": null
+        },
+        {
+          "id": "step_2_tan_finish",
+          "stageRef": "workplace.tannery",
+          "operation": "tan_finish",
+          "inputs": [],
+          "outputs": [
+            "cured_leather",
+            "tallow_scrap",
+            "rendered_tallow",
+            "bone_raw"
+          ],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.leatherworking",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain.metal.iron_ingot",
+      "stages": [
+        "extract.mining.deep_shaft",
+        "workplace.smelter_hall",
+        "workplace.bloomery_forge"
+      ],
+      "primaryOutput": "iron_ingot",
+      "byProducts": [
+        "slag",
+        "forge_scale"
+      ],
+      "primarySkillId": "skill.crafting.blacksmithing",
+      "activeWorkerHours": null,
+      "elapsedStationHours": null,
+      "steps": [
+        {
+          "id": "step_1_gather",
+          "stageRef": "extract.mining.deep_shaft",
+          "operation": "gather",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "light",
+          "processingIntensity": "minimal",
+          "skillCheck": null
+        },
+        {
+          "id": "step_2_smelt",
+          "stageRef": "workplace.smelter_hall",
+          "operation": "smelt",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "heavy",
+          "processingIntensity": "fuel_heavy",
+          "skillCheck": {
+            "skillId": "skill.crafting.blacksmithing",
+            "minimumRank": 60,
+            "efficiencyRank": 95,
+            "qualityRank": 125,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        },
+        {
+          "id": "step_3_refine_forge",
+          "stageRef": "workplace.bloomery_forge",
+          "operation": "refine_forge",
+          "inputs": [],
+          "outputs": [
+            "iron_ingot",
+            "slag",
+            "forge_scale"
+          ],
+          "laborIntensity": "heavy",
+          "processingIntensity": "fuel_heavy",
+          "skillCheck": {
+            "skillId": "skill.crafting.blacksmithing",
+            "minimumRank": 60,
+            "efficiencyRank": 95,
+            "qualityRank": 125,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain.stationery.paper_sheet",
+      "stages": [
+        "workplace.reed_weaving_shed",
+        "workplace.loomhouse",
+        "workplace.paper_mill"
+      ],
+      "primaryOutput": "paper_sheet",
+      "byProducts": [],
+      "primarySkillId": "skill.crafting.weaving",
+      "activeWorkerHours": null,
+      "elapsedStationHours": null,
+      "steps": [
+        {
+          "id": "step_1_process",
+          "stageRef": "workplace.reed_weaving_shed",
+          "operation": "process",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.weaving",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        },
+        {
+          "id": "step_2_spin_weave",
+          "stageRef": "workplace.loomhouse",
+          "operation": "spin_weave",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.weaving",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        },
+        {
+          "id": "step_3_process",
+          "stageRef": "workplace.paper_mill",
+          "operation": "process",
+          "inputs": [],
+          "outputs": [
+            "paper_sheet"
+          ],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.weaving",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain.stationery.record_book",
+      "stages": [
+        "workplace.alchemists_atelier",
+        "workplace.tailors_hall",
+        "workplace.loomhouse",
+        "workplace.tannery",
+        "workplace.bookbindery",
+        "workplace.scriptorium"
+      ],
+      "primaryOutput": "record_book",
+      "byProducts": [],
+      "primarySkillId": "skill.crafting.weaving",
+      "activeWorkerHours": null,
+      "elapsedStationHours": null,
+      "steps": [
+        {
+          "id": "step_1_compound",
+          "stageRef": "workplace.alchemists_atelier",
+          "operation": "compound",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "moderate",
+          "processingIntensity": "precision",
+          "skillCheck": {
+            "skillId": "skill.crafting.alchemy",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        },
+        {
+          "id": "step_2_cut_sew",
+          "stageRef": "workplace.tailors_hall",
+          "operation": "cut_sew",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "moderate",
+          "processingIntensity": "precision",
+          "skillCheck": {
+            "skillId": "skill.crafting.weaving",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        },
+        {
+          "id": "step_3_spin_weave",
+          "stageRef": "workplace.loomhouse",
+          "operation": "spin_weave",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.weaving",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        },
+        {
+          "id": "step_4_tan_finish",
+          "stageRef": "workplace.tannery",
+          "operation": "tan_finish",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.leatherworking",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        },
+        {
+          "id": "step_5_bind",
+          "stageRef": "workplace.bookbindery",
+          "operation": "bind",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "moderate",
+          "processingIntensity": "precision",
+          "skillCheck": {
+            "skillId": "skill.crafting.weaving",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        },
+        {
+          "id": "step_6_scribe",
+          "stageRef": "workplace.scriptorium",
+          "operation": "scribe",
+          "inputs": [],
+          "outputs": [
+            "record_book"
+          ],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.weaving",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain.stationery.writing_ink",
+      "stages": [
+        "workplace.alchemists_atelier"
+      ],
+      "primaryOutput": "writing_ink",
+      "byProducts": [
+        "spent_reagent"
+      ],
+      "primarySkillId": "skill.crafting.alchemy",
+      "activeWorkerHours": null,
+      "elapsedStationHours": null,
+      "steps": [
+        {
+          "id": "step_1_compound",
+          "stageRef": "workplace.alchemists_atelier",
+          "operation": "compound",
+          "inputs": [],
+          "outputs": [
+            "writing_ink",
+            "spent_reagent"
+          ],
+          "laborIntensity": "moderate",
+          "processingIntensity": "precision",
+          "skillCheck": {
+            "skillId": "skill.crafting.alchemy",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain.textile.cloth_grades",
+      "stages": [
+        "extract.flax.reaper",
+        "extract.pasture.shepherd",
+        "workplace.loomhouse"
+      ],
+      "primaryOutput": "coarse_cloth",
+      "byProducts": [
+        "fine_cloth"
+      ],
+      "primarySkillId": "skill.crafting.weaving",
+      "activeWorkerHours": null,
+      "elapsedStationHours": null,
+      "steps": [
+        {
+          "id": "step_1_gather",
+          "stageRef": "extract.flax.reaper",
+          "operation": "gather",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "light",
+          "processingIntensity": "minimal",
+          "skillCheck": null
+        },
+        {
+          "id": "step_2_gather",
+          "stageRef": "extract.pasture.shepherd",
+          "operation": "gather",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "light",
+          "processingIntensity": "minimal",
+          "skillCheck": null
+        },
+        {
+          "id": "step_3_spin_weave",
+          "stageRef": "workplace.loomhouse",
+          "operation": "spin_weave",
+          "inputs": [],
+          "outputs": [
+            "coarse_cloth",
+            "fine_cloth"
+          ],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.weaving",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chain.utility.tools",
+      "stages": [
+        "extract.mining.deep_shaft",
+        "extract.logging.gatherer",
+        "workplace.sawmill",
+        "workplace.smelter_hall",
+        "workplace.bloomery_forge",
+        "workplace.tannery",
+        "workplace.weaponsmith_forge"
+      ],
+      "primaryOutput": "hammer",
+      "byProducts": [
+        "hoe",
+        "sickle",
+        "scythe",
+        "rake",
+        "shovel",
+        "pitchfork",
+        "thresher_flail",
+        "pickaxe",
+        "butcher_knife",
+        "fillet_knife",
+        "skinning_knife",
+        "herb_knife",
+        "pruning_knife",
+        "steel_tools"
+      ],
+      "primarySkillId": "skill.crafting.blacksmithing",
+      "activeWorkerHours": null,
+      "elapsedStationHours": null,
+      "steps": [
+        {
+          "id": "step_1_gather",
+          "stageRef": "extract.mining.deep_shaft",
+          "operation": "gather",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "light",
+          "processingIntensity": "minimal",
+          "skillCheck": null
+        },
+        {
+          "id": "step_2_gather",
+          "stageRef": "extract.logging.gatherer",
+          "operation": "gather",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "light",
+          "processingIntensity": "minimal",
+          "skillCheck": null
+        },
+        {
+          "id": "step_3_shape_wood",
+          "stageRef": "workplace.sawmill",
+          "operation": "shape_wood",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.carpentry",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        },
+        {
+          "id": "step_4_smelt",
+          "stageRef": "workplace.smelter_hall",
+          "operation": "smelt",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "heavy",
+          "processingIntensity": "fuel_heavy",
+          "skillCheck": {
+            "skillId": "skill.crafting.blacksmithing",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        },
+        {
+          "id": "step_5_refine_forge",
+          "stageRef": "workplace.bloomery_forge",
+          "operation": "refine_forge",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "heavy",
+          "processingIntensity": "fuel_heavy",
+          "skillCheck": {
+            "skillId": "skill.crafting.blacksmithing",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        },
+        {
+          "id": "step_6_tan_finish",
+          "stageRef": "workplace.tannery",
+          "operation": "tan_finish",
+          "inputs": [],
+          "outputs": [],
+          "laborIntensity": "moderate",
+          "processingIntensity": "standard",
+          "skillCheck": {
+            "skillId": "skill.crafting.leatherworking",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste"
+          }
+        },
+        {
+          "id": "step_7_forge_assemble",
+          "stageRef": "workplace.weaponsmith_forge",
+          "operation": "forge_assemble",
+          "inputs": [],
+          "outputs": [
+            "hammer",
+            "pickaxe",
+            "butcher_knife",
+            "fillet_knife",
+            "skinning_knife",
+            "herb_knife",
+            "pruning_knife",
+            "steel_tools"
+          ],
+          "laborIntensity": "heavy",
+          "processingIntensity": "precision",
+          "skillCheck": {
+            "skillId": "skill.crafting.blacksmithing",
+            "minimumRank": 35,
+            "efficiencyRank": 75,
+            "qualityRank": 110,
+            "lowSkillOutcome": "higher_labor_and_waste",
+            "allowedDimensions": [
+              "timeEfficiency",
+              "waste",
+              "quality"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "workplaceWitnesses": [
+    {
+      "id": "workplace.anglers_camp",
+      "maxConcurrentWorkers": null,
+      "workCycleHours": null,
+      "localStationCount": null,
+      "efficiencyProfilePresent": true,
+      "tierLabels": [
+        "Camp",
+        "Hut",
+        "Fishery",
+        "Wharf",
+        "Guild"
+      ],
+      "relevantJobs": [
+        {
+          "jobId": "job.fisher",
+          "role": "primary",
+          "requiredToolTags": [
+            "tool.fishing_gear"
+          ],
+          "missingToolMode": "reduced_output"
+        },
+        {
+          "jobId": "job.fish_cleaner",
+          "role": "support",
+          "requiredToolTags": [
+            "tool.fillet_knife"
+          ],
+          "missingToolMode": "reduced_output"
+        },
+        {
+          "jobId": "job.net_mender",
+          "role": "specialist",
+          "requiredToolTags": [
+            "tool.net_needle"
+          ],
+          "missingToolMode": "reduced_output"
+        }
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "id": "workplace.bakehouse",
+      "maxConcurrentWorkers": null,
+      "workCycleHours": null,
+      "localStationCount": null,
+      "efficiencyProfilePresent": false,
+      "tierLabels": [
+        "Clay Oven",
+        "Brick Bakehouse",
+        "Stone Deck Bakehouse",
+        "Steam Bakehouse",
+        "Commercial Bakehall"
+      ],
+      "relevantJobs": [
+        {
+          "jobId": "job.baker",
+          "role": "primary",
+          "requiredToolTags": [
+            "tool.bread_peel",
+            "tool.oven_peel"
+          ],
+          "missingToolMode": "no_output"
+        }
+      ],
+      "inputs": [
+        {
+          "itemKey": "bread_dough",
+          "unit": "batch",
+          "quantityPerCycle": 1
+        },
+        {
+          "itemKey": "smoked_fish",
+          "unit": "unit",
+          "quantityPerCycle": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "bread_loaf",
+          "unit": "item",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "hardtack",
+          "unit": "item",
+          "quantityPerCycle": null
+        }
+      ]
+    },
+    {
+      "id": "workplace.chandlery",
+      "maxConcurrentWorkers": null,
+      "workCycleHours": null,
+      "localStationCount": null,
+      "efficiencyProfilePresent": false,
+      "tierLabels": [],
+      "relevantJobs": [
+        {
+          "jobId": "job.chandler",
+          "role": "primary",
+          "requiredToolTags": [
+            "tool.candle_mold",
+            "tool.wick_knife"
+          ],
+          "missingToolMode": "no_output"
+        }
+      ],
+      "inputs": [
+        {
+          "itemKey": "metal_ring",
+          "unit": "ring",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "oil_flask",
+          "unit": "item",
+          "quantityPerCycle": null
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "workplace.coopers_shop",
+      "maxConcurrentWorkers": null,
+      "workCycleHours": null,
+      "localStationCount": null,
+      "efficiencyProfilePresent": true,
+      "tierLabels": [],
+      "relevantJobs": [
+        {
+          "jobId": "job.cooper",
+          "role": "primary",
+          "requiredToolTags": [
+            "tool.cooper_adze"
+          ],
+          "missingToolMode": "no_output"
+        },
+        {
+          "jobId": "job.hoop_smith",
+          "role": "specialist",
+          "requiredToolTags": [
+            "tool.hoop_anvil",
+            "tool.hammer"
+          ],
+          "missingToolMode": "no_output"
+        }
+      ],
+      "inputs": [
+        {
+          "itemKey": "barrel_stave",
+          "unit": "stave",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "metal_ring",
+          "unit": "ring",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "plank",
+          "unit": "item",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "resin_pitch",
+          "unit": "jar",
+          "quantityPerCycle": null
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "barrel_stave",
+          "unit": "stave",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "cask",
+          "unit": "item",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "pitch_seal",
+          "unit": "seal",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "resin_pitch",
+          "unit": "jar",
+          "quantityPerCycle": null
+        }
+      ]
+    },
+    {
+      "id": "workplace.garden_plots",
+      "maxConcurrentWorkers": null,
+      "workCycleHours": null,
+      "localStationCount": null,
+      "efficiencyProfilePresent": false,
+      "tierLabels": [
+        "Garden Plots",
+        "Common Farmstead",
+        "Managed Farmstead",
+        "Plantation Fields",
+        "Agricultural Estate"
+      ],
+      "relevantJobs": [
+        {
+          "jobId": "job.orchard_tender",
+          "role": "specialist",
+          "requiredToolTags": [
+            "tool.pruning_shears",
+            "tool.grafting_knife"
+          ],
+          "missingToolMode": "reduced_output"
+        }
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "id": "workplace.gatherers_hut",
+      "maxConcurrentWorkers": null,
+      "workCycleHours": null,
+      "localStationCount": null,
+      "efficiencyProfilePresent": true,
+      "tierLabels": [
+        "Hut",
+        "Camp",
+        "Cabin",
+        "Lodge",
+        "Guildhall"
+      ],
+      "relevantJobs": [
+        {
+          "jobId": "job.forager",
+          "role": "primary",
+          "requiredToolTags": [
+            "tool.foraging_knife"
+          ],
+          "missingToolMode": "reduced_output"
+        }
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "id": "workplace.hunters_camp",
+      "maxConcurrentWorkers": null,
+      "workCycleHours": null,
+      "localStationCount": null,
+      "efficiencyProfilePresent": true,
+      "tierLabels": [
+        "Camp",
+        "Hut",
+        "Cabin",
+        "Lodge",
+        "Guild"
+      ],
+      "relevantJobs": [
+        {
+          "jobId": "job.trapper",
+          "role": "specialist",
+          "requiredToolTags": [
+            "tool.trap_set"
+          ],
+          "missingToolMode": "no_output"
+        }
+      ],
+      "inputs": [],
+      "outputs": []
+    },
+    {
+      "id": "workplace.loomhouse",
+      "maxConcurrentWorkers": null,
+      "workCycleHours": null,
+      "localStationCount": null,
+      "efficiencyProfilePresent": false,
+      "tierLabels": [],
+      "relevantJobs": [
+        {
+          "jobId": "job.spinner",
+          "role": "specialist",
+          "requiredToolTags": [
+            "tool.spindle"
+          ],
+          "missingToolMode": "reduced_output"
+        }
+      ],
+      "inputs": [
+        {
+          "itemKey": "flax_bundle",
+          "unit": "bundle",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "linen_thread",
+          "unit": "spool",
+          "quantityPerCycle": null
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "linen_thread",
+          "unit": "spool",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "coarse_cloth",
+          "unit": "bolt",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "fine_cloth",
+          "unit": "bolt",
+          "quantityPerCycle": null
+        }
+      ]
+    },
+    {
+      "id": "workplace.millhouse",
+      "maxConcurrentWorkers": null,
+      "workCycleHours": null,
+      "localStationCount": null,
+      "efficiencyProfilePresent": false,
+      "tierLabels": [
+        "Hand Quern",
+        "Draft Mill",
+        "Water Mill",
+        "Riverworks Mill",
+        "Wind Foundry"
+      ],
+      "relevantJobs": [
+        {
+          "jobId": "job.miller",
+          "role": "primary",
+          "requiredToolTags": [
+            "tool.mill_rake"
+          ],
+          "missingToolMode": "no_output"
+        },
+        {
+          "jobId": "job.grain_sorter",
+          "role": "support",
+          "requiredToolTags": [
+            "tool.winnowing_set"
+          ],
+          "missingToolMode": "reduced_output"
+        }
+      ],
+      "inputs": [
+        {
+          "itemKey": "grain_bundle",
+          "unit": "bundle",
+          "quantityPerCycle": null
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "flour",
+          "unit": "item",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "bran",
+          "unit": "item",
+          "quantityPerCycle": null
+        }
+      ]
+    },
+    {
+      "id": "workplace.sawmill",
+      "maxConcurrentWorkers": null,
+      "workCycleHours": null,
+      "localStationCount": null,
+      "efficiencyProfilePresent": false,
+      "tierLabels": [],
+      "relevantJobs": [
+        {
+          "jobId": "job.sawyer",
+          "role": "primary",
+          "requiredToolTags": [
+            "tool.saw"
+          ],
+          "missingToolMode": "no_output"
+        },
+        {
+          "jobId": "job.stacker",
+          "role": "support",
+          "requiredToolTags": [
+            "tool.hook",
+            "tool.handcart"
+          ],
+          "missingToolMode": "reduced_output"
+        }
+      ],
+      "inputs": [
+        {
+          "itemKey": "log",
+          "unit": "log",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "plank",
+          "unit": "plank",
+          "quantityPerCycle": null
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "plank",
+          "unit": "item",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "tool_handle",
+          "unit": "handle",
+          "quantityPerCycle": null
+        }
+      ]
+    },
+    {
+      "id": "workplace.scriptorium",
+      "maxConcurrentWorkers": null,
+      "workCycleHours": null,
+      "localStationCount": null,
+      "efficiencyProfilePresent": true,
+      "tierLabels": [
+        "Copy Desk",
+        "Record Hall",
+        "House Scriptorium",
+        "Archive Scriptorium",
+        "Scholarium"
+      ],
+      "relevantJobs": [
+        {
+          "jobId": "job.scribe",
+          "role": "primary",
+          "requiredToolTags": [
+            "tool.reference_book",
+            "tool.ledger"
+          ],
+          "missingToolMode": "no_output"
+        },
+        {
+          "jobId": "job.copyist",
+          "role": "support",
+          "requiredToolTags": [
+            "tool.ledger"
+          ],
+          "missingToolMode": "reduced_output"
+        }
+      ],
+      "inputs": [
+        {
+          "itemKey": "paper_sheet",
+          "unit": "sheet",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "writing_ink",
+          "unit": "vial",
+          "quantityPerCycle": null
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "record_book",
+          "unit": "book",
+          "quantityPerCycle": null
+        }
+      ]
+    },
+    {
+      "id": "workplace.smokehouse",
+      "maxConcurrentWorkers": null,
+      "workCycleHours": null,
+      "localStationCount": null,
+      "efficiencyProfilePresent": false,
+      "tierLabels": [
+        "Pit Smoker",
+        "Rackhouse",
+        "Curehouse",
+        "Smoke Hall",
+        "Charcuterie Hall"
+      ],
+      "relevantJobs": [
+        {
+          "jobId": "job.smoker",
+          "role": "primary",
+          "requiredToolTags": [
+            "tool.smoking_rack",
+            "tool.fire_striker"
+          ],
+          "missingToolMode": "no_output"
+        },
+        {
+          "jobId": "job.fire_tender",
+          "role": "support",
+          "requiredToolTags": [
+            "tool.fire_striker"
+          ],
+          "missingToolMode": "reduced_output"
+        }
+      ],
+      "inputs": [
+        {
+          "itemKey": "fish_raw",
+          "unit": "cut",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "butchered_meat",
+          "unit": "cut",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "salt_crystal",
+          "unit": "item",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "cod_meat",
+          "unit": "cut",
+          "quantityPerCycle": null
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "smoked_fish",
+          "unit": "item",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "drippings",
+          "unit": "item",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "cod_smoked_fish",
+          "unit": "cut",
+          "quantityPerCycle": null
+        }
+      ]
+    },
+    {
+      "id": "workplace.weaponsmith_forge",
+      "maxConcurrentWorkers": null,
+      "workCycleHours": null,
+      "localStationCount": null,
+      "efficiencyProfilePresent": false,
+      "tierLabels": [],
+      "relevantJobs": [
+        {
+          "jobId": "job.weaponsmith",
+          "role": "primary",
+          "requiredToolTags": [
+            "tool.blacksmith_hammer",
+            "tool.anvil"
+          ],
+          "missingToolMode": "no_output"
+        },
+        {
+          "jobId": "job.grinder",
+          "role": "specialist",
+          "requiredToolTags": [
+            "tool.grinding_stone"
+          ],
+          "missingToolMode": "no_output"
+        }
+      ],
+      "inputs": [
+        {
+          "itemKey": "iron_ingot",
+          "unit": "ingot",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "metal_rod",
+          "unit": "rod",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "tool_handle",
+          "unit": "handle",
+          "quantityPerCycle": null
+        }
+      ],
+      "outputs": [
+        {
+          "itemKey": "metal_rod",
+          "unit": "rod",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "hammer",
+          "unit": "item",
+          "quantityPerCycle": null
+        },
+        {
+          "itemKey": "steel_tools",
+          "unit": "item",
+          "quantityPerCycle": null
+        }
+      ]
+    }
+  ]
+}
