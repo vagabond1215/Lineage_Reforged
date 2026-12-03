@@ -1,0 +1,27 @@
+{
+  "format": "lineage.first-world-entry-source.v6",
+  "parentFingerprint": "sha256:ad47a4ecdbe2bf4acaac5dafef45d16105b310f68b0fa1e004a1f6b15223a777",
+  "pins": [
+    {
+      "path": "apps/rpg-ui/build/first-world-entry-source-v6.mjs",
+      "gitBlobSha1": "04218f067a1ba6f17ece390bffd10b987cd4fabf"
+    },
+    {
+      "path": "apps/rpg-ui/build/first-world-local-source.mjs",
+      "gitBlobSha1": "ca6d4eed395e8b27f25f5b95e2794a869b8db385"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/cleanEpochAccountStore.ts",
+      "gitBlobSha1": "faf2eb65bd30ce7d3c4c3b7fd90787a400303e15"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/world-source/client.ts",
+      "gitBlobSha1": "b9da81561ad74babc9a60070a067a751ac88f1ff"
+    },
+    {
+      "path": "apps/rpg-ui/vite.config.ts",
+      "gitBlobSha1": "a30e9cc87a28e85177bda76f4224f0245b2bb722"
+    }
+  ],
+  "sourceFingerprint": "sha256:edfcb51a8b30a30d9116e6664006f1a1c4d41a1012e285b7bde2d2897ff16cb1"
+}

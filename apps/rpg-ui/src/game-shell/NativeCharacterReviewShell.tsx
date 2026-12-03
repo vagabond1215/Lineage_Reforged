@@ -21,7 +21,7 @@ const candidateDestinations: NavItem[] = [
 
 /** Default selected review remains read-only; isolated QA/staging entries bind the candidate owner route. */
 export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
-  control, onSnapshotChange, onSave, onQuickSave, onNativeAction, onRetireCharacter }: {
+  control, onSnapshotChange, onSave, onQuickSave, onNativeAction, onRetireCharacter, worldEntry }: {
   snapshot: NativeFreshCampaignSnapshot;
   onReturnToMainMenu: () => void;
   control?: CampaignSessionControl<NativeFreshCampaignSnapshot>;
@@ -31,6 +31,7 @@ export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
   onQuickSave?: () => void;
   onNativeAction?: (action: NativeCandidateAction) => void;
   onRetireCharacter?: () => void;
+  worldEntry?: string;
 }) {
   const [activeTab, setActiveTab] = useState<'character' | 'inventory' | 'world' | 'quests' | 'activity'>('character');
   const resources = snapshot.playerState.resources;
@@ -40,8 +41,10 @@ export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
     { label: 'ST', current: resources.stamina.current, max: resources.stamina.max, color: 'var(--color-stamina-fill)' }
   ];
   const candidate = !!control && !!onSnapshotChange && !!onSave && !!onNativeAction;
+  const destinations = worldEntry ? candidateDestinations.filter(item => item.id !== 'activity')
+    : candidate ? candidateDestinations : reviewDestinations;
   return <div className="h-screen overflow-hidden" data-native-review="true"
-    data-native-candidate={candidate ? 'true' : 'false'}>
+    data-native-candidate={candidate ? 'true' : 'false'} data-world-gameplay={worldEntry ? 'true' : undefined}>
     <AppLayout
       topBar={<header className="border-b border-[color:var(--color-border-soft)] bg-[color:var(--color-shell-bar-bg)] px-3 py-2">
         <div className="flex flex-wrap items-center gap-3">
@@ -54,7 +57,7 @@ export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
           </div>
           <button type="button" onClick={onReturnToMainMenu}
             className="rounded border border-[color:var(--color-border-soft)] px-2 py-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-200">
-            Return to menu
+            {worldEntry ? 'Back to World Characters' : 'Return to menu'}
           </button>
           {candidate && <>
             <button type="button" onClick={onSave}
@@ -66,20 +69,23 @@ export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
           </>}
         </div>
         <p role="status" className="mt-1 text-xs text-[color:var(--color-text-secondary)]">
-          {candidate ? 'Native v3 candidate under review. Default gameplay activation remains held.' :
+          {worldEntry ? `${worldEntry} · Quest choices last for this visit. Travel and gameplay saving are unavailable.` :
+            candidate ? 'Native v3 candidate under review. Default gameplay activation remains held.' :
             'Native campaign review only. Gameplay actions and Save are held until the full v3 selected route is ready.'}
         </p>
       </header>}
-      sideNav={<SideNav items={candidate ? candidateDestinations : reviewDestinations} activeTab={activeTab}
+      sideNav={<SideNav items={destinations} activeTab={activeTab}
         onChange={(tab: TabId) => {
           if (tab === 'character' || tab === 'inventory' ||
-              (candidate && (tab === 'world' || tab === 'quests' || tab === 'activity'))) setActiveTab(tab);
+              ((candidate || worldEntry) && (tab === 'world' || tab === 'quests')) ||
+              (candidate && tab === 'activity')) setActiveTab(tab);
         }} />}
       activePanel={activeTab === 'character' || activeTab === 'inventory'
         ? <NativeCharacterPanel key={activeTab} snapshot={snapshot} mode={activeTab}
             {...(candidate ? { control, onSnapshotChange } : {})} />
-        : candidate && onNativeAction
+        : (candidate || worldEntry) && onNativeAction
           ? <NativeSelectedCandidatePanel snapshot={snapshot} mode={activeTab} onAction={onNativeAction}
+              worldEntry={!!worldEntry}
               hasUnpublishedState={control?.hasUnpublishedGameplayState ?? false} />
           : null}
     />

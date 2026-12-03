@@ -14,7 +14,8 @@ import { advanceNativeSelectedExploration, admitNativeSelectedEncounter,
   applyNativeSelectedCombatStep, createNativeSelectedCombatStep,
   createNativeSelectedEncounterAdmission } from './game-shell/nativeSelectedCombat.js';
 import type { NativeCandidateAction } from './game-shell/NativeSelectedCandidatePanel.js';
-import { createDefaultCharacterCreationFormState, validateCharacterCreationForm } from './game-shell/characterCreationForm.js';
+import { createDefaultCharacterCreationFormState, validateCharacterCreationForm,
+  type CharacterCreationDraft } from './game-shell/characterCreationForm.js';
 import { SelectedWorldCreator } from './game-shell/components/SelectedWorldCreator.js';
 import { CharacterCreationScreen } from './game-shell/components/CharacterCreationScreen.js';
 import { LoadGameScreen } from './game-shell/components/LoadGameScreen.js';
@@ -23,8 +24,11 @@ import { canSelectSplashUiVersion, hasWorldReviewOptIn, isAccountPresentationEna
   isWorldPresentationEnabled, splashUiVersionUrl, type SplashUiVersion } from './game-shell/accountPresentationGate.js';
 import { WelcomeWorldPresentation } from './game-shell/components/WelcomeWorldPresentation.js';
 import { WorldCharactersScreen } from './game-shell/components/WorldCharactersScreen.js';
-import { confirmWorldCreation, projectWorldCard, selectVerifiedWorld, type WorldAccountScope } from './game-shell/worldCreatorOwner.js';
-import type { WorldCreationIntent, WorldCreationResult, WorldLibraryState } from './game-shell/worldPresentationState.js';
+import { confirmWorldCreation, projectWorldCard, projectWorldFounder, selectVerifiedWorld, worldFounderScope,
+  type WorldAccountScope } from './game-shell/worldCreatorOwner.js';
+import type { SelectedWorld, WorldCreationIntent, WorldCreationResult, WorldFounderRoster,
+  WorldLibraryState } from './game-shell/worldPresentationState.js';
+import { WORLD_FOUNDER_OPENING, type WorldFounderRequest } from './game-shell/worldFounderContract.js';
 import type { WorldPilotCreateInput } from './game-shell/world-source/pilot.js';
 import { WelcomeScreen } from './game-shell/components/WelcomeScreen.js';
 import { MainMenuScreen, type LauncherSectionId } from './game-shell/components/MainMenuScreen.js';
@@ -44,7 +48,7 @@ import { CleanEpochLegacyActionAdapter, type EpochLegacyAction } from './game-sh
 import { resolveEligibleHeirSources } from './game-shell/runLifecycle.js';
 import { verifyPassword, type LauncherAccountDeletionResult, type LauncherAuthResult,
   type LauncherRuntimeSession } from './game-shell/launcherAuthManager.js';
-import { createAccountAccessState, gameShellReducer, getPreferredLoadSlotId, getPreferredSaveSlotId,
+import { createAccountAccessState, gameShellReducer, getPreferredLoadSlotId, getPreferredSaveSlotId, isManualSaveSlotId,
   getSaveSlotLabel, SAVE_SLOT_ORDER, type GameShellNotice, type GameShellState, type ManualSaveSlotId,
   type SaveSlotId, type SaveSlotSummary } from './game-shell/state.js';
 
@@ -194,18 +198,19 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
     isCompiledWorldReviewEntry(import.meta.env.PROD, import.meta.env.MODE,
       typeof __LINEAGE_WORLD_OWNER_REVIEW_BUILD__ !== 'undefined' && __LINEAGE_WORLD_OWNER_REVIEW_BUILD__,
       hostname, pathname);
-  const worldOwnerReview = compiledWorldEntry && hasWorldReviewOptIn(search);
   // The named Vite serve mode defaults only the bare loopback development entry.
   const newUiDevelopmentDefault = nativeDevelopmentEntry && !stagingNativeV3 && !candidateNativeV3 &&
     import.meta.env.MODE === 'new-ui-development';
   const presentationSearch = newUiDevelopmentDefault && !search
     ? '?welcomeL1=1&accountPresentation=1&worldPresentation=1' : search;
+  const worldOwnerEnabled = (compiledWorldEntry || newUiDevelopmentDefault) && hasWorldReviewOptIn(presentationSearch) &&
+    new URLSearchParams(search).get('classicUi') !== '1';
   // Ephemeral, loopback-only QA opt-in. No account or Save preference is persisted.
-  const welcomeEnabled = worldOwnerReview || (nativeCandidate && import.meta.env.DEV &&
+  const welcomeEnabled = worldOwnerEnabled || (nativeCandidate && import.meta.env.DEV &&
     (hostname === '127.0.0.1' || hostname === 'localhost') &&
     new URLSearchParams(presentationSearch).get('welcomeL1') === '1');
-  const accountPresentation = worldOwnerReview || isAccountPresentationEnabled(import.meta.env.DEV, welcomeEnabled, hostname, presentationSearch);
-  const worldPresentation = worldOwnerReview || isWorldPresentationEnabled(import.meta.env.DEV, welcomeEnabled, hostname, presentationSearch);
+  const accountPresentation = worldOwnerEnabled || isAccountPresentationEnabled(import.meta.env.DEV, welcomeEnabled, hostname, presentationSearch);
+  const worldPresentation = worldOwnerEnabled || isWorldPresentationEnabled(import.meta.env.DEV, welcomeEnabled, hostname, presentationSearch);
   const splashUiVersionAvailable = canSelectSplashUiVersion(
     nativeDevelopmentEntry || compiledWorldEntry, hostname, stagingNativeV3, candidateNativeV3);
   const [state, dispatch] = useReducer(gameShellReducer, createAccountAccessState('create_first_account', [], null));
@@ -222,6 +227,8 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
   const clockLabel = formatClock(clockNow, timeSettings.timeZone, timeSettings.hourFormat);
   const actionPending = useRef(false);
   const [worldInventory, setWorldInventory] = useState<WorldLibraryState>({ status: 'loading' });
+  const [worldRoster, setWorldRoster] = useState<WorldFounderRoster>({ status: 'loading' });
+  const [selectedFounderId, setSelectedFounderId] = useState<string | null>(null);
   const [worldCredentialVerified, setWorldCredentialVerified] = useState(false);
   const worldUiEpoch = useRef(0);
   const worldIntent = useRef<{ scope: WorldAccountScope; request: WorldPilotCreateInput } | null>(null);
@@ -488,7 +495,7 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
     }, undefined);
 
   const save = (destinationSlotId: SaveSlotId) => guarded(async () => {
-    if (state.screen !== 'IN_GAME' || !services) return;
+    if (state.screen !== 'IN_GAME' || !services || state.world) return;
     if (state.snapshot.snapshotVersion === 'lineage.save_snapshot.v3') {
       const session = readNativeEpochAppSession({ snapshot: state.snapshot,
         campaignSessionControl: state.campaignSessionControl, sourceSlotId: sourceSlot.current,
@@ -543,8 +550,14 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
   }, undefined);
 
   const nativeAction = (action: NativeCandidateAction) => void guarded(async () => {
-    if (!nativeCandidate || state.screen !== 'IN_GAME' || !services) return;
+    if (state.screen !== 'IN_GAME' || !services || (!nativeCandidate && !state.world)) return;
     try {
+      if (state.world) {
+        if (action.kind !== 'quest') return;
+        const epoch = worldUiEpoch.current;
+        await readWorldAccount(services, state.launcherSession, state.world.accountId, true);
+        if (epoch !== worldUiEpoch.current || activeOwner.current !== services.owner) return;
+      }
       const session = readNativeEpochAppSession({ snapshot: state.snapshot,
         campaignSessionControl: state.campaignSessionControl, sourceSlotId: sourceSlot.current,
         accountRevision: observedAccountRevision.current,
@@ -590,7 +603,7 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
   }, undefined);
 
   const retire = () => {
-    if (state.screen !== 'IN_GAME' || !services) return;
+    if (state.screen !== 'IN_GAME' || !services || state.world) return;
     if (state.snapshot.snapshotVersion === 'lineage.save_snapshot.v3' && !nativeCandidate) {
       failed('Retirement Unavailable', 'Native v3 retirement is held until the selected lifecycle route is activated.');
       return;
@@ -668,7 +681,7 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
     else void refreshMenu(blockedNotice('No ready campaign slot is available. Open an empty slot to create one.')); };
 
   const logout = () => void guarded(async () => {
-    if (worldOwnerReview && services && state.screen !== 'ACCOUNT_ACCESS')
+    if (worldOwnerEnabled && services && state.screen !== 'ACCOUNT_ACCESS')
       services.accounts.revokeWorldSession(state.launcherSession.accountId);
     window.localStorage.removeItem(CLEAN_EPOCH_SESSION_STORAGE_KEY);
     if (window.localStorage.getItem(CLEAN_EPOCH_SESSION_STORAGE_KEY) !== null)
@@ -677,7 +690,7 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
     menuAccountRevision.current = null; observedAddresses.current = {};
     dispatch({ type: 'LEAVE_SELECTED_WORLD' });
     await initialize();
-  }, undefined, !worldOwnerReview);
+  }, undefined, !worldOwnerEnabled);
 
   const readWorldAccount = async (next: Services, session: LauncherRuntimeSession, accountId: string, requireCredential = false) => {
     const account = await (requireCredential ? next.accounts.validateWorldSession(session, next.owner)
@@ -697,13 +710,16 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
     ++worldUiEpoch.current;
     setWorldCredentialVerified(false);
     setWorldInventory({ status: 'blocked', message });
+    setSelectedFounderId(null);
+    setWorldRoster({ status: 'stale', message });
+    dispatch({ type: 'RETURN_TO_WORLD_CHARACTER_ROSTER' });
     dispatch({ type: 'LEAVE_SELECTED_WORLD' });
   };
 
   const worldSession = state.screen === 'ACCOUNT_ACCESS' ? null : state.launcherSession;
-  const selectedWorld = state.screen === 'SELECTED_WORLD' ? state.world : null;
+  const selectedWorld = state.screen === 'SELECTED_WORLD' || state.screen === 'IN_GAME' ? state.world : null;
   useEffect(() => {
-    if (!worldOwnerReview || !worldSession?.stayLoggedIn) return;
+    if (!worldOwnerEnabled || !worldSession?.stayLoggedIn) return;
     const invalidateWorldView = (event: StorageEvent) => {
       if (event.storageArea !== window.localStorage ||
           (event.key !== null && event.key !== CLEAN_EPOCH_SESSION_STORAGE_KEY)) return;
@@ -711,10 +727,10 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
     };
     window.addEventListener('storage', invalidateWorldView);
     return () => window.removeEventListener('storage', invalidateWorldView);
-  }, [worldOwnerReview, worldSession]);
+  }, [worldOwnerEnabled, worldSession]);
 
   useEffect(() => {
-    if (!worldOwnerReview || !services || !worldSession || !selectedWorld) return;
+    if (!worldOwnerEnabled || !services || !worldSession || !selectedWorld) return;
     const epoch = worldUiEpoch.current;
     let active = true;
     let checking = false;
@@ -740,7 +756,7 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
       window.removeEventListener('focus', refresh);
       document.removeEventListener('visibilitychange', refresh);
     };
-  }, [services, worldOwnerReview, worldSession, selectedWorld]);
+  }, [services, worldOwnerEnabled, worldSession, selectedWorld]);
 
   const verifyWorldSelection = async (next: Services, session: LauncherRuntimeSession, accountId: string,
     worldInstanceId: string, epoch: number) => {
@@ -754,14 +770,39 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
     return verified;
   };
 
+  const readSelectedRoster = async (next: Services, session: LauncherRuntimeSession, world: SelectedWorld,
+    epoch: number) => {
+    try {
+      const read = await next.owner.readWorldFounder({ adapter: next.accounts, session }, worldFounderScope(world));
+      if (epoch !== worldUiEpoch.current || activeOwner.current !== next.owner) return null;
+      const roster = projectWorldFounder(read, world);
+      setWorldRoster(roster);
+      setSelectedFounderId(previous => roster.status === 'ready' && previous === roster.characterId ? previous : null);
+      return read;
+    } catch (error) {
+      if (epoch === worldUiEpoch.current && activeOwner.current === next.owner) {
+        setWorldRoster({ status: error instanceof CampaignStoreError && error.code === 'stale_head' ? 'stale'
+          : error instanceof CampaignStoreError && error.code === 'unavailable' ? 'incompatible' : 'blocked',
+          message: error instanceof Error ? error.message : 'The owner could not verify this roster.' });
+        setSelectedFounderId(null);
+      }
+      return null;
+    }
+  };
+
   const openWorld = (worldInstanceId: string) => void guarded(async () => {
-    if (!worldOwnerReview || !worldCredentialVerified || !services || state.screen !== 'WORLD_LIBRARY_GATE' ||
+    if (!worldOwnerEnabled || !worldCredentialVerified || !services || state.screen !== 'WORLD_LIBRARY_GATE' ||
         worldInventory.status !== 'ready' || worldInventory.world.worldInstanceId !== worldInstanceId) return;
-    const epoch = worldUiEpoch.current;
+    const epoch = ++worldUiEpoch.current;
     try {
       const world = await verifyWorldSelection(services, state.launcherSession, state.accountProfile.accountId,
         worldInstanceId, epoch);
-      if (world) dispatch({ type: 'SELECT_WORLD', world });
+      if (world) {
+        setWorldRoster({ status: 'loading' });
+        setSelectedFounderId(null);
+        dispatch({ type: 'SELECT_WORLD', world });
+        await readSelectedRoster(services, state.launcherSession, world, epoch);
+      }
     } catch {
       if (epoch === worldUiEpoch.current)
         invalidateWorldSelection('The requested World could not be verified. Return to Welcome and try again.');
@@ -769,27 +810,113 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
   }, undefined, false);
 
   const changeWorldCreator = (open: boolean) => void guarded(async () => {
-    if (!worldOwnerReview || !services || state.screen !== 'SELECTED_WORLD' ||
+    if (!worldOwnerEnabled || !services || state.screen !== 'SELECTED_WORLD' ||
         open === state.creatorOpen) return;
     const epoch = worldUiEpoch.current;
     try {
-      const world = await verifyWorldSelection(services, state.launcherSession, state.world.accountId,
-        state.world.worldInstanceId, epoch);
-      if (!world) return;
-      if (world.generation !== state.world.generation || world.creationIntentId !== state.world.creationIntentId ||
-          world.projectionFingerprint !== state.world.projectionFingerprint || world.displayName !== state.world.displayName)
-        throw new Error('The selected World changed.');
-      dispatch({ type: open ? 'OPEN_WORLD_CHARACTER_CREATOR' : 'CLOSE_WORLD_CHARACTER_CREATOR' });
+      const read = await readSelectedRoster(services, state.launcherSession, state.world, epoch);
+      if (epoch !== worldUiEpoch.current) return;
+      if (!open || read?.status === 'empty')
+        dispatch({ type: open ? 'OPEN_WORLD_CHARACTER_CREATOR' : 'CLOSE_WORLD_CHARACTER_CREATOR' });
     } catch {
       if (epoch === worldUiEpoch.current)
         invalidateWorldSelection('The selected World could not be verified. Return to Welcome and try again.');
     }
   }, undefined, false);
 
+  const refreshFounderRoster = () => void guarded(async () => {
+    if (!worldOwnerEnabled || !services || state.screen !== 'SELECTED_WORLD') return;
+    await readSelectedRoster(services, state.launcherSession, state.world, worldUiEpoch.current);
+  }, undefined, false);
+
+  const finalizeFounder = (draft: CharacterCreationDraft) => void guarded(async () => {
+    if (!worldOwnerEnabled || !services || state.screen !== 'SELECTED_WORLD' || !state.creatorOpen) return;
+    const epoch = worldUiEpoch.current;
+    const { world, launcherSession: session } = state;
+    const authorization = { adapter: services.accounts, session };
+    let failure: string | undefined;
+    try {
+      const account = await readWorldAccount(services, session, world.accountId, true);
+      const slots = await services.owner.listSlots(account.accountId);
+      const slot = slots.find(candidate => candidate.status === 'empty' && isManualSaveSlotId(candidate.slotId));
+      if (!slot || !isManualSaveSlotId(slot.slotId)) throw new Error('A free manual Save slot is required for the founder.');
+      const form = { ...draft, saveSlotId: slot.slotId };
+      const validation = validateCharacterCreationForm(form, { accountProfile: account.profile });
+      if (!validation.isValid) throw new Error(Object.values(validation.errors).filter(Boolean).join(' '));
+      if (epoch !== worldUiEpoch.current || activeOwner.current !== services.owner) return;
+      const request: WorldFounderRequest = { ...worldFounderScope(world), form, opening: WORLD_FOUNDER_OPENING,
+        entryIntentId: `world.founder.${crypto.randomUUID()}` };
+      await services.owner.prepareWorldFounder(authorization, request);
+      await services.owner.commitWorldFounder(authorization, request);
+    } catch (error) {
+      failure = error instanceof Error ? error.message : String(error);
+    }
+    const read = await readSelectedRoster(services, session, world, epoch);
+    if (epoch !== worldUiEpoch.current) return;
+    if (read && read.status !== 'empty') dispatch({ type: 'CLOSE_WORLD_CHARACTER_CREATOR' });
+    if (read?.status === 'ready') {
+      setSelectedFounderId(read.receipt.characterId);
+      dispatch({ type: 'SET_NOTICE', notice: null });
+    }
+    else if (failure) failed('Founder Creation Needs Attention', failure);
+  }, undefined, false);
+
+  const changePendingFounder = (attemptId: string, discard = false) => void guarded(async () => {
+    if (!worldOwnerEnabled || !services || state.screen !== 'SELECTED_WORLD' ||
+        worldRoster.status !== 'pending' || worldRoster.attemptId !== attemptId) return;
+    if (discard && !window.confirm('Discard this uncommitted founder draft?')) return;
+    const epoch = worldUiEpoch.current;
+    const { world, launcherSession: session } = state;
+    const authorization = { adapter: services.accounts, session };
+    let failure: string | undefined;
+    try {
+      if (discard) await services.owner.discardWorldFounder(authorization, worldFounderScope(world), attemptId);
+      else await services.owner.recoverWorldFounder(authorization, worldFounderScope(world), attemptId);
+    } catch (error) {
+      failure = error instanceof Error ? error.message : String(error);
+    }
+    const read = await readSelectedRoster(services, session, world, epoch);
+    if (epoch !== worldUiEpoch.current) return;
+    if (read?.status === 'ready') {
+      setSelectedFounderId(read.receipt.characterId);
+      dispatch({ type: 'SET_NOTICE', notice: null });
+    } else if (discard && read?.status === 'empty') dispatch({ type: 'SET_NOTICE', notice: null });
+    else if (failure) failed('Founder Draft Could Not Be Completed', failure);
+  }, undefined, false);
+
+  const continueWorldFounder = (characterId: string) => void guarded(async () => {
+    if (!worldOwnerEnabled || !services || state.screen !== 'SELECTED_WORLD' || state.creatorOpen ||
+        selectedFounderId !== characterId) return;
+    const epoch = worldUiEpoch.current;
+    const { world, launcherSession: session } = state;
+    try {
+      const read = await readSelectedRoster(services, session, world, epoch);
+      if (read?.status !== 'ready' || read.receipt.characterId !== characterId) return;
+      const account = await readWorldAccount(services, session, world.accountId, true);
+      if (epoch !== worldUiEpoch.current || activeOwner.current !== services.owner) return;
+      if (account.revision !== read.accountRevision) throw new Error('The account changed while opening the founder. Retry Continue.');
+      const slotId = read.receipt.slotId;
+      const source = { artifactId: read.receipt.artifactId, publicationId: read.receipt.publicationId };
+      if (!readNativeEpochAppSession({ snapshot: read.loaded.snapshot,
+        campaignSessionControl: read.loaded.sessionControl, sourceSlotId: slotId,
+        accountRevision: account.revision, observedSourceAddress: source }))
+        throw new Error('The founder snapshot did not pass native entry admission.');
+      sourceSlot.current = slotId;
+      observedAccountRevision.current = account.revision;
+      observedAddresses.current = { [slotId]: source };
+      dispatch({ type: 'ENTER_GAME', world, launcherSession: session, accountProfile: account.profile,
+        slots: state.slots, slotId, snapshot: read.loaded.snapshot,
+        campaignSessionControl: read.loaded.sessionControl, notice: null });
+    } catch (error) {
+      if (epoch === worldUiEpoch.current)
+        failed('Founder Could Not Be Opened', error instanceof Error ? error.message : String(error));
+    }
+  }, undefined, false);
+
   const continueToWorlds = () => void guarded(async () => {
     if (!welcomeEnabled || !services || (state.screen !== 'WELCOME_AUTHENTICATED' &&
-        !(worldOwnerReview && (state.screen === 'WORLD_LIBRARY_GATE' || state.screen === 'SELECTED_WORLD')))) return;
-    if (worldOwnerReview) {
+        !(worldOwnerEnabled && (state.screen === 'WORLD_LIBRARY_GATE' || state.screen === 'SELECTED_WORLD')))) return;
+    if (worldOwnerEnabled) {
       const epoch = ++worldUiEpoch.current;
       const { launcherSession, accountProfile } = state;
       setWorldInventory({ status: 'loading' });
@@ -840,7 +967,7 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
 
   const createWorld = (intent: WorldCreationIntent) => guarded<WorldCreationResult>(async () => {
     const unavailable = { status: 'blocked', message: 'World creation is unavailable for this session.' } as const;
-    if (!worldOwnerReview || !worldCredentialVerified || worldInventory.status !== 'empty' ||
+    if (!worldOwnerEnabled || !worldCredentialVerified || worldInventory.status !== 'empty' ||
         state.screen !== 'WORLD_LIBRARY_GATE' || !services) return unavailable;
     const epoch = worldUiEpoch.current;
     const { launcherSession: session, accountProfile } = state;
@@ -899,7 +1026,7 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
     const { launcherSession, accountProfile } = state;
     void guarded(async () => {
       if (!services) throw new Error('Epoch owner is unavailable.');
-      const account = worldOwnerReview ? await readWorldAccount(services, launcherSession, accountProfile.accountId)
+      const account = worldOwnerEnabled ? await readWorldAccount(services, launcherSession, accountProfile.accountId)
         : await services.accounts.validateSession(launcherSession);
       if (account.accountId !== accountProfile.accountId || account.accountId !== launcherSession.accountId)
         throw new Error('The selected account changed. Sign in again.');
@@ -995,11 +1122,11 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
       themeMode={themeMode} onToggleThemeMode={() => setThemePreference(themeMode === 'dark' ? 'light' : 'dark')}
       onContinue={continueToWorlds} onBack={returnFromWorlds}
       onOpenExistingLauncher={openExistingLauncher} onLogout={logout}
-      {...(worldOwnerReview ? { inventory: worldInventory } : {})}
-      {...(worldOwnerReview && worldCredentialVerified ? { onCreateWorld: createWorld, onOpenWorld: openWorld } : {})}
-      {...(worldOwnerReview && worldIntent.current ? { pendingIntent: worldIntent.current.request } : {})}
-      {...(worldOwnerReview && !worldCredentialVerified ? { onSignInAgain: logout } : {})}
-      {...(worldOwnerReview ? { onReopenLibrary: continueToWorlds } : {})}
+      {...(worldOwnerEnabled ? { inventory: worldInventory } : {})}
+      {...(worldOwnerEnabled && worldCredentialVerified ? { onCreateWorld: createWorld, onOpenWorld: openWorld } : {})}
+      {...(worldOwnerEnabled && worldIntent.current ? { pendingIntent: worldIntent.current.request } : {})}
+      {...(worldOwnerEnabled && !worldCredentialVerified ? { onSignInAgain: logout } : {})}
+      {...(worldOwnerEnabled ? { onReopenLibrary: continueToWorlds } : {})}
     /> : <WelcomeScreen profile={current.accountProfile} worlds={current.screen === 'WORLD_LIBRARY_GATE'}
       busy={busy} onContinue={continueToWorlds}
       onBack={() => dispatch({ type: 'RETURN_TO_AUTHENTICATED_WELCOME' })} onLogout={logout} />;
@@ -1008,9 +1135,13 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
     content = current.creatorOpen ? <SelectedWorldCreator
       key={current.world.worldInstanceId} world={current.world} busy={busy} notice={current.notice}
       onBack={() => changeWorldCreator(false)} onSignOut={logout}
+      onFinalize={finalizeFounder}
       themeMode={themeMode} onToggleTheme={toggleTheme} />
       : <WorldCharactersScreen world={current.world} busy={busy} themeMode={themeMode}
           onToggleTheme={toggleTheme} onBack={continueToWorlds} onSignOut={logout}
+          roster={worldRoster} selectedCharacterId={selectedFounderId} onSelectCharacter={setSelectedFounderId}
+          onContinue={continueWorldFounder} onRefresh={refreshFounderRoster}
+          onRecover={changePendingFounder} onDiscard={attemptId => changePendingFounder(attemptId, true)}
           onCreateCharacter={() => changeWorldCreator(true)} />;
   } else if (current.screen === 'MAIN_MENU') content = <MainMenuScreen {...common}
     accountProfile={current.accountProfile} slots={current.slots} activeSection={launcherSection}
@@ -1103,6 +1234,7 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
   else content = <InGameShell {...common} accountProfile={current.accountProfile} snapshot={current.snapshot}
     campaignSessionControl={current.campaignSessionControl} slots={current.slots}
     nativeCandidate={nativeCandidate}
+    {...(current.world ? { worldEntry: current.world.displayName } : {})}
     onNativeAction={nativeAction}
     activeSlotId={current.activeSlotId} hasUnsavedChanges={current.hasUnsavedChanges}
     onSnapshotChange={(snapshot, campaignSessionControl) => {
@@ -1121,6 +1253,11 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
     onSave={() => void save(current.activeSlotId)} onQuickSave={() => void save('quick-save')}
     onRetireCharacter={retire}
     onReturnToMainMenu={() => {
+      if (current.world) {
+        if (current.hasUnsavedChanges && !window.confirm('Leave this visit and discard its temporary progress?')) return;
+        dispatch({ type: 'RETURN_TO_WORLD_CHARACTER_ROSTER' });
+        return;
+      }
       if (current.hasUnsavedChanges && !window.confirm('Discard unsaved in-memory changes and return to the menu?')) return;
       void refreshMenu();
     }} />;
@@ -1128,6 +1265,6 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
     {content}
     {current.screen !== 'IN_GAME' && current.notice &&
       <NoticeToast notice={current.notice} identity={current.notice} onDismiss={dismissNotice} />}
-    {busy && <div role="status" className="fixed bottom-4 left-4 rounded bg-black px-4 py-2 text-white">Saving campaign data…</div>}
+    {busy && <div role="status" className="fixed bottom-4 left-4 rounded bg-black px-4 py-2 text-white">Working…</div>}
   </div>;
 }

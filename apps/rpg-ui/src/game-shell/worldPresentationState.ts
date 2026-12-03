@@ -11,8 +11,15 @@ export type SelectedWorld = Pick<WorldLibraryCard, 'worldInstanceId' | 'displayN
   accountId: string;
   generation: number;
   creationIntentId: string;
+  sourceFingerprint: string;
   projectionFingerprint: string;
 };
+
+export type WorldFounderRoster =
+  | { status: 'loading' | 'empty' }
+  | { status: 'pending'; attemptId: string; characterName: string; accountRevisionChanged: boolean }
+  | { status: 'ready'; characterId: string; characterName: string; location: string }
+  | { status: 'blocked' | 'incompatible' | 'stale'; message: string };
 
 export type WorldLibraryState =
   | { status: 'preview' | 'loading' | 'empty' }

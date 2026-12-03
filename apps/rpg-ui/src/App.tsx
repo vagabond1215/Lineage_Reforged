@@ -2669,7 +2669,7 @@ function LegacyApp() {
       />
     );
   } else if (state.screen === 'SELECTED_WORLD') {
-    // Selected World is mounted by EpochApp in the compiled review only.
+    // EpochApp owns selected World entry.
     content = null;
   } else {
     content = (

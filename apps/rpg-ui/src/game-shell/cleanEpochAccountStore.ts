@@ -25,10 +25,11 @@ import {
   type PilotPair, type StoredWorldPair, type WorldPilotCreateInput,
 } from "./world-source/pilot.js";
 import {
-  checkedWorldPlayableHead, emptyWorldPlayableHead, founderAttempt, WORLD_FOUNDER_STORE,
+  checkedWorldPlayableHead, emptyWorldPlayableHead, founderAttempt, WORLD_FOUNDER_STORE, WORLD_FOUNDER_ATTEMPT_PREFIX,
   type WorldFounderRequest, type WorldFounderIntent, type WorldFounderScope, type WorldPlayableHead,
 } from "./worldFounderContract.js";
 import { buildWorldFounderIntent, normalizeWorldFounderRequest } from "./worldFounderCandidate.js";
+import { validateCharacterCreationForm } from "./characterCreationForm.js";
 import {
   CAMPAIGN_DATABASE_NAME,
   CampaignIndexedDbStore,
@@ -1487,16 +1488,17 @@ export async function openCleanEpochAccountStore(options: CleanEpochAccountStore
 
 declare const __LINEAGE_VERIFIED_WORLD_SOURCE_BUILD__: boolean;
 declare const __LINEAGE_WORLD_OWNER_REVIEW_BUILD__: boolean;
+declare const __LINEAGE_WORLD_OWNER_LOCAL_DEV__: boolean;
 
 export type WorldAuthorization = { adapter: CleanEpochAccountAdapter; session: LauncherRuntimeSession };
 
 export class CleanEpochAccountStore {
-  /** Browser source preflight only. Draft commit and retained v8 contracts are separate. */
+  /** Browser source preflight. The immutable genesis contract is independent of the transport. */
   static async prepareChronicleWorldSource(
     ...args: Parameters<typeof import('./world-source/client.js').prepareBrowserWorldSource>
   ) {
     if (typeof __LINEAGE_VERIFIED_WORLD_SOURCE_BUILD__ === 'undefined' || !__LINEAGE_VERIFIED_WORLD_SOURCE_BUILD__) {
-      throw new Error('Verified World source preparation requires the standard compiled application.');
+      throw new Error('Verified World source preparation is unavailable in this entry.');
     }
     const { prepareBrowserWorldSource } = await import('./world-source/client.js');
     return prepareBrowserWorldSource(...args);
@@ -1526,9 +1528,11 @@ export class CleanEpochAccountStore {
   }
 
   private async validateWorldAuthorization({ adapter, session }: WorldAuthorization) {
-    if (typeof __LINEAGE_WORLD_OWNER_REVIEW_BUILD__ === 'undefined' || !__LINEAGE_WORLD_OWNER_REVIEW_BUILD__ ||
+    const review = typeof __LINEAGE_WORLD_OWNER_REVIEW_BUILD__ !== 'undefined' && __LINEAGE_WORLD_OWNER_REVIEW_BUILD__;
+    const localDev = typeof __LINEAGE_WORLD_OWNER_LOCAL_DEV__ !== 'undefined' && __LINEAGE_WORLD_OWNER_LOCAL_DEV__;
+    if ((!review && !localDev) ||
         typeof location === 'undefined' || (location.hostname !== '127.0.0.1' && location.hostname !== 'localhost'))
-      fail("unavailable", "The World pilot requires a compiled loopback owner review build.");
+      fail("unavailable", "The World owner requires a supported loopback entry.");
     return CleanEpochAccountAdapter.prototype.validateWorldSession.call(adapter, session, this);
   }
 
@@ -1668,8 +1672,12 @@ export class CleanEpochAccountStore {
       if (head.status !== "published") {
         await done;
         this.assertFounderSession(authorization, account);
-        return { status: head.status === "empty" ? "empty" as const : "pending" as const,
-          worldInstanceId: head.worldInstanceId, worldRevision: head.revision, clock: head.clock };
+        const scope = { worldInstanceId: head.worldInstanceId, worldRevision: head.revision, clock: head.clock };
+        if (head.status === "empty") return { status: "empty" as const, ...scope };
+        const { attempt, entryIntentId } = head.intent;
+        const request = this.retainedFounderRequest(head.intent);
+        return { status: "pending" as const, ...scope, pending: { entryIntentId, attemptId: attempt.attemptId,
+          characterName: request.form.playerName, accountRevisionChanged: account.revision !== attempt.expectedAccountRevision } };
       }
       const slotId = head.intent.attempt.slotId as SaveSlotId;
       const slot = await this.inspectSlot(tx, account, slotId, true);
@@ -1678,7 +1686,7 @@ export class CleanEpochAccountStore {
       if (!accepted || slot.status !== "ready") fail("readback_failed", "The published founder is not ready.");
       const envelope = envelopeFromRaw(accepted.recovery.envelopeRaw);
       return { status: "ready" as const, worldInstanceId: head.worldInstanceId, worldRevision: head.revision,
-        clock: head.clock, loaded: slot.loaded, receipt: {
+        clock: head.clock, accountRevision: account.revision, loaded: slot.loaded, receipt: {
           version: 1 as const, accountId: head.accountId, accountLifecycleGeneration: head.accountLifecycleGeneration,
           worldInstanceId: head.worldInstanceId, worldRevision: head.revision, creationIntentId: head.creationIntentId,
           sourceFingerprint: head.sourceFingerprint, projectionFingerprint: head.projectionFingerprint,
@@ -1694,6 +1702,43 @@ export class CleanEpochAccountStore {
       try { await done; } catch { /* retain the original error */ }
       throw classify(error, "invalid_record");
     }
+  }
+
+  private retainedFounderRequest(intent: WorldFounderIntent): WorldFounderRequest {
+    const retained = JSON.parse(intent.attempt.inputFingerprint.slice(WORLD_FOUNDER_ATTEMPT_PREFIX.length));
+    const { request, inputFingerprint } = normalizeWorldFounderRequest(retained);
+    if (inputFingerprint !== intent.attempt.inputFingerprint)
+      fail("invalid_record", "The retained founder request is not canonical.");
+    return request;
+  }
+
+  /** A restarted caller identifies the exact retained attempt. The owner reloads its form and candidate. */
+  async recoverWorldFounder(authorization: WorldAuthorization, scope: WorldFounderScope, attemptId: string) {
+    const verified = await this.verifiedFounderWorld(authorization, scope);
+    const retained = await this.withFounderTransaction("readonly", async tx => {
+      const { account, head } = await this.checkFounderScope(tx, verified);
+      await this.readFounderPublication(tx, account, head);
+      if (!head.intent || head.intent.attempt.attemptId !== attemptId)
+        fail("stale_head", "The retained founder attempt changed.");
+      return head.intent;
+    });
+    const request = this.retainedFounderRequest(retained);
+    return this.publishWorldFounder(verified, request, retained, true);
+  }
+
+  /** Release only the user's selected uncommitted draft. A concurrent successful commit wins. */
+  async discardWorldFounder(authorization: WorldAuthorization, scope: WorldFounderScope, attemptId: string) {
+    const verified = await this.verifiedFounderWorld(authorization, scope);
+    await this.withFounderTransaction("readwrite", async tx => {
+      const { account, head } = await this.checkFounderScope(tx, verified);
+      if (head.status !== "prepared" || head.intent.attempt.attemptId !== attemptId)
+        fail("stale_head", "The uncommitted founder draft changed.");
+      await this.readFounderPublication(tx, account, head);
+      this.assertFounderSession(verified.authorization, account);
+      await this.writeFounderRow(tx, WORLD_FOUNDER_STORE, emptyWorldPlayableHead(verified.pair.world));
+      this.assertFounderSession(verified.authorization, account);
+    });
+    return this.readWorldFounder(authorization, scope);
   }
 
   private async withFounderTransaction<T>(mode: IDBTransactionMode,
@@ -1800,7 +1845,13 @@ export class CleanEpochAccountStore {
       if (!retained) fail("conflict", "The founder has no prepared intent.");
       return retained;
     });
-    const { attempt, publication } = intent;
+    return this.publishWorldFounder(verified, request, intent, false);
+  }
+
+  private async publishWorldFounder(verified: Awaited<ReturnType<CleanEpochAccountStore["verifiedFounderWorld"]>>,
+    request: WorldFounderRequest, intent: WorldFounderIntent, recover: boolean) {
+    const { publication } = intent;
+    const inputFingerprint = intent.attempt.inputFingerprint;
     const envelope = envelopeFromRaw(publication.artifactRaw);
     let write: ((tx: IDBTransaction) => Promise<void>) | undefined;
     const publisher = new CampaignIndexedDbStore(this.db,
@@ -1809,7 +1860,11 @@ export class CleanEpochAccountStore {
       storeNames: [...WORLD_FOUNDER_SCOPE_STORES, ...WORLD_FOUNDER_CAMPAIGN_STORES],
       verify: async (tx, current) => {
         const { account, head } = await this.checkFounderScope(tx, verified);
-        if (!exactEqual(this.sameFounderIntent(head, inputFingerprint), intent))
+        const currentIntent = this.sameFounderIntent(head, inputFingerprint);
+        const sameCandidate = currentIntent && exactEqual({ ...currentIntent, attempt: {
+          ...currentIntent.attempt, expectedAccountRevision: intent.attempt.expectedAccountRevision,
+        } }, intent);
+        if (!sameCandidate || (head.status !== "published" && !exactEqual(currentIntent, intent)))
           fail("stale_head", "The prepared founder changed before publication.");
         if (head.status === "published") {
           if (!exactEqual(current, publication.control)) fail("stale_head", "The founder campaign head advanced.");
@@ -1817,8 +1872,14 @@ export class CleanEpochAccountStore {
           this.assertFounderSession(verified.authorization, account);
           return;
         }
-        if (head.status !== "prepared" || current || account.revision !== attempt.expectedAccountRevision)
+        if (head.status !== "prepared" || current || (!recover && account.revision !== intent.attempt.expectedAccountRevision))
           fail("stale_head", "The account, World or native campaign head changed before publication.");
+        if (account.revision !== intent.attempt.expectedAccountRevision &&
+            !validateCharacterCreationForm(request.form, { accountProfile: account.profile }).isValid)
+          fail("conflict", "The account no longer qualifies for the retained founder form. Discard the draft to start again.");
+        // Only the account fence is refreshed. The unchanged candidate must still pass the
+        // first-campaign projection, which checks the retained Legacy selection and grant inputs.
+        const attempt = { ...intent.attempt, expectedAccountRevision: account.revision };
         await this.assertNoPendingTerminal(tx, account.accountId);
         await this.checkFounderDestination(tx, account, attempt.slotId);
         await this.readFounderPublication(tx, account, head);
@@ -1835,7 +1896,7 @@ export class CleanEpochAccountStore {
         if (!validRecovery(recovery, attempt)) fail("invalid_record", "Invalid World founder recovery.");
         const profile = firstCampaignProjection(account, attempt, recovery);
         const updatedAccount = { ...account, profile, revision: account.revision + 1 };
-        const updatedHead = { ...head, status: "published", revision: 1 } as const;
+        const updatedHead = { ...head, status: "published", revision: 1, intent: { ...intent, attempt } } as const;
         checkedWorldPlayableHead(verified.pair, [updatedHead]);
         const pointer: CleanEpochSlotGeneration = {
           version: 1, accountId: account.accountId, slotId: request.form.saveSlotId, campaignId: intent.campaignId,
@@ -1857,7 +1918,7 @@ export class CleanEpochAccountStore {
         return write(tx);
       },
     });
-    const result = await this.readWorldFounder(authorization, request);
+    const result = await this.readWorldFounder(verified.authorization, request);
     if (result.status !== "ready" || result.receipt.entryIntentId !== intent.entryIntentId ||
         result.receipt.artifactId !== envelope.artifactId || result.receipt.publicationId !== envelope.publicationId ||
         result.receipt.slotGenerationId !== intent.slotGenerationId)

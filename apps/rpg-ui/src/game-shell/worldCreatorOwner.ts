@@ -1,7 +1,8 @@
 import manifest from '../../../../docs/design/first-world-economy-source-manifest-v3.json';
 import type { CompactPilotWorld, WorldPilotCreateInput } from './world-source/pilot.js';
 import type { CleanEpochAccountStore } from './cleanEpochAccountStore.js';
-import type { SelectedWorld, WorldLibraryCard } from './worldPresentationState.js';
+import type { WorldFounderScope } from './worldFounderContract.js';
+import type { SelectedWorld, WorldFounderRoster, WorldLibraryCard } from './worldPresentationState.js';
 
 const scenario = 'world_scenario.first_world.chronicle_default_v1';
 type World = Awaited<ReturnType<CleanEpochAccountStore['listChronicleWorlds']>>[number];
@@ -44,9 +45,29 @@ export function selectVerifiedWorld(reopened: Reopened, scope: WorldAccountScope
   const { world, projectionFingerprint } = requireVerifiedPilot(reopened, scope);
   if (world.worldInstanceId !== worldInstanceId || world.worldRevision !== 0 ||
       world.characterAssociations.length !== 0 || world.campaignSaveAssociations.length !== 0)
-    throw new Error('The requested World is not the verified empty Chronicle pilot.');
+    throw new Error('The requested World does not match the immutable Chronicle genesis.');
   return { ...scope, worldInstanceId, displayName: world.displayName,
-    creationIntentId: world.creationIntentId, projectionFingerprint };
+    creationIntentId: world.creationIntentId, sourceFingerprint: world.binding.sourceFingerprint, projectionFingerprint };
+}
+
+export function worldFounderScope(world: SelectedWorld): WorldFounderScope {
+  return { worldInstanceId: world.worldInstanceId, expectedAccountGeneration: world.generation,
+    expectedWorldRevision: 0, sourceFingerprint: world.sourceFingerprint, projectionFingerprint: world.projectionFingerprint };
+}
+
+export function projectWorldFounder(read: Awaited<ReturnType<CleanEpochAccountStore['readWorldFounder']>>,
+  world: SelectedWorld): WorldFounderRoster {
+  if (read.worldInstanceId !== world.worldInstanceId) throw new Error('The roster belongs to another World.');
+  if (read.status === 'empty') return { status: 'empty' };
+  if (read.status === 'pending') return { status: 'pending', ...read.pending };
+  const { receipt, loaded } = read;
+  if (receipt.accountId !== world.accountId || receipt.accountLifecycleGeneration !== world.generation ||
+      receipt.creationIntentId !== world.creationIntentId || receipt.sourceFingerprint !== world.sourceFingerprint ||
+      receipt.projectionFingerprint !== world.projectionFingerprint ||
+      loaded.snapshot.playerState.playerId !== receipt.characterId)
+    throw new Error('The roster Character does not match the selected World.');
+  return { status: 'ready', characterId: receipt.characterId, characterName: loaded.snapshot.playerState.coreData.playerName,
+    location: loaded.snapshot.playerState.location.siteLabel ?? 'Location unavailable' };
 }
 
 export function confirmWorldCreation(

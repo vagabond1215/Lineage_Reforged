@@ -51,7 +51,7 @@ test('creation success requires a scoped World, receipt and identical fresh inve
   assert.throws(() => projectWorldCard({ ...world, binding: { ...world.binding, sourceFingerprint: 'wrong' } }, scope));
   const selected = selectVerifiedWorld(reopened, scope, world.worldInstanceId);
   assert.deepEqual(selected, { ...scope, worldInstanceId: world.worldInstanceId, displayName: world.displayName,
-    creationIntentId: world.creationIntentId, projectionFingerprint });
+    creationIntentId: world.creationIntentId, sourceFingerprint: world.binding.sourceFingerprint, projectionFingerprint });
   assert.throws(() => selectVerifiedWorld(null, scope, world.worldInstanceId));
   assert.throws(() => selectVerifiedWorld(reopened, scope, 'world.instance.other'));
   assert.throws(() => selectVerifiedWorld(reopened, { ...scope, accountId: 'account.other' }, world.worldInstanceId));

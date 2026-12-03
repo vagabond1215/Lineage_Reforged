@@ -19,11 +19,12 @@ export type NativeCandidateAction =
 const buttonClass = 'rounded border border-[color:var(--color-border-soft)] px-2 py-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-200 disabled:opacity-50';
 
 /** Local candidate controls. Every mutation is delegated to the established native selected host. */
-export function NativeSelectedCandidatePanel({ snapshot, mode, onAction, hasUnpublishedState }: {
+export function NativeSelectedCandidatePanel({ snapshot, mode, onAction, hasUnpublishedState, worldEntry = false }: {
   snapshot: NativeFreshCampaignSnapshot;
   mode: 'world' | 'quests' | 'activity';
   onAction: (action: NativeCandidateAction) => void;
   hasUnpublishedState: boolean;
+  worldEntry?: boolean;
 }) {
   const source = snapshot as unknown as SaveSnapshot;
   if (mode === 'quests') {
@@ -42,7 +43,7 @@ export function NativeSelectedCandidatePanel({ snapshot, mode, onAction, hasUnpu
             onClick={() => onAction({ kind: 'quest', id: quest.id })}>Accept quest</button>}
         </article>;
       })}
-      {snapshot.playerState.activeQuestIds.includes('quest.ashen_reef_survey') &&
+      {!worldEntry && snapshot.playerState.activeQuestIds.includes('quest.ashen_reef_survey') &&
         (snapshot.nativeSurvey?.results.length ?? 0) < 4 &&
         <button className={buttonClass} type="button"
           disabled={hasUnpublishedState || getCurrentPlayerTravelLocationId(source) !== 'location.ashen_reef'}
@@ -51,7 +52,7 @@ export function NativeSelectedCandidatePanel({ snapshot, mode, onAction, hasUnpu
           onClick={() => onAction({ kind: 'survey' })}>
           Advance Ashen Reef survey shift
         </button>}
-      {snapshot.nativeSurvey?.results.length === 4 && !snapshot.nativeSoundingsTurnIn &&
+      {!worldEntry && snapshot.nativeSurvey?.results.length === 4 && !snapshot.nativeSoundingsTurnIn &&
         <button className={buttonClass} type="button"
           disabled={hasUnpublishedState || !resolveNativeSoundingsTurnIn(snapshot).accepted}
           title={hasUnpublishedState ? 'Save the current campaign stage first.' :
@@ -74,7 +75,7 @@ export function NativeSelectedCandidatePanel({ snapshot, mode, onAction, hasUnpu
       <p>Current location: {snapshot.playerState.location.siteLabel ??
         snapshot.playerState.location.settlementId ?? 'Unknown'}</p>
       <div className="flex flex-wrap gap-2">
-        {destinations.map(location => {
+        {!worldEntry && destinations.map(location => {
           const plan = resolvePlayerTravelPlan(source, location.id);
           return <button className={buttonClass} type="button" key={location.id}
             disabled={!plan.accepted} title={plan.accepted ? undefined : plan.reason}

@@ -32,6 +32,7 @@ type InGameShellProps = {
   campaignSessionControl: CampaignSessionControl;
   nativeCandidate?: boolean;
   onNativeAction?: (action: NativeCandidateAction) => void;
+  worldEntry?: string;
   slots: SaveSlotSummary[];
   activeSlotId: SaveSlotId;
   hasUnsavedChanges: boolean;
@@ -181,6 +182,7 @@ export function InGameShell({
   snapshot,
   campaignSessionControl,
   nativeCandidate = false,
+  worldEntry,
   onNativeAction,
   slots,
   activeSlotId,
@@ -196,10 +198,11 @@ export function InGameShell({
   if (snapshot.snapshotVersion === 'lineage.save_snapshot.v3') {
     return isNativeTargetCampaignSnapshot(snapshot)
       ? <NativeCharacterReviewShell snapshot={snapshot} onReturnToMainMenu={onReturnToMainMenu}
-          {...(nativeCandidate ? { control: campaignSessionControl as CampaignSessionControl<NativeFreshCampaignSnapshot>,
+          {...(worldEntry ? { worldEntry, ...(onNativeAction ? { onNativeAction } : {}) } :
+            nativeCandidate ? { control: campaignSessionControl as CampaignSessionControl<NativeFreshCampaignSnapshot>,
             onSnapshotChange: onSnapshotChange as (nextSnapshot: NativeFreshCampaignSnapshot,
               control: CampaignSessionControl<NativeFreshCampaignSnapshot>) => void,
-            onSave, onQuickSave, onNativeAction, onRetireCharacter } : {})} />
+            onSave, onQuickSave, ...(onNativeAction ? { onNativeAction } : {}), onRetireCharacter } : {})} />
       : <div role="alert" className="p-4 text-[color:var(--color-text-primary)]">
           <h1>Native campaign cannot be opened</h1>
           <p>The current-format campaign failed admission. Its saved record was not changed.</p>

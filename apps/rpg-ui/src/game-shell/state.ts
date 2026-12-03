@@ -140,6 +140,7 @@ export type SettingsState = SignedInGameShellBaseState & {
 
 export type InGameState = SignedInGameShellBaseState & {
   screen: 'IN_GAME';
+  world?: SelectedWorld;
   activeSlotId: SaveSlotId;
   snapshot: SaveSnapshot;
   campaignSessionControl: CampaignSessionControl;
@@ -170,6 +171,7 @@ export type GameShellAction =
   | { type: 'LEAVE_SELECTED_WORLD' }
   | { type: 'OPEN_WORLD_CHARACTER_CREATOR' }
   | { type: 'CLOSE_WORLD_CHARACTER_CREATOR' }
+  | { type: 'RETURN_TO_WORLD_CHARACTER_ROSTER' }
   | { type: 'RETURN_TO_AUTHENTICATED_WELCOME' }
   | {
       type: 'SHOW_ACCOUNT_ACCESS';
@@ -221,6 +223,7 @@ export type GameShellAction =
     }
   | {
       type: 'ENTER_GAME';
+      world?: SelectedWorld;
       launcherSession: LauncherRuntimeSession;
       accountProfile: AccountProfileState;
       slots: SaveSlotSummary[];
@@ -403,6 +406,11 @@ export function gameShellReducer(
         ? { ...state, creatorOpen: true } : state;
     case 'CLOSE_WORLD_CHARACTER_CREATOR':
       return state.screen === 'SELECTED_WORLD' ? { ...state, creatorOpen: false } : state;
+    case 'RETURN_TO_WORLD_CHARACTER_ROSTER':
+      return state.screen === 'IN_GAME' && state.world
+        ? { screen: 'SELECTED_WORLD', world: state.world, creatorOpen: false,
+            launcherSession: state.launcherSession, accountProfile: state.accountProfile, slots: state.slots, notice: null }
+        : state;
     case 'RETURN_TO_AUTHENTICATED_WELCOME':
       return state.screen === 'WORLD_LIBRARY_GATE'
         ? { ...state, screen: 'WELCOME_AUTHENTICATED', notice: null } : state;
@@ -480,8 +488,11 @@ export function gameShellReducer(
         selectedSlotId: action.slotId
       };
     case 'ENTER_GAME':
+      if (action.world && (state.screen !== 'SELECTED_WORLD' ||
+          state.world !== action.world || state.launcherSession !== action.launcherSession)) return state;
       return {
         screen: 'IN_GAME',
+        ...(action.world ? { world: action.world } : {}),
         launcherSession: action.launcherSession,
         accountProfile: action.accountProfile,
         slots: action.slots,
