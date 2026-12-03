@@ -1,3 +1,7 @@
+## 2026-12-02 — Selected-World founder entry
+
+P3 used synchronized `master` at `38fb0314185d9c62d542e896e2b871010c0732ef` and produced runtime `575a6e1014225efe7864d77cc80a2c7890f8e72b`. Fetch/prune and GitHub open PR inventory showed the same #6–#73, #76–#80 and #82–#87 set as the publication checkpoint. The selected-World predecessor and Connector ref review below still applies. No ref or worktree was integrated or removed. Retained refs keep their current triggers. The [P3 receipt](world-bound-founder-entry-p3-2026-12-02.md) records ordinary New UI, Classic and owner validation.
+
 ## 2026-12-02 — World-bound founder publication
 
 The approved packages use canonical `master` from `10b7a8788eda9de1ed237ebfe27192432a9459ad`. The tracked checkout was clean at synchronization. The local and remote refs, linked worktrees and GitHub open PRs #6–#73, #76–#80 and #82–#87 were inventoried. No open PR was the founder package's implementation base.

@@ -52,4 +52,4 @@ The owner retains the normalized form and exact candidate before any native save
 - Source commits are the P0 baseline, P1 World authority and P2 native founder commits. See the [branch register](branch-disposition-register.md) for live overlap review. Deployment and Game-version promotion remain outside the package.
 - The disposable browser contexts closed, all four registered validation servers stopped, and every recorded server PID and loopback listener was absent after cleanup.
 
-Next route is P3 to wire the selected-World roster and creator to this owner. P4 owns World-linked gameplay Save/resume and clock advancement. P5 owns integrated New UI acceptance.
+The [P3 entry receipt](world-bound-founder-entry-p3-2026-12-02.md) records completed selected-World roster, creator and gameplay entry. P4 owns World-linked gameplay Save/resume and clock advancement. P5 owns integrated New UI acceptance.

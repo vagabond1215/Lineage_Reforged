@@ -1,3 +1,11 @@
+## 2026-12-02 — Selected-World founder entry
+
+`WORLD_FOUNDER_P3_ACCEPTED_LOCAL_ENTRY / P4_P5_PENDING`. Primary milestone `DEV-0.7.4 - Selected-World founder entry`, no parent. Game `0.1.1-prealpha`, posture `INTEGRATED_LOOP`, development impact `advances_current_band`, game-version impact `none`. Runtime `575a6e1014225efe7864d77cc80a2c7890f8e72b` on `master`, based on `38fb0314185d9c62d542e896e2b871010c0732ef`. Runtime commit message `feat: open verified World founders in the local New UI`.
+
+- **Files and behavior.** EpochApp, the selected-World roster and Character Creator, the native gameplay shell and the clean-epoch owner now deliver one verified Starfall founder through the normal loopback New UI. The source verifier and local Vite transport retain the genesis source chain. The [P3 receipt](world-bound-founder-entry-p3-2026-12-02.md) contains the executable proof and failure-pattern evidence.
+- **Checks.** The Chromium UI completed normal finalization, interrupted publication, draft discard, exact recovery after restart and changed account revision, and Continue from another fresh process. Classic smoke, ten focused Node cases, direct Vite build and Node-config typecheck passed. UI typecheck retained 118 diagnostics.
+- **Branch and follow-up.** No ref or PR disposition changed. The [branch register](branch-disposition-register.md) records the retained trigger. P4 is the next package for atomic World-linked gameplay Save/resume and clock advancement. P5 integrated acceptance remains pending.
+
 ## 2026-12-02 — World-bound founder publication
 
 `WORLD_FOUNDER_P0_P2_ACCEPTED_OWNER_PATH / P3_P5_PENDING`. Primary milestone `DEV-0.7.3 - World-bound founder publication`. No parent milestone. Game `0.1.1-prealpha`, posture `INTEGRATED_LOOP`, development impact `advances_current_band`, game-version impact `none`. Verified runtime `571ede4f82a045c33c8b9391cab6eb5a2dd37587` on `master`, based on `10b7a8788eda9de1ed237ebfe27192432a9459ad`. Runtime commit message `feat: publish Starfall founders atomically with their World and Save`.

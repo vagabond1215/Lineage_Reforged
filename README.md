@@ -22,7 +22,7 @@ Strategic continuity lives in:
 
 ## Current development UI (2026-11-28)
 
-The functional New UI integration [PR #104](https://github.com/vagabond1215/Lineage_Reforged/pull/104) is merged into `master`. From the repository root, `npm run ui:dev` starts the **New UI development presentation** on loopback; `npm run ui:dev:classic` explicitly starts the Classic fallback. Real World creation remains in the deliberately gated compiled `world-owner-review` build, and durable World-bound Character/Save publication is unfinished. This is pre-alpha development, not a production rollout.
+From the repository root, `npm run ui:dev` starts the **New UI** on loopback. It supports creating a Chronicle World, finalizing or recovering a Starfall founder, and entering gameplay from that World’s roster. Continue opens the original published starting point. Quest progress lasts for the visit. P4 owns gameplay Save/resume and durable clock advancement. Use `npm run ui:dev:classic` for the Classic fallback. See the [local entry receipt](docs/dev/world-bound-founder-entry-p3-2026-12-02.md).
 
 The inherited broad TypeScript baseline remains red: the reviewed candidate had 118 existing diagnostics against the former master baseline of 119, with no new normalized entries. `npm run ui:build` **still fails**; direct Vite builds were previously tested separately. See [mainline cutover and cleanup register](docs/dev/development-mainline-cutover-and-cleanup-2026-11-28.md). Existing experimental local accounts/Saves are disposable; versioned historical source manifests are preserved for reproducibility.
 
