@@ -1,0 +1,43 @@
+{
+  "format": "lineage.first-world-founder-source.v5",
+  "parentFingerprint": "sha256:bc1620c7b63ca410aa38f3962ca958b3130289922ee52f9208221abd1b1e0370",
+  "pins": [
+    {
+      "path": "apps/rpg-ui/build/first-world-founder-source-v5.mjs",
+      "gitBlobSha1": "01b8a905309ab8cda060f345b934d53f5af39097"
+    },
+    {
+      "path": "apps/rpg-ui/build/first-world-source-v4.mjs",
+      "gitBlobSha1": "4054b0997f900d53f2cc76b3ecbd79be6d9e0169"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/campaignIndexedDbStore.ts",
+      "gitBlobSha1": "8c8605b7b0117b4e92018a78e81930b529ef27c9"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/cleanEpochAccountAdapter.ts",
+      "gitBlobSha1": "a2099e3143ea4738c09ffb1bb7c828aee8c59de0"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/cleanEpochAccountStore.ts",
+      "gitBlobSha1": "4f6ce971dd1dcb8b6e25f0a316c58c5e6da76ea5"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/nativeNewGameSnapshot.ts",
+      "gitBlobSha1": "6e0e47d3d13f2a615b50618c516e96bea174222b"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/worldFounderCandidate.ts",
+      "gitBlobSha1": "d81ee1f2d4796c72b1493dfaa2f9ea03808b7fcd"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/worldFounderContract.ts",
+      "gitBlobSha1": "0b23de283bd10bdc43e8348882f0f2616f329b25"
+    },
+    {
+      "path": "apps/rpg-ui/vite.config.ts",
+      "gitBlobSha1": "c301b692045f2901597fffc2a87c7eb5576984ce"
+    }
+  ],
+  "sourceFingerprint": "sha256:ad47a4ecdbe2bf4acaac5dafef45d16105b310f68b0fa1e004a1f6b15223a777"
+}

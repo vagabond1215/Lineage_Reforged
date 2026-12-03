@@ -668,6 +668,8 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
     else void refreshMenu(blockedNotice('No ready campaign slot is available. Open an empty slot to create one.')); };
 
   const logout = () => void guarded(async () => {
+    if (worldOwnerReview && services && state.screen !== 'ACCOUNT_ACCESS')
+      services.accounts.revokeWorldSession(state.launcherSession.accountId);
     window.localStorage.removeItem(CLEAN_EPOCH_SESSION_STORAGE_KEY);
     if (window.localStorage.getItem(CLEAN_EPOCH_SESSION_STORAGE_KEY) !== null)
       throw new Error('Epoch session hint could not be cleared.');

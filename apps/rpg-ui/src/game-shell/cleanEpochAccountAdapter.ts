@@ -10,6 +10,7 @@ import {
 import {
   createCredentialRecord,
   verifyPassword,
+  type LocalAuthCredentialRecord,
   type LauncherRuntimeSession
 } from "./launcherAuthManager.js";
 
@@ -93,23 +94,44 @@ export function createEpochAccountId(): string {
 
 /** Awaited caller adapter. The IndexedDB owner is the sole account and credential authority. */
 export class CleanEpochAccountAdapter {
-  #worldSessions = new WeakMap<LauncherRuntimeSession, { accountId: string; generation: string | undefined }>();
+  #worldSession: { session: LauncherRuntimeSession; accountId: string; generation: string | undefined;
+    revocation: string | null; credential: LocalAuthCredentialRecord } | undefined;
 
   constructor(private readonly owner: CleanEpochAccountStore, private readonly storage?: Storage) {}
 
-  #issueWorldSession(hint: EpochSessionHint, stayLoggedIn: boolean) {
+  #revocationKey(accountId: string) { return `${CLEAN_EPOCH_SESSION_STORAGE_KEY}.logout.${accountId}`; }
+
+  #issueWorldSession(hint: EpochSessionHint, stayLoggedIn: boolean, account: CleanEpochAccountRecord) {
     const session = runtimeSession(hint, stayLoggedIn);
-    this.#worldSessions.set(session, { accountId: session.accountId, generation: session.metadata?.epochGeneration });
+    const revocation = hintStorage(this.storage).getItem(this.#revocationKey(hint.accountId));
+    this.#worldSession = { session, accountId: session.accountId, generation: session.metadata?.epochGeneration,
+      revocation, credential: { ...account.credential } };
     return session;
+  }
+
+  revokeWorldSession(accountId: string) {
+    this.#worldSession = undefined;
+    hintStorage(this.storage).setItem(this.#revocationKey(accountId), crypto.randomUUID());
+  }
+
+  /** Synchronous fence after authoritative IndexedDB reads. */
+  assertWorldSession(session: LauncherRuntimeSession, owner: CleanEpochAccountStore, account: CleanEpochAccountRecord) {
+    const identity = this.#worldSession;
+    if (this.owner !== owner || !identity || identity.session !== session || identity.accountId !== session.accountId ||
+        identity.generation !== session.metadata?.epochGeneration)
+      throw new CampaignStoreError("invalid_record", "World pilot requires the current credential-verified session from this owner.");
+    if (account.accountId !== identity.accountId || String(accountLifecycleGeneration(account)) !== identity.generation ||
+        identity.revocation !== hintStorage(this.storage).getItem(this.#revocationKey(identity.accountId)) ||
+        identity.credential.derivedKeyBase64 !== account.credential.derivedKeyBase64 ||
+        identity.credential.saltBase64 !== account.credential.saltBase64)
+      throw new CampaignStoreError("stale_head", "The credential-verified World session changed.");
   }
 
   /** World pilot writes require a session issued by credential-verified entry in this realm. */
   async validateWorldSession(session: LauncherRuntimeSession, owner: CleanEpochAccountStore) {
-    const identity = this.#worldSessions.get(session);
-    if (this.owner !== owner || !identity || identity.accountId !== session.accountId ||
-        identity.generation !== session.metadata?.epochGeneration)
-      throw new CampaignStoreError("invalid_record", "World pilot requires a credential-verified session from this account owner.");
-    return this.validateSession(session);
+    const account = await this.validateSession(session);
+    this.assertWorldSession(session, owner, account);
+    return account;
   }
 
   async register(input: { accountId: string; displayName: string; password: string;
@@ -146,7 +168,7 @@ export class CleanEpochAccountAdapter {
       }
       const hint = hintFor(account);
       storeHint(hintStorage(this.storage), input.stayLoggedIn ? hint : null);
-      return { status: "ready", value: { account, session: this.#issueWorldSession(hint, input.stayLoggedIn) } };
+      return { status: "ready", value: { account, session: this.#issueWorldSession(hint, input.stayLoggedIn, account) } };
     } catch (error) { return blocked(error, accountId); }
   }
 
@@ -170,7 +192,7 @@ export class CleanEpochAccountAdapter {
       const recordedAt = new Date().toISOString();
       const hint: EpochSessionHint = { ...hintFor(account), issuedAt: recordedAt };
       storeHint(hintStorage(this.storage), input.stayLoggedIn ? hint : null);
-      return { status: "ready", value: { account, session: this.#issueWorldSession(hint, input.stayLoggedIn) } };
+      return { status: "ready", value: { account, session: this.#issueWorldSession(hint, input.stayLoggedIn, account) } };
     } catch (error) { return blocked(error, accountId); }
   }
 

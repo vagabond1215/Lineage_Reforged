@@ -26,8 +26,9 @@ import {
 } from "./world-source/pilot.js";
 import {
   checkedWorldPlayableHead, emptyWorldPlayableHead, founderAttempt, WORLD_FOUNDER_STORE,
-  type WorldFounderScope, type WorldPlayableHead,
+  type WorldFounderRequest, type WorldFounderIntent, type WorldFounderScope, type WorldPlayableHead,
 } from "./worldFounderContract.js";
+import { buildWorldFounderIntent, normalizeWorldFounderRequest } from "./worldFounderCandidate.js";
 import {
   CAMPAIGN_DATABASE_NAME,
   CampaignIndexedDbStore,
@@ -148,6 +149,15 @@ function validateArchiveGraph(families: ArchiveFamily[]): void {
   for (const name of ACCOUNT_DATA_STORES)
     for (const raw of rows.get(name) ?? [])
       if (!object(raw) || !nonblank(raw.accountId) || !accounts.has(raw.accountId)) archiveFailure();
+  const characters = new Set<string>();
+  const campaigns = new Set<string>();
+  for (const raw of rows.get(WORLD_FOUNDER_STORE) ?? []) {
+    const head = raw as WorldPlayableHead; // Per-account validation has admitted each row.
+    if (!head.intent) continue;
+    if (characters.has(head.intent.characterId) || campaigns.has(head.intent.campaignId)) archiveFailure();
+    characters.add(head.intent.characterId);
+    campaigns.add(head.intent.campaignId);
+  }
 }
 
 async function checkedArchive(text: string): Promise<EpochArchive> {
@@ -1541,7 +1551,8 @@ export class CleanEpochAccountStore {
     }
   }
 
-  private async worldFounderScope(tx: IDBTransaction, accountId: string) {
+  private async worldFounderScope(tx: IDBTransaction, accountId: string,
+    accountError: "invalid_record" | "stale_head" = "invalid_record") {
     const [raw, fence, worlds, receipts, heads] = await Promise.all([
       requestValue(tx.objectStore(CLEAN_EPOCH_ACCOUNT_STORE).get(accountId)),
       requestValue(tx.objectStore(CLEAN_EPOCH_ACCOUNT_LIFECYCLE_STORE).get(accountId)),
@@ -1549,13 +1560,13 @@ export class CleanEpochAccountStore {
       requestValue(tx.objectStore(CLEAN_EPOCH_WORLD_CREATION_RECEIPT_STORE).index("byAccount").getAll(accountId)),
       requestValue(tx.objectStore(WORLD_FOUNDER_STORE).index("byAccount").getAll(accountId)),
     ]);
-    if (raw === undefined) fail("stale_head", "The World account is no longer available.");
+    if (raw === undefined) fail(accountError, "The World account is no longer available.");
     const account = checkedAccount(raw, accountId);
     const generation = accountLifecycleGeneration(account);
     const lifecycle = fence === undefined ? null : checkedLifecycle(fence, accountId);
     if ((!lifecycle && generation !== 1) ||
         (lifecycle && (lifecycle.kind === "delete" || lifecycle.completedGeneration !== generation)))
-      fail("stale_head", "The World account lifecycle changed.");
+      fail(accountError, "The World account lifecycle changed.");
     let pair: StoredWorldPair | undefined;
     try { pair = checkedWorldPair(accountId, generation, account.revision, worlds, receipts); }
     catch { fail("invalid_record", "The World genesis and creation receipt disagree."); }
@@ -1568,7 +1579,7 @@ export class CleanEpochAccountStore {
     const tx = this.db.transaction([...WORLD_FOUNDER_SCOPE_STORES], "readonly");
     const done = complete(tx);
     try {
-      const current = await this.worldFounderScope(tx, account.accountId);
+      const current = await this.worldFounderScope(tx, account.accountId, "stale_head");
       await done;
       if (!current.pair) fail("stale_head", "The requested World is no longer retained.");
       if (!current.head || !isPilotPair(current.pair)) fail("unavailable", "The World has an incompatible genesis format.");
@@ -1581,7 +1592,7 @@ export class CleanEpochAccountStore {
       const authorized = await this.validateWorldAuthorization(authorization);
       if (!exactEqual(current.account.credential, authorized.credential))
         fail("stale_head", "The credential changed during World verification.");
-      return { pair, account: authorized };
+      return { pair, account: authorized, authorization: { ...authorization } };
     } catch (error) {
       try { await done; } catch { /* retain the original error */ }
       throw classify(error, "invalid_record");
@@ -1589,20 +1600,43 @@ export class CleanEpochAccountStore {
   }
 
   private async checkFounderScope(tx: IDBTransaction, verified: Awaited<ReturnType<CleanEpochAccountStore["verifiedFounderWorld"]>>) {
-    const current = await this.worldFounderScope(tx, verified.account.accountId);
+    const current = await this.worldFounderScope(tx, verified.account.accountId, "stale_head");
     if (!current.head || !exactEqual(current.pair, verified.pair) ||
         !exactEqual(current.account.credential, verified.account.credential))
       fail("stale_head", "The verified World or account credential changed.");
+    this.assertFounderSession(verified.authorization, current.account);
     return { account: current.account, head: current.head };
+  }
+
+  private assertFounderSession(authorization: WorldAuthorization, account: CleanEpochAccountRecord) {
+    CleanEpochAccountAdapter.prototype.assertWorldSession.call(authorization.adapter, authorization.session, this, account);
+  }
+
+  private async worldBoundAttempts(tx: IDBTransaction, accountId: string) {
+    const attempts = await requestValue(tx.objectStore(CLEAN_EPOCH_CAMPAIGN_ATTEMPT_STORE)
+      .getAll(IDBKeyRange.bound([accountId], [accountId, []])));
+    return attempts.filter(raw => object(raw) && typeof raw.inputFingerprint === "string" &&
+      founderAttempt({ inputFingerprint: raw.inputFingerprint }));
   }
 
   private async readFounderPublication(tx: IDBTransaction, account: CleanEpochAccountRecord,
     head: WorldPlayableHead) {
-    const attempts = await requestValue(tx.objectStore(CLEAN_EPOCH_CAMPAIGN_ATTEMPT_STORE)
-      .getAll(IDBKeyRange.bound([head.accountId], [head.accountId, []])));
-    const boundAttempts = attempts.map(raw => checkedAttempt(raw, head.accountId, raw.slotId)).filter(founderAttempt);
+    const boundAttempts = await this.worldBoundAttempts(tx, head.accountId);
     if (head.status !== "published") {
       if (boundAttempts.length) fail("invalid_record", "World founder has unbound campaign authority.");
+      if (head.status === "prepared") {
+        const { attempt, publication } = head.intent;
+        checkedAttempt(attempt, head.accountId, attempt.slotId);
+        const key = [head.accountId, attempt.campaignId];
+        const stray = await Promise.all([
+          requestValue(tx.objectStore(CLEAN_EPOCH_CAMPAIGN_ATTEMPT_STORE).get(key)),
+          requestValue(tx.objectStore(CLEAN_EPOCH_CAMPAIGN_RECOVERY_STORE).get(key)),
+          requestValue(tx.objectStore("controls").get(key)),
+          requestValue(tx.objectStore("artifacts").get([head.accountId, publication.control.headArtifactId])),
+        ]);
+        if (stray.some(value => value !== undefined))
+          fail("invalid_record", "The prepared World founder has unexpected publication authority.");
+      }
       return null;
     }
     const { intent } = head;
@@ -1633,22 +1667,27 @@ export class CleanEpochAccountStore {
       const accepted = await this.readFounderPublication(tx, account, head);
       if (head.status !== "published") {
         await done;
+        this.assertFounderSession(authorization, account);
         return { status: head.status === "empty" ? "empty" as const : "pending" as const,
           worldInstanceId: head.worldInstanceId, worldRevision: head.revision, clock: head.clock };
       }
       const slotId = head.intent.attempt.slotId as SaveSlotId;
       const slot = await this.inspectSlot(tx, account, slotId, true);
       await done;
+      this.assertFounderSession(authorization, account);
       if (!accepted || slot.status !== "ready") fail("readback_failed", "The published founder is not ready.");
       const envelope = envelopeFromRaw(accepted.recovery.envelopeRaw);
       return { status: "ready" as const, worldInstanceId: head.worldInstanceId, worldRevision: head.revision,
         clock: head.clock, loaded: slot.loaded, receipt: {
           version: 1 as const, accountId: head.accountId, accountLifecycleGeneration: head.accountLifecycleGeneration,
+          worldInstanceId: head.worldInstanceId, worldRevision: head.revision, creationIntentId: head.creationIntentId,
           sourceFingerprint: head.sourceFingerprint, projectionFingerprint: head.projectionFingerprint,
-          entryIntentId: head.intent.entryIntentId, characterId: head.intent.characterId,
+          entryIntentId: head.intent.entryIntentId, opening: head.intent.opening,
+          campaignAttemptId: head.intent.attempt.attemptId, characterId: head.intent.characterId,
           campaignId: head.intent.campaignId, continuityId: head.intent.continuityId, slotId,
           slotGenerationId: accepted.pointer.slotGenerationId, artifactId: envelope.artifactId,
           generationId: envelope.generationId, publicationId: envelope.publicationId, campaignRevision: envelope.headRevision,
+          snapshotFormatId: envelope.snapshotFormatId,
           completedConsumerKinds: accepted.recovery.completedConsumerKinds,
         } };
     } catch (error) {
@@ -1657,16 +1696,188 @@ export class CleanEpochAccountStore {
     }
   }
 
+  private async withFounderTransaction<T>(mode: IDBTransactionMode,
+    work: (transaction: IDBTransaction) => Promise<T>): Promise<T> {
+    const tx = this.db.transaction(WORLD_FOUNDER_READ_STORES, mode);
+    const done = complete(tx);
+    try {
+      const value = await work(tx);
+      await done;
+      return value;
+    } catch (error) {
+      try { tx.abort(); } catch { /* already settled */ }
+      try { await done; } catch { /* the original failure takes precedence */ }
+      throw classify(error, "aborted");
+    }
+  }
+
+  private sameFounderIntent(head: WorldPlayableHead, fingerprint: string): WorldFounderIntent | null {
+    if (!head.intent) return null;
+    if (head.intent.attempt.inputFingerprint !== fingerprint)
+      fail("conflict", "A different founder intent already owns this World.");
+    return head.intent;
+  }
+
+  private async checkFounderDestination(tx: IDBTransaction, account: CleanEpochAccountRecord, slotId: string) {
+    const key = [account.accountId, slotId];
+    const [address, raw] = await Promise.all([
+      requestValue(tx.objectStore("slots").get(key)),
+      requestValue(tx.objectStore(CLEAN_EPOCH_SLOT_GENERATION_STORE).get(key)),
+    ]);
+    if (address) fail("conflict", "The founder Save destination is occupied.");
+    if (raw === undefined) return;
+    const pointer = checkedSlotGeneration(raw, account.accountId, slotId);
+    if (pointer.status !== "deleted") fail("conflict", "Another campaign owns the founder Save destination.");
+    const receipt = await requestValue(tx.objectStore(CLEAN_EPOCH_ADDRESS_DELETION_STORE)
+      .get([...key, pointer.slotGenerationId]));
+    if (!validAddressDeletionReceipt(receipt, pointer, account))
+      fail("invalid_record", "The prior Save generation lacks its deletion receipt.");
+  }
+
+  /** Bind the normalized request to this verified World before building a native campaign. */
+  async prepareWorldFounder(authorization: WorldAuthorization, input: WorldFounderRequest) {
+    const normalized = normalizeWorldFounderRequest(input);
+    const { request, inputFingerprint } = normalized;
+    const verified = await this.verifiedFounderWorld(authorization, request);
+    const pending = await this.withFounderTransaction("readonly", async tx => {
+      const { account, head } = await this.checkFounderScope(tx, verified);
+      await this.readFounderPublication(tx, account, head);
+      const retained = this.sameFounderIntent(head, inputFingerprint);
+      if (!retained) await this.checkFounderDestination(tx, account, request.form.saveSlotId);
+      return { account, retained };
+    });
+    let intent = pending.retained;
+    if (!intent) {
+      let candidate: WorldFounderIntent;
+      try { candidate = await buildWorldFounderIntent(normalized, pending.account); }
+      catch (error) { throw classify(error, "invalid_record"); }
+      intent = await this.withFounderTransaction("readwrite", async tx => {
+        const { account, head } = await this.checkFounderScope(tx, verified);
+        const retained = this.sameFounderIntent(head, inputFingerprint);
+        if (retained) {
+          await this.readFounderPublication(tx, account, head);
+          return retained;
+        }
+        if (account.revision !== candidate.attempt.expectedAccountRevision)
+          fail("stale_head", "The account revision changed during founder preparation.");
+        await this.assertNoPendingTerminal(tx, account.accountId);
+        await this.checkFounderDestination(tx, account, request.form.saveSlotId);
+        const next = { ...head, status: "prepared", revision: 0, intent: candidate } as const;
+        checkedWorldPlayableHead(verified.pair, [next]);
+        checkedAttempt(candidate.attempt, account.accountId, request.form.saveSlotId);
+        this.assertFounderSession(verified.authorization, account);
+        await this.writeFounderRow(tx, WORLD_FOUNDER_STORE, next);
+        this.assertFounderSession(verified.authorization, account);
+        return candidate;
+      });
+    }
+    const expected = intent;
+    return this.withFounderTransaction("readonly", async tx => {
+      const { account, head } = await this.checkFounderScope(tx, verified);
+      if (!exactEqual(this.sameFounderIntent(head, inputFingerprint), expected))
+        fail("readback_failed", "The prepared founder did not survive exact readback.");
+      this.assertFounderSession(verified.authorization, account);
+      return { entryIntentId: expected.entryIntentId, characterId: expected.characterId,
+        campaignId: expected.campaignId, status: head.status === "published" ? "published" as const : "prepared" as const };
+    });
+  }
+
+  private async writeFounderRow(tx: IDBTransaction, store: string, row: unknown, insert = false) {
+    this.beforeWrite?.(tx);
+    const family = tx.objectStore(store);
+    await requestValue(insert ? family.add(row) : family.put(row));
+    this.afterWrite?.(tx);
+  }
+
+  /** Publish the native first head, World binding and completed profile receipts together. */
+  async commitWorldFounder(authorization: WorldAuthorization, input: WorldFounderRequest) {
+    const { request, inputFingerprint } = normalizeWorldFounderRequest(input);
+    const verified = await this.verifiedFounderWorld(authorization, request);
+    const intent = await this.withFounderTransaction("readonly", async tx => {
+      const { account, head } = await this.checkFounderScope(tx, verified);
+      await this.readFounderPublication(tx, account, head);
+      const retained = this.sameFounderIntent(head, inputFingerprint);
+      if (!retained) fail("conflict", "The founder has no prepared intent.");
+      return retained;
+    });
+    const { attempt, publication } = intent;
+    const envelope = envelopeFromRaw(publication.artifactRaw);
+    let write: ((tx: IDBTransaction) => Promise<void>) | undefined;
+    const publisher = new CampaignIndexedDbStore(this.db,
+      (_, tx) => this.beforeWrite?.(tx), (_, tx) => this.afterWrite?.(tx));
+    await publisher.publish(publication, {
+      storeNames: [...WORLD_FOUNDER_SCOPE_STORES, ...WORLD_FOUNDER_CAMPAIGN_STORES],
+      verify: async (tx, current) => {
+        const { account, head } = await this.checkFounderScope(tx, verified);
+        if (!exactEqual(this.sameFounderIntent(head, inputFingerprint), intent))
+          fail("stale_head", "The prepared founder changed before publication.");
+        if (head.status === "published") {
+          if (!exactEqual(current, publication.control)) fail("stale_head", "The founder campaign head advanced.");
+          await this.readFounderPublication(tx, account, head);
+          this.assertFounderSession(verified.authorization, account);
+          return;
+        }
+        if (head.status !== "prepared" || current || account.revision !== attempt.expectedAccountRevision)
+          fail("stale_head", "The account, World or native campaign head changed before publication.");
+        await this.assertNoPendingTerminal(tx, account.accountId);
+        await this.checkFounderDestination(tx, account, attempt.slotId);
+        await this.readFounderPublication(tx, account, head);
+        checkedAttempt(attempt, account.accountId, attempt.slotId);
+        const recovery: CleanEpochPublicationRecovery = {
+          version: 1, status: "consumers_completed", accountId: account.accountId, slotId: attempt.slotId,
+          campaignId: intent.campaignId, attemptId: attempt.attemptId, artifactId: envelope.artifactId,
+          generationId: envelope.generationId, publicationId: envelope.publicationId, headRevision: 1,
+          expectedAccountRevision: attempt.expectedAccountRevision, completedAccountRevision: account.revision + 1,
+          envelopeRaw: publication.artifactRaw, witnessRequestId: null, consumerPlans: attempt.consumerPlans,
+          completedConsumerKinds: attempt.consumerPlans.map(plan => plan.kind),
+          createdAt: attempt.createdAt, updatedAt: publication.control.updatedAt,
+        };
+        if (!validRecovery(recovery, attempt)) fail("invalid_record", "Invalid World founder recovery.");
+        const profile = firstCampaignProjection(account, attempt, recovery);
+        const updatedAccount = { ...account, profile, revision: account.revision + 1 };
+        const updatedHead = { ...head, status: "published", revision: 1 } as const;
+        checkedWorldPlayableHead(verified.pair, [updatedHead]);
+        const pointer: CleanEpochSlotGeneration = {
+          version: 1, accountId: account.accountId, slotId: request.form.saveSlotId, campaignId: intent.campaignId,
+          attemptId: attempt.attemptId, slotGenerationId: intent.slotGenerationId, status: "published",
+        };
+        write = async transaction => {
+          this.assertFounderSession(verified.authorization, account);
+          await this.writeFounderRow(transaction, CLEAN_EPOCH_CAMPAIGN_ATTEMPT_STORE, attempt, true);
+          await this.writeFounderRow(transaction, CLEAN_EPOCH_CAMPAIGN_RECOVERY_STORE, recovery, true);
+          await this.writeFounderRow(transaction, CLEAN_EPOCH_SLOT_GENERATION_STORE, pointer);
+          await this.writeFounderRow(transaction, CLEAN_EPOCH_ACCOUNT_STORE, updatedAccount);
+          await this.writeFounderRow(transaction, WORLD_FOUNDER_STORE, updatedHead);
+          this.assertFounderSession(verified.authorization, account);
+        };
+        this.assertFounderSession(verified.authorization, account);
+      },
+      write: tx => {
+        if (!write) fail("invalid_record", "The World founder write has no verified transaction.");
+        return write(tx);
+      },
+    });
+    const result = await this.readWorldFounder(authorization, request);
+    if (result.status !== "ready" || result.receipt.entryIntentId !== intent.entryIntentId ||
+        result.receipt.artifactId !== envelope.artifactId || result.receipt.publicationId !== envelope.publicationId ||
+        result.receipt.slotGenerationId !== intent.slotGenerationId)
+      fail("readback_failed", "World founder publication did not survive exact readback.");
+    return result;
+  }
+
   /** Read the account fence, World and receipt from one transaction snapshot. */
   private async readWorldPair(accountId: string): Promise<StoredWorldPair | undefined> {
     if (!nonblank(accountId)) fail("invalid_record", "World inventory account is missing.");
     let tx: IDBTransaction;
     try {
-      tx = this.db.transaction([...WORLD_FOUNDER_SCOPE_STORES], "readonly");
+      tx = this.db.transaction(WORLD_FOUNDER_READ_STORES, "readonly");
     } catch (error) { throw classify(error, "unavailable"); }
     const done = complete(tx);
     try {
-      const { pair } = await this.worldFounderScope(tx, accountId);
+      const { account, pair, head } = await this.worldFounderScope(tx, accountId);
+      if (head) await this.readFounderPublication(tx, account, head);
+      else if ((await this.worldBoundAttempts(tx, accountId)).length)
+        fail("invalid_record", "Native founder has no World authority.");
       await done;
       return pair;
     } catch (error) {
@@ -1715,7 +1926,7 @@ export class CleanEpochAccountStore {
     const { world, receipt } = prepared;
     let tx: IDBTransaction;
     try {
-      tx = this.db.transaction([...WORLD_FOUNDER_SCOPE_STORES], "readwrite");
+      tx = this.db.transaction([...WORLD_FOUNDER_SCOPE_STORES, CLEAN_EPOCH_CAMPAIGN_ATTEMPT_STORE], "readwrite");
     } catch (error) { throw classify(error, "unavailable"); }
     const done = complete(tx);
     let status: "committed" | "same_source_retry" = "committed";
@@ -1744,6 +1955,8 @@ export class CleanEpochAccountStore {
       const heads = await requestValue(tx.objectStore(WORLD_FOUNDER_STORE).index("byAccount").getAll(world.accountId));
       if (prior && isPilotPair(prior)) checkedWorldPlayableHead(prior, heads);
       else if (heads.length) fail("invalid_record", "World creation found an orphan playable head.");
+      else if ((await this.worldBoundAttempts(tx, world.accountId)).length)
+        fail("invalid_record", "World creation found an existing founder without its World.");
       if (prior) {
         try {
           if (isPilotPair(prepared)) {
@@ -2427,6 +2640,7 @@ export class CleanEpochAccountStore {
       if (attempt === undefined) fail("invalid_record", "Current slot generation lacks its creator attempt.");
       if (object(attempt) && attempt.slotId !== slotId) return null;
       const checked = checkedAttempt(attempt, accountId, slotId);
+      if (founderAttempt(checked)) fail("conflict", "This campaign requires the World-bound owner.");
       if (checked.attemptId !== pointer.attemptId) fail("invalid_record", "Slot generation disagrees with creator identity.");
       return checked;
     } catch (error) { throw classify(error, "unavailable"); }
@@ -2434,7 +2648,8 @@ export class CleanEpochAccountStore {
 
   /** Atomic account-slot reservation. Publication and completion require the successor owner. */
   async prepareAttempt(candidate: CleanEpochAttemptRecord): Promise<CleanEpochAttemptWriteResult> {
-    if (!object(candidate) || !validSlotId(candidate.slotId) || !validAttempt(candidate, candidate.accountId, candidate.slotId))
+    if (!object(candidate) || !validSlotId(candidate.slotId) || !validAttempt(candidate, candidate.accountId, candidate.slotId) ||
+        founderAttempt(candidate))
       fail("invalid_record", "New-campaign attempt candidate is invalid.");
     let tx: IDBTransaction;
     try { tx = this.db.transaction([CLEAN_EPOCH_ACCOUNT_STORE, CLEAN_EPOCH_CAMPAIGN_ATTEMPT_STORE,
@@ -2531,6 +2746,7 @@ export class CleanEpochAccountStore {
         const account = checkedAccount(accountRaw, input.accountId);
         await this.assertNoPendingTerminal(tx, input.accountId);
         const attempt = checkedAttempt(attemptRaw, input.accountId, input.slotId);
+        if (founderAttempt(attempt)) fail("conflict", "This campaign requires the World-bound owner.");
         const pointer = checkedSlotGeneration(pointerRaw, input.accountId, input.slotId);
         if (pointer.campaignId !== input.campaignId || pointer.attemptId !== attemptId ||
             (pointer.status !== "prepared" && pointer.status !== "published"))
@@ -3721,6 +3937,7 @@ export class CleanEpochAccountStore {
         fail("invalid_record", "Historical first authority is incomplete.");
       const account = checkedAccount(accountRaw, accountId);
       const attempt = checkedAttempt(attemptRaw, accountId, attemptRaw.slotId);
+      if (founderAttempt(attempt)) fail("conflict", "This campaign requires the World-bound owner.");
       const recovery = checkedRecovery(recoveryRaw, attempt);
       const artifactRaw = await requestValue(tx.objectStore("artifacts")
         .get([accountId, recovery.artifactId]) as IDBRequest<unknown>);
@@ -3764,6 +3981,7 @@ export class CleanEpochAccountStore {
       if (attemptRaw === undefined || recoveryRaw === undefined)
         fail("invalid_record", "Consumer completion lost campaign-scoped first authority.");
       const attempt = checkedAttempt(attemptRaw, accountId, slotId);
+      if (founderAttempt(attempt)) fail("conflict", "This campaign requires the World-bound owner.");
       const recovery = checkedRecovery(recoveryRaw, attempt);
       if (pointer.attemptId !== attemptId || attempt.attemptId !== attemptId ||
           recovery.attemptId !== attemptId || recovery.publicationId !== publicationId)

@@ -8,7 +8,7 @@ import { createDefaultStartingBundleChoiceSelections, getLineageIdentityCatalog 
 import { getDefaultWorldSelection } from './game-shell/worldSelectionCatalog.js';
 import { createCredentialRecord, type LauncherRuntimeSession } from './game-shell/launcherAuthManager.js';
 import type { WorldPilotCreateInput } from './game-shell/world-source/pilot.js';
-import type { WorldFounderScope } from './game-shell/worldFounderContract.js';
+import { WORLD_FOUNDER_START, type WorldFounderRequest, type WorldFounderScope } from './game-shell/worldFounderContract.js';
 
 const password = 'disposable-world-owner-review';
 const fixtures = import.meta.glob('./game-shell/cleanEpochAccountStoreV7Qa.ts');
@@ -95,8 +95,16 @@ export async function seedOriginalV7(name: string, accountId: string) {
 export async function openWorldOwnerReview(name: string) {
   verifyName(name);
   let fault: 'abort' | 'quota' | undefined;
+  let founderFault: { kind: 'abort' | 'quota'; write: number } | undefined;
   const owner = await openCleanEpochAccountStore({ name,
     beforeWrite: tx => {
+      if (founderFault && tx.objectStoreNames.contains('worldPlayableHeadsV9') && --founderFault.write === 0) {
+        const { kind } = founderFault;
+        founderFault = undefined;
+        if (kind === 'quota') throw new DOMException('Synthetic founder quota pressure', 'QuotaExceededError');
+        tx.abort();
+        throw new DOMException('Synthetic founder rollback', 'AbortError');
+      }
       if (fault === 'quota' && tx.objectStoreNames.contains('worldsV8')) {
         fault = undefined;
         throw new DOMException('Synthetic quota pressure', 'QuotaExceededError');
@@ -129,6 +137,22 @@ export async function openWorldOwnerReview(name: string) {
     forged: (input: WorldPilotCreateInput) => owner.createChronicleWorld(input, { adapter, session: { ...getSession() } }),
     reopen: () => owner.reopenChronicleWorld(auth()),
     readFounder: (scope: WorldFounderScope) => owner.readWorldFounder(auth(), scope),
+    prepareFounder: (input: WorldFounderRequest) => owner.prepareWorldFounder(auth(), input),
+    commitFounder: (input: WorldFounderRequest) => owner.commitWorldFounder(auth(), input),
+    armFounder: (kind: 'abort' | 'quota', write: number) => { founderFault = { kind, write }; },
+    logout: () => adapter.revokeWorldSession(getSession().accountId),
+    classicSlot: (slotId: Parameters<typeof owner.readSlot>[1]) => owner.readSlot(getSession().accountId, slotId),
+    classicHead: (campaignId: string, slotId: Parameters<typeof owner.readSlot>[1]) =>
+      owner.readCampaignHead(getSession().accountId, campaignId, slotId),
+    founderForm() {
+      const identity = getLineageIdentityCatalog('lineage.human')!;
+      const { localAreaTemplateId: _area, ...place } = WORLD_FOUNDER_START;
+      return { ...createDefaultCharacterCreationFormState('slot-1'), ...place, playerName: 'Starfall Founder',
+        hairColorId: identity.hairColorOptions[0]!.id, eyeColorId: identity.eyeColorOptions[0]!.id,
+        skinToneId: identity.skinToneOptions[0]!.id, backstoryId: 'backstory.craftsmans_child',
+        startingBundleId: 'starting_bundle.traveler',
+        startingBundleChoiceSelections: createDefaultStartingBundleChoiceSelections('starting_bundle.traveler') };
+    },
     list: () => owner.listChronicleWorlds(getSession().accountId),
     arm: (kind: typeof fault) => { fault = kind; },
     exportArchive: () => owner.exportArchive(),
