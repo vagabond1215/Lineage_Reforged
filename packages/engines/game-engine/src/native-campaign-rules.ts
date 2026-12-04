@@ -6,6 +6,7 @@ import { isNativeFungibleUseLedger, type NativeFungibleUseLedger } from './nativ
 import { isTargetCampaignSnapshotCore, TARGET_SNAPSHOT_FORMAT } from './campaign-rules.js';
 import { validateNativeSurveyLedger, type NativeSurveyLedger } from './native-survey-ledger.js';
 import { validateNativeSoundingsTurnInSnapshot, type NativeSoundingsTurnInRecord } from './native-soundings-turn-in-record.js';
+import { validateNativeClearQuaySnapshot, type NativeClearQuayRecord } from './native-clear-quay-record.js';
 import {
   validateNativeGearPhysicalBoundary
 } from './native-gear-physical-boundary.js';
@@ -15,6 +16,7 @@ export type NativeFreshCampaignSnapshot = NativeGearSaveSnapshot<GearOwner> & {
   nativeInventoryUse: NativeFungibleUseLedger;
   nativeSurvey?: NativeSurveyLedger;
   nativeSoundingsTurnIn?: NativeSoundingsTurnInRecord;
+  nativeClearQuay?: NativeClearQuayRecord;
 };
 
 const emptyLegacyProjection: EquipmentState = {
@@ -44,6 +46,7 @@ export function isNativeTargetCampaignSnapshot(value: unknown): value is NativeF
 
     if (!validateNativeSurveyLedger(snapshot)) return false;
     if (!validateNativeSoundingsTurnInSnapshot(snapshot)) return false;
+    if (!validateNativeClearQuaySnapshot(snapshot)) return false;
 
     // Existing nonphysical campaign checks are reused through an ephemeral read-only
     // projection. No v2 equipment map is sourced from or stored beside native gear.

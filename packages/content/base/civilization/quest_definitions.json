@@ -2056,6 +2056,96 @@
       }
     },
     {
+      "id": "quest_definition.starfall_clear_quay",
+      "slug": "starfall_clear_quay",
+      "name": "A Clear Quay",
+      "category": "local_work",
+      "summary": "The Duty Harbormaster offers one supervised hour clearing three assigned debris groups from a safe, dry cargo approach in Starfall Port.",
+      "giver": {
+        "type": "government",
+        "entityId": null,
+        "displayName": "Starfall Harbormaster's Office",
+        "contactName": "Duty Harbormaster",
+        "settlementId": "settlement.starfall_port"
+      },
+      "requirements": {
+        "levelMin": 0,
+        "classTagsAny": [],
+        "requiredSkills": [],
+        "requiredAbilities": [],
+        "requiredSpells": [],
+        "requiredTraits": [],
+        "requiredItems": [],
+        "standingRequirements": [],
+        "notes": ["One occurrence for the eligible onshore World-bound founder."]
+      },
+      "scheduling": {
+        "expectedDurationHours": 1,
+        "dueWithinHours": null,
+        "planningWindowHours": null,
+        "repeatable": false,
+        "timeSensitivity": "non_expiring"
+      },
+      "classification": {
+        "rank": "rank.f",
+        "expectedRisk": "risk.low",
+        "legalExposure": "sanctioned",
+        "combatIntensity": "none",
+        "failureProfile": "Declining or withdrawing before work earns no compensation."
+      },
+      "deployment": {
+        "minPartySize": 1,
+        "recommendedPartySize": 1,
+        "maxPartySize": 1,
+        "soloAllowed": true,
+        "roleSlots": [],
+        "partySizeRules": []
+      },
+      "logistics": {
+        "requiredTools": [],
+        "recommendedTools": [],
+        "requiredEquipmentTags": [],
+        "recommendedSpells": [],
+        "consumedItems": []
+      },
+      "rewards": {
+        "coinBase": null,
+        "coinBonusOnPerfect": null,
+        "standingBase": null,
+        "itemRewards": [],
+        "unlocks": [],
+        "reputationAwards": []
+      },
+      "miscNotes": [
+        "One accepted hour pays exactly nine physical Copper Pennies through the native Clear Quay owner.",
+        "The borrowed broom and basket are returned within the assignment. The loose board is left in place and reported."
+      ],
+      "actionTree": {
+        "entryNodeId": "clear_assigned_approach",
+        "completionNodeIds": ["clear_assigned_approach"],
+        "nodes": [
+          {
+            "id": "clear_assigned_approach",
+            "label": "Clear the assigned approach",
+            "phase": "execution",
+            "summary": "Clear the three assigned debris groups, leave and report the loose board, and return the borrowed broom and basket.",
+            "estimatedHours": 1,
+            "assignedRoles": [],
+            "participantRange": { "min": 1, "max": 1 },
+            "checks": [],
+            "branches": {
+              "success": {
+                "nextNodeId": null,
+                "questState": "complete",
+                "summary": "The approach is clear, the loose board has been reported, and both tools were returned.",
+                "effects": []
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "quest_definition.starfall_ashen_reef_soundings",
       "slug": "starfall_ashen_reef_soundings",
       "name": "Soundings of Ashen Reef",
