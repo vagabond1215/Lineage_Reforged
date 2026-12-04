@@ -1,3 +1,7 @@
+## 2026-12-04 — Scene-first UI owner clarification (Connector documentation)
+
+Recorded [contextual scene-first direction](../design/contextual-scene-first-gameplay-ui-direction-2026-12-04.md) at `5cd129a22e8dd7ae531bd5b7d12a703ecaed5d51` and reconciled earlier UI evolution plan. Reused older contextual interaction/quest/ecology authorities. Player initiates actual endpoint interaction or discovers a situation; no automatic quest acceptance popup; Current Situation/Surroundings layer above deeper information domains. B3 narrow abstract Harbormaster interaction, no invented NPC/site or generic resource/quest system. Future resource and aftermath examples remain illustrative. No code/tests, milestones or deployment changed; no active prompt routing change.
+
 ## 2026-12-04 — Gameplay UI evolution plan (Connector design, not execution)
 
 [Proposed presentation bridge](../design/gameplay-ui-evolution-plan-2026-12-04.md), initial commit `45d23b7e2388067bce18e0c7df3b74b14b45b6be`, inspected B2 `74d0ed78fa11d14b489c208f6e66e3c008d841db`. Mapped actual review shell, Character panel, World/Quests candidate, layout and staged Save caller against approved information architecture. B3 narrow caller and feedback proposal, later U1–U5 owner-gated migration; no source, activation, milestone, Game-version or deployment changes. No browser visual measurements or local tests. Existing current Codex prompt remains controlling until new run explicitly authorized. No acceptance claim.
