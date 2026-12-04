@@ -1,3 +1,7 @@
+## 2026-12-04 — Gameplay UI evolution design candidate
+
+- `gpt/gameplay-ui-evolution-plan-2026-12-04` at exact B2 base `74d0ed78fa11d14b489c208f6e66e3c008d841db`; [design plan](../design/gameplay-ui-evolution-plan-2026-12-04.md) initial commit `45d23b7e2388067bce18e0c7df3b74b14b45b6be`. CANDIDATE_INTEGRATION / design review pending; consume relevant B3 presentation guidance only after review, broader U1–U5 priorities held until separate approval and B4 acceptance. Obtain final head from live readback. Existing active implementation and master unchanged, no cleanup or PR change. No new local inventory checked.
+
 ## 2026-12-04 — Isolated W1-B2 owner and source checkpoint
 
 - Verified live `master` `4029cb2c5cf1f11e6d6a883ececc80a060fef915`, B1 publication `5c3021d9b1fcbad202375b6d77266aac736aae04`, and Connector head `57f9ec1728508f463488904ed299af25f15006e0`. Fetched and pruned. Inspected 78 local branch refs, 53 worktrees and 79 open GitHub PRs (#6–#73, #76–#80, #82–#87). No open PR was identified for W1. Existing unrelated untracked work was preserved.
