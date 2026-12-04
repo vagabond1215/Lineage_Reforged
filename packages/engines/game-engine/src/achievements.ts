@@ -24,6 +24,8 @@ import {
 } from "./account-achievement-state.js";
 import { createDefaultAccountEstateState } from "./account-estate.js";
 import { grantLegacyReward } from "./legacy-account.js";
+import type { NativeFreshCampaignSnapshot } from "./native-campaign-rules.js";
+import { validateNativeClearQuaySnapshot } from "./native-clear-quay-record.js";
 
 type AchievementCatalogRecord = {
   records: AchievementDefinitionState[];
@@ -310,7 +312,11 @@ function deriveSnapshotMetrics(snapshot: SaveSnapshot): Record<AchievementMetric
   metrics["character.discovery.entries"] = snapshot.playerState.discoveryChronicle.entries.length;
   metrics["character.crafting.entries"] = countChronicleEntries(snapshot, "crafting");
   metrics["character.trade.entries"] = countChronicleEntries(snapshot, "trade");
-  metrics["character.quests.completed"] = snapshot.playerState.completedQuestIds.length;
+  const native = snapshot as unknown as NativeFreshCampaignSnapshot;
+  // Keep the paid assignment in the journal and completion index without using it for rewards.
+  const paidClearQuay = snapshot.snapshotVersion === "lineage.save_snapshot.v3" && "nativeClearQuay" in snapshot &&
+    validateNativeClearQuaySnapshot(native) && native.nativeClearQuay?.phase === "paid";
+  metrics["character.quests.completed"] = snapshot.playerState.completedQuestIds.length - (paidClearQuay ? 1 : 0);
   metrics["character.reputation.historical_total"] = sumHistoricalFame(snapshot);
 
   for (const mapping of CHARACTER_TO_ACCOUNT_METRIC_PAIRS) {
