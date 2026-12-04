@@ -125,6 +125,8 @@ For a first publish that requires existing account/profile side consumers after 
 - Commit a bounded receipt with base/final SHA, exact passing/failing commands, real browser path, source fingerprint, failure classification, no hidden test-data migration, and rollout state. Update current handoff/roadmap only where true. No automatic game-version advance.
 - **Exit:** an independently inspectable, reproducible first *New UI* gameplay loop on `master`.
 
+**2026-12-03 P5 result.** [Integrated acceptance](../dev/world-bound-gameplay-acceptance-p5-2026-12-03.md) verified the bounded ordinary local New UI World, founder, Soundings, manual Save and cold-resume path. The receipt records the inherited failing UI build and the scope of the acceptance. The next review concerns exact A Clear Quay work-context and physical wallet admission.
+
 ## 8. Acceptance matrix (release blockers for this first functional path)
 
 | Test | Required outcome |
