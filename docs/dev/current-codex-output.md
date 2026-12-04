@@ -1,3 +1,7 @@
+## 2026-12-04 — Current Situation interaction refinement (design only)
+
+[Refinement and prototype evidence](../design/gameplay-current-situation-interaction-refinement-2026-12-04.md) initial commit `ba25c0df41c7eb7b8934b20cc751d3f5e49f4689`. Standalone attachment SHA-256 `4b91bc431714a3e2a8c0cfbc1adf50b7ef7797594a50e6325f08915481e231e5`; five viewport checks, focused keyboard, dark/light and simulated interaction states passed. Not production app, account/World/Save execution, full accessibility or acceptance. Prototype not tracked in GitHub; historical creator preview unchanged. No runtime, version, master, deployment or active prompt changes. B3 contextual caller remains next authorized execution gate.
+
 ## 2026-12-04 — Scene-first UI owner clarification (Connector documentation)
 
 Recorded [contextual scene-first direction](../design/contextual-scene-first-gameplay-ui-direction-2026-12-04.md) at `5cd129a22e8dd7ae531bd5b7d12a703ecaed5d51` and reconciled earlier UI evolution plan. Reused older contextual interaction/quest/ecology authorities. Player initiates actual endpoint interaction or discovers a situation; no automatic quest acceptance popup; Current Situation/Surroundings layer above deeper information domains. B3 narrow abstract Harbormaster interaction, no invented NPC/site or generic resource/quest system. Future resource and aftermath examples remain illustrative. No code/tests, milestones or deployment changed; no active prompt routing change.
