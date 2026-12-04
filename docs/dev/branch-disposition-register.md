@@ -1,3 +1,7 @@
+## 2026-12-04 — Contextual gameplay UI review pass 2
+
+- Existing `gpt/gameplay-ui-evolution-plan-2026-12-04` extended from `fc79a787085b3b4270a905b77e8b07d0dc12b69c` by [environment, person and activity refinement](../design/gameplay-contextual-activity-and-interaction-refinement-2026-12-04.md) initial commit `e52522a840b7efab1e85064e45b6fd53be9f41c5`. CANDIDATE_INTEGRATION / design review only; B3 narrow contextual interaction unchanged, post-B4 UI and future owner-gated capabilities remain separate. Final head from live readback. No PR/cleanup, runtime or activation changes.
+
 ## 2026-12-04 — Current Situation design refinement
 
 - Existing `gpt/gameplay-ui-evolution-plan-2026-12-04` extended by [interaction refinement](../design/gameplay-current-situation-interaction-refinement-2026-12-04.md) initial commit `ba25c0df41c7eb7b8934b20cc751d3f5e49f4689`. CANDIDATE_INTEGRATION / review pending; B3 consumes only narrow contextual interaction and Save feedback, U1 and future owner-gated routes remain separate. Final head via live readback. No new branch, cleanup, runtime or PR mutation.
