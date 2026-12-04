@@ -44,3 +44,23 @@ test('the World progress owner verifies the same genesis source and pins command
     }), /does not match its pin/);
   }
 });
+
+test('W1-A can verify V7 from original logical bytes when a successor changes pinned paths', () => {
+  const paths = [
+    'apps/rpg-ui/src/game-shell/campaignIndexedDbStore.ts', // V5 is verified through V7.
+    'apps/rpg-ui/src/game-shell/cleanEpochAccountStore.ts',
+    'apps/rpg-ui/src/game-shell/worldGameplayProgress.ts',
+    'apps/rpg-ui/vite.config.ts',
+  ];
+  const read = path => readFileSync(resolve(repository, path));
+  const originals = new Map(paths.map(path => [path, read(path)]));
+  const changed = path => Buffer.concat([read(path), Buffer.from(' ')]);
+  for (const path of paths) {
+    assert.throws(() => verifyWorldProgressSource(candidate => candidate === path ? changed(path) : read(candidate)),
+      /does not match its pin/);
+  }
+  const hypothetical = path => originals.has(path) ? changed(path) : read(path);
+  const historical = verifyWorldProgressSource(path => originals.get(path) ?? hypothetical(path));
+  assert.equal(historical.sourceFingerprint, 'sha256:c80c28b2e5be72d564f833f386ac12fe55410fece0461add444e9ca5a2b18de9');
+  assert.deepEqual(historical.workerSource, verifyWorldSourceV4().workerSource);
+});
