@@ -1,3 +1,7 @@
+## 2026-12-04 — Current Situation design refinement
+
+- Existing `gpt/gameplay-ui-evolution-plan-2026-12-04` extended by [interaction refinement](../design/gameplay-current-situation-interaction-refinement-2026-12-04.md) initial commit `ba25c0df41c7eb7b8934b20cc751d3f5e49f4689`. CANDIDATE_INTEGRATION / review pending; B3 consumes only narrow contextual interaction and Save feedback, U1 and future owner-gated routes remain separate. Final head via live readback. No new branch, cleanup, runtime or PR mutation.
+
 ## 2026-12-04 — Scene-first clarification on gameplay UI design candidate
 
 - Existing `gpt/gameplay-ui-evolution-plan-2026-12-04` extended with owner direction [contextual scene-first UI](../design/contextual-scene-first-gameplay-ui-direction-2026-12-04.md) initial commit `5cd129a22e8dd7ae531bd5b7d12a703ecaed5d51` and plan reconciliation `cb2f3b7a528a2e3b53f456d2e2ef56898b4ee96a`. CANDIDATE_INTEGRATION for B3 presentation guidance and later separately approved UI migration. Read final head live. No new branch, PR, runtime, master or active implementation mutation; broader environment and emergent quest owners remain gated.
