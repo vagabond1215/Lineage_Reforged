@@ -1,3 +1,7 @@
+## 2026-12-04 — Gameplay UI evolution plan (Connector design, not execution)
+
+[Proposed presentation bridge](../design/gameplay-ui-evolution-plan-2026-12-04.md), initial commit `45d23b7e2388067bce18e0c7df3b74b14b45b6be`, inspected B2 `74d0ed78fa11d14b489c208f6e66e3c008d841db`. Mapped actual review shell, Character panel, World/Quests candidate, layout and staged Save caller against approved information architecture. B3 narrow caller and feedback proposal, later U1–U5 owner-gated migration; no source, activation, milestone, Game-version or deployment changes. No browser visual measurements or local tests. Existing current Codex prompt remains controlling until new run explicitly authorized. No acceptance claim.
+
 ## 2026-12-04 — W1-B2 coupled atomic owner and V8 source checkpoint
 
 `W1_B2_ATOMIC_OWNER_AND_SOURCE_CHECKPOINT`. Unversioned implementation checkpoint on `codex/starfall-w1-b1-native-contract-2026-12-04`. Development milestone impact `none`, Game-version impact `none`. Game `0.1.1-prealpha`, playability `INTEGRATED_LOOP`, accepted `DEV-0.7.5` / `DEV-0.7.5.1`. Inspected `master` `4029cb2c5cf1f11e6d6a883ececc80a060fef915`, isolated B1 `5c3021d9b1fcbad202375b6d77266aac736aae04`, and exact integrated Connector `57f9ec1728508f463488904ed299af25f15006e0`.
