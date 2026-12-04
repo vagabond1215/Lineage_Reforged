@@ -1,3 +1,7 @@
+## 2026-12-04 — Scene-first clarification on gameplay UI design candidate
+
+- Existing `gpt/gameplay-ui-evolution-plan-2026-12-04` extended with owner direction [contextual scene-first UI](../design/contextual-scene-first-gameplay-ui-direction-2026-12-04.md) initial commit `5cd129a22e8dd7ae531bd5b7d12a703ecaed5d51` and plan reconciliation `cb2f3b7a528a2e3b53f456d2e2ef56898b4ee96a`. CANDIDATE_INTEGRATION for B3 presentation guidance and later separately approved UI migration. Read final head live. No new branch, PR, runtime, master or active implementation mutation; broader environment and emergent quest owners remain gated.
+
 ## 2026-12-04 — Gameplay UI evolution design candidate
 
 - `gpt/gameplay-ui-evolution-plan-2026-12-04` at exact B2 base `74d0ed78fa11d14b489c208f6e66e3c008d841db`; [design plan](../design/gameplay-ui-evolution-plan-2026-12-04.md) initial commit `45d23b7e2388067bce18e0c7df3b74b14b45b6be`. CANDIDATE_INTEGRATION / design review pending; consume relevant B3 presentation guidance only after review, broader U1–U5 priorities held until separate approval and B4 acceptance. Obtain final head from live readback. Existing active implementation and master unchanged, no cleanup or PR change. No new local inventory checked.
