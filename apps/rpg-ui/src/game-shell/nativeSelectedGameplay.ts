@@ -54,6 +54,8 @@ function admit(session: NativeSelectedSession, mutationId: string,
     snapshot: result.snapshot, control: result.control } };
 }
 
+export { admit as admitNativeSelectedMutation };
+
 /** The established quest owner authors the command; this host only binds its accepted result. */
 export function createNativeSelectedQuestCommand(session: NativeSelectedSession, questId: string) {
   if (!isNativeSelectedGameplaySource(session)) throw new Error('Native selected quest source is invalid.');

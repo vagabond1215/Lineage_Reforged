@@ -1,0 +1,179 @@
+{
+  "format": "lineage.first-world-work-source.v8",
+  "parentFingerprint": "sha256:c80c28b2e5be72d564f833f386ac12fe55410fece0461add444e9ca5a2b18de9",
+  "pins": [
+    {
+      "path": "apps/rpg-ui/build/first-world-work-source-v8.mjs",
+      "gitBlobSha1": "38eb6018c39d39092792bdcf080765baa5470fd7"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/campaignIndexedDbStore.ts",
+      "gitBlobSha1": "c04ab49aaf59889788d2759e1616bff2e82bfc7e"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/cleanEpochAccountAdapter.ts",
+      "gitBlobSha1": "a2099e3143ea4738c09ffb1bb7c828aee8c59de0"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/cleanEpochAccountStore.ts",
+      "gitBlobSha1": "2959b80d9e671fb5183327a626410a9c1ff9035f"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/nativeSelectedGameplay.ts",
+      "gitBlobSha1": "c25b90fae73e003d702d39e8395c7bc834aecd54"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/nativeSelectedSession.ts",
+      "gitBlobSha1": "ddb41b93dfbf53b16b711d04635dd950fae58a94"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/saveManager.ts",
+      "gitBlobSha1": "001f5ed627589137b5c635ffde88e76ca050c263"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/worldFounderContract.ts",
+      "gitBlobSha1": "b4279c249da1aae11c4436deadc1b4f0ecb2a306"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/worldGameplayProgress.ts",
+      "gitBlobSha1": "017f88c344d4b486ca5568ad06a03ac6033a136f"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/worldWorkReplay.ts",
+      "gitBlobSha1": "b0f1e55e358dc1555c0b8c59c00310df1b426877"
+    },
+    {
+      "path": "apps/rpg-ui/vite.config.ts",
+      "gitBlobSha1": "71b5e594ea726a3b3d9723ee5e49e31c746d4a46"
+    },
+    {
+      "path": "packages/content/base/civilization/quest_definitions.json",
+      "gitBlobSha1": "172ccd5e03abf9bc1da51b2ef20ebb752278cf1e"
+    },
+    {
+      "path": "packages/content/base/player/achievements.json",
+      "gitBlobSha1": "2f8ace5e7177d26d9bcc5af355712327f341db9c"
+    },
+    {
+      "path": "packages/engines/game-engine/src/achievements.js",
+      "gitBlobSha1": "02d7fabac6089405c9f09e09b2d482fd4b4cf523"
+    },
+    {
+      "path": "packages/engines/game-engine/src/achievements.ts",
+      "gitBlobSha1": "c4d41cd87e5c21f43cbedee421cad0d613e84a71"
+    },
+    {
+      "path": "packages/engines/game-engine/src/campaign-rules.js",
+      "gitBlobSha1": "7d35d02a0b4e5d5e7a4339ccaff7a4f687125cf8"
+    },
+    {
+      "path": "packages/engines/game-engine/src/campaign-rules.ts",
+      "gitBlobSha1": "d74fc60d1c6afd9f8e5e5c056738708bb9b63e6b"
+    },
+    {
+      "path": "packages/engines/game-engine/src/campaign-session.js",
+      "gitBlobSha1": "9b02dc621c558cd0b8a9d4ed03ce5ac11201768c"
+    },
+    {
+      "path": "packages/engines/game-engine/src/campaign-session.ts",
+      "gitBlobSha1": "d091f4a2a0f4c38b2693dc0fc57056305bf5e88f"
+    },
+    {
+      "path": "packages/engines/game-engine/src/gameplay-snapshot-sync.js",
+      "gitBlobSha1": "1c3378e43beb083579fe768facfeb449d157a0da"
+    },
+    {
+      "path": "packages/engines/game-engine/src/gameplay-snapshot-sync.ts",
+      "gitBlobSha1": "38df3bb90238e5f66c96e3da787b56d3af03eb10"
+    },
+    {
+      "path": "packages/engines/game-engine/src/native-campaign-rules.ts",
+      "gitBlobSha1": "11b2aa481107348abeade45c9596bf589d57370c"
+    },
+    {
+      "path": "packages/engines/game-engine/src/native-clear-quay-record.js",
+      "gitBlobSha1": "0561add2ef59009bd7d92c463243bc4ffd30254e"
+    },
+    {
+      "path": "packages/engines/game-engine/src/native-clear-quay-record.ts",
+      "gitBlobSha1": "a90d933495dc1487b1fd7caaf1ef2f0a8d1c0547"
+    },
+    {
+      "path": "packages/engines/game-engine/src/native-clear-quay.ts",
+      "gitBlobSha1": "b3c900ed88bee37eada50f2c41f401fccb3f457b"
+    },
+    {
+      "path": "packages/engines/game-engine/src/native-soundings-turn-in-record.ts",
+      "gitBlobSha1": "d17e829444e72d995f43cf861dadfa97f0596820"
+    },
+    {
+      "path": "packages/engines/game-engine/src/native-soundings-turn-in.ts",
+      "gitBlobSha1": "791f4b5cd223a60eaa9431f41c39058e87f9f37b"
+    },
+    {
+      "path": "packages/engines/game-engine/src/native-survey-ledger.ts",
+      "gitBlobSha1": "821b5ef7758869fe472535d8cc88d0e20e39b785"
+    },
+    {
+      "path": "packages/engines/game-engine/src/native-survey-material.ts",
+      "gitBlobSha1": "69b61dd127a322e9683b003a2dbab3567147a19f"
+    },
+    {
+      "path": "packages/engines/game-engine/src/native-survey-shift-candidate.ts",
+      "gitBlobSha1": "3e7531793b74bceab18ef4da5e1b359ff3bdfc15"
+    },
+    {
+      "path": "packages/engines/game-engine/src/native-survey-source.ts",
+      "gitBlobSha1": "cc36312043085cb4e50b92ee5130b210439d0591"
+    },
+    {
+      "path": "packages/engines/game-engine/src/normal-defeat.js",
+      "gitBlobSha1": "a0e96f93aa6e5f04234ff63a94deb424493c3656"
+    },
+    {
+      "path": "packages/engines/game-engine/src/normal-defeat.ts",
+      "gitBlobSha1": "9f9eec275dcfbe9c73e59954554705c518eaa810"
+    },
+    {
+      "path": "packages/engines/game-engine/src/player-quest-acceptance.js",
+      "gitBlobSha1": "a2538dd3439f72bb2f1cfd143d7711a5cc7c2fe0"
+    },
+    {
+      "path": "packages/engines/game-engine/src/player-quest-acceptance.ts",
+      "gitBlobSha1": "dbf1f3bc10be4d6b2001afeed9c2bfb9645b12af"
+    },
+    {
+      "path": "packages/engines/game-engine/src/player-travel-rules.js",
+      "gitBlobSha1": "b202bae2d553b2094327b86e87169054abc91d5a"
+    },
+    {
+      "path": "packages/engines/game-engine/src/player-travel-rules.ts",
+      "gitBlobSha1": "58cf1ec82f10cb0a4a251fbbac740ba988b63509"
+    },
+    {
+      "path": "packages/engines/game-engine/src/player-travel.js",
+      "gitBlobSha1": "badbe398605f1544c1fc7a04d149d86460279300"
+    },
+    {
+      "path": "packages/engines/game-engine/src/player-travel.ts",
+      "gitBlobSha1": "31d8db75e077ea59632731e54630cf8c071c4abd"
+    },
+    {
+      "path": "packages/engines/game-engine/src/soundings-fingerprint.js",
+      "gitBlobSha1": "7bd96cba511da7c87a7569aa7ad2a21ba18f816b"
+    },
+    {
+      "path": "packages/engines/game-engine/src/soundings-fingerprint.ts",
+      "gitBlobSha1": "1c0d5e46c7430510ff33a0bc81db4739bfa2d053"
+    },
+    {
+      "path": "packages/shared/time/src/index.js",
+      "gitBlobSha1": "a88bebe96f470afc5d96b8f77de3243af90ac59e"
+    },
+    {
+      "path": "packages/shared/time/src/index.ts",
+      "gitBlobSha1": "a49f38c2fda8743b0da0ec61bcde243321aedf83"
+    }
+  ],
+  "sourceFingerprint": "sha256:413d9771fbbfbe92ef2cdb917200bd0e35c923700c1583e4ef96d44e1f7db135"
+}

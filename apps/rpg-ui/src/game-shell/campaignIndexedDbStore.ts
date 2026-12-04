@@ -8,6 +8,8 @@ import { prepareNativeSurveySource } from "../../../../packages/engines/game-eng
 import { canonicalNativeSurveyJson } from "../../../../packages/engines/game-engine/src/native-survey-material.js";
 import { prepareCharacterAchievementProgress } from "../../../../packages/engines/game-engine/src/achievements.js";
 import { isSoundingsAdmissionWitness, verifySoundingsAdmissionProvenance } from "../../../../packages/engines/game-engine/src/soundings-admission-witness.js";
+import { isAuthorizedWorldWorkPublication } from "./cleanEpochAccountStore.js";
+import { artifactHasWorldWork, verifyWorldWorkHistory } from "./worldWorkReplay.js";
 import {
   isStoredCampaignControl,
   isStoredSaveEnvelope,
@@ -26,6 +28,7 @@ export const CANONICAL_RECORD_STORE = "canonicalRecords";
 export const CANONICAL_MANIFEST_STORE = "canonicalManifests";
 type Family = "artifacts" | "controls" | "slots" | "witnesses";
 const FAMILIES: Family[] = ["artifacts", "controls", "slots", "witnesses"];
+const WORK_OWNER_FAMILIES = ["accounts", "currentSlotGenerations", "descendantPublicationRecoveries", "worldPlayableHeadsV9"];
 
 /** Shared schema for the isolated foundation and the clean-epoch database. */
 export function ensureCampaignPublicationStores(db: IDBDatabase): void {
@@ -325,9 +328,33 @@ export class CampaignIndexedDbStore {
   constructor(private readonly db: IDBDatabase, private readonly beforeWrite?: CampaignStoreOptions["beforeWrite"], private readonly afterWrite?: CampaignStoreOptions["afterWrite"]) {}
   close(): void { this.db.close(); }
 
+  private workOwnerFamilies(): string[] {
+    return WORK_OWNER_FAMILIES.every(name => this.db.objectStoreNames.contains(name)) ? WORK_OWNER_FAMILIES : [];
+  }
+
+  private async verifyWorkInTransaction(tx: IDBTransaction, accountId: string, campaignId: string,
+    slotId: string, control: StoredCampaignControl): Promise<boolean> {
+    const artifacts: unknown[] = await requestValue(tx.objectStore("artifacts").index("byAccountCampaign")
+      .getAll([accountId, campaignId]));
+    const hasWork = artifacts.some(row => record(row) && typeof row.raw === "string" && artifactHasWorldWork(row.raw));
+    if (!WORK_OWNER_FAMILIES.every(name => tx.objectStoreNames.contains(name))) {
+      if (hasWork) fail("invalid_record", "Work-bearing campaign requires its retained World owner scope.");
+      return false;
+    }
+    const [head, pointer, account, recoveries] = await Promise.all([
+      requestValue(tx.objectStore("worldPlayableHeadsV9").index("byCampaign").get(campaignId)),
+      requestValue(tx.objectStore("currentSlotGenerations").get([accountId, slotId])),
+      requestValue(tx.objectStore("accounts").get(accountId)),
+      requestValue(tx.objectStore("descendantPublicationRecoveries").index("byAccountCampaign").getAll([accountId, campaignId]))
+    ]);
+    try { verifyWorldWorkHistory(head, pointer, account, artifacts, recoveries, control); }
+    catch (error) { throw new CampaignStoreError("invalid_record", "Retained World work failed complete replay.", error); }
+    return hasWork;
+  }
+
   /** A supplied transaction lets the clean-epoch owner verify provenance before its account write. */
   async read(accountId: string, campaignId: string, slotId: string, transaction?: IDBTransaction): Promise<CampaignStoreReadback | null> {
-    const tx = transaction ?? this.db.transaction(FAMILIES, "readonly");
+    const tx = transaction ?? this.db.transaction([...FAMILIES, ...this.workOwnerFamilies()], "readonly");
     try {
       const control = await requestValue(tx.objectStore("controls").get([accountId, campaignId]) as IDBRequest<unknown>);
       if (control === undefined) return null;
@@ -345,6 +372,8 @@ export class CampaignIndexedDbStore {
         fail("invalid_record", "Stored head, artifact and slot disagree.");
       }
       const { snapshot, envelope } = validatedEnvelope(artifact.raw, accountId, campaignId);
+      if (await this.verifyWorkInTransaction(tx, accountId, campaignId, slotId, control.value) &&
+          addressed.raw !== artifact.raw) fail("invalid_record", "World work must address its current head in the original slot.");
       await this.verifyNativeSurveyInTransaction(tx, envelope, snapshot);
       await this.verifyNativeSoundingsInTransaction(tx, envelope, snapshot);
       const requestId = snapshot.authorityLedger?.soundingsTurnIn?.requests[0]?.requestId;
@@ -375,6 +404,10 @@ export class CampaignIndexedDbStore {
 
   async publish(input: CampaignStorePublication, extension?: CampaignPublicationTransactionExtension): Promise<CampaignStorePublishResult> {
     const { envelope, snapshot, requestId } = validateRequest(input);
+    const work = artifactHasWorldWork(input.artifactRaw);
+    const authorizedWork = isAuthorizedWorldWorkPublication(extension);
+    if (work && (!authorizedWork || !input.expectedHead || this.workOwnerFamilies().length !== WORK_OWNER_FAMILIES.length))
+      fail("conflict", "A work-bearing campaign can only be published by its authenticated World owner.");
     const sessionWitness = extension?.firstSessionWitness;
     if (sessionWitness && (input.witness || !input.expectedHead || !isSoundingsAdmissionWitness(sessionWitness) ||
         sessionWitness.posture !== "session" || sessionWitness.accountId !== input.accountId ||
@@ -386,7 +419,7 @@ export class CampaignIndexedDbStore {
       : input.witness;
     const acceptedInput = appliedWitness ? { ...input, witness: appliedWitness } : input;
     let tx: IDBTransaction;
-    try { tx = this.db.transaction([...FAMILIES, ...(extension?.storeNames ?? [])], "readwrite"); }
+    try { tx = this.db.transaction([...new Set([...FAMILIES, ...this.workOwnerFamilies(), ...(extension?.storeNames ?? [])])], "readwrite"); }
     catch (error) { throw storeError(error); }
     let transactionError: unknown;
     const completion = new Promise<void>((resolve, reject) => {
@@ -404,6 +437,8 @@ export class CampaignIndexedDbStore {
         requestValue(tx.objectStore("witnesses").index("byAccountCampaign").getAll([input.accountId, input.campaignId]) as IDBRequest<unknown[]>)
       ]);
       if (current !== undefined && !controlRecord(current, input.accountId, input.campaignId)) fail("invalid_record", "Stored campaign head is malformed.");
+      if (current && await this.verifyWorkInTransaction(tx, input.accountId, input.campaignId, input.slotId, current.value) &&
+          (!work || !authorizedWork)) fail("conflict", "Standalone publication cannot change retained World work.");
       await extension?.verify(tx, current?.value ?? null);
       if (existingArtifact !== undefined && !artifactRecord(existingArtifact, input.accountId, envelope.artifactId)) fail("invalid_record", "Stored immutable artifact is malformed.");
       if (address !== undefined && !slotRecord(address, input.accountId, input.slotId)) fail("invalid_record", "Stored slot address is malformed.");
@@ -487,6 +522,8 @@ export class CampaignIndexedDbStore {
         this.afterWrite?.(family, tx);
       }
       await extension?.write(tx);
+      if (work && !(await this.verifyWorkInTransaction(tx, input.accountId, input.campaignId, input.slotId, input.control)))
+        fail("invalid_record", "World publication did not retain its work and consumer records.");
       await completion;
     } catch (error) {
       transactionError = error;

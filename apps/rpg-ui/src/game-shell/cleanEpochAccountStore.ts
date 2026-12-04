@@ -13,6 +13,7 @@ import { projectRetirementSettlement, retirementSettlementFingerprint, RETIREMEN
 import { deserializeSnapshot } from "../../../../packages/shared/persistence/src/index.js";
 import { createAuthorityId, isTargetCampaignSnapshot } from "../../../../packages/engines/game-engine/src/campaign-rules.js";
 import { isNativeTargetCampaignSnapshot } from "../../../../packages/engines/game-engine/src/native-campaign-rules.js";
+import type { NativeClearQuayBinding } from "../../../../packages/engines/game-engine/src/native-clear-quay-record.js";
 import { hasPendingNormalDefeat, validatePendingNormalDefeatRecoveryProvenance } from "../../../../packages/engines/game-engine/src/normal-defeat.js";
 import { buildNativeGearArtifactPublication, isStoredCampaignControl, isStoredSaveEnvelope, isStoredNativeGearEnvelope, type CampaignPublicationConsumerPlan, type LoadedCampaignSave, type StoredSaveEnvelope, type StoredNativeGearEnvelope } from "./saveManager.js";
 import { SAVE_SLOT_ORDER, type SaveSlotId, type SaveSlotMetadata } from "./state.js";
@@ -31,6 +32,9 @@ import {
 import { createNativeSelectedSession } from "./nativeSelectedSession.js";
 import { canStageWorldAction, stageWorldProgress, worldElapsedSeconds, worldProgressFingerprint,
   type WorldProgressRequest } from "./worldGameplayProgress.js";
+import { artifactHasWorldWork, captureWorldWorkRequest, decodeWorldWorkWitness, encodeWorldWorkWitness,
+  projectWorldWork, stageWorldWork, verifyWorldWorkHistory, verifyWorldWorkTransition, WORLD_WORK_PREFIX,
+  worldWorkEvidence } from "./worldWorkReplay.js";
 import { buildWorldFounderIntent, normalizeWorldFounderRequest } from "./worldFounderCandidate.js";
 import { validateCharacterCreationForm } from "./characterCreationForm.js";
 import {
@@ -39,10 +43,16 @@ import {
   CampaignStoreError,
   ensureCampaignPublicationStores,
   hasCampaignPublicationStores,
+  type CampaignPublicationTransactionExtension,
   type CampaignStorePublication,
   type CampaignStorePublishResult,
   type CampaignStoreReadback
 } from "./campaignIndexedDbStore.js";
+
+const worldWorkExtensions = new WeakSet<CampaignPublicationTransactionExtension>();
+export function isAuthorizedWorldWorkPublication(extension: CampaignPublicationTransactionExtension | undefined): boolean {
+  return extension !== undefined && worldWorkExtensions.has(extension);
+}
 
 /** Clean-epoch account and campaign authority selected by the awaited App caller. */
 export const CLEAN_EPOCH_DATABASE_NAME = "lineage.campaigns.epoch1";
@@ -397,6 +407,7 @@ export type CleanEpochDescendantRecovery = {
   envelopeRaw: string;
   witnessRequestId: string | null;
   pendingDefeatReceiptId?: string;
+  worldWorkWitness?: string;
   consumerPlans: CampaignPublicationConsumerPlan[];
   completedConsumerKinds: CampaignPublicationConsumerKind[];
   completedAccountRevision?: number;
@@ -758,6 +769,9 @@ function validDescendantRecovery(value: unknown, accountId: string, campaignId: 
     const envelope = envelopeFromRaw(value.envelopeRaw);
     const snapshot = deserializeSnapshot(envelope.snapshot);
     const source = deserializeSnapshot(value.sourceSnapshotRaw);
+    const hasWork = artifactHasWorldWork(value.envelopeRaw);
+    if (hasWork !== (decodeWorldWorkWitness(value.worldWorkWitness) !== null) ||
+        (!hasWork && Object.prototype.hasOwnProperty.call(value, 'worldWorkWitness'))) return false;
     const pending = hasPendingNormalDefeat(snapshot);
     if (pending !== (typeof value.pendingDefeatReceiptId === "string") ||
         (!pending && value.pendingDefeatReceiptId !== undefined)) return false;
@@ -824,15 +838,22 @@ function checkWorldProgressBinding(head: AdvancedWorldHead, account: CleanEpochA
   const recovery = checkedDescendantRecovery(raw, account.accountId, intent.campaignId, progress.publicationId);
   const envelope = envelopeFromRaw(recovery.envelopeRaw);
   const snapshot = deserializeSnapshot(envelope.snapshot);
-  let source: unknown;
-  try { source = JSON.parse(progress.inputFingerprint); }
-  catch { fail("invalid_record", "World Save command evidence is malformed."); }
-  if (!Array.isArray(source) || source.length !== 7 || source[0] !== recovery.expectedHead.revision ||
+  if (progress.inputFingerprint.startsWith(WORLD_WORK_PREFIX)) {
+    const witness = decodeWorldWorkWitness(progress.inputFingerprint);
+    if (!witness || recovery.worldWorkWitness !== progress.inputFingerprint ||
+        witness.request.publicationId !== recovery.publicationId || witness.request.accountRevision !== recovery.expectedAccountRevision)
+      fail("invalid_record", "World work witness differs from the latest recovery.");
+  } else {
+    let source: unknown;
+    try { source = JSON.parse(progress.inputFingerprint); }
+    catch { fail("invalid_record", "World Save command evidence is malformed."); }
+    if (recovery.worldWorkWitness !== undefined || !Array.isArray(source) || source.length !== 7 || source[0] !== recovery.expectedHead.revision ||
       source[1] !== intent.characterId || source[2] !== recovery.sourceArtifactId ||
       source[3] !== recovery.sourcePublicationId || source[4] !== recovery.expectedAccountRevision ||
       !canStageWorldAction(deserializeSnapshot(recovery.sourceSnapshotRaw),
         source[6] === null ? { kind: source[5] } : { kind: source[5], id: source[6] }))
-    fail("invalid_record", "World Save command evidence differs from its retained source.");
+      fail("invalid_record", "World Save command evidence differs from its retained source.");
+  }
   if (!isStoredCampaignControl(control) || control.closed || control.headRevision !== head.revision ||
       control.headPublicationId !== progress.publicationId || control.headArtifactId !== progress.artifactId ||
       recovery.artifactId !== progress.artifactId || recovery.headRevision !== head.revision ||
@@ -988,6 +1009,12 @@ function validateDestructiveGraph(account: CleanEpochAccountRecord, rows: Map<st
   const artifacts = indexed("artifacts", "artifactId");
   const addresses = indexed("slots", "slotId");
   const pointers = indexed(CLEAN_EPOCH_SLOT_GENERATION_STORE, "slotId");
+  for (const [campaignId, control] of controls) {
+    const head = worldHead?.status === 'published' && worldHead.intent.campaignId === campaignId ? worldHead : undefined;
+    verifyWorldWorkHistory(head, head && pointers.get(head.intent.attempt.slotId), account,
+      [...artifacts.values()].filter(row => row.campaignId === campaignId),
+      family(CLEAN_EPOCH_DESCENDANT_RECOVERY_STORE).filter(row => object(row) && row.campaignId === campaignId), control.value);
+  }
   const boundAttempts = [...attempts.values()].filter(founderAttempt);
   if (worldHead?.status === "published") {
     const { attempt, publication, slotGenerationId } = worldHead.intent;
@@ -1762,6 +1789,7 @@ export class CleanEpochAccountStore {
       const envelope = envelopeFromRaw(accepted.recovery.envelopeRaw);
       return { status: "ready" as const, worldInstanceId: head.worldInstanceId, worldRevision: head.revision,
         clock: head.clock, accountRevision: account.revision, loaded: slot.loaded,
+        sourceArtifactRaw: accepted.recovery.envelopeRaw,
         progress: head.version === 2 ? head.progress : null, receipt: {
           version: 1 as const, accountId: head.accountId, accountLifecycleGeneration: head.accountLifecycleGeneration,
           worldInstanceId: head.worldInstanceId, worldRevision: head.revision, creationIntentId: head.creationIntentId,
@@ -1798,7 +1826,12 @@ export class CleanEpochAccountStore {
   }
 
   private replayWorldProgress(read: ReturnType<CleanEpochAccountStore["checkWorldProgressSource"]>,
-    request: WorldProgressRequest) {
+    request: WorldProgressRequest, tagged: boolean) {
+    if (tagged) {
+      try { return stageWorldWork(read.sourceArtifactRaw, this.worldWorkBinding(read), request); }
+      catch (error) { fail("conflict", error instanceof Error ? error.message : 'The World work owner refused the command.'); }
+    }
+    if (request.action.kind === 'clear_quay') fail("invalid_record", "Clear Quay requires a tagged World command.");
     const session = createNativeSelectedSession({ snapshot: read.loaded.snapshot, control: read.loaded.sessionControl,
       sourceSlotId: read.receipt.slotId, accountRevision: read.accountRevision });
     return stageWorldProgress({
@@ -1811,23 +1844,37 @@ export class CleanEpochAccountStore {
     }, session, request.action, request.publicationId);
   }
 
+  private worldWorkBinding(read: ReturnType<CleanEpochAccountStore["checkWorldProgressSource"]>): NativeClearQuayBinding {
+    const { receipt } = read;
+    return { accountId: receipt.accountId, accountGeneration: receipt.accountLifecycleGeneration,
+      worldInstanceId: receipt.worldInstanceId, characterId: receipt.characterId, campaignId: receipt.campaignId,
+      continuityId: receipt.continuityId, slotId: receipt.slotId, slotGenerationId: receipt.slotGenerationId };
+  }
+
   async previewWorldProgress(authorization: WorldAuthorization, scope: WorldFounderScope, input: WorldProgressRequest) {
-    const request = structuredClone(input);
-    const read = await this.readWorldFounder(authorization, scope);
-    return this.replayWorldProgress(this.checkWorldProgressSource(read, request), request);
+    const captured = captureWorldWorkRequest(input);
+    if (!captured) fail("invalid_record", "World preview command identity is invalid.");
+    const { request, strict } = captured;
+    const read = this.checkWorldProgressSource(await this.readWorldFounder(authorization, scope), request);
+    const tagged = request.action.kind === 'clear_quay' || artifactHasWorldWork(read.sourceArtifactRaw);
+    if (tagged && !strict) fail("invalid_record", "Tagged World work requires exact command fields.");
+    return this.replayWorldProgress(read, request, tagged);
   }
 
   /** The caller supplies a command and its source identity. Only owner replay can generate Save bytes. */
   async saveWorldProgress(authorization: WorldAuthorization, scope: WorldFounderScope, input: WorldProgressRequest) {
     scope = { ...scope };
-    const request = structuredClone(input);
-    if (!request || typeof request.publicationId !== "string" || !/^world[.]save[.][0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(request.publicationId) ||
-        !request.action || typeof request.action.kind !== "string")
-      fail("invalid_record", "World Save command identity is invalid.");
-    const fingerprint = worldProgressFingerprint(request);
+    const captured = captureWorldWorkRequest(input);
+    if (!captured) fail("invalid_record", "World Save command identity is invalid.");
+    const { request, strict } = captured;
     type Read = Awaited<ReturnType<CleanEpochAccountStore["readWorldFounder"]>>;
     const retry = (read: Read) => {
       if (read.status !== "ready" || read.progress?.publicationId !== request.publicationId) return null;
+      const tagged = read.progress.inputFingerprint.startsWith(WORLD_WORK_PREFIX);
+      const witness = tagged ? decodeWorldWorkWitness(read.progress.inputFingerprint) : null;
+      if (tagged && (!strict || !witness)) fail("conflict", "The retained World work command differs from this retry.");
+      const fingerprint = witness ? encodeWorldWorkWitness(this.worldWorkBinding(read), request, witness.sourceDigest)
+        : worldProgressFingerprint(request);
       if (read.progress.inputFingerprint !== fingerprint)
         fail("conflict", "The World Save identifier already belongs to another command.");
       return read;
@@ -1837,13 +1884,17 @@ export class CleanEpochAccountStore {
     if (accepted) return accepted;
     try {
       const read = this.checkWorldProgressSource(initial, request);
-      const session = await this.replayWorldProgress(read, request);
+      const tagged = request.action.kind === 'clear_quay' || artifactHasWorldWork(read.sourceArtifactRaw);
+      if (tagged && !strict) fail("invalid_record", "Tagged World work requires exact command fields.");
+      const fingerprint = tagged ? worldWorkEvidence(this.worldWorkBinding(read), request, read.sourceArtifactRaw)
+        : worldProgressFingerprint(request);
+      const session = await this.replayWorldProgress(read, request, tagged);
       const verified = await this.verifiedFounderWorld(authorization, scope);
       const account = verified.account;
       if (account.revision !== request.accountRevision) fail("stale_head", "The account changed before Save.");
       const { slotId, artifactId, publicationId, campaignRevision } = read.receipt;
       const savedAt = new Date().toISOString();
-      const snapshot = evaluateAchievementProgress(session.snapshot as unknown as SaveSnapshot, account.profile,
+      const snapshot = tagged ? projectWorldWork(session.snapshot, savedAt) : evaluateAchievementProgress(session.snapshot as unknown as SaveSnapshot, account.profile,
         { slotId, touchHistory: true, recordedAt: savedAt }).nextSnapshot;
       if (!isNativeTargetCampaignSnapshot(snapshot)) fail("invalid_record", "World Save failed native snapshot admission.");
       const publication = await buildNativeGearArtifactPublication(snapshot, slotId, {
@@ -1855,7 +1906,7 @@ export class CleanEpochAccountStore {
       const projected = deserializeSnapshot(envelopeFromRaw(publication.artifactRaw).snapshot);
       const payloadFingerprint = JSON.stringify({ slotId, capturedAtTick: projected.capturedAtTick,
         characterAchievementIds: projected.playerState.achievements.unlocked.map(entry => entry.achievementId) });
-      await this.publishDescendantInternal({ publication, expectedAccountRevision: request.accountRevision,
+      await this.#publishDescendantInternal({ publication, expectedAccountRevision: request.accountRevision,
         sourceSlotId: slotId, sourceArtifactId: artifactId, sourcePublicationId: publicationId,
         sourceSnapshotRaw: JSON.stringify(read.loaded.snapshot),
         consumerPlans: ORDINARY_DESCENDANT_CONSUMERS.map(kind => ({ kind, payloadFingerprint })),
@@ -3551,10 +3602,10 @@ export class CleanEpochAccountStore {
 
   /** Ordinary-save entry point. The accepted head remains nonplayable until its consumers complete. */
   async publishDescendant(request: CleanEpochDescendantRequest): Promise<CleanEpochDescendantResult> {
-    return this.publishDescendantInternal(request);
+    return this.#publishDescendantInternal(request);
   }
 
-  private async publishDescendantInternal(request: CleanEpochDescendantRequest, world?: {
+  async #publishDescendantInternal(request: CleanEpochDescendantRequest, world?: {
     verified: Awaited<ReturnType<CleanEpochAccountStore["verifiedFounderWorld"]>>;
     request: WorldProgressRequest;
     fingerprint: string;
@@ -3569,6 +3620,9 @@ export class CleanEpochAccountStore {
         (sessionWitness !== undefined && (!isSoundingsAdmissionWitness(sessionWitness) || sessionWitness.posture !== "session")))
       fail("invalid_record", "Descendant request identity is invalid.");
     const envelope = envelopeFromRaw(input.artifactRaw);
+    const tagged = world?.fingerprint.startsWith(WORLD_WORK_PREFIX) === true;
+    if (artifactHasWorldWork(input.artifactRaw) !== tagged)
+      fail("conflict", "Work-bearing descendants require authenticated World publication.");
     const proposedSnapshot = deserializeSnapshot(envelope.snapshot);
     const pendingDefeat = hasPendingNormalDefeat(proposedSnapshot);
     if (envelope.accountId !== input.accountId || envelope.campaignId !== input.campaignId ||
@@ -3592,6 +3646,7 @@ export class CleanEpochAccountStore {
       witnessRequestId: snapshot.authorityLedger?.soundingsTurnIn?.version === 2
         ? snapshot.authorityLedger.soundingsTurnIn.requests[0]?.requestId ?? null : null,
       ...(request.pendingDefeatReceiptId ? { pendingDefeatReceiptId: request.pendingDefeatReceiptId } : {}),
+      ...(tagged && world ? { worldWorkWitness: world.fingerprint } : {}),
       consumerPlans, completedConsumerKinds: [], createdAt: input.control.updatedAt
     };
     if (!validDescendantRecovery(proposed, input.accountId, input.campaignId, envelope.publicationId))
@@ -3600,7 +3655,7 @@ export class CleanEpochAccountStore {
     let worldWrite: { head: AdvancedWorldHead; account: CleanEpochAccountRecord; recovery: CleanEpochDescendantRecovery } | undefined;
     const publicationStore = new CampaignIndexedDbStore(this.db,
       (_, tx) => this.beforeWrite?.(tx), (_, tx) => this.afterWrite?.(tx));
-    const publication = await publicationStore.publish(input, {
+    const extension: CampaignPublicationTransactionExtension = {
       storeNames: [CLEAN_EPOCH_ACCOUNT_STORE, CLEAN_EPOCH_CAMPAIGN_ATTEMPT_STORE, CLEAN_EPOCH_CAMPAIGN_RECOVERY_STORE, CLEAN_EPOCH_SLOT_GENERATION_STORE, CLEAN_EPOCH_ADDRESS_DELETION_STORE,
         CLEAN_EPOCH_DESCENDANT_RECOVERY_STORE, CLEAN_EPOCH_TERMINAL_RECOVERY_STORE,
         ...(world ? WORLD_FOUNDER_SCOPE_STORES.filter(name => name !== CLEAN_EPOCH_ACCOUNT_STORE) : [])],
@@ -3756,6 +3811,14 @@ export class CleanEpochAccountStore {
           if (!exactEqual(evaluated.nextSnapshot, snapshot))
             fail("invalid_record", "Descendant account projection would change accepted artifact.");
           if (world && worldHead) {
+            if (tagged) {
+              const binding: NativeClearQuayBinding = { accountId: account.accountId,
+                accountGeneration: accountLifecycleGeneration(account), worldInstanceId: worldHead.worldInstanceId,
+                characterId: worldHead.intent.characterId, campaignId: worldHead.intent.campaignId,
+                continuityId: worldHead.intent.continuityId, slotId: sourcePointer.slotId,
+                slotGenerationId: sourcePointer.slotGenerationId };
+              verifyWorldWorkTransition(world.fingerprint, binding, sourceRaw.raw, input.artifactRaw);
+            }
             const elapsedWorldSeconds = worldElapsedSeconds(snapshot.clock.tick);
             if (!Number.isSafeInteger(elapsedWorldSeconds) || elapsedWorldSeconds < worldHead.clock.elapsedWorldSeconds ||
                 snapshot.clock.tick !== snapshot.capturedAtTick || sourceArtifactId !== current.headArtifactId ||
@@ -3796,7 +3859,11 @@ export class CleanEpochAccountStore {
           this.afterWrite?.(tx);
         }
       }
-    });
+    };
+    if (tagged) worldWorkExtensions.add(extension);
+    let publication: CampaignStorePublishResult;
+    try { publication = await publicationStore.publish(input, extension); }
+    finally { if (tagged) worldWorkExtensions.delete(extension); }
     const recovery = world ? worldWrite?.recovery :
       await this.readDescendantRecovery(input.accountId, input.campaignId, envelope.publicationId);
     if (!recovery || !sameDescendantSource(recovery, proposed))
