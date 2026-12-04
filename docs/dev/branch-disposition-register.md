@@ -1,3 +1,8 @@
+## 2026-12-04 — W1-B Connector execution hardening candidate
+
+- Inspected master 4029cb2c5cf1f11e6d6a883ececc80a060fef915; created gpt/starfall-w1b-execution-hardening-2026-12-04 at exact base. [Focused evidence](evidence/starfall-w1b-connector-execution-hardening-2026-12-04.md) at 3ede9a1989334bac8a5b316272c1fb5febfe18bd; B1 prompt commit 6ab2c70849715826ec5cad91ba6a10a0b9092f66. Obtain final coordination head by live readback. CANDIDATE_INTEGRATION: documentation only, integrate at B1 opening after live head/path/semantic comparison. Retain until B1 and subsequent named owner/source consumer have reconciled exact evidence; no source merge or acceptance inferred.
+- W1-A a2621b3c80a985af24f1854b42cb6b77041cb06c ancestral (master 1 ahead), regional audit 21b9b617612430276250a8b41bb1c8ee9d561c23 ancestral (master 10 ahead), post-audit readiness b793c1e80efc1e18e3b911354a88ec937035824f diverged (master 8 ahead / 1 unique; earlier document equivalence recorded). Keep HOLD_NAMED_CONSUMER pending full linked-consumer closure and equivalence/PR check. Live open PR search returned 79; no W1-titled PR. Local 53 worktrees not reverified. No unrelated cleanup, PR change or deletion.
+
 ## 2026-12-04 — W1-A executable admission and Connector integration
 
 - Local and live remote `master` started at `12b5ed106fee80a6fcc9011471419b091d8cdc13`. Reviewed 77 local branch refs, the remote-tracking inventory and 53 worktrees. GitHub listed 79 open PRs, #6–#73, #76–#80 and #82–#87. No open PR was linked to W1 or the three Starfall evidence refs. Earlier protected and retained refs keep their recorded triggers.
