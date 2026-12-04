@@ -1,3 +1,8 @@
+## 2026-12-04 — W1-B2 Connector owner/replay supplement
+
+- `gpt/starfall-w1b2-owner-replay-preparation-2026-12-04` created at verified isolated B1 publication `5c3021d9b1fcbad202375b6d77266aac736aae04`. [Evidence](evidence/starfall-w1b2-owner-replay-connector-preparation-2026-12-04.md) initial commit `ec091ea0ceace7b4b4fa5748c63b379282cc70e4`; obtain exact final branch head by live readback. CANDIDATE_INTEGRATION for existing B1 lineage at B2 opening, after current-head/semantic review; retain for B2/B4 named consumer closure. Master stays `4029cb2c5cf1f11e6d6a883ececc80a060fef915`; B1 branch remains ACTIVE_WORK for B2. No source changes, acceptance or direct master integration.
+- Earlier retained Starfall evidence refs and all unrelated dispositions unchanged; no branch/PR/worktree removal. This targeted Connector pass checked relevant live branch search and exact B1/master heads, not full local or PR inventory; prior recorded 79 PRs/53 worktrees are not reverified local facts.
+
 ## 2026-12-04 — Isolated W1-B1 contract and Connector integration
 
 - Fetched and verified local/remote `master` at `4029cb2c5cf1f11e6d6a883ececc80a060fef915`, clean tracked checkout, 77 local branches before candidate creation, 53 worktrees and 79 GitHub open PRs (#6–#73, #76–#80, #82–#87). No W1 PR was identified. Existing unrelated refs and worktrees retain their dispositions.
