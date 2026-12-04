@@ -1,3 +1,7 @@
+## 2026-12-04 — UI review pass 3 (design only)
+
+[Travel, belongings and survival refinement](../design/gameplay-travel-inventory-survival-ui-refinement-2026-12-04.md) initial commit `37d781b8a0cc7c3732ef8f474a52d2090b41dffb`. V3 55756-byte HTML attachment SHA-256 `6be2ce7a948d7a27d79ed98b745ba14d2b705eb67f663fb59bc8199ce3e25161`. Node syntax and five viewport matrices for new scenario and W1 smoke passed; other V2 full scenarios not rerun. All values fictional review fixtures. No real game tests, owner activation, runtime, schema, version, master, deployment or prompt changes.
+
 ## 2026-12-04 — Contextual gameplay UI review pass 2 (design only)
 
 [Refinement and exact prototype evidence](../design/gameplay-contextual-activity-and-interaction-refinement-2026-12-04.md) initial commit `e52522a840b7efab1e85064e45b6fd53be9f41c5`; retained V1 attachment, new 41721-byte V2 HTML SHA-256 `7636e16d211a8a9c4412dc840ed55a9a7b53ff77fb31ba99b2f423ce38893179`. Node syntax and all six scenario interactions at each of five viewports passed standalone Chromium; focused Enter and theme checks. No game owner, actual Save, full accessibility, local build or production UI tests. No source, schema, data, milestone, version, deployment, active prompt or master changes. W1 remains one hour and exact nine copper; no future resource/activity or economy admission.
