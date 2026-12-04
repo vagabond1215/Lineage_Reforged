@@ -1,5 +1,7 @@
 # Gameplay UI evolution — from native review to a player-centered World shell
 
+> **2026-12-04 owner clarification:** [Scene-first contextual interaction direction](contextual-scene-first-gameplay-ui-direction-2026-12-04.md) governs this plan's interaction placement and supersedes any free-standing quest CTA illustration. The current scene is the upper-level play layer; actual NPC/role, station, encounter or discovery context leads to a specific offer or objective. No location-triggered quest acceptance popup. B3 uses the existing approved abstract Duty Harbormaster interaction, not a new NPC or site. U1 prioritizes active surroundings and contextual actions rather than a passive Home dashboard. Environmental exploration and resource interactions remain owner-gated.
+
 2026-12-04 Eastern | PROPOSED DESIGN / CONNECTOR PLAN ONLY. Inspected isolated B2 publication 74d0ed78fa11d14b489c208f6e66e3c008d841db; master 4029cb2c5cf1f11e6d6a883ececc80a060fef915. Game 0.1.1-prealpha, INTEGRATED_LOOP, accepted DEV-0.7.5 and DEV-0.7.5.1. No milestone, source, content, version, runtime or deployment change. This plan is a presentation bridge, not approval to activate held gameplay or undertake an unrestricted redesign.
 
 ## 1. Authority and direction
