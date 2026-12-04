@@ -4,6 +4,7 @@ import { CleanEpochAccountAdapter } from '../src/game-shell/cleanEpochAccountAda
 import { CLEAN_EPOCH_DATABASE_NAME, openCleanEpochAccountStore } from '../src/game-shell/cleanEpochAccountStore.js';
 import { CampaignIndexedDbStore, openCampaignIndexedDbDatabase } from '../src/game-shell/campaignIndexedDbStore.js';
 import { buildNativeGearArtifactPublication } from '../src/game-shell/saveManager.js';
+import { stageWorldWork } from '../src/game-shell/worldWorkReplay.js';
 
 const QUEST = 'quest.ashen_reef_survey';
 const PREFLIGHT = 'Epoch archive failed complete integrity or graph preflight.';
@@ -286,6 +287,63 @@ function openRaw(name) {
   });
 }
 
+async function inspectRawRows(db) {
+  const names = [...db.objectStoreNames];
+  const tx = db.transaction(names, 'readonly');
+  return Object.fromEntries(await Promise.all(names.map(name => new Promise((resolve, reject) => {
+    const request = tx.objectStore(name).getAll();
+    request.onsuccess = () => resolve([name, request.result]);
+    request.onerror = () => reject(request.error);
+  }))));
+}
+
+function putRawRow(db, name, row) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(name, 'readwrite');
+    tx.oncomplete = resolve;
+    tx.onabort = () => reject(tx.error);
+    tx.objectStore(name).put(row);
+  });
+}
+
+export async function checkCorruptHistoryRefusal(accountId, password) {
+  const store = await openCleanEpochAccountStore();
+  const raw = await openRaw(CLEAN_EPOCH_DATABASE_NAME);
+  try {
+    const caller = await connect(store, accountId, password);
+    const accept = caller.work('accept');
+    await caller.choose(accept);
+    const paid = await caller.choose(caller.work('complete'));
+    const baseline = await graph(store);
+    const historical = recovery(baseline, accept.publicationId);
+    const [account] = rows(baseline, 'accounts');
+    const badAccount = structuredClone(account);
+    const receipt = badAccount.profile.campaignPublicationReceipts.find(item => item.publicationId === accept.publicationId);
+    check(receipt, 'no earlier phase consumer receipt to check');
+    receipt.appliedAt = '2001-01-01T00:00:00.000Z';
+    const lifecycle = { accountId, expectedRevision: paid.accountRevision,
+      expectedGeneration: paid.receipt.accountLifecycleGeneration, currentPassword: password };
+    const next = caller.request({ kind: 'quest', id: QUEST });
+    const cases = [[RECOVERIES, historical, { ...historical, worldWorkWitness: `${historical.worldWorkWitness} ` }],
+      ['accounts', account, badAccount]];
+    for (const [name, original, damaged] of cases) {
+      await putRawRow(raw, name, damaged);
+      try {
+        const corrupt = await inspectRawRows(raw);
+        await refuse(() => store.exportArchive(), `${name}: export of corrupt work graph`, 'invalid_record');
+        await refuse(() => caller.preview(next), `${name}: preview of corrupt work graph`);
+        await refuse(() => caller.save(next), `${name}: Save of corrupt work graph`);
+        await refuse(() => store.transitionAccount('reset', lifecycle), `${name}: reset of corrupt work graph`);
+        await refuse(() => store.transitionAccount('delete', { ...lifecycle, requestId: crypto.randomUUID() }),
+          `${name}: deletion of corrupt work graph`);
+        equal(await inspectRawRows(raw), corrupt, `${name}: rejected operation wrote partial rows`);
+      } finally { await putRawRow(raw, name, original); }
+    }
+    equal((await graph(store)).families, baseline.families, 'restored original evidence did not reopen exactly');
+    return cases.map(([name]) => name);
+  } finally { raw.close(); store.close(); }
+}
+
 async function checkBypass(store, caller, archive) {
   const accepted = caller.read;
   const { accountId, campaignId, slotId } = accepted.receipt;
@@ -500,8 +558,25 @@ function fixtureWithWallet(initial, wallet) {
   return replace(archive);
 }
 
-/** Disposable unsigned archive fixtures exercise otherwise unreachable legacy wallet edge cases. */
+/** Use exact founder bytes for the owner test and exercise custom wallet values in shared replay. */
 export async function checkOwnerWalletCases(initial, accountId, password) {
+  const store = await openCleanEpochAccountStore({ name: `b2-suspension-${crypto.randomUUID()}` });
+  let ownerBinding;
+  let initialRequest;
+  try {
+    await store.restoreArchive(JSON.stringify(initial));
+    const caller = await connect(store, accountId, password);
+    ownerBinding = binding(caller.read.receipt);
+    initialRequest = caller.work('accept');
+    await caller.choose(initialRequest);
+    await soundings(caller, true);
+    const paid = await caller.choose(caller.work('complete'));
+    equal(wallet(paid), [21, 8, 9], 'resumed accepted work changed physical denominations');
+    check(paid.loaded.snapshot.nativeClearQuay.occurrenceId === initialRequest.action.command.occurrenceId,
+      'Soundings suspension rerolled accepted work');
+    assertRecoveries(await graph(store), paid);
+  } finally { store.close(); }
+
   const max = Number.MAX_SAFE_INTEGER;
   const ordinary = { gold: 16, silver: 8, copper: 0 };
   const cases = [['missing wallet', undefined], ['null wallet', null]];
@@ -519,19 +594,30 @@ export async function checkOwnerWalletCases(initial, accountId, password) {
   for (const [label, walletInput, expected] of cases) {
     const target = await openCleanEpochAccountStore({ name: `b2-wallet-fixture-${crypto.randomUUID()}` });
     try {
-      await target.restoreArchive(await signedArchive(fixtureWithWallet(initial, walletInput)));
-      const caller = await connect(target, accountId, password);
+      const altered = fixtureWithWallet(initial, walletInput);
+      await refuse(async () => target.restoreArchive(await signedArchive(altered)), `${label}: altered founder`, 'invalid_record');
+      check((await graph(target)).families.every(item => item.count === 0), `${label}: refused founder wrote rows`);
+      const [artifact] = rows(altered, 'artifacts');
       if (expected === undefined) {
-        const before = await graph(target);
-        const error = await refuse(() => caller.save(caller.work('accept')), label, 'conflict');
+        const error = await refuse(() => stageWorldWork(artifact.raw, ownerBinding, initialRequest), label);
         check(error.error.includes(label.startsWith('overflow') ? 'overflow' : 'invalid_wallet'), `${label}: wrong admission gate`);
-        equal((await graph(target)).families, before.families, `${label}: refused wallet changed stored rows`);
       } else {
-        const accepted = await caller.choose(caller.work('accept'));
-        equal(wallet(accepted), [16, 8, walletInput.copper], `${label}: accept changed the wallet`);
-        const paid = await caller.choose(caller.work('complete'));
-        equal(wallet(paid), [16, 8, expected], `${label}: owner changed physical denominations`);
-        check(paid.loaded.snapshot.clock.tick === 1, `${label}: expected one accepted hour`);
+        const accepted = stageWorldWork(artifact.raw, ownerBinding, initialRequest);
+        equal(accepted.snapshot.playerState.currency, walletInput, `${label}: accept changed the wallet`);
+        const artifactId = `artifact.${crypto.randomUUID()}`;
+        const next = await buildNativeGearArtifactPublication(accepted.snapshot, ownerBinding.slotId, {
+          artifactId, generationId: `generation.${crypto.randomUUID()}`, publicationId: initialRequest.publicationId,
+          savedAt: '2026-12-04T22:00:00.000Z', expectedHead: { artifactId: artifact.artifactId,
+            publicationId: artifact.publicationId, revision: artifact.headRevision },
+          expectedSlotAddress: { artifactId: artifact.artifactId, publicationId: artifact.publicationId },
+        });
+        const publicationId = id();
+        const request = { ...initialRequest, publicationId, artifactId, worldRevision: initialRequest.worldRevision + 1,
+          sourcePublicationId: initialRequest.publicationId, accountRevision: initialRequest.accountRevision + 1,
+          action: { kind: 'clear_quay', command: { ...initialRequest.action.command, kind: 'complete', publicationId } } };
+        const paid = stageWorldWork(next.artifactRaw, ownerBinding, request);
+        equal(paid.snapshot.playerState.currency, { ...walletInput, copper: expected }, `${label}: replay changed physical denominations`);
+        check(paid.snapshot.clock.tick === 1, `${label}: expected one accepted hour`);
       }
       outcomes.push(label);
     } finally { target.close(); }

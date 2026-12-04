@@ -88,6 +88,12 @@ def run(chromium, origin, order):
             entry["finalization"](page, "Mara", "Quayward")
             graph, _ = entry["check_founder"](page, genesis, "Mara Quayward")
             [account] = graph["accounts"]
+            if order == "graph-only":
+                cases = page.evaluate("""async ([url, account, password]) =>
+                  (await import(url)).checkCorruptHistoryRefusal(account, password)""",
+                                      [HARNESS, account["accountId"], entry["PASSWORD"]])
+                print(f"PASS corrupt retained history refused by export, preview, Save, reset and delete: {cases}", flush=True)
+                return
             result = page.evaluate("""async ([url, account, password, first]) =>
               (await import(url)).runOwnerLifecycle(account, password, first)""",
                                    [HARNESS, account["accountId"], entry["PASSWORD"], order == "work-first"])
@@ -110,7 +116,7 @@ def run(chromium, origin, order):
                 cases = page.evaluate("""async ([url, archive, account, password]) =>
                   (await import(url)).checkOwnerWalletCases(archive, account, password)""",
                                       [HARNESS, result["initialArchive"], account["accountId"], entry["PASSWORD"]])
-                print(f"PASS authenticated wallet fixtures: {cases}", flush=True)
+                print(f"PASS authenticated Soundings suspension/resume, immutable founder refusal, and replay wallet edges: {cases}", flush=True)
             if result["legacyArchive"]:
                 check_old_reader(page, result["legacyArchive"], result["archive"])
         finally:
@@ -120,14 +126,15 @@ def run(chromium, origin, order):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("origin")
-    parser.add_argument("--order", choices=["work-first", "soundings-first", "both"], default="both")
+    parser.add_argument("--order", choices=["work-first", "soundings-first", "graph-only", "all"], default="all")
     args = parser.parse_args()
     endpoint = urlsplit(args.origin)
     assert args.origin == os.environ.get("LINEAGE_TASK_OWNED_ORIGIN")
     assert endpoint.scheme == "http" and endpoint.hostname == "127.0.0.1" and endpoint.port
     assert not (endpoint.path or endpoint.query or endpoint.fragment or endpoint.username or endpoint.password)
     with sync_playwright() as playwright:
-        for order in ["work-first", "soundings-first"] if args.order == "both" else [args.order]:
+        orders = ["work-first", "soundings-first", "graph-only"] if args.order == "all" else [args.order]
+        for order in orders:
             run(playwright.chromium, args.origin, order)
 
 
