@@ -12,6 +12,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 entry = runpy.run_path(str(Path(__file__).with_name("world-founder-entry-browser-qa.py")))
+classic = runpy.run_path(str(Path(__file__).with_name("new-ui-mainline-browser-qa.py")))
 button, snapshot, sign_in, library = (entry[key] for key in ("button", "snapshot", "sign_in", "library"))
 ABORT_SAVE = """
 const put = IDBObjectStore.prototype.put;
@@ -38,6 +39,21 @@ def continue_game(page, name):
     button(page, name).click()
     button(page, "Continue").click()
     expect(page.locator("[data-world-gameplay='true']")).to_be_visible(timeout=60000)
+
+
+def check_gameplay_layout(page):
+    for width in (320, 768, 1280):
+        page.set_viewport_size({"width": width, "height": 800})
+        entry["existing"]["width_check"](page)
+        quests = button(page, "Quests")
+        quests.focus()
+        page.keyboard.press("Enter")
+        expect(quests).to_be_focused()
+        expect(button(page, "Accept quest")).to_be_in_viewport()
+        expect(button(page, "Save")).to_be_in_viewport()
+        page.keyboard.press("Tab")
+        assert page.evaluate("document.activeElement.closest('[data-world-gameplay]') !== null")
+    print("PASS gameplay keyboard navigation and visible action/Save controls at 320, 768 and 1280 px")
 
 
 def choose(page, tab, action):
@@ -104,6 +120,94 @@ def owner_retry(page, head):
     }""", [head, entry["PASSWORD"]])
 
 
+def archive_transfer(page, archive=None):
+    return page.evaluate("""async archive => {
+      const { openCleanEpochAccountStore } = await import('/src/game-shell/cleanEpochAccountStore.ts');
+      const store = await openCleanEpochAccountStore();
+      try {
+        if (archive === null) return await store.exportArchive();
+        await store.restoreArchive(archive);
+      } finally { store.close(); }
+    }""", archive)
+
+
+def corrupt_descendant(page, database, head):
+    page.evaluate("""async ([name, key]) => {
+      const db = await new Promise((resolve, reject) => {
+        const request = indexedDB.open(name);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      try {
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction('descendantPublicationRecoveries', 'readwrite');
+          tx.oncomplete = resolve;
+          tx.onabort = () => reject(tx.error);
+          tx.objectStore('descendantPublicationRecoveries').delete(key);
+        });
+      } finally { db.close(); }
+    }""", [database, [head["accountId"], head["intent"]["campaignId"], head["progress"]["publicationId"]]])
+
+
+def check_restored_archive(launch, origin, name, archive, final, head):
+    with TemporaryDirectory(prefix="lineage-p5-restore-") as profile:
+        context = launch(profile)
+        try:
+            page = context.pages[0]
+            page.goto(origin)
+            expect(page.get_by_label("Display Name", exact=True)).to_be_visible(timeout=30000)
+            archive_transfer(page, archive)
+            reopen(page, origin, name)
+            continue_game(page, name)
+            assert snapshot(page) == final
+            button(page, "Back to World Characters").click()
+            button(page, "Sign Out").click()
+            button(page, "Create Account").click()
+            entry["register"](page, "P5 Other Account")
+            library(page)
+            expect(button(page, "Create New World")).to_be_enabled()
+            expect(button(page, "Open World")).to_have_count(0)
+            expect(page.get_by_text("P4 Soundings", exact=True)).to_have_count(0)
+            graph = snapshot(page)
+            assert len(graph["accounts"]) == 2
+            assert final["accounts"][0] in graph["accounts"]
+            assert {key: value for key, value in graph.items() if key != "accounts"} == {
+                key: value for key, value in final.items() if key != "accounts"
+            }
+            database = entry["existing"]["DATABASE"]
+            corrupt_descendant(page, database, head)
+            broken = snapshot(page)
+            assert len(broken["descendantPublicationRecoveries"]) == len(final["descendantPublicationRecoveries"]) - 1
+            page.goto(origin, wait_until="domcontentloaded")
+            sign_in(page, "P4 Browser")
+            library(page)
+            expect(page.get_by_role("heading", name="World inventory blocked")).to_be_visible(timeout=60000)
+            expect(button(page, "Open World")).to_have_count(0)
+            expect(button(page, "Create New World")).to_be_disabled()
+            assert snapshot(page) == broken
+            print("PASS progressed archive restore and exact Continue, second-account isolation, missing receipt blocks World admission")
+        finally:
+            context.close()
+
+
+def check_classic(launch, origin):
+    with TemporaryDirectory(prefix="lineage-p5-classic-") as profile:
+        context = launch(profile)
+        try:
+            page = context.pages[0]
+            page.goto(origin + "?classicUi=1")
+            page.get_by_label("Display Name", exact=True).fill("P5 Classic")
+            page.get_by_label("Password", exact=True).fill(entry["PASSWORD"])
+            page.get_by_label("Confirm Password", exact=True).fill(entry["PASSWORD"])
+            button(page, "Create Account").click()
+            graph = classic["open_slot"](page)
+            assert len(graph["artifacts"]) == len(graph["controls"]) == len(graph["slots"]) == 1
+            assert all(not graph[family] for family in (*entry["existing"]["PAIR"], "worldPlayableHeadsV9"))
+            print("PASS separate Classic profile creates an ordinary account-slot campaign without a World association")
+        finally:
+            context.close()
+
+
 def run(chromium, origin):
     name = "Mara Soundinghand"
 
@@ -111,14 +215,18 @@ def run(chromium, origin):
         return chromium.launch_persistent_context(profile, executable_path=os.environ["CHROMIUM_EXECUTABLE"],
                                                   viewport={"width": 1280, "height": 800})
 
+    check_classic(launch, origin)
     with TemporaryDirectory(prefix="lineage-p4-browser-") as profile:
         context = launch(profile)
         try:
             context.add_init_script(ABORT_SAVE)
             page = context.pages[0]
             genesis = entry["new_world"](page, origin, "P4 Browser", "P4 Soundings")
+            page.set_viewport_size({"width": 320, "height": 800})
             entry["finalization"](page, "Mara", "Soundinghand")
+            entry["existing"]["width_check"](page)
             initial, _ = entry["check_founder"](page, genesis, name)
+            check_gameplay_layout(page)
             other = context.new_page()
             reopen(other, origin, name)
             continue_game(other, name)
@@ -163,7 +271,9 @@ def run(chromium, origin):
             final = snapshot(page)
             head, paid = accepted(final)
             assert paid["nativeSoundingsTurnIn"]
-            assert paid["playerState"]["currency"]["gold"] == unpaid["playerState"]["currency"]["gold"] + 5
+            starter = json.loads(json.loads(initial["slots"][0]["raw"])["snapshot"])["playerState"]["currency"]
+            assert unpaid["playerState"]["currency"] == starter
+            assert paid["playerState"]["currency"] == {**starter, "gold": starter["gold"] + 5}
             assert paid["playerState"]["location"]["settlementId"] == "settlement.starfall_port"
             assert paid["playerState"]["location"]["siteLabel"] not in {"Survey Anchorage", "Ashen Reef"}
             assert paid["clock"]["tick"] > reef["clock"]["tick"]
@@ -187,9 +297,22 @@ def run(chromium, origin):
             expect(button(page, "Submit Soundings — 5 gold")).to_have_count(0)
             expect(button(page, "Save")).to_be_disabled()
             assert snapshot(page) == final
+            archive = archive_transfer(page)
+            print("READBACK " + json.dumps({
+                "world": head["worldInstanceId"], "character": head["intent"]["characterId"],
+                "campaign": head["intent"]["campaignId"], "slot": head["intent"]["attempt"]["slotId"],
+                "slotGeneration": head["intent"]["slotGenerationId"], "initialArtifact": initial["artifacts"][0]["artifactId"],
+                "artifact": head["progress"]["artifactId"], "publication": head["progress"]["publicationId"],
+                "source": head["sourceFingerprint"], "projection": head["projectionFingerprint"],
+                "revision": head["revision"], "clock": head["clock"], "location": paid["playerState"]["location"]["siteLabel"],
+                "quest": quest["statusLabel"], "walletBefore": starter, "walletAfter": paid["playerState"]["currency"],
+                "descendantPublications": len(final["descendantPublicationRecoveries"]),
+                "consumerReceipts": len(final["accounts"][0]["profile"]["campaignPublicationReceipts"]),
+            }, sort_keys=True))
             print(f"PASS fresh-process authentication, World roster, Character selection and exact resumed artifact {head['progress']['artifactId']}")
         finally:
             context.close()
+    check_restored_archive(launch, origin, name, archive, final, head)
 
 
 if __name__ == "__main__":
