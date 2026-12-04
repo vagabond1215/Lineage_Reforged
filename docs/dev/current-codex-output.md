@@ -1,3 +1,7 @@
+## 2026-12-04 — W1-B Connector preparation (not Codex execution)
+
+Unversioned, development and Game-version impact none. [Focused evidence and B1–B4 matrix](evidence/starfall-w1b-connector-execution-hardening-2026-12-04.md) at 3ede9a1989334bac8a5b316272c1fb5febfe18bd; inspected master 4029cb2c5cf1f11e6d6a883ececc80a060fef915. Verified exact source paths and historical reader composition, W1-A probe source, actual latest World fingerprint and recovery/atomic publication/graph seams; derived suspension retained; identified need for per-transition retained command evidence. W1-B overall L/XL; installed S B1 prompt, no runtime edit or local checks, no acceptance. 79 open PRs returned; three earlier economic refs retained; local inventory unverified. Candidate docs branch only; integrate after semantic comparison. Existing W1-A executable receipt below remains controlling. FP-007/008/009/011/014 apply to Connector scope; remaining executable matrix belongs to Codex. Game 0.1.1-prealpha, INTEGRATED_LOOP, DEV-0.7.5/DEV-0.7.5.1 unchanged. No deletion or deployment.
+
 ## 2026-12-04 — W1-A executable wallet and source admission
 
 `W1_A_EXECUTABLE_PREFLIGHT_COMPLETE / W1_B_OWNER_AND_SOURCE_CHANGES_REQUIRED`. Unversioned preflight, no parent, development and Game-version impact `none`. Game `0.1.1-prealpha`, posture `INTEGRATED_LOOP`, accepted support `DEV-0.7.5.1`. Starting local and remote `master` `12b5ed106fee80a6fcc9011471419b091d8cdc13`. Runtime `e52a04b88ebe0595c074e0bf690b7ec82b9f5329`.
