@@ -1,3 +1,7 @@
+## 2026-12-04 — Contextual gameplay UI review pass 2 (design only)
+
+[Refinement and exact prototype evidence](../design/gameplay-contextual-activity-and-interaction-refinement-2026-12-04.md) initial commit `e52522a840b7efab1e85064e45b6fd53be9f41c5`; retained V1 attachment, new 41721-byte V2 HTML SHA-256 `7636e16d211a8a9c4412dc840ed55a9a7b53ff77fb31ba99b2f423ce38893179`. Node syntax and all six scenario interactions at each of five viewports passed standalone Chromium; focused Enter and theme checks. No game owner, actual Save, full accessibility, local build or production UI tests. No source, schema, data, milestone, version, deployment, active prompt or master changes. W1 remains one hour and exact nine copper; no future resource/activity or economy admission.
+
 ## 2026-12-04 — Current Situation interaction refinement (design only)
 
 [Refinement and prototype evidence](../design/gameplay-current-situation-interaction-refinement-2026-12-04.md) initial commit `ba25c0df41c7eb7b8934b20cc751d3f5e49f4689`. Standalone attachment SHA-256 `4b91bc431714a3e2a8c0cfbc1adf50b7ef7797594a50e6325f08915481e231e5`; five viewport checks, focused keyboard, dark/light and simulated interaction states passed. Not production app, account/World/Save execution, full accessibility or acceptance. Prototype not tracked in GitHub; historical creator preview unchanged. No runtime, version, master, deployment or active prompt changes. B3 contextual caller remains next authorized execution gate.
