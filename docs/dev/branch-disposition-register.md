@@ -1,3 +1,9 @@
+## 2026-12-05 — W1-B4 independent acceptance complete on isolated W1
+
+- `codex/starfall-w1-b1-native-contract-2026-12-04` is `CANDIDATE_INTEGRATION` following `W1_B4_ACCEPTED_LOCAL_INTEGRATED_LOOP`. B3 inspected head `328ab22b15f68643b53720b932ea6e8eacb6f62a`, runtime `db6411fcbc4e7d43531e9db069daf98163e76a61`, master/merge base `4029cb2c5cf1f11e6d6a883ececc80a060fef915`. Review the published exact child of the preparation head against live master only when a separate integration work order opens. [Fresh executable evidence](starfall-w1b4-independent-acceptance-2026-12-05.md).
+- `gpt/starfall-w1b4-independent-acceptance-preparation-2026-12-05` is `HOLD_NAMED_CONSUMER` at `b4c705c0ef085fc6aa8c6b9b1fa8c51b41499427`. The five additive documentation commits fast-forwarded onto isolated W1. B4 consumed the matrix. Revisit ref retirement when the integration review confirms the exact evidence is reachable from master and its branch/PR closure conditions are met. The broader design branch retains its separate U1 review trigger.
+- The live repository query returned 79 open PRs and no W1 PR. No ref deletion, PR transition or master integration was due. Earlier unrelated branches retain their recorded triggers.
+
 ## 2026-12-05 — W1-B4 independent acceptance preparation
 
 - `gpt/starfall-w1b4-independent-acceptance-preparation-2026-12-05` from exact B3 `328ab22b15f68643b53720b932ea6e8eacb6f62a`; [matrix](evidence/starfall-w1b4-independent-acceptance-preparation-2026-12-05.md) initial `907038c65da65b14bc1ee2048944840966b5a16e`. CANDIDATE_INTEGRATION, named consumer local independent B4 on existing isolated W1 lineage. Docs only, final head live readback; review and reconcile before execution. Design candidate ancestor retained for provenance/future U1; master and active Codex ref unchanged, no PR or cleanup. No acceptance or activation decision.
