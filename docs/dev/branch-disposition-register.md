@@ -1,3 +1,7 @@
+## 2026-12-05 — U1-A readiness candidate
+
+- `gpt/u1-scene-first-readiness-2026-12-05` from bed1b204bd46f868f7d5647e2fb3514e12ad8ca0: CANDIDATE_INTEGRATION, named consumer local U1-B, [readiness packet](u1-scene-first-readiness-2026-12-05.md). Documentation only; no runtime changes, no PR or deletion. Existing W1 MERGED_RETIRE triggers preserved; broader UI design retained for U1. 79 open PRs, none with U1/scene-first/current situation title. Local worktrees unavailable; verify before implementation.
+
 ## 2026-12-05 — W1 integrated at DEV-0.7.6
 
 - `codex/starfall-w1-b1-native-contract-2026-12-04` is `MERGED_RETIRE`. Its [integration receipt](starfall-w1-master-integration-2026-12-05.md) and independently accepted B4 `8fa461206ba5d592d175fa4a7f548593ac79ac4c` are reachable from the published master fast-forward. Preserve the ref until the dedicated retirement review confirms no worktree through this ref needs it. The evidence fix is `a21adf7869a068e8eb03cbed13fb124ee8634f5b`.

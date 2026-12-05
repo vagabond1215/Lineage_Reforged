@@ -1,3 +1,7 @@
+## 2026-12-05 — U1-A scene-first readiness (Connector)
+
+`U1_A_SOURCE_READY / LOCAL_IMPLEMENTATION_REQUIRED`. Unversioned, impact none. [Source map and bounded U1-B matrix](u1-scene-first-readiness-2026-12-05.md), master bed1b204bd46f868f7d5647e2fb3514e12ad8ca0. Confirmed existing four destinations, owner action allowlist, authored Harbormaster role and W1-only confirmed snapshot seam; proposed Home/re-entry and all-action confirmed presentation before separate Soundings migration. No source, tests, build, runtime, deployment or master changes. FP-007/008/009 and FP-002/017 evidence boundary; local executable proof required. Suggested implementation commit `feat(ui): introduce World Current Situation re-entry`.
+
 ## 2026-12-05 — DEV-0.7.6 Clear Quay Work and Payment
 
 `W1_MASTER_INTEGRATED_LOCAL_ACCEPTED`. Primary development milestone `DEV-0.7.6 - Clear Quay Work and Payment`. Development impact `advances_current_band`, Game-version impact `none`. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. Inspected master `4029cb2c5cf1f11e6d6a883ececc80a060fef915`. B4 `8fa461206ba5d592d175fa4a7f548593ac79ac4c`, reviewed prep `d859823fb04f9a91f80ba0d58019baac370f005a`, evidence remedy `a21adf7869a068e8eb03cbed13fb124ee8634f5b`.
