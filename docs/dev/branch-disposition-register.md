@@ -1,3 +1,9 @@
+## 2026-12-05 — W1 exact-head integration held on master diff check
+
+- `codex/starfall-w1-b1-native-contract-2026-12-04` is `HOLD_NAMED_CONSUMER` for the evidence-custody resolution and exact-head master re-review. Remote retains accepted B4 `8fa461206ba5d592d175fa4a7f548593ac79ac4c`. The local branch contains the prepared documentation from `d859823fb04f9a91f80ba0d58019baac370f005a` and [blocked review](starfall-w1-master-integration-blocked-2026-12-05.md). Master stays at `4029cb2c5cf1f11e6d6a883ececc80a060fef915`.
+- `gpt/starfall-w1-master-integration-review-2026-12-05` is `HOLD_NAMED_CONSUMER` at `d859823fb04f9a91f80ba0d58019baac370f005a`. Its documentation was reconciled locally with no runtime or test change. Retain until the revised master gate establishes reachability and a later ref review clears it. Earlier B4 preparation and design evidence retain their master reachability and separate U1 triggers.
+- The repository-scoped query returned 79 open PRs and no W1 PR. This run stopped at the full diff validation before publication.
+
 ## 2026-12-05 — W1 exact-head master integration review
 
 - `gpt/starfall-w1-master-integration-review-2026-12-05` based on accepted `8fa461206ba5d592d175fa4a7f548593ac79ac4c`; [integration matrix](evidence/starfall-w1-master-integration-review-2026-12-05.md) initial `a4ff52f0323105547576c25774f5e55b32a6783f`. CANDIDATE_INTEGRATION / named local consumer exact-head W1 master integration, closeout after verified accepted publication and separate retirement checks. Docs only; final head live readback. Existing W1 ref accepted local, candidate integration; earlier preparation ancestors preserved, broader UI branch retains U1 consumer. Master unchanged, no PR transition or ref deletion; unrelated holds intact.
