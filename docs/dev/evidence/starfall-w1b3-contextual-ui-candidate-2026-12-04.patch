@@ -1,0 +1,218 @@
+diff --git a/apps/rpg-ui/src/game-shell/InGameShell.tsx b/apps/rpg-ui/src/game-shell/InGameShell.tsx
+--- a/apps/rpg-ui/src/game-shell/InGameShell.tsx
++++ b/apps/rpg-ui/src/game-shell/InGameShell.tsx
+@@ -23,7 +23,7 @@
+ import { isNativeTargetCampaignSnapshot } from '../../../../packages/engines/game-engine/src/native-campaign-rules.js';
+ import type { NativeFreshCampaignSnapshot } from '../../../../packages/engines/game-engine/src/native-campaign-rules.js';
+ import { NativeCharacterReviewShell } from './NativeCharacterReviewShell';
++import type { NativeCandidateAction, ClearQuayView } from './NativeSelectedCandidatePanel';
+-import type { NativeCandidateAction } from './NativeSelectedCandidatePanel';
+ import type { GameShellNotice, SaveSlotId, SaveSlotSummary } from './state.js';
+ 
+ type InGameShellProps = {
+@@ -33,6 +33,7 @@
+   nativeCandidate?: boolean;
+   onNativeAction?: (action: NativeCandidateAction) => void;
+   worldEntry?: string;
++  clearQuayView?: ClearQuayView;
+   slots: SaveSlotSummary[];
+   activeSlotId: SaveSlotId;
+   hasUnsavedChanges: boolean;
+@@ -183,6 +184,7 @@
+   campaignSessionControl,
+   nativeCandidate = false,
+   worldEntry,
++  clearQuayView,
+   onNativeAction,
+   slots,
+   activeSlotId,
+@@ -199,6 +201,7 @@
+     return isNativeTargetCampaignSnapshot(snapshot)
+       ? <NativeCharacterReviewShell snapshot={snapshot} onReturnToMainMenu={onReturnToMainMenu}
+           {...(worldEntry ? { worldEntry, onSave, worldSavePending: hasUnsavedChanges, worldNotice: notice,
++            ...(clearQuayView ? { clearQuayView } : {}),
+             ...(onNativeAction ? { onNativeAction } : {}) } :
+             nativeCandidate ? { control: campaignSessionControl as CampaignSessionControl<NativeFreshCampaignSnapshot>,
+             onSnapshotChange: onSnapshotChange as (nextSnapshot: NativeFreshCampaignSnapshot,
+diff --git a/apps/rpg-ui/src/game-shell/NativeCharacterReviewShell.tsx b/apps/rpg-ui/src/game-shell/NativeCharacterReviewShell.tsx
+--- a/apps/rpg-ui/src/game-shell/NativeCharacterReviewShell.tsx
++++ b/apps/rpg-ui/src/game-shell/NativeCharacterReviewShell.tsx
+@@ -5,7 +5,7 @@
+ import { SideNav } from '../components/SideNav.js';
+ import { TopResourceMeter } from '../components/ui/TopResourceMeter.js';
+ import { NativeCharacterPanel } from '../features/NativeCharacterPanel.js';
++import { NativeSelectedCandidatePanel, type NativeCandidateAction, type ClearQuayView } from './NativeSelectedCandidatePanel.js';
+-import { NativeSelectedCandidatePanel, type NativeCandidateAction } from './NativeSelectedCandidatePanel.js';
+ import type { NavItem, TabId } from '../types.js';
+ import type { GameShellNotice } from './state.js';
+ 
+@@ -23,7 +23,7 @@
+ /** Default selected review remains read-only; isolated QA/staging entries bind the candidate owner route. */
+ export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
+   control, onSnapshotChange, onSave, onQuickSave, onNativeAction, onRetireCharacter, worldEntry,
++  worldSavePending, worldNotice, clearQuayView }: {
+-  worldSavePending, worldNotice }: {
+   snapshot: NativeFreshCampaignSnapshot;
+   onReturnToMainMenu: () => void;
+   control?: CampaignSessionControl<NativeFreshCampaignSnapshot>;
+@@ -36,6 +36,7 @@
+   worldEntry?: string;
+   worldSavePending?: boolean;
+   worldNotice?: GameShellNotice | null;
++  clearQuayView?: ClearQuayView;
+ }) {
+   const [activeTab, setActiveTab] = useState<'character' | 'inventory' | 'world' | 'quests' | 'activity'>('character');
+   const resources = snapshot.playerState.resources;
+@@ -64,7 +65,7 @@
+             {worldEntry ? 'Back to World Characters' : 'Return to menu'}
+           </button>
+           {worldEntry && <button type="button" onClick={onSave} disabled={!worldSavePending}
++            className="rounded border border-[color:var(--color-border-soft)] px-2 py-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-200 disabled:opacity-50">Save</button>}
+-            className="rounded border border-[color:var(--color-border-soft)] px-2 py-1 text-sm disabled:opacity-50">Save</button>}
+           {candidate && <>
+             <button type="button" onClick={onSave}
+               className="rounded border border-[color:var(--color-border-soft)] px-2 py-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-200">Save</button>
+@@ -75,7 +76,9 @@
+           </>}
+         </div>
+         <p role={worldNotice?.tone === 'warning' ? 'alert' : 'status'} className="mt-1 text-xs text-[color:var(--color-text-secondary)]">
++          {worldEntry ? worldNotice?.detail ?? (worldSavePending
++            ? 'Action prepared. Save to commit; nothing is confirmed yet.'
++            : `${worldEntry} · Current situation`) :
+-          {worldEntry ? worldNotice?.detail ?? `${worldEntry} · ${worldSavePending ? 'Save this action to continue.' : 'Soundings'}` :
+             candidate ? 'Native v3 candidate under review. Default gameplay activation remains held.' :
+             'Native campaign review only. Gameplay actions and Save are held until the full v3 selected route is ready.'}
+         </p>
+@@ -92,6 +95,7 @@
+         : (candidate || worldEntry) && onNativeAction
+           ? <NativeSelectedCandidatePanel snapshot={snapshot} mode={activeTab} onAction={onNativeAction}
+               worldEntry={!!worldEntry}
++              {...(worldEntry && clearQuayView ? { clearQuayView, onOpenWorld: () => setActiveTab('world') } : {})}
+               hasUnpublishedState={worldEntry ? !!worldSavePending : control?.hasUnpublishedGameplayState ?? false} />
+           : null}
+     />
+diff --git a/apps/rpg-ui/src/game-shell/NativeSelectedCandidatePanel.tsx b/apps/rpg-ui/src/game-shell/NativeSelectedCandidatePanel.tsx
+--- a/apps/rpg-ui/src/game-shell/NativeSelectedCandidatePanel.tsx
++++ b/apps/rpg-ui/src/game-shell/NativeSelectedCandidatePanel.tsx
+@@ -1,3 +1,6 @@
++import { useState } from 'react';
++import type { NativeClearQuayCommand } from '../../../../packages/engines/game-engine/src/native-clear-quay.js';
++import type { PlayerCurrencyState } from '../../../../packages/shared/types/src/index.js';
+ import { listLegalPlayerCombatCommands } from '../../../../packages/engines/game-engine/src/combat/index.js';
+ import { resolveNearbyExplorationPlan } from '../../../../packages/engines/game-engine/src/player-nearby-exploration.js';
+ import { resolvePlayerQuestAcceptancePlan } from '../../../../packages/engines/game-engine/src/player-quest-acceptance.js';
+@@ -13,19 +16,87 @@
+   | { kind: 'travel'; id: string }
+   | { kind: 'survey' }
+   | { kind: 'turn_in' }
++  | { kind: 'clear_quay'; verb: NativeClearQuayCommand['kind'] }
+   | { kind: 'explore' }
+   | { kind: 'admit' }
+   | { kind: 'combat'; actionType: string; targetId: string | null };
+ 
+ const buttonClass = 'rounded border border-[color:var(--color-border-soft)] px-2 py-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-200 disabled:opacity-50';
+ 
++/** Display-only context. No binding, command identity or publication authority in this prop. */
++export type ClearQuayView = {
++  status: 'offered' | 'accepted' | 'paid' | 'unavailable';
++  reason?: string;
++  phase?: 'accepted' | 'withdrawn' | 'paid';
++  soundingsActive: boolean;
++  pending?: { verb: NativeClearQuayCommand['kind']; wallet: PlayerCurrencyState; tick: number; attempted: boolean };
++};
++
++function clearQuayStatus(work: ClearQuayView) {
++  if (work.phase === 'paid') return 'Completed and paid.';
++  if (work.phase === 'accepted' && work.soundingsActive) return 'Assignment suspended while Soundings is active.';
++  if (work.phase === 'accepted' && work.status === 'unavailable')
++    return work.reason === 'wrong_context' ? 'Return to the eligible Starfall harbor context to continue.' : 'Assignment unavailable in the current circumstances.';
++  if (work.phase === 'accepted') return 'Accepted assignment.';
++  if (work.phase === 'withdrawn') return 'Withdrawn before work.';
++  return 'Assignment not accepted.';
++}
++
++function ClearQuayInteraction({ work, snapshot, pending, onAction }: {
++  work: ClearQuayView; snapshot: NativeFreshCampaignSnapshot; pending: boolean;
++  onAction: (action: NativeCandidateAction) => void;
++}) {
++  const [open, setOpen] = useState(false);
++  // A different unpublished action can project a new location. Do not present the old contact in that scene.
++  const eligible = (work.status === 'offered' || work.status === 'accepted') && (!pending || !!work.pending);
++  const wallet = snapshot.playerState.currency;
++  if (!eligible && !work.phase && !work.pending) return null;
++  return <article className="space-y-2 rounded border border-[color:var(--color-border-soft)] p-3"
++    aria-label="Harbor work">
++    {eligible ? <>
++      <h3 className="font-semibold">Harbormaster's Office</h3>
++      <p className="text-sm">Speak with the Duty Harbormaster about harbor matters.</p>
++      <button className={buttonClass} type="button" aria-expanded={open}
++        onClick={() => setOpen(value => !value)}>{open ? 'End conversation' : 'Speak with Duty Harbormaster'}</button>
++      {open && <div className="space-y-2 border-t border-[color:var(--color-border-soft)] pt-2">
++        <h4 className="font-semibold">A Clear Quay</h4>
++        <p>Clear the three assigned debris groups on the safe dry cargo approach. Leave the loose board in place
++          and report it. Return the borrowed broom and basket.</p>
++        <p>One ordinary hour · 9 Copper Pennies · One finite assignment</p>
++        <p>{clearQuayStatus(work)}</p>
++        {work.status === 'offered' ? <div className="flex flex-wrap gap-2">
++          <button className={buttonClass} type="button" disabled={pending}
++            onClick={() => onAction({ kind: 'clear_quay', verb: 'accept' })}>Accept assignment</button>
++          <button className={buttonClass} type="button" onClick={() => setOpen(false)}>Decline</button>
++        </div> : <div className="flex flex-wrap gap-2">
++          <button className={buttonClass} type="button" disabled={pending}
++            onClick={() => onAction({ kind: 'clear_quay', verb: 'complete' })}>Complete assigned work and report</button>
++          <button className={buttonClass} type="button" disabled={pending}
++            onClick={() => onAction({ kind: 'clear_quay', verb: 'withdraw' })}>Withdraw before work</button>
++        </div>}
++      </div>}
++    </> : <><h3 className="font-semibold">A Clear Quay</h3><p>{clearQuayStatus(work)}</p></>}
++    {work.pending && <div role="status" className="space-y-1 border-t border-[color:var(--color-border-soft)] pt-2">
++      <p className="font-semibold">{work.pending.attempted ? 'Save outcome not confirmed' : 'Prepared, not saved'}</p>
++      <p>Committed wallet: {wallet.gold}g {wallet.silver}s {wallet.copper}c</p>
++      <p>Projected wallet: {work.pending.wallet.gold}g {work.pending.wallet.silver}s {work.pending.wallet.copper}c</p>
++      <p>Projected elapsed work: {work.pending.tick - snapshot.clock.tick} hour(s).</p>
++      <p>Use Save to confirm this action. {work.pending.attempted
++        ? 'Retry the same Save or reopen the Character to verify.' : 'Leaving before Save discards the preview.'}</p>
++    </div>}
++  </article>;
++}
++
+ /** Local candidate controls. Every mutation is delegated to the established native selected host. */
++export function NativeSelectedCandidatePanel({ snapshot, mode, onAction, hasUnpublishedState, worldEntry = false,
++  clearQuayView, onOpenWorld }: {
+-export function NativeSelectedCandidatePanel({ snapshot, mode, onAction, hasUnpublishedState, worldEntry = false }: {
+   snapshot: NativeFreshCampaignSnapshot;
+   mode: 'world' | 'quests' | 'activity';
+   onAction: (action: NativeCandidateAction) => void;
+   hasUnpublishedState: boolean;
+   worldEntry?: boolean;
++  clearQuayView?: ClearQuayView;
++  onOpenWorld?: () => void;
+ }) {
+   const source = snapshot as unknown as SaveSnapshot;
+   if (mode === 'quests') {
+@@ -33,6 +104,11 @@
+     return <section className="space-y-3 p-3" aria-label="Quests">
+       <h2 className="text-lg font-semibold">Quests</h2>
+       {quests.length === 0 && <p>No quests are recorded.</p>}
++      {worldEntry && clearQuayView && (clearQuayView.phase || clearQuayView.pending) && <div className="space-y-2">
++        <p>{clearQuayStatus(clearQuayView)} {clearQuayView.pending ? 'A work action is prepared; Save is not confirmed.' : ''}</p>
++        {onOpenWorld && clearQuayView.phase !== 'paid' && <button className={buttonClass} type="button"
++          onClick={onOpenWorld}>View current surroundings</button>}
++      </div>}
+       {quests.map(quest => {
+         const plan = quest.category === 'contracts'
+           ? resolvePlayerQuestAcceptancePlan(source, quest.id) : null;
+@@ -73,9 +149,12 @@
+       ? [...knownDestinations, { id: passenger.id, name: passenger.name }]
+       : knownDestinations;
+     return <section className="space-y-3 p-3" aria-label="World">
++      <h2 className="text-lg font-semibold">{worldEntry ? 'Current situation' : 'World'}</h2>
+-      <h2 className="text-lg font-semibold">World</h2>
+       <p>Current location: {worldEntry ? getCurrentPlayerTravelLocationLabel(source) :
+         snapshot.playerState.location.siteLabel ?? snapshot.playerState.location.settlementId ?? 'Unknown'}</p>
++      {worldEntry && clearQuayView && <ClearQuayInteraction key={currentLocationId} work={clearQuayView} snapshot={snapshot}
++        pending={hasUnpublishedState} onAction={onAction} />}
++      {worldEntry && <h3 className="font-semibold">Known routes</h3>}
+       <div className="flex flex-wrap gap-2">
+         {destinations.map(location => {
+           if (worldEntry && !canStageWorldAction(source, { kind: 'travel', id: location.id })) return null;
