@@ -23,7 +23,7 @@ import { NoticeToast } from './components/NoticeToast';
 import { isNativeTargetCampaignSnapshot } from '../../../../packages/engines/game-engine/src/native-campaign-rules.js';
 import type { NativeFreshCampaignSnapshot } from '../../../../packages/engines/game-engine/src/native-campaign-rules.js';
 import { NativeCharacterReviewShell } from './NativeCharacterReviewShell';
-import type { NativeCandidateAction } from './NativeSelectedCandidatePanel';
+import type { NativeCandidateAction, ClearQuayView } from './NativeSelectedCandidatePanel';
 import type { GameShellNotice, SaveSlotId, SaveSlotSummary } from './state.js';
 
 type InGameShellProps = {
@@ -33,6 +33,9 @@ type InGameShellProps = {
   nativeCandidate?: boolean;
   onNativeAction?: (action: NativeCandidateAction) => void;
   worldEntry?: string;
+  clearQuayView?: ClearQuayView;
+  worldCommittedSnapshot?: NativeFreshCampaignSnapshot;
+  worldSaveNeedsReopen?: boolean;
   slots: SaveSlotSummary[];
   activeSlotId: SaveSlotId;
   hasUnsavedChanges: boolean;
@@ -183,6 +186,9 @@ export function InGameShell({
   campaignSessionControl,
   nativeCandidate = false,
   worldEntry,
+  clearQuayView,
+  worldCommittedSnapshot,
+  worldSaveNeedsReopen,
   onNativeAction,
   slots,
   activeSlotId,
@@ -197,8 +203,11 @@ export function InGameShell({
 }: InGameShellProps) {
   if (snapshot.snapshotVersion === 'lineage.save_snapshot.v3') {
     return isNativeTargetCampaignSnapshot(snapshot)
-      ? <NativeCharacterReviewShell snapshot={snapshot} onReturnToMainMenu={onReturnToMainMenu}
+      ? <NativeCharacterReviewShell snapshot={worldEntry && worldCommittedSnapshot ? worldCommittedSnapshot : snapshot}
+          onReturnToMainMenu={onReturnToMainMenu}
           {...(worldEntry ? { worldEntry, onSave, worldSavePending: hasUnsavedChanges, worldNotice: notice,
+            ...(worldSaveNeedsReopen ? { worldSaveNeedsReopen } : {}),
+            ...(clearQuayView ? { clearQuayView } : {}),
             ...(onNativeAction ? { onNativeAction } : {}) } :
             nativeCandidate ? { control: campaignSessionControl as CampaignSessionControl<NativeFreshCampaignSnapshot>,
             onSnapshotChange: onSnapshotChange as (nextSnapshot: NativeFreshCampaignSnapshot,

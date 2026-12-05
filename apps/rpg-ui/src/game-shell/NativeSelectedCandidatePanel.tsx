@@ -1,3 +1,6 @@
+import { useRef, useState, type Ref } from 'react';
+import type { NativeClearQuayCommand } from '../../../../packages/engines/game-engine/src/native-clear-quay.js';
+import type { PlayerCurrencyState } from '../../../../packages/shared/types/src/index.js';
 import { listLegalPlayerCombatCommands } from '../../../../packages/engines/game-engine/src/combat/index.js';
 import { resolveNearbyExplorationPlan } from '../../../../packages/engines/game-engine/src/player-nearby-exploration.js';
 import { resolvePlayerQuestAcceptancePlan } from '../../../../packages/engines/game-engine/src/player-quest-acceptance.js';
@@ -13,19 +16,109 @@ export type NativeCandidateAction =
   | { kind: 'travel'; id: string }
   | { kind: 'survey' }
   | { kind: 'turn_in' }
+  | { kind: 'clear_quay'; verb: NativeClearQuayCommand['kind'] }
   | { kind: 'explore' }
   | { kind: 'admit' }
   | { kind: 'combat'; actionType: string; targetId: string | null };
 
 const buttonClass = 'rounded border border-[color:var(--color-border-soft)] px-2 py-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-200 disabled:opacity-50';
 
+/** Display-only context. No binding, command identity or publication authority in this prop. */
+export type ClearQuayView = {
+  status: 'offered' | 'accepted' | 'paid' | 'unavailable';
+  reason?: string;
+  phase?: 'accepted' | 'withdrawn' | 'paid';
+  soundingsActive: boolean;
+  committedWallet: PlayerCurrencyState;
+  committedTick: number;
+  payment?: { copper: number; hours: number };
+  pending?: { verb: NativeClearQuayCommand['kind']; wallet: PlayerCurrencyState; tick: number;
+    saveOutcome: 'retry' | 'reopen' | null };
+};
+
+function clearQuayStatus(work: ClearQuayView) {
+  if (work.phase === 'paid') return 'Completed and paid.';
+  if (work.phase === 'accepted' && work.soundingsActive) return 'Assignment suspended while Soundings is active.';
+  if (work.phase === 'accepted' && work.status === 'unavailable')
+    return work.reason === 'wrong_context' ? 'Return to the eligible Starfall harbor context to continue.' : 'Assignment unavailable in the current circumstances.';
+  if (work.phase === 'accepted') return 'Accepted assignment.';
+  if (work.phase === 'withdrawn') return 'Withdrawn before work.';
+  return 'Assignment not accepted.';
+}
+
+function ClearQuayInteraction({ work, pending, onAction }: {
+  work: ClearQuayView; pending: boolean;
+  onAction: (action: NativeCandidateAction) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const contact = useRef<HTMLButtonElement>(null);
+  const stage = (verb: NativeClearQuayCommand['kind']) => {
+    contact.current?.focus();
+    onAction({ kind: 'clear_quay', verb });
+  };
+  // A different unpublished action can project a new location. Do not present the old contact in that scene.
+  const eligible = (work.status === 'offered' || work.status === 'accepted') && (!pending || !!work.pending);
+  const wallet = work.committedWallet;
+  if (!eligible && !work.phase && !work.pending) return null;
+  return <article className="space-y-2 rounded border border-[color:var(--color-border-soft)] p-3"
+    aria-label="Harbor work">
+    {eligible ? <>
+      <h3 className="font-semibold">Harbormaster's Office</h3>
+      <p className="text-sm">Speak with the Duty Harbormaster about harbor matters.</p>
+      <button className={buttonClass} type="button" ref={contact} aria-expanded={open}
+        onClick={() => setOpen(value => !value)}>{open ? 'End conversation' : 'Speak with Duty Harbormaster'}</button>
+      {open && <div className="space-y-2 border-t border-[color:var(--color-border-soft)] pt-2">
+        <h4 className="font-semibold">A Clear Quay</h4>
+        <p>Clear the three assigned debris groups on the safe dry cargo approach. Leave the loose board in place
+          and report it. Return the borrowed broom and basket.</p>
+        <p>One ordinary hour · 9 Copper Pennies · One finite assignment</p>
+        <p>{clearQuayStatus(work)}</p>
+        {work.status === 'offered' ? <div className="flex flex-wrap gap-2">
+          <button className={buttonClass} type="button" disabled={pending}
+            onClick={() => stage('accept')}>Accept assignment</button>
+          {!pending && <button className={buttonClass} type="button" onClick={() => {
+            setOpen(false);
+            contact.current?.focus();
+          }}>Decline</button>}
+        </div> : <div className="flex flex-wrap gap-2">
+          <button className={buttonClass} type="button" disabled={pending}
+            onClick={() => stage('complete')}>Complete assigned work and report</button>
+          <button className={buttonClass} type="button" disabled={pending}
+            onClick={() => stage('withdraw')}>Withdraw before work</button>
+        </div>}
+      </div>}
+    </> : <><h3 className="font-semibold">A Clear Quay</h3><p>{clearQuayStatus(work)}</p></>}
+    {work.payment && <>
+      <p>Payment received: {work.payment.copper} Copper Pennies for {work.payment.hours} hour of work.</p>
+      <p>Last confirmed wallet: {wallet.gold}g {wallet.silver}s {wallet.copper}c</p>
+    </>}
+    {work.pending && <div role="status" className="space-y-1 border-t border-[color:var(--color-border-soft)] pt-2">
+      <p className="font-semibold">{work.pending.saveOutcome === 'reopen' ? 'World progress changed' :
+        work.pending.saveOutcome === 'retry' ? 'Save outcome not confirmed' :
+        work.pending.verb === 'accept' ? 'Acceptance prepared, not saved' :
+        work.pending.verb === 'withdraw' ? 'Withdrawal prepared, not saved' : 'Work prepared, not saved'}</p>
+      <p>Last confirmed wallet: {wallet.gold}g {wallet.silver}s {wallet.copper}c</p>
+      <p>Last confirmed World hour: {work.committedTick}</p>
+      <p>Projected wallet: {work.pending.wallet.gold}g {work.pending.wallet.silver}s {work.pending.wallet.copper}c</p>
+      <p>Projected elapsed work: {work.pending.tick - work.committedTick} hour(s).</p>
+      <p>{work.pending.saveOutcome === 'reopen' ? 'Reopen the Character to verify retained progress.' :
+        work.pending.saveOutcome === 'retry' ? 'Retry the same Save or reopen the Character to verify.' :
+          'Save to commit this action. Leaving before Save discards the preview.'}</p>
+    </div>}
+  </article>;
+}
+
 /** Local candidate controls. Every mutation is delegated to the established native selected host. */
-export function NativeSelectedCandidatePanel({ snapshot, mode, onAction, hasUnpublishedState, worldEntry = false }: {
+export function NativeSelectedCandidatePanel({ snapshot, mode, onAction, hasUnpublishedState, worldEntry = false,
+  clearQuayView, onOpenWorld, worldHeadingRef }: {
   snapshot: NativeFreshCampaignSnapshot;
   mode: 'world' | 'quests' | 'activity';
   onAction: (action: NativeCandidateAction) => void;
   hasUnpublishedState: boolean;
   worldEntry?: boolean;
+  clearQuayView?: ClearQuayView;
+  onOpenWorld?: () => void;
+  worldHeadingRef?: Ref<HTMLHeadingElement>;
 }) {
   const source = snapshot as unknown as SaveSnapshot;
   if (mode === 'quests') {
@@ -33,6 +126,11 @@ export function NativeSelectedCandidatePanel({ snapshot, mode, onAction, hasUnpu
     return <section className="space-y-3 p-3" aria-label="Quests">
       <h2 className="text-lg font-semibold">Quests</h2>
       {quests.length === 0 && <p>No quests are recorded.</p>}
+      {worldEntry && clearQuayView && (clearQuayView.phase || clearQuayView.pending) && <div className="space-y-2">
+        <p>A Clear Quay · {clearQuayStatus(clearQuayView)} {clearQuayView.pending ? 'A work action is prepared; Save is not confirmed.' : ''}</p>
+        {onOpenWorld && clearQuayView.phase !== 'paid' && <button className={buttonClass} type="button"
+          onClick={onOpenWorld}>View current surroundings</button>}
+      </div>}
       {quests.map(quest => {
         const plan = quest.category === 'contracts'
           ? resolvePlayerQuestAcceptancePlan(source, quest.id) : null;
@@ -73,9 +171,14 @@ export function NativeSelectedCandidatePanel({ snapshot, mode, onAction, hasUnpu
       ? [...knownDestinations, { id: passenger.id, name: passenger.name }]
       : knownDestinations;
     return <section className="space-y-3 p-3" aria-label="World">
-      <h2 className="text-lg font-semibold">World</h2>
+      <h2 className="text-lg font-semibold" ref={worldHeadingRef} tabIndex={worldEntry ? -1 : undefined}>
+        {worldEntry ? 'Current situation' : 'World'}
+      </h2>
       <p>Current location: {worldEntry ? getCurrentPlayerTravelLocationLabel(source) :
         snapshot.playerState.location.siteLabel ?? snapshot.playerState.location.settlementId ?? 'Unknown'}</p>
+      {worldEntry && clearQuayView && <ClearQuayInteraction key={currentLocationId} work={clearQuayView}
+        pending={hasUnpublishedState} onAction={onAction} />}
+      {worldEntry && <h3 className="font-semibold">Known routes</h3>}
       <div className="flex flex-wrap gap-2">
         {destinations.map(location => {
           if (worldEntry && !canStageWorldAction(source, { kind: 'travel', id: location.id })) return null;

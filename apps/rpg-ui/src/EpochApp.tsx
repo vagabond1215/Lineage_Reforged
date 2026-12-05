@@ -13,7 +13,10 @@ import { applyNativeSelectedQuest, applyNativeSelectedTravel, advanceNativeSelec
 import { advanceNativeSelectedExploration, admitNativeSelectedEncounter,
   applyNativeSelectedCombatStep, createNativeSelectedCombatStep,
   createNativeSelectedEncounterAdmission } from './game-shell/nativeSelectedCombat.js';
-import type { NativeCandidateAction } from './game-shell/NativeSelectedCandidatePanel.js';
+import type { NativeCandidateAction, ClearQuayView } from './game-shell/NativeSelectedCandidatePanel.js';
+import { resolveNativeClearQuay, type NativeClearQuayOwnerSource } from '../../../packages/engines/game-engine/src/native-clear-quay.js';
+import { CLEAR_QUAY_TERMS_VERSION } from '../../../packages/engines/game-engine/src/native-clear-quay-record.js';
+import { isNativeTargetCampaignSnapshot, type NativeFreshCampaignSnapshot } from '../../../packages/engines/game-engine/src/native-campaign-rules.js';
 import { createDefaultCharacterCreationFormState, validateCharacterCreationForm,
   type CharacterCreationDraft } from './game-shell/characterCreationForm.js';
 import { SelectedWorldCreator } from './game-shell/components/SelectedWorldCreator.js';
@@ -29,7 +32,7 @@ import { confirmWorldCreation, projectWorldCard, projectWorldFounder, selectVeri
 import type { SelectedWorld, WorldCreationIntent, WorldCreationResult, WorldFounderRoster,
   WorldLibraryState } from './game-shell/worldPresentationState.js';
 import { WORLD_FOUNDER_OPENING, type WorldFounderRequest } from './game-shell/worldFounderContract.js';
-import type { WorldProgressRequest } from './game-shell/worldGameplayProgress.js';
+import { SOUNDINGS_QUEST, type WorldProgressRequest } from './game-shell/worldGameplayProgress.js';
 import type { WorldPilotCreateInput } from './game-shell/world-source/pilot.js';
 import { WelcomeScreen } from './game-shell/components/WelcomeScreen.js';
 import { MainMenuScreen, type LauncherSectionId } from './game-shell/components/MainMenuScreen.js';
@@ -238,6 +241,15 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
   const observedAccountRevision = useRef<number | null>(null);
   const worldSaveSource = useRef<Omit<WorldProgressRequest, 'publicationId' | 'action'> | null>(null);
   const stagedWorldSave = useRef<WorldProgressRequest | null>(null);
+  const worldSaveOutcome = useRef<'retry' | 'reopen' | null>(null);
+  const committedWorkRead = useRef<{ epoch: number; snapshot: NativeFreshCampaignSnapshot;
+    source: NativeClearQuayOwnerSource } | null>(null);
+  const clearWorldWorkSource = () => {
+    worldSaveSource.current = null;
+    stagedWorldSave.current = null;
+    committedWorkRead.current = null;
+    worldSaveOutcome.current = null;
+  };
   const menuAccountRevision = useRef<number | null>(null);
   const observedAddresses = useRef<Partial<Record<SaveSlotId, Address | null>>>({});
   const menuDeletionSources = useRef<Partial<Record<SaveSlotId, MenuDeletionSource>>>({});
@@ -293,6 +305,7 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
   const initialize = async () => {
     const generation = ++initializationGeneration.current;
     ++worldUiEpoch.current;
+    clearWorldWorkSource();
     worldIntent.current = null;
     setWorldInventory({ status: 'loading' });
     setWorldCredentialVerified(false);
@@ -501,7 +514,7 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
     if (state.screen !== 'IN_GAME' || !services) return;
     if (state.world) {
       const request = stagedWorldSave.current;
-      if (!request || destinationSlotId !== state.activeSlotId) return;
+      if (!request || destinationSlotId !== state.activeSlotId || worldSaveOutcome.current === 'reopen') return;
       const { world, launcherSession: session } = state;
       const epoch = worldUiEpoch.current;
       try {
@@ -509,16 +522,34 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
           worldFounderScope(world), request);
         const account = await readWorldAccount(services, session, world.accountId, true);
         if (epoch !== worldUiEpoch.current || activeOwner.current !== services.owner) return;
-        if (account.revision !== read.accountRevision) throw new Error('The account changed during readback. Reopen this Character.');
+        if (account.revision !== read.accountRevision)
+          throw new CampaignStoreError('stale_head', 'The account changed during readback.');
+        const roster = projectWorldFounder(read, world);
+        const workResult = request.action.kind === 'clear_quay' && isNativeTargetCampaignSnapshot(read.loaded.snapshot)
+          ? read.loaded.snapshot.nativeClearQuay : undefined;
+        const detail = workResult?.phase === 'paid' && request.action.kind === 'clear_quay' &&
+            request.action.command.kind === 'complete'
+          ? 'A Clear Quay completed and saved. Nine Copper Pennies received for one hour of work.'
+          : workResult?.phase === 'accepted' && request.action.kind === 'clear_quay'
+            ? 'A Clear Quay acceptance saved.'
+            : workResult?.phase === 'withdrawn' && request.action.kind === 'clear_quay'
+              ? 'Withdrawal saved. No payment or work time.'
+              : `World revision ${read.worldRevision} saved.`;
         rememberWorldSaveSource(read);
-        setWorldRoster(projectWorldFounder(read, world));
+        setWorldRoster(roster);
         dispatch({ type: 'COMPLETE_IN_GAME_SAVE', launcherSession: session, accountProfile: account.profile,
           slots: state.slots, activeSlotId: read.receipt.slotId, snapshot: read.loaded.snapshot,
           campaignSessionControl: read.loaded.sessionControl,
-          notice: { tone: 'success', title: 'World Saved', detail: `World revision ${read.worldRevision} saved.` } });
+          notice: { tone: 'success', title: 'World Saved', detail } });
       } catch (error) {
-        if (epoch === worldUiEpoch.current)
-          failed('World Save Unavailable', error instanceof Error ? error.message : String(error));
+        if (epoch === worldUiEpoch.current && activeOwner.current === services.owner) {
+          const reopen = error instanceof CampaignStoreError && (error.code === 'stale_head' || error.code === 'conflict');
+          worldSaveOutcome.current = reopen ? 'reopen' : 'retry';
+          const recovery = reopen
+            ? 'Reopen the Character to verify the retained result.'
+            : 'Save is not confirmed. Retry the same Save, or reopen the Character to verify the retained result.';
+          failed('World Save Unavailable', `${error instanceof Error ? error.message : String(error)} ${recovery}`);
+        }
       }
       return;
     }
@@ -579,21 +610,39 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
     if (state.screen !== 'IN_GAME' || !services || (!nativeCandidate && !state.world)) return;
     try {
       if (state.world) {
-        if (action.kind !== 'quest' && action.kind !== 'travel' && action.kind !== 'survey' && action.kind !== 'turn_in') return;
-        if (stagedWorldSave.current || !worldSaveSource.current) return;
+        if (action.kind !== 'quest' && action.kind !== 'travel' && action.kind !== 'survey' &&
+            action.kind !== 'turn_in' && action.kind !== 'clear_quay') return;
+        if (stagedWorldSave.current || !worldSaveSource.current || state.hasUnsavedChanges) return;
         const epoch = worldUiEpoch.current;
-        const request: WorldProgressRequest = { ...worldSaveSource.current, action,
-          publicationId: `world.save.${crypto.randomUUID()}` };
+        const publicationId = `world.save.${crypto.randomUUID()}`;
+        let ownerAction: WorldProgressRequest['action'];
+        if (action.kind === 'clear_quay') {
+          const retained = committedWorkRead.current;
+          if (!retained || retained.epoch !== epoch || activeOwner.current !== services.owner ||
+              retained.source.binding.slotId !== state.activeSlotId ||
+              retained.source.head.artifactId !== worldSaveSource.current.artifactId ||
+              retained.source.head.publicationId !== worldSaveSource.current.sourcePublicationId)
+            throw new Error('Reopen this Character before requesting harbor work.');
+          const availability = resolveNativeClearQuay(retained.snapshot, retained.source);
+          if (availability.status === 'unavailable' || availability.status === 'paid' ||
+              (action.verb === 'accept' ? availability.status !== 'offered' : availability.status !== 'accepted'))
+            throw new Error('This harbor assignment is no longer available for that action.');
+          ownerAction = { kind: 'clear_quay', command: { kind: action.verb,
+            occurrenceId: availability.occurrenceId, termsVersion: CLEAR_QUAY_TERMS_VERSION, publicationId } };
+        } else ownerAction = action;
+        const request: WorldProgressRequest = { ...worldSaveSource.current, action: ownerAction, publicationId };
         const staged = await services.owner.previewWorldProgress({ adapter: services.accounts, session: state.launcherSession },
           worldFounderScope(state.world), request);
         if (epoch !== worldUiEpoch.current || activeOwner.current !== services.owner) return;
         stagedWorldSave.current = request;
+        worldSaveOutcome.current = null;
         dispatch({ type: 'UPDATE_IN_GAME_SNAPSHOT', launcherSession: state.launcherSession,
           accountProfile: state.accountProfile, slots: state.slots, snapshot: staged.snapshot as unknown as SaveSnapshot,
           campaignSessionControl: staged.control as unknown as CampaignSessionControl });
         dispatch({ type: 'SET_NOTICE', notice: null });
         return;
       }
+      if (action.kind === 'clear_quay') return;
       const session = readNativeEpochAppSession({ snapshot: state.snapshot,
         campaignSessionControl: state.campaignSessionControl, sourceSlotId: sourceSlot.current,
         accountRevision: observedAccountRevision.current,
@@ -744,6 +793,7 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
 
   const invalidateWorldSelection = (message: string) => {
     ++worldUiEpoch.current;
+    clearWorldWorkSource();
     setWorldCredentialVerified(false);
     setWorldInventory({ status: 'blocked', message });
     setSelectedFounderId(null);
@@ -952,10 +1002,27 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
 
   const rememberWorldSaveSource = (read: Extract<Awaited<ReturnType<CleanEpochAccountStore['readWorldFounder']>>,
     { status: 'ready' }>) => {
+    if (!isNativeTargetCampaignSnapshot(read.loaded.snapshot))
+      throw new Error('The verified founder is not a native campaign.');
+    const { receipt } = read;
     worldSaveSource.current = { worldRevision: read.worldRevision, accountRevision: read.accountRevision,
-      characterId: read.receipt.characterId, artifactId: read.receipt.artifactId,
-      sourcePublicationId: read.receipt.publicationId };
+      characterId: receipt.characterId, artifactId: receipt.artifactId,
+      sourcePublicationId: receipt.publicationId };
+    committedWorkRead.current = {
+      epoch: worldUiEpoch.current, snapshot: read.loaded.snapshot,
+      source: {
+        binding: { accountId: receipt.accountId, accountGeneration: receipt.accountLifecycleGeneration,
+          worldInstanceId: receipt.worldInstanceId, characterId: receipt.characterId,
+          campaignId: receipt.campaignId, continuityId: receipt.continuityId,
+          slotId: receipt.slotId, slotGenerationId: receipt.slotGenerationId },
+        head: { artifactId: receipt.artifactId, publicationId: receipt.publicationId,
+          worldRevision: read.worldRevision, campaignRevision: receipt.campaignRevision,
+          accountRevision: read.accountRevision },
+        opening: receipt.opening, posture: 'ready'
+      }
+    };
     stagedWorldSave.current = null;
+    worldSaveOutcome.current = null;
   };
 
   const continueToWorlds = () => void guarded(async () => {
@@ -1099,6 +1166,35 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
   </div>;
 
   const current = state;
+  // Presentation only. The authenticated owner revalidates each concrete command.
+  const retainedWork = committedWorkRead.current;
+  const worldRead = current.screen === 'IN_GAME' && current.world && retainedWork &&
+    retainedWork.epoch === worldUiEpoch.current && retainedWork.source.binding.slotId === current.activeSlotId
+    ? retainedWork : null;
+  const pendingAction = stagedWorldSave.current?.action;
+  const pendingWork = worldRead && pendingAction?.kind === 'clear_quay' ? pendingAction.command.kind : null;
+  let clearQuayView: ClearQuayView | undefined;
+  if (worldRead && current.screen === 'IN_GAME') {
+    const availability = resolveNativeClearQuay(worldRead.snapshot, worldRead.source);
+    const work = worldRead.snapshot.nativeClearQuay;
+    const soundingsActive = worldRead.snapshot.playerState.activeQuestIds.includes(SOUNDINGS_QUEST) ||
+      worldRead.snapshot.sessionState.questJournal.some(entry =>
+        entry.id === SOUNDINGS_QUEST && entry.category === 'active');
+    clearQuayView = {
+      status: availability.status,
+      ...(availability.status === 'unavailable' ? { reason: availability.code } : {}),
+      ...(work ? { phase: work.phase } : {}),
+      ...(work?.phase === 'paid' ? { payment: {
+        copper: work.result.walletAfter.copper - work.result.walletBefore.copper,
+        hours: work.result.tickAfter - work.result.tickBefore
+      } } : {}),
+      soundingsActive,
+      committedWallet: worldRead.snapshot.playerState.currency,
+      committedTick: worldRead.snapshot.clock.tick,
+      ...(pendingWork ? { pending: { verb: pendingWork, wallet: current.snapshot.playerState.currency,
+        tick: current.snapshot.clock.tick, saveOutcome: worldSaveOutcome.current } } : {})
+    };
+  }
   const selectSplashUiVersion = (version: SplashUiVersion) => {
     if (!splashUiVersionAvailable || state.screen !== 'ACCOUNT_ACCESS' || actionPending.current) return;
     const currentUrl = new URL(window.location.href);
@@ -1279,7 +1375,9 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
   else content = <InGameShell {...common} accountProfile={current.accountProfile} snapshot={current.snapshot}
     campaignSessionControl={current.campaignSessionControl} slots={current.slots}
     nativeCandidate={nativeCandidate}
-    {...(current.world ? { worldEntry: current.world.displayName } : {})}
+    {...(current.world ? { worldEntry: current.world.displayName, worldSaveNeedsReopen: worldSaveOutcome.current === 'reopen',
+      ...(clearQuayView ? { clearQuayView } : {}),
+      ...(pendingWork && worldRead ? { worldCommittedSnapshot: worldRead.snapshot } : {}) } : {})}
     onNativeAction={nativeAction}
     activeSlotId={current.activeSlotId} hasUnsavedChanges={current.hasUnsavedChanges}
     onSnapshotChange={(snapshot, campaignSessionControl) => {
@@ -1299,9 +1397,13 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
     onRetireCharacter={retire}
     onReturnToMainMenu={() => {
       if (current.world) {
-        if (current.hasUnsavedChanges && !window.confirm('Leave and discard the unsaved action?')) return;
+        if (actionPending.current) return;
+        if (current.hasUnsavedChanges && !window.confirm(worldSaveOutcome.current
+          ? 'The Save outcome is not confirmed. Leave and reopen the Character to verify the retained result?'
+          : 'Leave and discard the unsaved action?')) return;
         const { world, launcherSession } = current;
         const epoch = ++worldUiEpoch.current;
+        clearWorldWorkSource();
         setWorldRoster({ status: 'loading' });
         dispatch({ type: 'RETURN_TO_WORLD_CHARACTER_ROSTER' });
         if (services) void guarded(async () => {

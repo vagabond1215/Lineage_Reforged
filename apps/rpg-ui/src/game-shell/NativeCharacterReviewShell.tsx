@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { NativeFreshCampaignSnapshot } from '../../../../packages/engines/game-engine/src/native-campaign-rules.js';
 import type { CampaignSessionControl } from '../../../../packages/engines/game-engine/src/campaign-session.js';
 import { AppLayout } from '../components/layout/AppLayout.js';
 import { SideNav } from '../components/SideNav.js';
 import { TopResourceMeter } from '../components/ui/TopResourceMeter.js';
 import { NativeCharacterPanel } from '../features/NativeCharacterPanel.js';
-import { NativeSelectedCandidatePanel, type NativeCandidateAction } from './NativeSelectedCandidatePanel.js';
+import { NativeSelectedCandidatePanel, type NativeCandidateAction, type ClearQuayView } from './NativeSelectedCandidatePanel.js';
 import type { NavItem, TabId } from '../types.js';
 import type { GameShellNotice } from './state.js';
 
@@ -23,7 +23,7 @@ const candidateDestinations: NavItem[] = [
 /** Default selected review remains read-only; isolated QA/staging entries bind the candidate owner route. */
 export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
   control, onSnapshotChange, onSave, onQuickSave, onNativeAction, onRetireCharacter, worldEntry,
-  worldSavePending, worldNotice }: {
+  worldSavePending, worldSaveNeedsReopen, worldNotice, clearQuayView }: {
   snapshot: NativeFreshCampaignSnapshot;
   onReturnToMainMenu: () => void;
   control?: CampaignSessionControl<NativeFreshCampaignSnapshot>;
@@ -35,9 +35,12 @@ export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
   onRetireCharacter?: () => void;
   worldEntry?: string;
   worldSavePending?: boolean;
+  worldSaveNeedsReopen?: boolean;
   worldNotice?: GameShellNotice | null;
+  clearQuayView?: ClearQuayView;
 }) {
   const [activeTab, setActiveTab] = useState<'character' | 'inventory' | 'world' | 'quests' | 'activity'>('character');
+  const focusWorldHeading = useRef(false);
   const resources = snapshot.playerState.resources;
   const meters = [
     { label: 'HP', current: resources.hp.current, max: resources.hp.max, color: 'var(--color-hp-fill)' },
@@ -47,6 +50,24 @@ export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
   const candidate = !!control && !!onSnapshotChange && !!onSave && !!onNativeAction;
   const destinations = worldEntry ? candidateDestinations.filter(item => item.id !== 'activity')
     : candidate ? candidateDestinations : reviewDestinations;
+  const activePanel = activeTab === 'character' || activeTab === 'inventory'
+    ? <NativeCharacterPanel key={activeTab} snapshot={snapshot} mode={activeTab}
+        {...(candidate ? { control, onSnapshotChange } : {})} />
+    : (candidate || worldEntry) && onNativeAction
+      ? <NativeSelectedCandidatePanel snapshot={snapshot} mode={activeTab} onAction={onNativeAction}
+          worldEntry={!!worldEntry}
+          {...(worldEntry && clearQuayView ? {
+            clearQuayView,
+            onOpenWorld: () => { focusWorldHeading.current = true; setActiveTab('world'); },
+            worldHeadingRef: (heading: HTMLHeadingElement | null) => {
+              if (heading && focusWorldHeading.current) {
+                focusWorldHeading.current = false;
+                heading.focus();
+              }
+            }
+          } : {})}
+          hasUnpublishedState={worldEntry ? !!worldSavePending : control?.hasUnpublishedGameplayState ?? false} />
+      : null;
   return <div className="h-screen overflow-hidden" data-native-review="true"
     data-native-candidate={candidate ? 'true' : 'false'} data-world-gameplay={worldEntry ? 'true' : undefined}>
     <AppLayout
@@ -63,8 +84,8 @@ export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
             className="rounded border border-[color:var(--color-border-soft)] px-2 py-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-200">
             {worldEntry ? 'Back to World Characters' : 'Return to menu'}
           </button>
-          {worldEntry && <button type="button" onClick={onSave} disabled={!worldSavePending}
-            className="rounded border border-[color:var(--color-border-soft)] px-2 py-1 text-sm disabled:opacity-50">Save</button>}
+          {worldEntry && <button type="button" onClick={onSave} disabled={!worldSavePending || worldSaveNeedsReopen}
+            className="rounded border border-[color:var(--color-border-soft)] px-2 py-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-200 disabled:opacity-50">Save</button>}
           {candidate && <>
             <button type="button" onClick={onSave}
               className="rounded border border-[color:var(--color-border-soft)] px-2 py-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-200">Save</button>
@@ -74,8 +95,10 @@ export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
               className="rounded border border-[color:var(--color-border-soft)] px-2 py-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-200">Retire Character</button>}
           </>}
         </div>
-        <p role={worldNotice?.tone === 'warning' ? 'alert' : 'status'} className="mt-1 text-xs text-[color:var(--color-text-secondary)]">
-          {worldEntry ? worldNotice?.detail ?? `${worldEntry} · ${worldSavePending ? 'Save this action to continue.' : 'Soundings'}` :
+        <p role={worldNotice?.tone === 'warning' ? 'alert' : 'status'} className="mt-1 break-words text-xs text-[color:var(--color-text-secondary)]">
+          {worldEntry ? worldNotice?.detail ?? (worldSavePending
+            ? 'Action prepared. Save to commit; nothing is confirmed yet.'
+            : `${worldEntry} · Current situation`) :
             candidate ? 'Native v3 candidate under review. Default gameplay activation remains held.' :
             'Native campaign review only. Gameplay actions and Save are held until the full v3 selected route is ready.'}
         </p>
@@ -86,14 +109,8 @@ export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
               ((candidate || worldEntry) && (tab === 'world' || tab === 'quests')) ||
               (candidate && tab === 'activity')) setActiveTab(tab);
         }} />}
-      activePanel={activeTab === 'character' || activeTab === 'inventory'
-        ? <NativeCharacterPanel key={activeTab} snapshot={snapshot} mode={activeTab}
-            {...(candidate ? { control, onSnapshotChange } : {})} />
-        : (candidate || worldEntry) && onNativeAction
-          ? <NativeSelectedCandidatePanel snapshot={snapshot} mode={activeTab} onAction={onNativeAction}
-              worldEntry={!!worldEntry}
-              hasUnpublishedState={worldEntry ? !!worldSavePending : control?.hasUnpublishedGameplayState ?? false} />
-          : null}
+      activePanel={worldEntry && (activeTab === 'world' || activeTab === 'quests')
+        ? <div className="h-full min-h-0 overflow-y-auto">{activePanel}</div> : activePanel}
     />
   </div>;
 }
