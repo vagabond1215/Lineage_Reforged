@@ -1,3 +1,7 @@
+## 2026-12-05 — W1-B4 independent acceptance preparation
+
+- `gpt/starfall-w1b4-independent-acceptance-preparation-2026-12-05` from exact B3 `328ab22b15f68643b53720b932ea6e8eacb6f62a`; [matrix](evidence/starfall-w1b4-independent-acceptance-preparation-2026-12-05.md) initial `907038c65da65b14bc1ee2048944840966b5a16e`. CANDIDATE_INTEGRATION, named consumer local independent B4 on existing isolated W1 lineage. Docs only, final head live readback; review and reconcile before execution. Design candidate ancestor retained for provenance/future U1; master and active Codex ref unchanged, no PR or cleanup. No acceptance or activation decision.
+
 ## 2026-12-05 — Isolated W1-B3 implementation checkpoint
 
 - `codex/starfall-w1-b1-native-contract-2026-12-04` advanced from verified B2 `74d0ed78fa11d14b489c208f6e66e3c008d841db` through the reviewed documentation-only design head `df76478e34fd5a3319dba7918af89070ecf971bd` and bounded caller commit `db6411fcbc4e7d43531e9db069daf98163e76a61`. Retain for separately authorized B4 independent acceptance. [Exact validation and lifecycle evidence](starfall-w1b3-contextual-caller-checkpoint-2026-12-05.md).
