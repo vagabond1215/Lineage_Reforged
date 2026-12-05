@@ -1,3 +1,9 @@
+## 2026-12-05 — Isolated W1-B3 implementation checkpoint
+
+- `codex/starfall-w1-b1-native-contract-2026-12-04` advanced from verified B2 `74d0ed78fa11d14b489c208f6e66e3c008d841db` through the reviewed documentation-only design head `df76478e34fd5a3319dba7918af89070ecf971bd` and bounded caller commit `db6411fcbc4e7d43531e9db069daf98163e76a61`. Retain for separately authorized B4 independent acceptance. [Exact validation and lifecycle evidence](starfall-w1b3-contextual-caller-checkpoint-2026-12-05.md).
+- `gpt/gameplay-ui-evolution-plan-2026-12-04` remains at `df76478e34fd5a3319dba7918af89070ecf971bd`. Its named B3 consumer is complete. Retain source candidate provenance and revisit broader design guidance after B4 and separate authorization. Design evidence was reconciled only onto the isolated W1 lineage. Live `master` at inspection was `4029cb2c5cf1f11e6d6a883ececc80a060fef915`.
+- 79 open PRs reviewed. There was no W1 PR and no branch deletion, PR change or master action due. Earlier W1 and unrelated branch dispositions retain their recorded triggers.
+
 ## 2026-12-04 — W1-B3 source candidate evidence
 
 - `gpt/gameplay-ui-evolution-plan-2026-12-04` extended from `ea0a0fccea98402c2c200a74ec7aac05124b883d` with [source candidate receipt](evidence/starfall-w1b3-source-candidate-receipt-2026-12-04.md) `1cf3a3f04411d785c0f7e082c0b750456e9d2d5b`, two retained unified diffs and coordination. CANDIDATE_INTEGRATION, named consumer local B3; production code unmodified, no apply/build/real game validation. Review both diffs as evidence before applying on isolated B2 lineage. Final head live readback. No PR/deletion/merge/runtime mutation.
