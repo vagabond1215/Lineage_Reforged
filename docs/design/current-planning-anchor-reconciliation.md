@@ -1,3 +1,7 @@
+## 2026-12-05 Clear Quay integration and next priority gate
+
+`DEV-0.7.6 - Clear Quay Work and Payment` is accepted on master with the ordinary contextual Harbormaster flow, original-slot payment and persistence evidence. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. U1 readiness needs a separate priority decision. Broader U1/W2/W3 activation and hosted deployment remain held. [Exact integration receipt](../dev/starfall-w1-master-integration-2026-12-05.md).
+
 ## 2026-10-26 layered Character equipment priority
 
 The owner settled the layered loadout, sided slot, migration and one-watch direction in [this preflight](character-layered-loadouts-and-sided-slots-preflight-2026-10-26.md). A bounded Character CSS refinement may proceed on `master`, while the functional Overview controls wait for durable item-instance, equipment/save migration, fit and timed action owners. The current prompt now routes to that owner-first contract and first coherent migration slice; the earlier UI readiness prompt and selected gate remain preserved as deferred work. Draft PRs #5–#17 are not merged or accepted by this routing. DEV-0.7.2.13 and Game `0.1.1-prealpha` remain unchanged.

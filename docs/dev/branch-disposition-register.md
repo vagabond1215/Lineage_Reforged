@@ -1,3 +1,9 @@
+## 2026-12-05 — W1 integrated at DEV-0.7.6
+
+- `codex/starfall-w1-b1-native-contract-2026-12-04` is `MERGED_RETIRE`. Its [integration receipt](starfall-w1-master-integration-2026-12-05.md) and independently accepted B4 `8fa461206ba5d592d175fa4a7f548593ac79ac4c` are reachable from the published master fast-forward. Preserve the ref until the dedicated retirement review confirms no worktree through this ref needs it. The evidence fix is `a21adf7869a068e8eb03cbed13fb124ee8634f5b`.
+- `gpt/starfall-w1-master-integration-review-2026-12-05` at `d859823fb04f9a91f80ba0d58019baac370f005a` and `gpt/starfall-w1b4-independent-acceptance-preparation-2026-12-05` at `b4c705c0ef085fc6aa8c6b9b1fa8c51b41499427` are `MERGED_RETIRE`. Revisit retirement after the separate ref/worktree/consumer review. The broader UI design branch retains its named U1 consumer despite its evidence ancestry. Earlier W1 evidence refs retain their individual retirement review triggers.
+- The query returned 79 open PRs and no W1 PR. The authorized master fast-forward and isolated branch publication are the only remote mutations in this run.
+
 ## 2026-12-05 — W1 exact-head integration held on master diff check
 
 - `codex/starfall-w1-b1-native-contract-2026-12-04` is `HOLD_NAMED_CONSUMER` for the evidence-custody resolution and exact-head master re-review. Remote retains accepted B4 `8fa461206ba5d592d175fa4a7f548593ac79ac4c`. The local branch contains the prepared documentation from `d859823fb04f9a91f80ba0d58019baac370f005a` and [blocked review](starfall-w1-master-integration-blocked-2026-12-05.md). Master stays at `4029cb2c5cf1f11e6d6a883ececc80a060fef915`.

@@ -1,3 +1,11 @@
+## 2026-12-05 — DEV-0.7.6 Clear Quay Work and Payment
+
+`W1_MASTER_INTEGRATED_LOCAL_ACCEPTED`. Primary development milestone `DEV-0.7.6 - Clear Quay Work and Payment`. Development impact `advances_current_band`, Game-version impact `none`. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. Inspected master `4029cb2c5cf1f11e6d6a883ececc80a060fef915`. B4 `8fa461206ba5d592d175fa4a7f548593ac79ac4c`, reviewed prep `d859823fb04f9a91f80ba0d58019baac370f005a`, evidence remedy `a21adf7869a068e8eb03cbed13fb124ee8634f5b`.
+
+- The retry added two exact-path attributes preserving the pinned raw patches. The full plain master-range whitespace check passed, with byte-identical B4 runtime, tests, manifests and patch evidence. Added the [integration receipt](starfall-w1-master-integration-2026-12-05.md) and updated current milestone, planning, prompt, handoff and branch records.
+- Fresh 76 focused tests, 22 coordinate guard tests, owner and ordinary Chromium smoke, V1–V8/worker checks, Node UI-config and direct Vite passed. Full UI build matched the 118 inherited B2 diagnostics. The receipt records FP-001–009, 011–019 and 021–022 and their supporting cases.
+- The isolated lineage and master were published by fast-forward to this receipt commit. No W1 PR appeared in the 79 open PRs. Branch retirement stays with a separate review. Suggested commit `docs: record DEV-0.7.6 Clear Quay integration`. Possible next work is U1 readiness after a separate priority decision. No Game-version decision.
+
 ## 2026-12-05 — W1 exact-head integration blocked
 
 `W1_INTEGRATION_BLOCKED`. Unversioned review with no parent milestone. Development and Game-version impacts `none`. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. Master `4029cb2c5cf1f11e6d6a883ececc80a060fef915`, exact accepted B4 `8fa461206ba5d592d175fa4a7f548593ac79ac4c`, reviewed documentation `d859823fb04f9a91f80ba0d58019baac370f005a`.

@@ -25,7 +25,7 @@ Prospectively, development milestones use a `DEV-` prefix so they cannot be mist
 
 Current game version:
 
-`0.1.0-prealpha`
+`0.1.1-prealpha`
 
 Current game phase:
 
@@ -37,6 +37,7 @@ Current playability posture:
 
 Current development milestone posture:
 
+- `DEV-0.7.6 - Clear Quay Work and Payment` accepted on master on 2026-12-05. The integrated capability covers the contextual offer, one finite paid occurrence, atomic World Save, and preserved original-slot replay and Soundings compatibility. [Exact integration and acceptance evidence](../dev/starfall-w1-master-integration-2026-12-05.md).
 - accepted technical work through legacy `Version 0.6.11` / `DEV-0.6.11`;
 - `DEV-0.7.0 - Integrated Gameplay Systems Band Entry` complete and accepted on 2026-09-11;
 - accepting `DEV-0.7.0` does **not** automatically change `GAME_VERSION`.
@@ -212,7 +213,7 @@ The root `GAME_VERSION` file is the canonical current game-version value.
 
 The current accepted value is:
 
-`0.1.0-prealpha`
+`0.1.1-prealpha`
 
 Do not change `GAME_VERSION` during an ordinary development-milestone run unless that run explicitly includes and satisfies a separate game-version acceptance decision.
 
@@ -234,9 +235,9 @@ If there is no decision-complete answer, do not change `GAME_VERSION`.
 
 | Dimension | Current value | Meaning |
 | --- | --- | --- |
-| Game version | `0.1.0-prealpha` | First Playable / Early Pre-Alpha |
+| Game version | `0.1.1-prealpha` | First Playable / Early Pre-Alpha |
 | Playability | `INTEGRATED_LOOP` | One real bounded multi-system persistent loop exists |
-| Development milestone | `DEV-0.7.0` accepted | Integrated Gameplay technical band publication/verification |
+| Development milestone | `DEV-0.7.6` accepted | Clear Quay Work and Payment within the `DEV-0.7.x` integrated-gameplay band |
 | World/save version | `worldVersion: 0.1.0` | Persisted world-state compatibility identity; separate |
 | Deployment | Sites version 2 | Owner-only preview revision; separate |
 | Build | Git SHA | Exact immutable source identity |

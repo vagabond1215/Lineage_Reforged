@@ -1,5 +1,7 @@
 # Lineage: Reforged - Long-Term Project Roadmap
 
+**2026-12-05 technical checkpoint.** `DEV-0.7.6 - Clear Quay Work and Payment` is accepted on master. A separate priority decision can open U1 readiness. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. [Exact integration receipt](starfall-w1-master-integration-2026-12-05.md).
+
 Last reviewed: 2026-09-14 during Soundings owner-contract and durable-completion route reconciliation
 
 
