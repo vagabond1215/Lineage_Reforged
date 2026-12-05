@@ -1,3 +1,7 @@
+## 2026-12-04 — UI review pass 4 (design only)
+
+[Crafting, preparation and commissions refinement](../design/gameplay-crafting-production-ui-refinement-2026-12-04.md) initial commit `e941657bd3532b3cef8391ee5c2d9f84bb6512e0`. V4 68815-byte standalone HTML SHA-256 `bbc7ed9e78f7a1a6ec3648c5fc6410a076dd01c45a4c65e3dea5a662636f979c`. Node syntax and five viewport matrices for new scenario and port smoke passed; earlier six full flows not rerun. No production gameplay, capacity/instance custody, nutrition, workforce, failure/quality, accessibility, owner or persistence proof. Fixtures not canon. No source, schema, content, version, master, deployment or active prompt changes.
+
 ## 2026-12-04 — UI review pass 3 (design only)
 
 [Travel, belongings and survival refinement](../design/gameplay-travel-inventory-survival-ui-refinement-2026-12-04.md) initial commit `37d781b8a0cc7c3732ef8f474a52d2090b41dffb`. V3 55756-byte HTML attachment SHA-256 `6be2ce7a948d7a27d79ed98b745ba14d2b705eb67f663fb59bc8199ce3e25161`. Node syntax and five viewport matrices for new scenario and W1 smoke passed; other V2 full scenarios not rerun. All values fictional review fixtures. No real game tests, owner activation, runtime, schema, version, master, deployment or prompt changes.
