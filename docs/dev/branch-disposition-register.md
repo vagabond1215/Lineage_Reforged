@@ -1,3 +1,7 @@
+## 2026-12-04 — W1-B3 source candidate evidence
+
+- `gpt/gameplay-ui-evolution-plan-2026-12-04` extended from `ea0a0fccea98402c2c200a74ec7aac05124b883d` with [source candidate receipt](evidence/starfall-w1b3-source-candidate-receipt-2026-12-04.md) `1cf3a3f04411d785c0f7e082c0b750456e9d2d5b`, two retained unified diffs and coordination. CANDIDATE_INTEGRATION, named consumer local B3; production code unmodified, no apply/build/real game validation. Review both diffs as evidence before applying on isolated B2 lineage. Final head live readback. No PR/deletion/merge/runtime mutation.
+
 ## 2026-12-04 — Combat review and B3 implementation handoff
 
 - Existing `gpt/gameplay-ui-evolution-plan-2026-12-04` extended from `1130c81936e172806a5642cf32190cb773779ddc` by [combat review](../design/gameplay-combat-ui-refinement-2026-12-04.md) `d6800b5ce8c2cb242adc3d9e3b435d261c0f3087`, [B3 handoff](starfall-w1b3-scene-first-implementation-handoff-2026-12-04.md) `14fa7bb247f96daf4521fd7aad42e7a23c7d9a54`, candidate prompt and coordination. CANDIDATE_INTEGRATION, named consumer local W1-B3; future prototype content remains held. No source, master, active Codex ref, PR or deletion mutation. Final head live readback.
