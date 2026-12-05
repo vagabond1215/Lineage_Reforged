@@ -1,3 +1,7 @@
+## 2026-12-04 — Combat review and B3 implementation handoff
+
+- Existing `gpt/gameplay-ui-evolution-plan-2026-12-04` extended from `1130c81936e172806a5642cf32190cb773779ddc` by [combat review](../design/gameplay-combat-ui-refinement-2026-12-04.md) `d6800b5ce8c2cb242adc3d9e3b435d261c0f3087`, [B3 handoff](starfall-w1b3-scene-first-implementation-handoff-2026-12-04.md) `14fa7bb247f96daf4521fd7aad42e7a23c7d9a54`, candidate prompt and coordination. CANDIDATE_INTEGRATION, named consumer local W1-B3; future prototype content remains held. No source, master, active Codex ref, PR or deletion mutation. Final head live readback.
+
 ## 2026-12-04 — UI review pass 4
 
 - Existing `gpt/gameplay-ui-evolution-plan-2026-12-04` extended from `1929f4a8e850f5844e70b7c64845f66b634cfacb` by [crafting and production review](../design/gameplay-crafting-production-ui-refinement-2026-12-04.md) initial commit `e941657bd3532b3cef8391ee5c2d9f84bb6512e0`. CANDIDATE_INTEGRATION / design only; B3/B4 gates intact, future owner activation held. Final head via live readback. No PR, cleanup, runtime or activation mutation.
