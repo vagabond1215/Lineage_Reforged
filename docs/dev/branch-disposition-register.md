@@ -1,3 +1,7 @@
+## 2026-12-04 — UI review pass 4
+
+- Existing `gpt/gameplay-ui-evolution-plan-2026-12-04` extended from `1929f4a8e850f5844e70b7c64845f66b634cfacb` by [crafting and production review](../design/gameplay-crafting-production-ui-refinement-2026-12-04.md) initial commit `e941657bd3532b3cef8391ee5c2d9f84bb6512e0`. CANDIDATE_INTEGRATION / design only; B3/B4 gates intact, future owner activation held. Final head via live readback. No PR, cleanup, runtime or activation mutation.
+
 ## 2026-12-04 — UI review pass 3
 
 - Existing `gpt/gameplay-ui-evolution-plan-2026-12-04` extended from `30b82e8df73f4d6665a1b097cfff3672702bd156` by [travel, belongings and survival review](../design/gameplay-travel-inventory-survival-ui-refinement-2026-12-04.md) initial commit `37d781b8a0cc7c3732ef8f474a52d2090b41dffb`. CANDIDATE_INTEGRATION / design only; existing B3 and B4 gates intact. Final head via live readback. No PR, cleanup, runtime or activation mutation.
