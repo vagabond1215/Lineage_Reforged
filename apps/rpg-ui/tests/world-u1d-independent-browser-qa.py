@@ -11,6 +11,9 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
+
+character = runpy.run_path(str(Path(__file__).with_name("world-character-inspection-assertions.py")))
+
 fixture = runpy.run_path(str(Path(__file__).with_name("first-world-a3b-ui-browser-qa.py")))
 graph = fixture["snapshot"]
 CONTACT, END = "Speak with Duty Harbormaster", "End conversation"
@@ -214,7 +217,8 @@ def dimensions(page, size):
       return document.documentElement.scrollWidth <= innerWidth &&
         pane.scrollWidth <= pane.clientWidth && pane.clientHeight > 110;
     }""")
-    for name in ("Home", "Save", ROSTER, "Character", "Inventory", "World", "Quests"):
+    character["shell_navigation"](page)
+    for name in ("Home", "Save", ROSTER, "Character", "Open Inventory", "World", "Quests"):
         expect(button(page, name)).to_be_in_viewport()
 
 
@@ -275,20 +279,13 @@ def inventory_scene(page, scene, before, pending=None):
     routes = [scene.route] if scene.route else []
     inventory(region(page, "World"), [] if pending else routes, routes if pending else [])
     expect(region(page, "World")).to_contain_text("Current location: " + scene.place)
-    press(page, "Character")
-    character = page.get_by_role("main", name="Native Character")
-    inspect = character.get_by_role("button", name=re.compile(r"^Inspect "))
-    names = inspect.evaluate_all("nodes => nodes.map(node => node.getAttribute('aria-label'))")
-    assert names
-    inventory(character, names, ["Unequip"] * len(names))
-    inspect.first.press("Enter")
-    expect(region(page, "Selected gear details")).to_be_visible()
-    inventory(character, names, ["Unequip"] * len(names))
-    press(page, "Inventory")
-    gear = page.get_by_role("main", name="Native Inventory")
-    names = [item.strip() for item in gear.get_by_role("button").all_inner_texts()]
-    assert all(item.startswith(("Equip ", "Use ")) for item in names), names
-    inventory(gear, (), names)
+    def check_confirmed():
+        header(page, before, scene.place)
+        if pending:
+            checked_preview(page, scene, before, pending)
+
+    character["browse_character"](page, campaign["playerState"], check_confirmed)
+    assert graph(page) == before
 
     press(page, "Home")
     home = region(page, "Current situation")
@@ -581,8 +578,7 @@ def run(chromium, origin, order):
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
             name, initial = create_founder(page, origin, account, {"work": "Mara", "soundings": "Cora", "suspension": "Nora"}[order])
-            expect(page.get_by_role("navigation", name="Gameplay destinations").get_by_role("button")).to_have_text(
-                ["Character", "Inventory", "World", "Quests"])
+            character["shell_navigation"](page)
             header(page, initial, PORT)
             if order == "work":
                 keyboard_matrix(page, origin, account, name, initial)

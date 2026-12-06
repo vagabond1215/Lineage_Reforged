@@ -49,7 +49,7 @@ def exit_preview(page, *expected_fragments):
 
 
 def check_confirmed_panels(page):
-    for tab in ("Character", "Inventory", "Quests"):
+    for tab in ("Character", "Open Inventory", "Quests"):
         button(page, tab).click()
         # U1-B retains the explicitly projected result above each domain.
         # Keep the original negative assertions on the confirmed domain and header.

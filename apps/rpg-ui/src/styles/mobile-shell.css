@@ -138,7 +138,7 @@
 
 @media (orientation: portrait) {
   .world-gameplay .gameplay-domain-list { width: 100%; }
-  .world-gameplay .gameplay-domain-tooltip { flex: 1 1 25%; }
+  .world-gameplay .gameplay-domain-tooltip { flex: 1 1 0; }
 }
 
 @media (orientation: portrait) and (max-width: 399px) {

@@ -11,6 +11,9 @@ from urllib.parse import urlsplit
 from playwright.sync_api import expect, sync_playwright
 
 
+character = runpy.run_path(str(Path(__file__).with_name("world-character-inspection-assertions.py")))
+
+
 b4 = runpy.run_path(str(Path(__file__).with_name("world-clear-quay-b4-browser-qa.py")))
 game, driver, entry = (b4[key] for key in ("game", "driver", "entry"))
 button, snapshot, accepted = (driver[key] for key in ("button", "snapshot", "accepted"))
@@ -37,9 +40,7 @@ def check_home(page, location="Starfall Port"):
     expect(button(page, "Home")).to_have_attribute("aria-current", "page")
     expect(page.get_by_role("heading", name="Current situation", exact=True)).to_be_in_viewport()
     expect(page.get_by_role("region", name="Current situation")).to_contain_text(location)
-    assert page.get_by_role("navigation", name="Gameplay destinations").get_by_role("button").all_inner_texts() == [
-        "Character", "Inventory", "World", "Quests",
-    ]
+    character["shell_navigation"](page)
 
 
 def check_header(page, campaign, location):
@@ -75,7 +76,7 @@ def width_matrix(page, origin, initial):
             page.set_viewport_size({"width": width, "height": height})
             expect(button(page, "Save")).to_be_in_viewport()
             expect(button(page, "Back to World Characters")).to_be_in_viewport()
-            for label in ("Character", "Inventory", "World", "Quests"):
+            for label in ("Character", "Open Inventory", "World", "Quests"):
                 expect(button(page, label)).to_be_in_viewport()
             assert page.evaluate("""() => {
                 const pane = document.querySelector('.world-gameplay-panel');
@@ -125,11 +126,11 @@ def width_matrix(page, origin, initial):
             button(page, "End conversation").press("Enter")
             expect(contact).to_be_focused()
             button(page, "Character").click()
-            expect(page.get_by_role("main", name="Native Character")).to_be_visible()
+            character["section"](page, "Overview")
             button(page, "Home").click()
         assert snapshot(page) == initial
     page.set_viewport_size({"width": 1280, "height": 850})
-    print("PASS Home, compact header and four destinations at five sizes in dark and light; keyboard/read-only graph unchanged")
+    print("PASS Home, compact header, three destinations and Inventory shortcut at five sizes in dark and light; keyboard/read-only graph unchanged")
 
 
 def stage(page, kind, tab, action):
@@ -160,7 +161,7 @@ def inspect_preview(page, kind, campaign, location, projected_text, status=None)
     preview = page.get_by_role("region", name="Action preview")
     request = page.evaluate("window.workSaveProbe.previews.at(-1)")
     preview_count = page.evaluate("window.workSaveProbe.previews.length")
-    for pane in ("Home", "World", "Character", "Inventory", "Quests"):
+    for pane in ("Home", "World", "Character", "Quests"):
         button(page, pane).click()
         expect(preview.get_by_role("heading", name=status or LABEL[kind], exact=True)).to_be_visible()
         expect(preview).to_contain_text(projected_text)
@@ -195,10 +196,16 @@ def inspect_preview(page, kind, campaign, location, projected_text, status=None)
             for route in direct_routes.all():
                 expect(route).to_be_disabled()
         if pane == "Character":
-            inspect = page.get_by_role("button", name=re.compile(r"^Inspect ")).first
-            inspect.click()
-            expect(page.get_by_role("region", name="Selected gear details")).to_be_visible()
-            no_enabled_mutation(page)
+            # Re-enter from the direct shortcut to check both routes in the shared assertion.
+            button(page, "Open Inventory").click()
+
+            def check_character_preview():
+                expect(preview.get_by_role("heading", name=status or LABEL[kind], exact=True)).to_be_visible()
+                expect(preview).to_contain_text(projected_text)
+                check_header(page, campaign, location)
+                no_enabled_mutation(page)
+
+            character["browse_character"](page, campaign["playerState"], check_character_preview)
         if pane == "Quests":
             journal = page.get_by_role("region", name="Quests")
             expect(journal.get_by_role("button", name=MUTATION)).to_have_count(0)

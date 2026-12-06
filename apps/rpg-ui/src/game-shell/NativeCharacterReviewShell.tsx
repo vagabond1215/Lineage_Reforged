@@ -5,6 +5,7 @@ import { AppLayout } from '../components/layout/AppLayout.js';
 import { SideNav } from '../components/SideNav.js';
 import { TopResourceMeter } from '../components/ui/TopResourceMeter.js';
 import { NativeCharacterPanel } from '../features/NativeCharacterPanel.js';
+import { WorldCharacterPanel, type WorldCharacterSection } from '../features/WorldCharacterPanel.js';
 import { NativeSelectedCandidatePanel, type NativeCandidateAction, type ClearQuayView } from './NativeSelectedCandidatePanel.js';
 import type { NavItem, TabId } from '../types.js';
 import type { GameShellNotice } from './state.js';
@@ -45,7 +46,14 @@ export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
 }) {
   const [activeTab, setActiveTab] = useState<'home' | 'character' | 'inventory' | 'world' | 'quests' | 'activity'>(
     worldEntry ? 'home' : 'character');
+  const [characterSection, setCharacterSection] = useState<WorldCharacterSection>('Overview');
   const focusHeading = useRef(false);
+  const openCharacter = (section: WorldCharacterSection) => {
+    if (activeTab === 'character' && characterSection === section) return;
+    focusHeading.current = true;
+    setCharacterSection(section);
+    setActiveTab('character');
+  };
   const openScenePane = (tab: 'home' | 'world') => {
     if (activeTab === tab) return;
     focusHeading.current = true;
@@ -64,9 +72,17 @@ export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
     { label: 'ST', current: resources.stamina.current, max: resources.stamina.max, color: 'var(--color-stamina-fill)' }
   ];
   const candidate = !!control && !!onSnapshotChange && !!onSave && !!onNativeAction;
-  const destinations = worldEntry ? candidateDestinations.filter(item => item.id !== 'activity')
+  const destinations = worldEntry ? candidateDestinations.filter(item => item.id === 'character' || item.id === 'world' || item.id === 'quests')
     : candidate ? candidateDestinations : reviewDestinations;
-  const activePanel = activeTab === 'character' || activeTab === 'inventory'
+  const activePanel = worldEntry && activeTab === 'character'
+    ? <WorldCharacterPanel snapshot={snapshot} section={characterSection} onSection={openCharacter}
+        headingRef={heading => {
+          if (heading && focusHeading.current) {
+            focusHeading.current = false;
+            heading.focus();
+          }
+        }} />
+    : activeTab === 'character' || activeTab === 'inventory'
     ? <NativeCharacterPanel key={activeTab} snapshot={snapshot} mode={activeTab}
         {...(candidate ? { control, onSnapshotChange } : {})} />
     : (candidate || worldEntry) && onNativeAction
@@ -90,7 +106,9 @@ export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
           <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
             <button type="button" className={`${shellButton} aria-[current=page]:border-[color:var(--color-border-active)]`}
               aria-current={activeTab === 'home' ? 'page' : undefined} onClick={() => openScenePane('home')}>Home</button>
-            <strong className="min-w-0 break-words">{snapshot.playerState.coreData.playerName}</strong>
+            <strong className="min-w-0 [overflow-wrap:anywhere]">{snapshot.playerState.coreData.playerName}</strong>
+            <button type="button" aria-label="Open Inventory" className={shellButton}
+              onClick={() => openCharacter('Inventory')}>Inventory</button>
           </div>
           <div className="flex flex-wrap gap-2">
             <button type="button" className={shellButton} onClick={onSave}
@@ -115,7 +133,8 @@ export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
       </header>}
       sideNav={<SideNav items={destinations} activeTab={activeTab === 'home' ? null : activeTab}
         onChange={(tab: TabId) => {
-          if (tab === 'character' || tab === 'inventory' || tab === 'world' || tab === 'quests') setActiveTab(tab);
+          if (tab === 'character') openCharacter('Overview');
+          if (tab === 'world' || tab === 'quests') setActiveTab(tab);
         }} />}
       activePanel={<div key={activeTab} className="world-gameplay-panel panel-scroll h-full min-h-0 overflow-y-auto">
         {worldPreview && <WorldActionPreview action={worldPreview.action} confirmed={snapshot}
