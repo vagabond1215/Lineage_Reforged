@@ -13,7 +13,7 @@ from playwright.sync_api import expect, sync_playwright
 
 driver = runpy.run_path(str(Path(__file__).with_name("world-clear-quay-browser-qa.py")))
 game = driver["game"]
-entry = game["entry"]
+entry, contextual = game["entry"], game["contextual"]
 button, snapshot, accepted, save, open_work, commit_work = (
     driver[name] for name in ("button", "snapshot", "accepted", "save", "open_work", "commit_work")
 )
@@ -30,7 +30,7 @@ def reopen_character(page):
 
 
 def choose(page, tab, action):
-    button(page, tab).click()
+    contextual["prepare_action"](page, tab, action)
     button(page, action).click()
     expect(button(page, "Save")).to_be_enabled(timeout=60000)
 
@@ -67,7 +67,7 @@ def check_paid(page, graph):
     button(page, "Home").click()
     expect(page.get_by_text(PAID, exact=True)).to_be_visible()
     expect(page.get_by_text("Last confirmed wallet: 21g 8s 9c")).to_be_visible()
-    for name in (COMPLETE, CONTACT, WITHDRAW, "Accept assignment"):
+    for name in (*contextual["WORK_ACTIONS"], contextual["WORK"]):
         expect(button(page, name)).to_have_count(0)
     expect(button(page, "Save")).to_be_disabled()
     assert snapshot(page) == graph
@@ -82,9 +82,9 @@ def play(context, origin):
     founder = json.loads(json.loads(initial["slots"][0]["raw"])["snapshot"])
     assert "nativeClearQuay" not in founder and founder["playerState"]["currency"] == driver["STARTER"]
     steps = [
-        ("Quests", "Accept quest"), ("World", "Travel to Ashen Reef"),
-        *[("Quests", "Advance Ashen Reef survey shift")] * 4,
-        ("World", "Travel to Starfall Port"), ("Quests", "Submit Soundings — 5 gold"),
+        ("Home", "Accept quest"), ("World", "Travel to Ashen Reef"),
+        *[("Home", "Advance Ashen Reef survey shift")] * 4,
+        ("World", "Travel to Starfall Port"), ("Home", "Submit Soundings — 5 gold"),
     ]
     for index, (tab, action) in enumerate(steps, start=2):
         choose(page, tab, action)
@@ -92,9 +92,7 @@ def play(context, origin):
         _, current = accepted(snapshot(page))
         assert "nativeClearQuay" not in current
         if index in (2, 3, 8):
-            button(page, "Home").click()
-            for control in (CONTACT, "Accept assignment", WITHDRAW, COMPLETE):
-                expect(button(page, control)).to_have_count(0)
+            contextual["assert_work_unavailable"](page, report_available=index == 8)
             print(f"PASS no W1 record or offer while Soundings is active at World revision {index}", flush=True)
 
     soundings_graph = snapshot(page)
@@ -105,12 +103,19 @@ def play(context, origin):
     assert soundings["playerState"]["location"]["siteLabel"] == "Starfall Harbormaster's Office"
     expect(page.get_by_role("heading", name="Harbormaster's Office", exact=True)).to_be_visible()
     expect(page.get_by_role("heading", name="A Clear Quay", exact=True)).to_have_count(0)
+    if button(page, "End conversation").count():
+        button(page, "End conversation").click()
     for width, height in ((1280, 850), (768, 980), (375, 667), (320, 700), (844, 390)):
         page.set_viewport_size({"width": width, "height": height})
         contact = button(page, CONTACT)
         contact.focus()
         expect(contact).to_be_focused()
         page.keyboard.press("Space")
+        expect(page.get_by_role("heading", name="Harbor matters")).to_be_focused()
+        page.keyboard.press("Tab")
+        expect(button(page, contextual["WORK"])).to_be_focused()
+        page.keyboard.press("Enter")
+        expect(page.get_by_role("heading", name=contextual["WORK"], exact=True)).to_be_focused()
         page.keyboard.press("Tab")
         expect(button(page, "Accept assignment")).to_be_focused()
         expect(button(page, "Accept assignment")).to_be_in_viewport()
@@ -120,6 +125,8 @@ def play(context, origin):
         if os.environ.get("W1B4_SCREENSHOTS") and width in (1280, 375):
             page.screenshot(path=str(Path(os.environ["W1B4_SCREENSHOTS"]) / f"offer-{width}.png"))
         page.keyboard.press("Enter")
+        expect(button(page, contextual["WORK"])).to_be_focused()
+        button(page, "End conversation").press("Enter")
         expect(contact).to_be_focused()
     assert snapshot(page) == soundings_graph
     page.set_viewport_size({"width": 1280, "height": 850})

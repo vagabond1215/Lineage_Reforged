@@ -12,6 +12,7 @@ from playwright.sync_api import expect, sync_playwright
 
 
 entry = runpy.run_path(str(Path(__file__).with_name("world-founder-entry-browser-qa.py")))
+contextual = entry["contextual"]
 classic = runpy.run_path(str(Path(__file__).with_name("new-ui-mainline-browser-qa.py")))
 button, snapshot, sign_in, library = (entry[key] for key in ("button", "snapshot", "sign_in", "library"))
 ABORT_SAVE = """
@@ -49,6 +50,17 @@ def check_gameplay_layout(page):
         quests.focus()
         page.keyboard.press("Enter")
         expect(quests).to_be_focused()
+        expect(button(page, "Accept quest")).to_have_count(0)
+        button(page, "Visit the Harbormaster's Office").press("Enter")
+        expect(page.get_by_role("heading", name="Current situation")).to_be_focused()
+        button(page, contextual["CONTACT"]).press("Space")
+        expect(page.get_by_role("heading", name="Harbor matters")).to_be_focused()
+        page.keyboard.press("Tab")
+        expect(button(page, contextual["OFFER"])).to_be_focused()
+        page.keyboard.press("Enter")
+        expect(page.get_by_role("heading", name=contextual["OFFER"], exact=True)).to_be_focused()
+        page.keyboard.press("Tab")
+        expect(button(page, "Accept quest")).to_be_focused()
         expect(button(page, "Accept quest")).to_be_in_viewport()
         expect(button(page, "Save")).to_be_in_viewport()
         page.keyboard.press("Tab")
@@ -57,7 +69,7 @@ def check_gameplay_layout(page):
 
 
 def choose(page, tab, action):
-    button(page, tab).click()
+    contextual["prepare_action"](page, tab, action)
     button(page, action).click()
     try:
         expect(button(page, "Save")).to_be_enabled(timeout=15000)
@@ -230,8 +242,8 @@ def run(chromium, origin):
             other = context.new_page()
             reopen(other, origin, name)
             continue_game(other, name)
-            choose(other, "Quests", "Accept quest")
-            choose(page, "Quests", "Accept quest")
+            choose(other, "Home", "Accept quest")
+            choose(page, "Home", "Accept quest")
             page.evaluate("window.abortWorldSave = true")
             button(page, "Save").click()
             expect(page.get_by_role("alert")).to_be_visible(timeout=60000)
@@ -256,13 +268,13 @@ def run(chromium, origin):
             expect(page.get_by_text("Ashen Reef", exact=True)).to_be_visible()
             continue_game(page, name)
             for shift_revision in range(4, 8):
-                choose(page, "Quests", "Advance Ashen Reef survey shift")
+                choose(page, "Home", "Advance Ashen Reef survey shift")
                 save(page, shift_revision)
             choose(page, "World", "Travel to Starfall Port")
             save(page, 8)
             before_payment = snapshot(page)
             _, unpaid = accepted(before_payment)
-            choose(page, "Quests", "Submit Soundings — 5 gold")
+            choose(page, "Home", "Submit Soundings — 5 gold")
             page.evaluate("window.abortWorldSave = true")
             button(page, "Save").click()
             expect(page.get_by_role("alert")).to_be_visible(timeout=60000)
@@ -295,6 +307,11 @@ def run(chromium, origin):
             quest = next(quest for quest in paid["sessionState"]["questJournal"] if quest["id"] == "quest.ashen_reef_survey")
             expect(page.get_by_text(f"{quest['category']} · {quest['statusLabel']}", exact=True)).to_be_visible()
             expect(button(page, "Submit Soundings — 5 gold")).to_have_count(0)
+            expect(page.get_by_text("Soundings payment received: 5 gold.", exact=True)).to_be_visible()
+            button(page, "Home").click()
+            topics = contextual["show_topics"](page)
+            expect(button(topics, contextual["REPORT"])).to_have_count(0)
+            expect(button(topics, contextual["OFFER"])).to_have_count(0)
             expect(button(page, "Save")).to_be_disabled()
             assert snapshot(page) == final
             archive = archive_transfer(page)

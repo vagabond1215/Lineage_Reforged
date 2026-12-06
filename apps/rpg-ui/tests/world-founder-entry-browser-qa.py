@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import expect, sync_playwright
 
 
+contextual = runpy.run_path(str(Path(__file__).with_name("world-contextual-actions.py")))
 existing = runpy.run_path(str(Path(__file__).with_name("first-world-a3b-ui-browser-qa.py")))
 button = existing["button"]
 snapshot = existing["snapshot"]
@@ -162,17 +163,21 @@ def run(chromium, origin):
             finalization(page, "Mara", "Soundinghand")
             graph, intent = check_founder(page, genesis, "Mara Soundinghand")
             assert intent["attempt"]["attemptId"] != discarded_id
-            page.get_by_role("button", name="Quests", exact=True).click()
-            button(page, "Accept quest").click()
+            button(page, "Quests").click()
             expect(button(page, "Accept quest")).to_have_count(0)
+            contextual["open_topic"](page, contextual["OFFER"])
+            button(page, "Accept quest").click()
+            expect(button(page, "Accept quest")).to_be_disabled()
             assert snapshot(page) == graph
             page.once("dialog", lambda dialog: dialog.accept())
             button(page, "Back to World Characters").click()
             expect(button(page, "Continue")).to_be_enabled()
             button(page, "Continue").click()
             expect(page.locator("[data-world-gameplay='true']")).to_be_visible(timeout=60000)
-            page.get_by_role("button", name="Quests", exact=True).click()
-            expect(button(page, "Accept quest")).to_be_visible()
+            button(page, "Quests").click()
+            expect(button(page, "Accept quest")).to_have_count(0)
+            contextual["open_topic"](page, contextual["OFFER"])
+            expect(button(page, "Accept quest")).to_be_enabled()
             assert authenticated_owner_call(page, PASSWORD, "discardWorldFounder", intent["attempt"]["attemptId"]) == "stale_head"
             print("PASS normal New UI creation, Starfall restriction, discard, exact entry, session-only quest and immutable genesis")
         finally:

@@ -11,19 +11,25 @@ from playwright.sync_api import expect, sync_playwright
 
 
 game = runpy.run_path(str(Path(__file__).with_name("world-gameplay-save-browser-qa.py")))
-entry = game["entry"]
+entry, contextual = game["entry"], game["contextual"]
 button, snapshot, accepted, choose, save = (
     game[key] for key in ("button", "snapshot", "accepted", "choose", "save")
 )
 ACCOUNT = "B3 Browser"
 NAME = "Mara Quayhand"
-CONTACT = "Speak with Duty Harbormaster"
+CONTACT = contextual["CONTACT"]
+WORK = contextual["WORK"]
 COMPLETE = "Complete assigned work and report"
 STARTER = {"gold": 16, "silver": 8, "copper": 0}
 SAVE_PROBE = """async () => {
   const { CleanEpochAccountStore } = await import('/src/game-shell/cleanEpochAccountStore.ts');
   const { CampaignIndexedDbStore } = await import('/src/game-shell/campaignIndexedDbStore.ts');
-  const probe = window.workSaveProbe = { calls: [], loseNext: false, committed: false, lostReads: 0 };
+  const probe = window.workSaveProbe = { calls: [], previews: [], loseNext: false, committed: false, lostReads: 0 };
+  const preview = CleanEpochAccountStore.prototype.previewWorldProgress;
+  CleanEpochAccountStore.prototype.previewWorldProgress = function(auth, scope, request) {
+    probe.previews.push(structuredClone({scope, request}));
+    return preview.call(this, auth, scope, request);
+  };
   const save = CleanEpochAccountStore.prototype.saveWorldProgress;
   CleanEpochAccountStore.prototype.saveWorldProgress = function(auth, scope, request) {
     probe.calls.push(structuredClone({scope, request}));
@@ -50,11 +56,7 @@ SAVE_PROBE = """async () => {
 
 
 def open_work(page):
-    button(page, "Home").click()
-    contact = button(page, CONTACT)
-    if contact.count():
-        contact.click()
-    expect(page.get_by_role("heading", name="A Clear Quay", exact=True)).to_be_visible()
+    contextual["open_topic"](page, WORK)
 
 
 def commit_work(page, verb, message):
@@ -79,6 +81,9 @@ def check_context_and_discard(page, initial):
         assert contact.evaluate("el => getComputedStyle(el).outlineStyle") != "none"
         page.keyboard.press("Space")
         expect(button(page, "End conversation")).to_have_attribute("aria-expanded", "true")
+        expect(page.get_by_role("heading", name="Harbor matters")).to_be_focused()
+        button(page, WORK).press("Enter")
+        expect(page.get_by_role("heading", name=WORK, exact=True)).to_be_focused()
         expect(page.get_by_text("One ordinary hour · 9 Copper Pennies · One finite assignment")).to_be_visible()
         page.keyboard.press("Tab")
         expect(button(page, "Accept assignment")).to_be_focused()
@@ -86,6 +91,8 @@ def check_context_and_discard(page, initial):
         expect(button(page, "Decline")).to_be_focused()
         expect(button(page, "Decline")).to_be_in_viewport()
         page.keyboard.press("Enter")
+        expect(button(page, WORK)).to_be_focused()
+        button(page, "End conversation").press("Enter")
         expect(contact).to_be_focused()
         entry["existing"]["width_check"](page)
     assert snapshot(page) == initial
@@ -171,9 +178,9 @@ def pay_work(page, before_graph, inject_faults=False, stale=None):
 def soundings(page, origin, suspended):
     revision = accepted(snapshot(page))[0]["revision"]
     for offset, (tab, action) in enumerate([
-        ("Quests", "Accept quest"), ("World", "Travel to Ashen Reef"),
-        *[("Quests", "Advance Ashen Reef survey shift")] * 4,
-        ("World", "Travel to Starfall Port"), ("Quests", "Submit Soundings — 5 gold"),
+        ("Home", "Accept quest"), ("World", "Travel to Ashen Reef"),
+        *[("Home", "Advance Ashen Reef survey shift")] * 4,
+        ("World", "Travel to Starfall Port"), ("Home", "Submit Soundings — 5 gold"),
     ], start=1):
         choose(page, tab, action)
         save(page, revision + offset)
@@ -183,8 +190,7 @@ def soundings(page, origin, suspended):
                 game["continue_game"](page, NAME)
             button(page, "Home").click()
             expect(page.get_by_text("Assignment suspended while Soundings is active.")).to_be_visible()
-            expect(button(page, CONTACT)).to_have_count(0)
-            expect(button(page, COMPLETE)).to_have_count(0)
+            contextual["assert_work_unavailable"](page, report_available=offset == 7)
             assert accepted(snapshot(page))[1]["nativeClearQuay"] == suspended
     return snapshot(page)
 
@@ -247,7 +253,8 @@ def run(launch, origin, order):
             button(page, "Home").click()
             expect(page.get_by_text("Payment received: 9 Copper Pennies for 1 hour of work.")).to_be_visible()
             expect(page.get_by_text("Last confirmed wallet: 21g 8s 9c")).to_be_visible()
-            expect(button(page, CONTACT)).to_have_count(0)
+            for action in (*contextual["WORK_ACTIONS"], contextual["WORK"]):
+                expect(button(page, action)).to_have_count(0)
             expect(button(page, "Save")).to_be_disabled()
             assert snapshot(page) == final
             print("PASS " + json.dumps({"order": order, "revision": head["revision"], "wallet": complete["playerState"]["currency"],
