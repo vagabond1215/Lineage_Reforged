@@ -64,9 +64,13 @@ function positionLabel(slot: GearSlotId) {
   return `Accessory · ${side === 'left' ? 'Left' : 'Right'} ring · Finger ${number}`;
 }
 
-// Some retained labels come from record fields, rather than the authored catalogs.
-function recordedLabel(value: string | undefined, fallback: string) {
-  return value && /\p{L}/u.test(value) && !/[._:/][\p{L}\d]|[\p{C}]/u.test(value) ? value : fallback;
+// Match complete identifier tokens from Character records so punctuation inside a label is preserved.
+const characterIdentifierToken = /^(?:backstory|bag|combat_status|effect|gear|item|legacy\.account|lineage|modifier|progression_track|skill|skill_effect|slot|status|trait)\.[a-z0-9_-]+(?:\.[a-z0-9_-]+)*$/u;
+
+function recordedLabel(value: unknown, fallback: string, retainedIdentifiers: ReadonlySet<string>) {
+  if (typeof value !== 'string' || !/\p{L}/u.test(value) || /\p{C}/u.test(value)) return fallback;
+  const token = value.trim();
+  return retainedIdentifiers.has(token) || characterIdentifierToken.test(token) ? fallback : value;
 }
 
 function gearAt(item: NativeGearPresentation, location: string) {
@@ -77,7 +81,13 @@ function gearAt(item: NativeGearPresentation, location: string) {
 export function readWorldCharacter(snapshot: NativeFreshCampaignSnapshot) {
   const native = readNativeSelectedCharacter(snapshot);
   const { coreData, originProfile, currency, inventory, resourceRuntime } = snapshot.playerState;
-  const bags = new Map(inventory.bags.map(bag => [bag.id, recordedLabel(bag.label, 'Unnamed bag')]));
+  const retainedIdentifiers = new Set([
+    coreData.lineageId, originProfile.lineageId,
+    ...inventory.bags.map(bag => bag.id),
+    ...resourceRuntime.modifiers.flatMap(({ id, sourceId }) => sourceId ? [id, sourceId] : [id])
+  ]);
+  const bags = new Map(inventory.bags.map(bag =>
+    [bag.id, recordedLabel(bag.label, 'Unnamed bag', retainedIdentifiers)]));
   const container = (location: { kind: 'bag'; bagId: string } | { kind: 'overflow' }) =>
     location.kind === 'overflow' ? 'Overflow' : bags.get(location.bagId) ?? 'Unknown container';
   const recordedSkills = snapshot.playerState.skills.map(skill => {
@@ -98,14 +108,14 @@ export function readWorldCharacter(snapshot: NativeFreshCampaignSnapshot) {
   });
   const modifierLabels = new Map<string, string>();
   const modifiers = resourceRuntime.modifiers.map(modifier => {
-    const label = recordedLabel(modifier.label, 'Unknown resource modifier');
+    const label = recordedLabel(modifier.label, 'Unknown resource modifier', retainedIdentifiers);
     modifierLabels.set(modifier.id, label);
     modifierLabels.set(modifier.label, label);
     return { key: modifier.id, label, expiresAtTick: modifier.expiresAtTick };
   });
   return {
     name: native.playerName,
-    lineage: recordedLabel(originProfile.lineageLabel, 'Lineage not recorded'),
+    lineage: recordedLabel(originProfile.lineageLabel, 'Lineage not recorded', retainedIdentifiers),
     backstory: coreData.backstoryId ? backstories.get(coreData.backstoryId) ?? 'Unknown backstory' : null,
     attributes: CHARACTER_ATTRIBUTE_ORDER.map(key => ({
       key, label: getCharacterAttributeLabel(key, 'full'), value: native.attributes[key]

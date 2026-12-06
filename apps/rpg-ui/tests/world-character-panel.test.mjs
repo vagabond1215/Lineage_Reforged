@@ -161,3 +161,92 @@ test('World distinguishes absent identity and condition data from unidentified m
     durability: 1, location: { kind: 'overflow' } });
   assert.throws(() => readWorldCharacter(snapshot), /not admitted/);
 });
+
+// These fixtures exercise retained display fields through the real native reader.
+function labelModifier(id, label, expiresAtTick) {
+  return { id, label, sourceType: 'system', sourceId: null,
+    maxFlat: {}, maxPercent: {}, tickDeltaFlat: {}, notes: [],
+    ...(expiresAtTick === undefined ? {} : { expiresAtTick }) };
+}
+
+test('retained display labels preserve punctuation and Unicode across World views', () => {
+  const snapshot = founder();
+  const state = snapshot.playerState;
+  const labels = ['Field Satchel (1/2)', 'Quartermaster:North', 'Pack/Field', 'Watch 1.5',
+    "Sailor's Rest", 'Étoile-du-Nord', '旅の鞄'];
+  state.inventory.bags.push(...labels.map((label, index) => ({
+    id: `bag.label_case.${index}`, label, slotCapacity: 4, stacks: [stack(index + 1)]
+  })));
+  state.gear.instances.push({ itemInstanceId: 'gear.label_case.sword', itemId: 'item.arming_sword',
+    itemKey: 'arming_sword', durability: 0.53, location: { kind: 'bag', bagId: 'bag.label_case.0' } });
+  state.originProfile.lineageLabel = 'Human:Étoile-du-Nord';
+  state.resourceRuntime.modifiers = [
+    labelModifier('modifier.label_case.survey', 'Survey Watch (1/2)', 12),
+    labelModifier('modifier.label_case.sailor', "Sailor's Rest"),
+    labelModifier('bind', 'Mooring:North', 0)
+  ];
+  state.activeEffects = ['skill_effect.combat.weapon.hand_to_hand', 'bind', 'Stagger',
+    'modifier.label_case.survey', 'Survey Watch (1/2)', "Sailor's Rest", 'Mooring:North', 'effect.unrecorded'];
+  assert.equal(isNativeTargetCampaignSnapshot(snapshot), true);
+  const original = JSON.stringify(snapshot);
+  const view = readWorldCharacter(freeze(snapshot));
+
+  assert.equal(view.lineage, 'Human:Étoile-du-Nord');
+  assert.deepEqual(view.stacks.slice(-labels.length).map(row => [row.location, row.quantity]),
+    labels.map((label, index) => [label, index + 1]));
+  const sword = view.gear.find(row => row.key === 'gear.label_case.sword');
+  assert.deepEqual([sword.name, sword.location, sword.durability], ['Arming Sword', 'Field Satchel (1/2)', 0.53]);
+  assert.deepEqual(view.modifiers.map(row => [row.label, row.expiresAtTick]),
+    [['Survey Watch (1/2)', 12], ["Sailor's Rest", undefined], ['Mooring:North', 0]]);
+  assert.deepEqual(view.effects, ['Hand To Hand Weapon Effects', 'Bind', 'Stagger',
+    'Survey Watch (1/2)', 'Survey Watch (1/2)', "Sailor's Rest", 'Mooring:North', 'Unknown effect']);
+
+  const inventory = render(snapshot, 'Inventory');
+  assert.match(inventory, /aria-label="Inspect Arming Sword · Field Satchel \(1\/2\)"/);
+  assert.match(inventory, /53% durability/);
+  assert.match(render(snapshot, 'Overview'), /Human:Étoile-du-Nord/);
+  const condition = render(snapshot, 'Condition');
+  assert.match(condition, /Survey Watch \(1\/2\) · Expires at tick 12/);
+  assert.match(condition, /Mooring:North · Expires at tick 0/);
+  assert.equal(JSON.stringify(snapshot), original);
+});
+
+test('retained display labels use neutral fallbacks for actual identifiers and unusable text', () => {
+  const snapshot = founder();
+  const state = snapshot.playerState;
+  state.inventory.bags.push(
+    { id: 'pack-key-17', label: 'pack-key-17', slotCapacity: 4, stacks: [stack(2)] },
+    { id: 'bag.test.control', label: 'Pack\u0001North', slotCapacity: 4, stacks: [stack(3)] },
+    { id: 'bag.test.reference', label: 'bag.u2c.internal', slotCapacity: 4, stacks: [stack(4)] }
+  );
+  state.originProfile.lineageLabel = state.coreData.lineageId;
+  state.resourceRuntime.modifiers = [
+    labelModifier('effect-key-11', 'effect-key-11', 0),
+    labelModifier('modifier.test.namespace', 'modifier.u2c.internal'),
+    labelModifier('modifier.test.blank', '  '),
+    labelModifier('modifier.test.missing', undefined),
+    labelModifier('modifier.test.control', 'Quiet\u200dWatch')
+  ];
+  state.activeEffects = ['effect-key-11', 'modifier.u2c.internal', 'modifier.test.missing', 'effect.unrecorded'];
+  assert.equal(isNativeTargetCampaignSnapshot(snapshot), true);
+  const original = JSON.stringify(snapshot);
+  const view = readWorldCharacter(freeze(snapshot));
+  assert.equal(view.lineage, 'Lineage not recorded');
+  assert.deepEqual(view.stacks.slice(-3).map(row => row.location), Array(3).fill('Unnamed bag'));
+  assert.deepEqual(view.modifiers.map(row => row.label), Array(5).fill('Unknown resource modifier'));
+  assert.deepEqual(view.effects, [...Array(3).fill('Unknown resource modifier'), 'Unknown effect']);
+  const html = ['Overview', 'Inventory', 'Condition'].map(section => render(snapshot, section)).join('');
+  assert.doesNotMatch(html, /lineage\.human|bag\.u2c\.internal|pack-key-17|effect-key-11|modifier\.u2c\.internal|Quiet\u200dWatch/);
+  assert.equal(JSON.stringify(snapshot), original);
+
+  for (const label of ['', '  ', undefined]) {
+    const invalidBag = structuredClone(snapshot);
+    invalidBag.playerState.inventory.bags.at(-1).label = label;
+    assert.equal(isNativeTargetCampaignSnapshot(invalidBag), false);
+    assert.throws(() => readWorldCharacter(invalidBag), /not admitted/);
+  }
+  const invalidGear = structuredClone(snapshot);
+  invalidGear.playerState.gear.instances[0].location = { kind: 'bag', bagId: 'bag.missing' };
+  assert.equal(isNativeTargetCampaignSnapshot(invalidGear), false);
+  assert.throws(() => readWorldCharacter(invalidGear), /not admitted/);
+});
