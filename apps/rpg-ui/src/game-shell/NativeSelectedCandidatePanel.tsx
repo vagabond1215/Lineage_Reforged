@@ -30,10 +30,7 @@ export type ClearQuayView = {
   phase?: 'accepted' | 'withdrawn' | 'paid';
   soundingsActive: boolean;
   committedWallet: PlayerCurrencyState;
-  committedTick: number;
   payment?: { copper: number; hours: number };
-  pending?: { verb: NativeClearQuayCommand['kind']; wallet: PlayerCurrencyState; tick: number;
-    saveOutcome: 'retry' | 'reopen' | null };
 };
 
 function clearQuayStatus(work: ClearQuayView) {
@@ -56,10 +53,9 @@ function ClearQuayInteraction({ work, pending, onAction }: {
     contact.current?.focus();
     onAction({ kind: 'clear_quay', verb });
   };
-  // A different unpublished action can project a new location. Do not present the old contact in that scene.
-  const eligible = (work.status === 'offered' || work.status === 'accepted') && (!pending || !!work.pending);
+  const eligible = work.status === 'offered' || work.status === 'accepted';
   const wallet = work.committedWallet;
-  if (!eligible && !work.phase && !work.pending) return null;
+  if (!eligible && !work.phase) return null;
   return <article className="space-y-2 rounded border border-[color:var(--color-border-soft)] p-3"
     aria-label="Harbor work">
     {eligible ? <>
@@ -76,10 +72,10 @@ function ClearQuayInteraction({ work, pending, onAction }: {
         {work.status === 'offered' ? <div className="flex flex-wrap gap-2">
           <button className={buttonClass} type="button" disabled={pending}
             onClick={() => stage('accept')}>Accept assignment</button>
-          {!pending && <button className={buttonClass} type="button" onClick={() => {
+          <button className={buttonClass} type="button" onClick={() => {
             setOpen(false);
             contact.current?.focus();
-          }}>Decline</button>}
+          }}>{pending ? 'Back' : 'Decline'}</button>
         </div> : <div className="flex flex-wrap gap-2">
           <button className={buttonClass} type="button" disabled={pending}
             onClick={() => stage('complete')}>Complete assigned work and report</button>
@@ -92,33 +88,22 @@ function ClearQuayInteraction({ work, pending, onAction }: {
       <p>Payment received: {work.payment.copper} Copper Pennies for {work.payment.hours} hour of work.</p>
       <p>Last confirmed wallet: {wallet.gold}g {wallet.silver}s {wallet.copper}c</p>
     </>}
-    {work.pending && <div role="status" className="space-y-1 border-t border-[color:var(--color-border-soft)] pt-2">
-      <p className="font-semibold">{work.pending.saveOutcome === 'reopen' ? 'World progress changed' :
-        work.pending.saveOutcome === 'retry' ? 'Save outcome not confirmed' :
-        work.pending.verb === 'accept' ? 'Acceptance prepared, not saved' :
-        work.pending.verb === 'withdraw' ? 'Withdrawal prepared, not saved' : 'Work prepared, not saved'}</p>
-      <p>Last confirmed wallet: {wallet.gold}g {wallet.silver}s {wallet.copper}c</p>
-      <p>Last confirmed World hour: {work.committedTick}</p>
-      <p>Projected wallet: {work.pending.wallet.gold}g {work.pending.wallet.silver}s {work.pending.wallet.copper}c</p>
-      <p>Projected elapsed work: {work.pending.tick - work.committedTick} hour(s).</p>
-      <p>{work.pending.saveOutcome === 'reopen' ? 'Reopen the Character to verify retained progress.' :
-        work.pending.saveOutcome === 'retry' ? 'Retry the same Save or reopen the Character to verify.' :
-          'Save to commit this action. Leaving before Save discards the preview.'}</p>
-    </div>}
   </article>;
 }
 
 /** Local candidate controls. Every mutation is delegated to the established native selected host. */
 export function NativeSelectedCandidatePanel({ snapshot, mode, onAction, hasUnpublishedState, worldEntry = false,
-  clearQuayView, onOpenWorld, worldHeadingRef }: {
+  clearQuayView, onOpenHome, onOpenWorld, headingRef, workPending = false }: {
   snapshot: NativeFreshCampaignSnapshot;
-  mode: 'world' | 'quests' | 'activity';
+  mode: 'home' | 'world' | 'quests' | 'activity';
   onAction: (action: NativeCandidateAction) => void;
   hasUnpublishedState: boolean;
   worldEntry?: boolean;
   clearQuayView?: ClearQuayView;
+  onOpenHome?: () => void;
   onOpenWorld?: () => void;
-  worldHeadingRef?: Ref<HTMLHeadingElement>;
+  headingRef?: Ref<HTMLHeadingElement>;
+  workPending?: boolean;
 }) {
   const source = snapshot as unknown as SaveSnapshot;
   if (mode === 'quests') {
@@ -126,10 +111,10 @@ export function NativeSelectedCandidatePanel({ snapshot, mode, onAction, hasUnpu
     return <section className="space-y-3 p-3" aria-label="Quests">
       <h2 className="text-lg font-semibold">Quests</h2>
       {quests.length === 0 && <p>No quests are recorded.</p>}
-      {worldEntry && clearQuayView && (clearQuayView.phase || clearQuayView.pending) && <div className="space-y-2">
-        <p>A Clear Quay · {clearQuayStatus(clearQuayView)} {clearQuayView.pending ? 'A work action is prepared; Save is not confirmed.' : ''}</p>
-        {onOpenWorld && clearQuayView.phase !== 'paid' && <button className={buttonClass} type="button"
-          onClick={onOpenWorld}>View current surroundings</button>}
+      {worldEntry && clearQuayView && (clearQuayView.phase || workPending) && <div className="space-y-2">
+        <p>A Clear Quay · {clearQuayStatus(clearQuayView)}</p>
+        {onOpenHome && clearQuayView.phase !== 'paid' && <button className={buttonClass} type="button"
+          onClick={onOpenHome}>View current surroundings</button>}
       </div>}
       {quests.map(quest => {
         const plan = quest.category === 'contracts'
@@ -162,7 +147,7 @@ export function NativeSelectedCandidatePanel({ snapshot, mode, onAction, hasUnpu
         </button>}
     </section>;
   }
-  if (mode === 'world') {
+  if (mode === 'world' || mode === 'home') {
     const currentLocationId = getCurrentPlayerTravelLocationId(source);
     const passenger = getPlayerPassengerTravelDestinationFacts(source);
     const knownDestinations = snapshot.sessionState.knownLocations.filter(location =>
@@ -170,18 +155,28 @@ export function NativeSelectedCandidatePanel({ snapshot, mode, onAction, hasUnpu
     const destinations = passenger && !knownDestinations.some(location => location.id === passenger.id)
       ? [...knownDestinations, { id: passenger.id, name: passenger.name }]
       : knownDestinations;
+    const routes = worldEntry ? destinations.filter(location => canStageWorldAction(source, {
+      kind: 'travel', id: location.id
+    })) : destinations;
+    if (mode === 'home') {
+      return <section className="max-w-3xl space-y-3 p-3" aria-label="Current situation">
+        <h2 className="text-xl font-semibold" ref={headingRef} tabIndex={-1}>Current situation</h2>
+        <p className="text-lg">{getCurrentPlayerTravelLocationLabel(source)}</p>
+        {clearQuayView && <ClearQuayInteraction key={currentLocationId} work={clearQuayView}
+          pending={hasUnpublishedState} onAction={onAction} />}
+        {routes.length > 0 && <button className={buttonClass} type="button" onClick={onOpenWorld}>
+          View known routes
+        </button>}
+      </section>;
+    }
     return <section className="space-y-3 p-3" aria-label="World">
-      <h2 className="text-lg font-semibold" ref={worldHeadingRef} tabIndex={worldEntry ? -1 : undefined}>
-        {worldEntry ? 'Current situation' : 'World'}
-      </h2>
+      <h2 className="text-lg font-semibold" ref={headingRef} tabIndex={worldEntry ? -1 : undefined}>World</h2>
       <p>Current location: {worldEntry ? getCurrentPlayerTravelLocationLabel(source) :
         snapshot.playerState.location.siteLabel ?? snapshot.playerState.location.settlementId ?? 'Unknown'}</p>
-      {worldEntry && clearQuayView && <ClearQuayInteraction key={currentLocationId} work={clearQuayView}
-        pending={hasUnpublishedState} onAction={onAction} />}
       {worldEntry && <h3 className="font-semibold">Known routes</h3>}
+      {worldEntry && !routes.length && <p>No routes are available from here.</p>}
       <div className="flex flex-wrap gap-2">
-        {destinations.map(location => {
-          if (worldEntry && !canStageWorldAction(source, { kind: 'travel', id: location.id })) return null;
+        {routes.map(location => {
           const plan = resolvePlayerTravelPlan(source, location.id);
           return <button className={buttonClass} type="button" key={location.id}
             disabled={!plan.accepted || (worldEntry && hasUnpublishedState)} title={plan.accepted ? undefined : plan.reason}

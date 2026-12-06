@@ -8,6 +8,9 @@ import { NativeCharacterPanel } from '../features/NativeCharacterPanel.js';
 import { NativeSelectedCandidatePanel, type NativeCandidateAction, type ClearQuayView } from './NativeSelectedCandidatePanel.js';
 import type { NavItem, TabId } from '../types.js';
 import type { GameShellNotice } from './state.js';
+import { WorldActionPreview, worldLocation, worldWallet, type WorldPreviewAction, type WorldSaveOutcome } from './WorldActionPreview.js';
+
+const shellButton = 'rounded border border-[color:var(--color-border-soft)] px-2 py-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--color-border-active)] disabled:opacity-50';
 
 const reviewDestinations: NavItem[] = [
   { id: 'character', label: 'Character', icon: 'character', accent: 'var(--color-character)', hint: 'Inspect native character' },
@@ -23,7 +26,7 @@ const candidateDestinations: NavItem[] = [
 /** Default selected review remains read-only; isolated QA/staging entries bind the candidate owner route. */
 export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
   control, onSnapshotChange, onSave, onQuickSave, onNativeAction, onRetireCharacter, worldEntry,
-  worldSavePending, worldSaveNeedsReopen, worldNotice, clearQuayView }: {
+  worldSavePending, worldSaveOutcome = null, worldNotice, clearQuayView, worldPreview }: {
   snapshot: NativeFreshCampaignSnapshot;
   onReturnToMainMenu: () => void;
   control?: CampaignSessionControl<NativeFreshCampaignSnapshot>;
@@ -35,12 +38,25 @@ export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
   onRetireCharacter?: () => void;
   worldEntry?: string;
   worldSavePending?: boolean;
-  worldSaveNeedsReopen?: boolean;
+  worldSaveOutcome?: WorldSaveOutcome;
   worldNotice?: GameShellNotice | null;
   clearQuayView?: ClearQuayView;
+  worldPreview?: { action: WorldPreviewAction; snapshot: NativeFreshCampaignSnapshot };
 }) {
-  const [activeTab, setActiveTab] = useState<'character' | 'inventory' | 'world' | 'quests' | 'activity'>('character');
-  const focusWorldHeading = useRef(false);
+  const [activeTab, setActiveTab] = useState<'home' | 'character' | 'inventory' | 'world' | 'quests' | 'activity'>(
+    worldEntry ? 'home' : 'character');
+  const focusHeading = useRef(false);
+  const openScenePane = (tab: 'home' | 'world') => {
+    if (activeTab === tab) return;
+    focusHeading.current = true;
+    setActiveTab(tab);
+  };
+  const attachHeading = (heading: HTMLHeadingElement | null) => {
+    if (heading && focusHeading.current) {
+      focusHeading.current = false;
+      heading.focus({ preventScroll: true });
+    }
+  };
   const resources = snapshot.playerState.resources;
   const meters = [
     { label: 'HP', current: resources.hp.current, max: resources.hp.max, color: 'var(--color-hp-fill)' },
@@ -56,20 +72,61 @@ export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
     : (candidate || worldEntry) && onNativeAction
       ? <NativeSelectedCandidatePanel snapshot={snapshot} mode={activeTab} onAction={onNativeAction}
           worldEntry={!!worldEntry}
-          {...(worldEntry && clearQuayView ? {
-            clearQuayView,
-            onOpenWorld: () => { focusWorldHeading.current = true; setActiveTab('world'); },
-            worldHeadingRef: (heading: HTMLHeadingElement | null) => {
-              if (heading && focusWorldHeading.current) {
-                focusWorldHeading.current = false;
-                heading.focus();
-              }
-            }
+          {...(worldEntry ? {
+            ...(clearQuayView ? { clearQuayView } : {}),
+            onOpenHome: () => openScenePane('home'),
+            onOpenWorld: () => openScenePane('world'),
+            headingRef: attachHeading,
+            workPending: worldPreview?.action === 'accept' || worldPreview?.action === 'withdraw' ||
+              worldPreview?.action === 'complete'
           } : {})}
           hasUnpublishedState={worldEntry ? !!worldSavePending : control?.hasUnpublishedGameplayState ?? false} />
       : null;
+  if (worldEntry) return <div className="world-gameplay h-[100dvh] overflow-hidden" data-native-review="true"
+    data-native-candidate="false" data-world-gameplay="true">
+    <AppLayout
+      topBar={<header className="border-b border-[color:var(--color-border-soft)] px-3 py-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+            <button type="button" className={`${shellButton} aria-[current=page]:border-[color:var(--color-border-active)]`}
+              aria-current={activeTab === 'home' ? 'page' : undefined} onClick={() => openScenePane('home')}>Home</button>
+            <strong className="min-w-0 break-words">{snapshot.playerState.coreData.playerName}</strong>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className={shellButton} onClick={onSave}
+              disabled={!worldSavePending || worldSaveOutcome === 'reopen'}>Save</button>
+            <button type="button" className={shellButton} onClick={onReturnToMainMenu}>Back to World Characters</button>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[color:var(--color-text-secondary)]">
+          <p>{worldSavePending ? 'Confirmed · ' : ''}{worldLocation(snapshot)} · Day {snapshot.clock.day} · {snapshot.clock.season} · World hour {snapshot.clock.tick}</p>
+          <p>Wallet {worldWallet(snapshot)}</p>
+          <ul className="flex flex-wrap gap-x-2" aria-label="Character resources">
+            {meters.map(meter => <li key={meter.label} className="tabular-nums">
+              <span style={{ color: meter.color }} aria-hidden="true">● </span>
+              {meter.label} {meter.current}/{meter.max}
+            </li>)}
+          </ul>
+        </div>
+        {(worldNotice || worldSavePending) && <p role={worldNotice?.tone === 'warning' ? 'alert' : 'status'}
+          className="mt-1 break-words text-xs text-[color:var(--color-text-secondary)]">
+          {worldNotice?.detail ?? 'Save to commit the prepared action, or return to the roster to discard it.'}
+        </p>}
+      </header>}
+      sideNav={<SideNav items={destinations} activeTab={activeTab === 'home' ? null : activeTab}
+        onChange={(tab: TabId) => {
+          if (tab === 'character' || tab === 'inventory' || tab === 'world' || tab === 'quests') setActiveTab(tab);
+        }} />}
+      activePanel={<div key={activeTab} className="world-gameplay-panel panel-scroll h-full min-h-0 overflow-y-auto">
+        {worldPreview && <WorldActionPreview action={worldPreview.action} confirmed={snapshot}
+          projected={worldPreview.snapshot} outcome={worldSaveOutcome} />}
+        {activePanel}
+      </div>}
+    />
+  </div>;
+
   return <div className="h-screen overflow-hidden" data-native-review="true"
-    data-native-candidate={candidate ? 'true' : 'false'} data-world-gameplay={worldEntry ? 'true' : undefined}>
+    data-native-candidate={candidate ? 'true' : 'false'}>
     <AppLayout
       topBar={<header className="border-b border-[color:var(--color-border-soft)] bg-[color:var(--color-shell-bar-bg)] px-3 py-2">
         <div className="flex flex-wrap items-center gap-3">
@@ -82,10 +139,8 @@ export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
           </div>
           <button type="button" onClick={onReturnToMainMenu}
             className="rounded border border-[color:var(--color-border-soft)] px-2 py-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-200">
-            {worldEntry ? 'Back to World Characters' : 'Return to menu'}
+            Return to menu
           </button>
-          {worldEntry && <button type="button" onClick={onSave} disabled={!worldSavePending || worldSaveNeedsReopen}
-            className="rounded border border-[color:var(--color-border-soft)] px-2 py-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-200 disabled:opacity-50">Save</button>}
           {candidate && <>
             <button type="button" onClick={onSave}
               className="rounded border border-[color:var(--color-border-soft)] px-2 py-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-200">Save</button>
@@ -95,22 +150,18 @@ export function NativeCharacterReviewShell({ snapshot, onReturnToMainMenu,
               className="rounded border border-[color:var(--color-border-soft)] px-2 py-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-200">Retire Character</button>}
           </>}
         </div>
-        <p role={worldNotice?.tone === 'warning' ? 'alert' : 'status'} className="mt-1 break-words text-xs text-[color:var(--color-text-secondary)]">
-          {worldEntry ? worldNotice?.detail ?? (worldSavePending
-            ? 'Action prepared. Save to commit; nothing is confirmed yet.'
-            : `${worldEntry} · Current situation`) :
-            candidate ? 'Native v3 candidate under review. Default gameplay activation remains held.' :
+        <p role="status" className="mt-1 break-words text-xs text-[color:var(--color-text-secondary)]">
+          {candidate ? 'Native v3 candidate under review. Default gameplay activation remains held.' :
             'Native campaign review only. Gameplay actions and Save are held until the full v3 selected route is ready.'}
         </p>
       </header>}
-      sideNav={<SideNav items={destinations} activeTab={activeTab}
+      sideNav={<SideNav items={destinations} activeTab={activeTab === 'home' ? null : activeTab}
         onChange={(tab: TabId) => {
           if (tab === 'character' || tab === 'inventory' ||
-              ((candidate || worldEntry) && (tab === 'world' || tab === 'quests')) ||
+              (candidate && (tab === 'world' || tab === 'quests')) ||
               (candidate && tab === 'activity')) setActiveTab(tab);
         }} />}
-      activePanel={worldEntry && (activeTab === 'world' || activeTab === 'quests')
-        ? <div className="h-full min-h-0 overflow-y-auto">{activePanel}</div> : activePanel}
+      activePanel={activePanel}
     />
   </div>;
 }

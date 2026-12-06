@@ -50,7 +50,7 @@ SAVE_PROBE = """async () => {
 
 
 def open_work(page):
-    button(page, "World").click()
+    button(page, "Home").click()
     contact = button(page, CONTACT)
     if contact.count():
         contact.click()
@@ -58,7 +58,7 @@ def open_work(page):
 
 
 def commit_work(page, verb, message):
-    choose(page, "World", verb)
+    choose(page, "Home", verb)
     button(page, "Save").click()
     expect(page.get_by_text(message, exact=True)).to_be_visible(timeout=60000)
     expect(button(page, "Save")).to_be_disabled()
@@ -66,13 +66,13 @@ def commit_work(page, verb, message):
 
 
 def check_context_and_discard(page, initial):
-    button(page, "World").click()
+    button(page, "Home").click()
     expect(page.get_by_role("heading", name="A Clear Quay", exact=True)).to_have_count(0)
     button(page, "Quests").click()
     expect(button(page, "Accept assignment")).to_have_count(0)
     for width, height in ((1280, 850), (768, 980), (375, 667), (320, 700), (844, 390)):
         page.set_viewport_size({"width": width, "height": height})
-        button(page, "World").press("Enter")
+        button(page, "Home").press("Enter")
         contact = button(page, CONTACT)
         contact.focus()
         expect(contact).to_be_focused()
@@ -90,7 +90,7 @@ def check_context_and_discard(page, initial):
         entry["existing"]["width_check"](page)
     assert snapshot(page) == initial
     open_work(page)
-    choose(page, "World", "Accept assignment")
+    choose(page, "Home", "Accept assignment")
     expect(page.get_by_text("Acceptance prepared, not saved")).to_be_visible()
     expect(button(page, "Accept assignment")).to_be_disabled()
     assert snapshot(page) == initial
@@ -151,7 +151,7 @@ def pay_work(page, before_graph, inject_faults=False, stale=None):
         stale.once("dialog", lambda dialog: dialog.accept())
         button(stale, "Back to World Characters").click()
         game["continue_game"](stale, NAME)
-        button(stale, "World").click()
+        button(stale, "Home").click()
         expect(stale.get_by_text("Payment received: 9 Copper Pennies for 1 hour of work.")).to_be_visible()
     head, paid = accepted(final)
     work = paid["nativeClearQuay"]
@@ -181,7 +181,7 @@ def soundings(page, origin, suspended):
             if offset == 2:
                 game["reopen"](page, origin, NAME, ACCOUNT)
                 game["continue_game"](page, NAME)
-            button(page, "World").click()
+            button(page, "Home").click()
             expect(page.get_by_text("Assignment suspended while Soundings is active.")).to_be_visible()
             expect(button(page, CONTACT)).to_have_count(0)
             expect(button(page, COMPLETE)).to_have_count(0)
@@ -219,7 +219,7 @@ def run(launch, origin, order):
                 game["reopen"](other, origin, NAME, ACCOUNT)
                 game["continue_game"](other, NAME)
                 open_work(other)
-                choose(other, "World", COMPLETE)
+                choose(other, "Home", COMPLETE)
                 paid_graph = pay_work(page, snapshot(page), inject_faults=True, stale=other)
                 other.close()
                 paid = accepted(paid_graph)[1]
@@ -244,7 +244,7 @@ def run(launch, origin, order):
             page = context.pages[0]
             game["reopen"](page, origin, NAME, ACCOUNT)
             game["continue_game"](page, NAME)
-            button(page, "World").click()
+            button(page, "Home").click()
             expect(page.get_by_text("Payment received: 9 Copper Pennies for 1 hour of work.")).to_be_visible()
             expect(page.get_by_text("Last confirmed wallet: 21g 8s 9c")).to_be_visible()
             expect(button(page, CONTACT)).to_have_count(0)

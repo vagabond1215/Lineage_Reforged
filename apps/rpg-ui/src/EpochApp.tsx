@@ -1169,10 +1169,13 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
   // Presentation only. The authenticated owner revalidates each concrete command.
   const retainedWork = committedWorkRead.current;
   const worldRead = current.screen === 'IN_GAME' && current.world && retainedWork &&
-    retainedWork.epoch === worldUiEpoch.current && retainedWork.source.binding.slotId === current.activeSlotId
+    retainedWork.epoch === worldUiEpoch.current &&
+    retainedWork.source.binding.worldInstanceId === current.world.worldInstanceId &&
+    retainedWork.source.binding.slotId === current.activeSlotId &&
+    retainedWork.source.head.artifactId === worldSaveSource.current?.artifactId &&
+    retainedWork.source.head.publicationId === worldSaveSource.current?.sourcePublicationId
     ? retainedWork : null;
   const pendingAction = stagedWorldSave.current?.action;
-  const pendingWork = worldRead && pendingAction?.kind === 'clear_quay' ? pendingAction.command.kind : null;
   let clearQuayView: ClearQuayView | undefined;
   if (worldRead && current.screen === 'IN_GAME') {
     const availability = resolveNativeClearQuay(worldRead.snapshot, worldRead.source);
@@ -1190,9 +1193,6 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
       } } : {}),
       soundingsActive,
       committedWallet: worldRead.snapshot.playerState.currency,
-      committedTick: worldRead.snapshot.clock.tick,
-      ...(pendingWork ? { pending: { verb: pendingWork, wallet: current.snapshot.playerState.currency,
-        tick: current.snapshot.clock.tick, saveOutcome: worldSaveOutcome.current } } : {})
     };
   }
   const selectSplashUiVersion = (version: SplashUiVersion) => {
@@ -1375,9 +1375,11 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
   else content = <InGameShell {...common} accountProfile={current.accountProfile} snapshot={current.snapshot}
     campaignSessionControl={current.campaignSessionControl} slots={current.slots}
     nativeCandidate={nativeCandidate}
-    {...(current.world ? { worldEntry: current.world.displayName, worldSaveNeedsReopen: worldSaveOutcome.current === 'reopen',
+    {...(current.world ? { worldEntry: current.world.displayName, worldSaveOutcome: worldSaveOutcome.current,
       ...(clearQuayView ? { clearQuayView } : {}),
-      ...(pendingWork && worldRead ? { worldCommittedSnapshot: worldRead.snapshot } : {}) } : {})}
+      ...(worldRead ? { worldCommittedSnapshot: worldRead.snapshot } : {}),
+      ...(pendingAction ? { worldPreviewAction: pendingAction.kind === 'clear_quay'
+        ? pendingAction.command.kind : pendingAction.kind } : {}) } : {})}
     onNativeAction={nativeAction}
     activeSlotId={current.activeSlotId} hasUnsavedChanges={current.hasUnsavedChanges}
     onSnapshotChange={(snapshot, campaignSessionControl) => {

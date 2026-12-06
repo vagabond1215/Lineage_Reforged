@@ -51,15 +51,20 @@ def exit_preview(page, *expected_fragments):
 def check_confirmed_panels(page):
     for tab in ("Character", "Inventory", "Quests"):
         button(page, tab).click()
-        expect(page.get_by_text("Projected wallet:", exact=False)).to_have_count(0)
-        expect(page.get_by_text("21g 8s 9c", exact=False)).to_have_count(0)
+        # U1-B retains the explicitly projected result above each domain.
+        # Keep the original negative assertions on the confirmed domain and header.
+        domain = page.locator('.world-gameplay-panel > :not([aria-label="Action preview"])')
+        expect(domain.get_by_text("Projected wallet:", exact=False)).to_have_count(0)
+        expect(domain.get_by_text("21g 8s 9c", exact=False)).to_have_count(0)
+        expect(page.locator("header")).not_to_contain_text("21g 8s 9c")
+        expect(page.get_by_role("region", name="Action preview")).to_contain_text("Projected wallet:")
         expect(page.get_by_text(PAID, exact=True)).to_have_count(0)
         expect(button(page, COMPLETE)).to_have_count(0)
     expect(page.get_by_text("A Clear Quay · Accepted assignment.", exact=False)).to_be_visible()
 
 
 def check_paid(page, graph):
-    button(page, "World").click()
+    button(page, "Home").click()
     expect(page.get_by_text(PAID, exact=True)).to_be_visible()
     expect(page.get_by_text("Last confirmed wallet: 21g 8s 9c")).to_be_visible()
     for name in (COMPLETE, CONTACT, WITHDRAW, "Accept assignment"):
@@ -87,7 +92,7 @@ def play(context, origin):
         _, current = accepted(snapshot(page))
         assert "nativeClearQuay" not in current
         if index in (2, 3, 8):
-            button(page, "World").click()
+            button(page, "Home").click()
             for control in (CONTACT, "Accept assignment", WITHDRAW, COMPLETE):
                 expect(button(page, control)).to_have_count(0)
             print(f"PASS no W1 record or offer while Soundings is active at World revision {index}", flush=True)
@@ -96,7 +101,7 @@ def play(context, origin):
     _, soundings = accepted(soundings_graph)
     first_soundings = soundings["nativeSoundingsTurnIn"]
     assert soundings["playerState"]["currency"] == {"gold": 21, "silver": 8, "copper": 0}
-    button(page, "World").click()
+    button(page, "Home").click()
     assert soundings["playerState"]["location"]["siteLabel"] == "Starfall Harbormaster's Office"
     expect(page.get_by_role("heading", name="Harbormaster's Office", exact=True)).to_be_visible()
     expect(page.get_by_role("heading", name="A Clear Quay", exact=True)).to_have_count(0)
@@ -130,7 +135,7 @@ def play(context, origin):
         (COMPLETE, "Work prepared, not saved"),
     ):
         open_work(page)
-        choose(page, "World", action)
+        choose(page, "Home", action)
         expect(page.get_by_text(status, exact=True)).to_be_visible()
         check_confirmed_panels(page)
         assert snapshot(page) == before
@@ -147,7 +152,7 @@ def play(context, origin):
     expect(button(stale, "Save")).to_be_disabled()
 
     open_work(page)
-    choose(page, "World", COMPLETE)
+    choose(page, "Home", COMPLETE)
     page.evaluate(driver["SAVE_PROBE"])
     page.evaluate("window.abortWorldSave = true")
     button(page, "Save").click()
@@ -161,7 +166,7 @@ def play(context, origin):
     print("PASS late abort, original caller exit and authenticated reopen kept accepted work and prior balances", flush=True)
 
     open_work(page)
-    choose(page, "World", COMPLETE)
+    choose(page, "Home", COMPLETE)
     page.evaluate("window.workSaveProbe.loseNext = true")
     button(page, "Save").click()
     expect(page.get_by_role("alert")).to_contain_text("Injected post-commit readback loss", timeout=60000)

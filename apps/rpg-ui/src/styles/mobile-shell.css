@@ -127,3 +127,20 @@
     grid-template-columns: 144px minmax(0, 1fr);
   }
 }
+
+.world-gameplay .gameplay-shell { height: 100%; }
+.world-gameplay .gameplay-shell > header { background: var(--color-shell-bar-bg); }
+
+.world-gameplay .world-gameplay-panel > main {
+  height: auto;
+  overflow: visible;
+}
+
+@media (orientation: portrait) {
+  .world-gameplay .gameplay-domain-list { width: 100%; }
+  .world-gameplay .gameplay-domain-tooltip { flex: 1 1 25%; }
+}
+
+@media (orientation: portrait) and (max-width: 399px) {
+  .world-gameplay .gameplay-domain-icon { display: none; }
+}

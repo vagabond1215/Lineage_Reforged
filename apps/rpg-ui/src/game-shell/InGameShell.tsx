@@ -1,3 +1,4 @@
+import type { WorldPreviewAction, WorldSaveOutcome } from './WorldActionPreview.js';
 import type { CSSProperties } from 'react';
 import { startTransition, useEffect, useState } from 'react';
 import type {
@@ -35,7 +36,8 @@ type InGameShellProps = {
   worldEntry?: string;
   clearQuayView?: ClearQuayView;
   worldCommittedSnapshot?: NativeFreshCampaignSnapshot;
-  worldSaveNeedsReopen?: boolean;
+  worldSaveOutcome?: WorldSaveOutcome;
+  worldPreviewAction?: WorldPreviewAction;
   slots: SaveSlotSummary[];
   activeSlotId: SaveSlotId;
   hasUnsavedChanges: boolean;
@@ -188,7 +190,8 @@ export function InGameShell({
   worldEntry,
   clearQuayView,
   worldCommittedSnapshot,
-  worldSaveNeedsReopen,
+  worldSaveOutcome = null,
+  worldPreviewAction,
   onNativeAction,
   slots,
   activeSlotId,
@@ -202,11 +205,18 @@ export function InGameShell({
   onReturnToMainMenu
 }: InGameShellProps) {
   if (snapshot.snapshotVersion === 'lineage.save_snapshot.v3') {
+    if (worldEntry && !worldCommittedSnapshot) {
+      return <div role="alert" className="p-4">
+        <h1>World progress could not be verified</h1>
+        <button type="button" onClick={onReturnToMainMenu}>Back to World Characters</button>
+      </div>;
+    }
     return isNativeTargetCampaignSnapshot(snapshot)
-      ? <NativeCharacterReviewShell snapshot={worldEntry && worldCommittedSnapshot ? worldCommittedSnapshot : snapshot}
+      ? <NativeCharacterReviewShell snapshot={worldCommittedSnapshot ?? snapshot}
           onReturnToMainMenu={onReturnToMainMenu}
           {...(worldEntry ? { worldEntry, onSave, worldSavePending: hasUnsavedChanges, worldNotice: notice,
-            ...(worldSaveNeedsReopen ? { worldSaveNeedsReopen } : {}),
+            worldSaveOutcome,
+            ...(worldPreviewAction ? { worldPreview: { action: worldPreviewAction, snapshot } } : {}),
             ...(clearQuayView ? { clearQuayView } : {}),
             ...(onNativeAction ? { onNativeAction } : {}) } :
             nativeCandidate ? { control: campaignSessionControl as CampaignSessionControl<NativeFreshCampaignSnapshot>,
