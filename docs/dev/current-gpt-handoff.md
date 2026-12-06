@@ -1,3 +1,7 @@
+## 2026-12-06 — U2-C requires a label presentation repair
+
+`U2_C_REPAIR_REQUIRED` on exact U2-B `5887e241fe55e92fbd509ce3d05339e884d53f3c`, with immutable implementation `b528bdfef1b260395c2104c60f365c3cd5e3b9c1`. In a separate validator-admitted, frozen component fixture, the real panel replaced `Field Satchel (1/2)` with `Unnamed bag` and `Survey Watch (1/2)` with `Unknown resource modifier`. Preserve the positive ordinary and component checks, then rerun the exact-label gate after a separately authorized presentation-only repair. DEV-0.7.7 and Game `0.1.1-prealpha` / `INTEGRATED_LOOP` remain master authority. [Acceptance receipt](u2c-independent-acceptance-checkpoint-2026-12-06.md).
+
 **CURRENT HANDOFF (2026-12-06 Eastern; U2-C).** [Independent U2-C acceptance](u2c-independent-acceptance-work-order-2026-12-06.md) records exact U2-B 5887e241fe55e92fbd509ce3d05339e884d53f3c, direct source review, shared-helper gaps, duplicate item selection and actual condition/progression assertions, pending confirmed data and recovery. Local executable proof next. No master or milestone decision; separate native PRs #49/#50 retained.
 
 ## 2026-12-06 — U2-B Character and Inventory checkpoint

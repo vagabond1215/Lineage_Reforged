@@ -1,3 +1,8 @@
+## 2026-12-06 — U2-C label repair required
+
+- `codex/u2b-character-inventory-2026-12-06` is `HOLD_NAMED_CONSUMER` for the bounded display repair and the subsequent exact-head independent rerun. Runtime remains implementation `b528bdfef1b260395c2104c60f365c3cd5e3b9c1`. Reviewed `gpt/u2c-independent-acceptance-2026-12-06` at `57c3930626e21ea7ae91471499ccd902f6a61b33` is `HOLD_NAMED_CONSUMER` for acceptance provenance. Retain U2-A and wider design for their named consumers and revisit retirement only after the accepted destination, consumer and worktree checks. [Independent disposition](u2c-independent-acceptance-checkpoint-2026-12-06.md).
+- Inspected 55 worktrees and 79 open PRs. The separate #49/#50 stack and the U1 retirement review triggers remain in force. No PR transition or branch retirement occurred.
+
 ## 2026-12-06 Eastern - U2-C readiness candidate
 
 - `gpt/u2c-independent-acceptance-2026-12-06` from 5887e241fe55e92fbd509ce3d05339e884d53f3c: CANDIDATE_INTEGRATION, named consumer local independent U2-C, [work order](u2c-independent-acceptance-work-order-2026-12-06.md). Docs only; retain U2-A/B and wider UI design for named consumers, U1 retirement separate. Live 79 open PRs, #50 is separate historical native review stack on #49, no U2 PR. No PR/ref deletion, master change or local worktree access.

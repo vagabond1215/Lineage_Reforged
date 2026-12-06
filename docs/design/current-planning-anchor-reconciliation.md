@@ -1,3 +1,7 @@
+## 2026-12-06 — U2-C independent label repair gate
+
+`U2_C_REPAIR_REQUIRED` holds presentation acceptance at the exact isolated U2-B implementation. Validator-admitted display labels with meaningful punctuation must render literally. Ordinary World and component evidence are recorded separately. Master continues under DEV-0.7.7, Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. [Independent receipt](../dev/u2c-independent-acceptance-checkpoint-2026-12-06.md).
+
 ## 2026-12-06 — Isolated U2-B Character and Inventory checkpoint
 
 `U2_B_IMPLEMENTED_PENDING_INDEPENDENT_REVIEW` covers World-only read-only Character and Inventory at implementation `b528bdfef1b260395c2104c60f365c3cd5e3b9c1`. This consumes U2-A and pauses before a separately authorized U2-C acceptance. Accepted master retains DEV-0.7.7 and Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. Item mutations, U3, W2/W3 and hosted deployment remain held. [Exact implementation and local verification](../dev/u2b-character-inventory-checkpoint-2026-12-06.md).

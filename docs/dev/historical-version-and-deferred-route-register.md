@@ -1,3 +1,7 @@
+## 2026-12-06 — U2-C Character and Inventory review held
+
+The bounded independent check records `U2_C_REPAIR_REQUIRED` for loss of valid retained display labels. The U2-B implementation is still isolated and the next eligible consumer is a separately authorized presentation repair plus independent repeat. [Reproduction and evidence](u2c-independent-acceptance-checkpoint-2026-12-06.md).
+
 ## 2026-12-06 — U2-B World Character and Inventory checkpoint
 
 `U2_B_IMPLEMENTED_PENDING_INDEPENDENT_REVIEW` places the World inspection refinement at `b528bdfef1b260395c2104c60f365c3cd5e3b9c1` on the isolated branch. It consumes the prepared U2-A route. U2-C independent review remains a separate decision and existing item mutation and broader gameplay gates continue. [Implementation receipt](u2b-character-inventory-checkpoint-2026-12-06.md).
