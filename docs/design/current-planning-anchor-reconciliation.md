@@ -1,3 +1,7 @@
+## 2026-12-05 — Isolated U1-C contextual Soundings checkpoint
+
+`U1_C_IMPLEMENTED_PENDING_INDEPENDENT_ACCEPTANCE`. The [U1-C checkpoint](../dev/u1c-contextual-soundings-checkpoint-2026-12-05.md) records contextual Soundings and the read-only World journal after U1-B on the isolated U1 lineage. Combined U1-D independent acceptance awaits separate authorization. Accepted master remains DEV-0.7.6, Game `0.1.1-prealpha` / `INTEGRATED_LOOP`.
+
 ## 2026-12-05 Clear Quay integration and next priority gate
 
 `DEV-0.7.6 - Clear Quay Work and Payment` is accepted on master with the ordinary contextual Harbormaster flow, original-slot payment and persistence evidence. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. U1 readiness needs a separate priority decision. Broader U1/W2/W3 activation and hosted deployment remain held. [Exact integration receipt](../dev/starfall-w1-master-integration-2026-12-05.md).

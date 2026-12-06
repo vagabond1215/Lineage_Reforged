@@ -1,3 +1,9 @@
+## 2026-12-05 — U1-C Contextual Soundings checkpoint
+
+- `codex/u1b-current-situation-2026-12-05` is `HOLD_NAMED_CONSUMER` for separately authorized U1-D combined acceptance. Implementation `e7030e04aa986f6e2efe394f3cdc4700ce21ee74` follows the reviewed documentation-only fast-forward `d8701bad747945722c2e8a4c70c9a59ed1270070` over U1-B `ebd451b5ba494992d92269978fdee62a256dd6f9`. The [checkpoint receipt](u1c-contextual-soundings-checkpoint-2026-12-05.md) records local verification. Revisit disposition after independent U1-D and a separate integration decision.
+- `gpt/u1c-contextual-soundings-readiness-2026-12-05` at `d8701bad747945722c2e8a4c70c9a59ed1270070` is `HOLD_NAMED_CONSUMER` for U1-D provenance. Revisit after the accepted destination proves reachability and its named consumers close. U1-A and the wider UI design keep their U1 consumer triggers. W1 refs retain the separate worktree/consumer retirement review.
+- The repository-scoped query returned 79 open PRs with no matching U1, Current Situation or W1 PR. Publication updates the existing isolated U1 branch. No PR transition or ref retirement was due.
+
 ## 2026-12-05 Eastern — U1-C readiness candidate
 
 - `gpt/u1c-contextual-soundings-readiness-2026-12-05` from ebd451b5ba494992d92269978fdee62a256dd6f9: CANDIDATE_INTEGRATION, named consumer isolated U1-C implementation, [work order](u1c-contextual-soundings-work-order-2026-12-05.md). Docs only. Preserve U1-B lineage, U1-A and wider design provenance until accepted destination and separate retirement review. No master/PR/ref deletion; local worktrees unavailable.

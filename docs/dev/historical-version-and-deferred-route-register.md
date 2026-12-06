@@ -1,3 +1,7 @@
+## 2026-12-05 — U1 contextual presentation checkpoint
+
+The [checkpoint receipt](u1c-contextual-soundings-checkpoint-2026-12-05.md) closes the unversioned isolated U1-C implementation slice after U1-B. `U1_C_IMPLEMENTED_PENDING_INDEPENDENT_ACCEPTANCE` leaves the combined U1-D independent acceptance and any master integration as separate authorized routes. The accepted DEV and Game values do not advance at this checkpoint.
+
 ## 2026-10-26 Character layered equipment route
 
 The owner directed real layered Equipment/Casual/Accessories configurations, sided slots and a one-watch apply action. The current 17-slot/fungible-stack owner cannot implement these safely as UI state. The new [focused preflight](../design/character-layered-loadouts-and-sided-slots-preflight-2026-10-26.md) records the settled behavior and migration gates; the installed [owner-first prompt](current-codex-prompt.md) is the next bounded route. The earlier unfinished UI stack readiness prompt is preserved [here](deferred-character-ui-stack-readiness-prompt-2026-10-26.md) with its selected acceptance hold. DEV-0.7.2.13 remains parked in its existing exact deferred prompt, not accepted or canceled. Game `0.1.1-prealpha`, `INTEGRATED_LOOP`, `DEV-0.7.2_NOT_READY` and `GAME_VERSION_NOT_READY` remain.
