@@ -1,3 +1,7 @@
+## 2026-12-06 — U2-C Character and Inventory accepted locally
+
+`U2_C_ACCEPTED_LOCAL_CHARACTER_INVENTORY` covers the independently retested, repaired presenter at `a645e83dcb35bf1023706eba288defa6b29bea00`. The isolated route pauses for separate integration authorization. Master retains DEV-0.7.7 and Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. [Repair and acceptance evidence](../dev/u2c-label-repair-and-retest-2026-12-06.md).
+
 ## 2026-12-06 — U2-C independent label repair gate
 
 `U2_C_REPAIR_REQUIRED` holds presentation acceptance at the exact isolated U2-B implementation. Validator-admitted display labels with meaningful punctuation must render literally. Ordinary World and component evidence are recorded separately. Master continues under DEV-0.7.7, Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. [Independent receipt](../dev/u2c-independent-acceptance-checkpoint-2026-12-06.md).

@@ -1,3 +1,8 @@
+## 2026-12-06 — U2-C-R1 independent repeat accepted locally
+
+- `codex/u2b-character-inventory-2026-12-06` is `HOLD_NAMED_CONSUMER` for separately authorized exact-head integration review of repair `a645e83dcb35bf1023706eba288defa6b29bea00`. The accepted revision follows the original blocked checkpoint and verified independent tests. `gpt/u2c-label-repair-readiness-2026-12-06` at `3c14875228e7f447b2a5d3cab1269139b43ed9cc` is `HOLD_NAMED_CONSUMER` for integration provenance. The U2-A and U2-C preparation refs retain their evidence identity. Review retirement after separate destination, worktree and consumer checks. [U2-C-R1 receipt](u2c-label-repair-and-retest-2026-12-06.md).
+- Historical native review PRs #49 and #50, wider UI design and U1 retirement keep their separate triggers. No PR transition or ref deletion occurred.
+
 ## 2026-12-06 Eastern - U2-C-R1 repair readiness candidate
 
 - `gpt/u2c-label-repair-readiness-2026-12-06` from 4076ab7e30dcf5f5e3a92b9a50eeac23fac481f7: CANDIDATE_INTEGRATION, named consumer bounded local U2-C label repair and independent repeat, [work order](u2c-label-repair-work-order-2026-12-06.md). Docs only. Preserve blocked checkpoint, U2 prep/implementation/acceptance refs and wider design consumer. 79 open PRs; #49/#50 separate historical native review stack. No master mutation, ref/PR retirement or local worktree access.

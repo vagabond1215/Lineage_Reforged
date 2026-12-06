@@ -1,3 +1,7 @@
+## 2026-12-06 — U2-C-R1 independent repeat accepted locally
+
+`U2_C_ACCEPTED_LOCAL_CHARACTER_INVENTORY` applies to exact repair `a645e83dcb35bf1023706eba288defa6b29bea00` and preserves the blocked U2-C history below. Master integration and any new development milestone remain separate decisions. [Repair and independent retest](u2c-label-repair-and-retest-2026-12-06.md).
+
 ## 2026-12-06 — U2-C Character and Inventory review held
 
 The bounded independent check records `U2_C_REPAIR_REQUIRED` for loss of valid retained display labels. The U2-B implementation is still isolated and the next eligible consumer is a separately authorized presentation repair plus independent repeat. [Reproduction and evidence](u2c-independent-acceptance-checkpoint-2026-12-06.md).

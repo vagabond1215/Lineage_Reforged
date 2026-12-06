@@ -1,3 +1,7 @@
+## 2026-12-06 — U2-C label repair and independent repeat accepted locally
+
+`U2_C_ACCEPTED_LOCAL_CHARACTER_INVENTORY` covers exact repaired runtime `a645e83dcb35bf1023706eba288defa6b29bea00` on `codex/u2b-character-inventory-2026-12-06`. The original frozen component fixture failed on the blocked source and passed after repair with identical expectations. All eight ordinary action paths and original-slot recovery passed on the repaired source. Existing source owners and historical evidence were preserved. Accepted master remains DEV-0.7.7, Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. A separate exact-head integration decision is required. [Repair and independent retest evidence](u2c-label-repair-and-retest-2026-12-06.md).
+
 **CURRENT HANDOFF (2026-12-06 Eastern; U2-C-R1).** [Repair and independent repeat work order](u2c-label-repair-work-order-2026-12-06.md) addresses exact recordedLabel punctuation false negatives on 4076ab7e30dcf5f5e3a92b9a50eeac23fac481f7. Connector verified source and receipt, not local executable proof. Preserve actual label text and identifier-only fallback, all three call sites, exact original independent red assertions and blocked evidence. No owner/schema changes or integration.
 
 ## 2026-12-06 — U2-C requires a label presentation repair
