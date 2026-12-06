@@ -1,3 +1,7 @@
+## 2026-12-05 Eastern — U1-D readiness candidate
+
+- `gpt/u1d-independent-acceptance-2026-12-05` from 92874864059d8690aa4dfe1e96edb22d8edd06fe: CANDIDATE_INTEGRATION, named consumer independent local U1-D acceptance, [work order](u1d-independent-acceptance-work-order-2026-12-05.md). Docs only. Retain U1 implementation, U1-A/U1-C prep and wider design provenance until accepted destination and separate ref/worktree/consumer review. No master mutation, PR transition or ref deletion; 79 open PRs, no U1/Current Situation/W1 title match at inspection. Local worktrees unavailable.
+
 ## 2026-12-05 — U1-C Contextual Soundings checkpoint
 
 - `codex/u1b-current-situation-2026-12-05` is `HOLD_NAMED_CONSUMER` for separately authorized U1-D combined acceptance. Implementation `e7030e04aa986f6e2efe394f3cdc4700ce21ee74` follows the reviewed documentation-only fast-forward `d8701bad747945722c2e8a4c70c9a59ed1270070` over U1-B `ebd451b5ba494992d92269978fdee62a256dd6f9`. The [checkpoint receipt](u1c-contextual-soundings-checkpoint-2026-12-05.md) records local verification. Revisit disposition after independent U1-D and a separate integration decision.
