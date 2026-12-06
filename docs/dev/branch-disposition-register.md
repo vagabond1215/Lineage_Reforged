@@ -1,3 +1,7 @@
+## 2026-12-06 Eastern - U2-C readiness candidate
+
+- `gpt/u2c-independent-acceptance-2026-12-06` from 5887e241fe55e92fbd509ce3d05339e884d53f3c: CANDIDATE_INTEGRATION, named consumer local independent U2-C, [work order](u2c-independent-acceptance-work-order-2026-12-06.md). Docs only; retain U2-A/B and wider UI design for named consumers, U1 retirement separate. Live 79 open PRs, #50 is separate historical native review stack on #49, no U2 PR. No PR/ref deletion, master change or local worktree access.
+
 ## 2026-12-06 — U2-B isolated implementation checkpoint
 
 - `codex/u2b-character-inventory-2026-12-06` is `HOLD_NAMED_CONSUMER` for separately authorized U2-C review of exact implementation `b528bdfef1b260395c2104c60f365c3cd5e3b9c1`. The receipt commit follows the implementation and identifies the verified starting master. `gpt/u2-character-inventory-readiness-2026-12-06` at `d493175242909ba0075ed4727ddbfba3e043c67c` is `HOLD_NAMED_CONSUMER` for review provenance. Revisit retirement after review, a separate integration decision and exact destination/consumer/worktree checks. [U2-B checkpoint](u2b-character-inventory-checkpoint-2026-12-06.md).

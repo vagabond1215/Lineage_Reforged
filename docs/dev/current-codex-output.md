@@ -1,3 +1,7 @@
+## 2026-12-06 Eastern - U2-C acceptance preparation (Connector)
+
+`U2_B_SOURCE_REVIEW_PASS / U2_C_READY_FOR_INDEPENDENT_ACCEPTANCE`. Unversioned, impact none. [Work order](u2c-independent-acceptance-work-order-2026-12-06.md) from 5887e241fe55e92fbd509ce3d05339e884d53f3c. Three ahead/zero behind accepted master, 18 paths (4 production, 6 tests, 8 docs). No demonstrated production blocker; direct independent browser assertions and constructed duplicate/condition cases required. No local executable proof, production changes, master or deployment mutation. FP-002/003/004/005/006/007/008/009/016/017/021 gate retained. Suggested receipt commit `docs: record independent U2 character and inventory acceptance`.
+
 ## 2026-12-06 Eastern — U2-B Character and Inventory implementation
 
 - **Disposition** `U2_B_IMPLEMENTED_PENDING_INDEPENDENT_REVIEW`. Unversioned, development and Game-version impact `none`. Master remains DEV-0.7.7 at `356e6833ed9f97a63d9db52d7536939482d6fd07`, Game `0.1.1-prealpha` and playability `INTEGRATED_LOOP`.
