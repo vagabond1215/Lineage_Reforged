@@ -1,3 +1,7 @@
+## 2026-12-05 Eastern — U1-C readiness candidate
+
+- `gpt/u1c-contextual-soundings-readiness-2026-12-05` from ebd451b5ba494992d92269978fdee62a256dd6f9: CANDIDATE_INTEGRATION, named consumer isolated U1-C implementation, [work order](u1c-contextual-soundings-work-order-2026-12-05.md). Docs only. Preserve U1-B lineage, U1-A and wider design provenance until accepted destination and separate retirement review. No master/PR/ref deletion; local worktrees unavailable.
+
 ## 2026-12-05 — U1-B Current Situation checkpoint
 
 - `codex/u1b-current-situation-2026-12-05` is `HOLD_NAMED_CONSUMER` for exact-source U1-B review. Implementation `634549cc185f401e2bee3f3f526c38116407de43` follows the reviewed documentation fast-forward `d21f8f01e151efbc2c5ca65f2a0c37e4b9b6cb02` on exact master `bed1b204bd46f868f7d5647e2fb3514e12ad8ca0`. The [checkpoint receipt](u1b-current-situation-checkpoint-2026-12-05.md) records the verification matrix and isolated publication. Revisit the disposition after independent U1-B review and a separately authorized routing decision.
