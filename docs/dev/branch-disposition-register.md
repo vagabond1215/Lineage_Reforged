@@ -1,3 +1,9 @@
+## 2026-12-05 — Independent U1-D integrated gameplay acceptance
+
+- `codex/u1b-current-situation-2026-12-05` is `HOLD_NAMED_CONSUMER` for a separately authorized exact-head integration review after `U1_D_ACCEPTED_LOCAL_INTEGRATED_LOOP`. The [acceptance receipt](u1d-independent-acceptance-checkpoint-2026-12-05.md) binds U1-C `92874864059d8690aa4dfe1e96edb22d8edd06fe`, combined runtime `e7030e04aa986f6e2efe394f3cdc4700ce21ee74` and independent acceptance evidence. Review integration and retirement only after an explicit routing decision.
+- `gpt/u1d-independent-acceptance-2026-12-05` at `6a39492ab7f5802f787c74f8bb05da6f3b85736d` is `HOLD_NAMED_CONSUMER` for the future exact-head review. It is reachable on the isolated lineage. Revisit retirement when the accepted destination proves reachability and named consumers and worktrees close. U1-A, U1-C preparation, wider design and W1 refs retain their recorded triggers.
+- The scoped repository query returned 79 open PRs, with no matching U1, Current Situation or W1 PR. The existing isolated branch is the publication target. No PR transition or ref retirement was due.
+
 ## 2026-12-05 Eastern — U1-D readiness candidate
 
 - `gpt/u1d-independent-acceptance-2026-12-05` from 92874864059d8690aa4dfe1e96edb22d8edd06fe: CANDIDATE_INTEGRATION, named consumer independent local U1-D acceptance, [work order](u1d-independent-acceptance-work-order-2026-12-05.md). Docs only. Retain U1 implementation, U1-A/U1-C prep and wider design provenance until accepted destination and separate ref/worktree/consumer review. No master mutation, PR transition or ref deletion; 79 open PRs, no U1/Current Situation/W1 title match at inspection. Local worktrees unavailable.

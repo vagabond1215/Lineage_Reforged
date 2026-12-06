@@ -1,3 +1,7 @@
+## 2026-12-05 — Independent U1 scene-first acceptance on the isolated lineage
+
+`U1_D_ACCEPTED_LOCAL_INTEGRATED_LOOP` covers the U1-B Current Situation and U1-C contextual Soundings UI at the exact scope in the [acceptance receipt](../dev/u1d-independent-acceptance-checkpoint-2026-12-05.md). Master remains at accepted DEV-0.7.6, Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. Integration, version decisions and broader activation require separately authorized work.
+
 ## 2026-12-05 — Isolated U1-C contextual Soundings checkpoint
 
 `U1_C_IMPLEMENTED_PENDING_INDEPENDENT_ACCEPTANCE`. The [U1-C checkpoint](../dev/u1c-contextual-soundings-checkpoint-2026-12-05.md) records contextual Soundings and the read-only World journal after U1-B on the isolated U1 lineage. Combined U1-D independent acceptance awaits separate authorization. Accepted master remains DEV-0.7.6, Game `0.1.1-prealpha` / `INTEGRATED_LOOP`.

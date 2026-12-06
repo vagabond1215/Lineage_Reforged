@@ -1,3 +1,7 @@
+## 2026-12-05 — U1 scene-first independent acceptance checkpoint
+
+The [acceptance receipt](u1d-independent-acceptance-checkpoint-2026-12-05.md) closes the unversioned local U1-D review of combined U1-B and U1-C. `U1_D_ACCEPTED_LOCAL_INTEGRATED_LOOP` is the isolated disposition. Master integration, milestone review, broader gameplay and deployment remain separate routes.
+
 ## 2026-12-05 — U1 contextual presentation checkpoint
 
 The [checkpoint receipt](u1c-contextual-soundings-checkpoint-2026-12-05.md) closes the unversioned isolated U1-C implementation slice after U1-B. `U1_C_IMPLEMENTED_PENDING_INDEPENDENT_ACCEPTANCE` leaves the combined U1-D independent acceptance and any master integration as separate authorized routes. The accepted DEV and Game values do not advance at this checkpoint.
