@@ -1,3 +1,7 @@
+## 2026-12-05 Eastern — U1 master integration candidate
+
+- `gpt/u1-master-integration-review-2026-12-05` from 3c33eafe52f4d0c84b1aad0dbabdd3be6266a6d5: CANDIDATE_INTEGRATION, named consumer local exact-head U1 publication, [work order](evidence/u1-master-integration-review-2026-12-05.md). Docs only; retain U1-A/C/D preparation and isolated implementation until accepted destination and separate retirement checks. Master bed1b204bd46f868f7d5647e2fb3514e12ad8ca0, 79 open PRs, no matching U1/0.7.7/Current Situation title. No local worktree visibility, no PR/ref deletion.
+
 ## 2026-12-05 — Independent U1-D integrated gameplay acceptance
 
 - `codex/u1b-current-situation-2026-12-05` is `HOLD_NAMED_CONSUMER` for a separately authorized exact-head integration review after `U1_D_ACCEPTED_LOCAL_INTEGRATED_LOOP`. The [acceptance receipt](u1d-independent-acceptance-checkpoint-2026-12-05.md) binds U1-C `92874864059d8690aa4dfe1e96edb22d8edd06fe`, combined runtime `e7030e04aa986f6e2efe394f3cdc4700ce21ee74` and independent acceptance evidence. Review integration and retirement only after an explicit routing decision.
