@@ -1,3 +1,7 @@
+## 2026-12-06 Eastern - U2-C-R1 repair preparation (Connector)
+
+`U2_C_REPAIR_REQUIRED / U2_C_R1_READY_FOR_LOCAL_REPAIR`. Unversioned, impact none. [Work order](u2c-label-repair-work-order-2026-12-06.md) from 4076ab7e30dcf5f5e3a92b9a50eeac23fac481f7. Confirmed actual predicate false negatives for Field Satchel (1/2) and Survey Watch (1/2); production unchanged since U2-B. Six ahead/zero behind master, 23 paths. Scoped label policy repair, red-before-green and independent exact-head repeat required. No runtime changes, local builds/tests, master or deployment change. Suggested fix commit `fix(ui): preserve retained character display labels`.
+
 ## 2026-12-06 Eastern — U2-C independent acceptance requires repair
 
 - **Disposition** `U2_C_REPAIR_REQUIRED`. Unversioned run, development impact `none`, Game-version impact `none`. Accepted master is DEV-0.7.7 at `356e6833ed9f97a63d9db52d7536939482d6fd07`, Game `0.1.1-prealpha`, playability `INTEGRATED_LOOP`.

@@ -1,3 +1,7 @@
+## 2026-12-06 Eastern - U2-C-R1 repair readiness candidate
+
+- `gpt/u2c-label-repair-readiness-2026-12-06` from 4076ab7e30dcf5f5e3a92b9a50eeac23fac481f7: CANDIDATE_INTEGRATION, named consumer bounded local U2-C label repair and independent repeat, [work order](u2c-label-repair-work-order-2026-12-06.md). Docs only. Preserve blocked checkpoint, U2 prep/implementation/acceptance refs and wider design consumer. 79 open PRs; #49/#50 separate historical native review stack. No master mutation, ref/PR retirement or local worktree access.
+
 ## 2026-12-06 — U2-C label repair required
 
 - `codex/u2b-character-inventory-2026-12-06` is `HOLD_NAMED_CONSUMER` for the bounded display repair and the subsequent exact-head independent rerun. Runtime remains implementation `b528bdfef1b260395c2104c60f365c3cd5e3b9c1`. Reviewed `gpt/u2c-independent-acceptance-2026-12-06` at `57c3930626e21ea7ae91471499ccd902f6a61b33` is `HOLD_NAMED_CONSUMER` for acceptance provenance. Retain U2-A and wider design for their named consumers and revisit retirement only after the accepted destination, consumer and worktree checks. [Independent disposition](u2c-independent-acceptance-checkpoint-2026-12-06.md).
