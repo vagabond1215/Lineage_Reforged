@@ -1,3 +1,7 @@
+## 2026-12-06 Eastern — U2-A readiness candidate
+
+- `gpt/u2-character-inventory-readiness-2026-12-06` from 356e6833ed9f97a63d9db52d7536939482d6fd07: CANDIDATE_INTEGRATION, named consumer local U2-B, [work order](u2-character-inventory-readiness-2026-12-06.md). 79 open PRs; #50 native-v3 Character and Inventory selected review gate is separate historical stacked review, retain and re-evaluate per existing branch policy, not U2 integration. U1 MERGED_RETIRE triggers unchanged; broader design retained for U2. No ref/PR deletion or master change; local worktrees unavailable.
+
 ## 2026-12-06 — U1 exact-head master integration
 
 - `codex/u1b-current-situation-2026-12-05` and the U1-A, U1-C, U1-D and integration preparation refs are `MERGED_RETIRE`. Master contains the first published candidate `b9587377759e99fcdddcf0e930ffa14f9a2737c6` and its independently accepted ancestor `3c33eafe52f4d0c84b1aad0dbabdd3be6266a6d5`. Review exact reachability, remaining named consumers, linked PRs and current worktree use in a separately authorized retirement pass. The isolated worktree remains in use for this receipt. [Publication and acceptance evidence](u1-master-integration-2026-12-06.md).

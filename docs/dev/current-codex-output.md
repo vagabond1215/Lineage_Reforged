@@ -1,3 +1,7 @@
+## 2026-12-06 Eastern — U2-A Character and Inventory readiness (Connector)
+
+`U2_A_SOURCE_READY / LOCAL_IMPLEMENTATION_REQUIRED`. Unversioned, impact none. [Work order](u2-character-inventory-readiness-2026-12-06.md) from 356e6833ed9f97a63d9db52d7536939482d6fd07. Native owner reader already exists; raw IDs, layer labels, all-slot overview and unavailable controls are presentation gaps. World-only read presentation, secondary Inventory shortcut, preserve U1 and separate native candidate. FP-002/007/008/009/016/017/021 evidence boundary. No runtime changes, local tests, master or deployment. Suggested commit `feat(ui): refine World character and inventory inspection`.
+
 ## 2026-12-06 Eastern — U1 master integration and DEV-0.7.7 acceptance
 
 - **Disposition** `U1_MASTER_INTEGRATED_LOCAL_ACCEPTED`. **DEV-0.7.7 - Scene-first Gameplay and Contextual Interactions**, primary in the current `DEV-0.7.x` band. Development impact `advances_current_band`. Game-version impact `none`. Game `0.1.1-prealpha`, playability `INTEGRATED_LOOP`.

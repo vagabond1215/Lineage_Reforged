@@ -1,3 +1,5 @@
+**CURRENT HANDOFF (2026-12-06 Eastern; U2-A).** [Source readiness and work order](u2-character-inventory-readiness-2026-12-06.md) records native reader, actual 38 gear positions, catalog labels, confirmed read-only World views and regression migration. Existing #50 native-v3 review PR is separate; no PR transition. Local U2-B next, no executable proof by Connector.
+
 ## 2026-12-06 — U1 master integration accepted
 
 `U1_MASTER_INTEGRATED_LOCAL_ACCEPTED` closes **DEV-0.7.7 - Scene-first Gameplay and Contextual Interactions** as primary, with `advances_current_band` and Game-version impact `none`. Remote master and the isolated U1 lineage were verified at the tested candidate `b9587377759e99fcdddcf0e930ffa14f9a2737c6` before this documentation record. Combined runtime `e7030e04aa986f6e2efe394f3cdc4700ce21ee74` and independent U1-D `3c33eafe52f4d0c84b1aad0dbabdd3be6266a6d5` remain the source evidence. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. The next priority is a separate owner decision covering U2 versus further gameplay, with U2/U3, W2/W3, broader economy and deployment held. [Exact integration and validation receipt](u1-master-integration-2026-12-06.md).
