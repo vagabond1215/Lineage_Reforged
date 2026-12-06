@@ -1,3 +1,10 @@
+## 2026-12-06 Eastern — U2-D integration review preparation (Connector)
+
+- **Disposition:** `U2_C_R1_SOURCE_REVIEW_PASS / U2_D_INTEGRATION_REVIEW_READY`. Unversioned, development and Game-version impact `none`. Accepted master DEV-0.7.7 at `356e6833ed9f97a63d9db52d7536939482d6fd07`, Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. Source receipt `4c0679b47dfe02fdf3850e128f219990665717cc`, exact repaired runtime `a645e83dcb35bf1023706eba288defa6b29bea00`.
+- **Checks:** GitHub ancestry 9 ahead/0 behind master, full 25-path scope; preparation to repair two paths; repair to receipt seven docs; exact fixture and two independent browser driver identities; appended tests preserve all prior text; reviewed actual caller, presenter, representative label predicate and original component assertions. No local executable, screenshot or worktree proof by Connector. Published Codex acceptance evidence retained, including 118 inherited full-build diagnostics.
+- **Files/branches:** [Integration readiness work order](u2-master-integration-review-work-order-2026-12-06.md), current prompt/output/handoff and branch register on isolated `gpt/u2-master-integration-readiness-2026-12-06`. U2 refs retained, historical #49/#50 and U1 retirement separate; no master, production, test, PR or retirement changes. FP-002/007/008/009 separation, source custody and exact scope verified remotely; remaining local guardrails required by work order.
+- **Next:** Local U2-D exact-head review only; report `U2_D_INTEGRATION_REVIEW_PASS / MASTER_PUBLICATION_HELD` or blocker. Suggested receipt commit `docs: record U2 exact-head integration readiness`. Master publication and milestone promotion separately authorized, no new Game version or gameplay expansion.
+
 ## 2026-12-06 Eastern — U2-C-R1 retained display labels and independent retest
 
 - **Disposition** `U2_C_ACCEPTED_LOCAL_CHARACTER_INVENTORY` on the repaired isolated runtime. Unversioned, development and Game-version impact `none`. Master DEV-0.7.7 at `356e6833ed9f97a63d9db52d7536939482d6fd07`, Game `0.1.1-prealpha`, playability `INTEGRATED_LOOP`.
