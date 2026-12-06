@@ -1,3 +1,7 @@
+## 2026-12-06 — U2-B World Character and Inventory checkpoint
+
+`U2_B_IMPLEMENTED_PENDING_INDEPENDENT_REVIEW` places the World inspection refinement at `b528bdfef1b260395c2104c60f365c3cd5e3b9c1` on the isolated branch. It consumes the prepared U2-A route. U2-C independent review remains a separate decision and existing item mutation and broader gameplay gates continue. [Implementation receipt](u2b-character-inventory-checkpoint-2026-12-06.md).
+
 ## 2026-12-06 — U1 integrated on master
 
 `U1_MASTER_INTEGRATED_LOCAL_ACCEPTED` followed the independently accepted isolated checkpoint below. The active primary is **DEV-0.7.7 - Scene-first Gameplay and Contextual Interactions**, with Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. U2/U3, W2/W3, broader economy, deployment and Game promotion keep their separate gates. [Exact integration receipt](u1-master-integration-2026-12-06.md).

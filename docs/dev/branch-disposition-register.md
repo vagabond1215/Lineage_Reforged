@@ -1,3 +1,8 @@
+## 2026-12-06 — U2-B isolated implementation checkpoint
+
+- `codex/u2b-character-inventory-2026-12-06` is `HOLD_NAMED_CONSUMER` for separately authorized U2-C review of exact implementation `b528bdfef1b260395c2104c60f365c3cd5e3b9c1`. The receipt commit follows the implementation and identifies the verified starting master. `gpt/u2-character-inventory-readiness-2026-12-06` at `d493175242909ba0075ed4727ddbfba3e043c67c` is `HOLD_NAMED_CONSUMER` for review provenance. Revisit retirement after review, a separate integration decision and exact destination/consumer/worktree checks. [U2-B checkpoint](u2b-character-inventory-checkpoint-2026-12-06.md).
+- 55 worktrees, 233 refs after orientation and 79 open PRs were inspected. Historical selected-native PRs #49 and #50 retain their separate stacked review triggers. Wider design `gpt/gameplay-ui-evolution-plan-2026-12-04` at `df76478e34fd5a3319dba7918af89070ecf971bd` remains held for its broader design consumers. U1 retirement retains the separate reachability/worktree/consumer checks. No PR transition or ref deletion occurred.
+
 ## 2026-12-06 Eastern — U2-A readiness candidate
 
 - `gpt/u2-character-inventory-readiness-2026-12-06` from 356e6833ed9f97a63d9db52d7536939482d6fd07: CANDIDATE_INTEGRATION, named consumer local U2-B, [work order](u2-character-inventory-readiness-2026-12-06.md). 79 open PRs; #50 native-v3 Character and Inventory selected review gate is separate historical stacked review, retain and re-evaluate per existing branch policy, not U2 integration. U1 MERGED_RETIRE triggers unchanged; broader design retained for U2. No ref/PR deletion or master change; local worktrees unavailable.

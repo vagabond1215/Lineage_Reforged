@@ -1,3 +1,7 @@
+## 2026-12-06 — Isolated U2-B Character and Inventory checkpoint
+
+`U2_B_IMPLEMENTED_PENDING_INDEPENDENT_REVIEW` covers World-only read-only Character and Inventory at implementation `b528bdfef1b260395c2104c60f365c3cd5e3b9c1`. This consumes U2-A and pauses before a separately authorized U2-C acceptance. Accepted master retains DEV-0.7.7 and Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. Item mutations, U3, W2/W3 and hosted deployment remain held. [Exact implementation and local verification](../dev/u2b-character-inventory-checkpoint-2026-12-06.md).
+
 ## 2026-12-06 — U1 master acceptance
 
 `U1_MASTER_INTEGRATED_LOCAL_ACCEPTED` places **DEV-0.7.7 - Scene-first Gameplay and Contextual Interactions** on master within the `DEV-0.7.x` integrated-gameplay band, with development impact `advances_current_band` and Game-version impact `none`. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. The verified loop includes contextual Soundings and Clear Quay, the read-only journal and original-slot recovery. U2/U3, W2/W3, broader economy and deployment remain held. [Exact integration receipt](../dev/u1-master-integration-2026-12-06.md).

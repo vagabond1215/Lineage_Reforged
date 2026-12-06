@@ -1,3 +1,7 @@
+## 2026-12-06 — U2-B Character and Inventory checkpoint
+
+`U2_B_IMPLEMENTED_PENDING_INDEPENDENT_REVIEW`. Exact implementation `b528bdfef1b260395c2104c60f365c3cd5e3b9c1` follows reviewed preparation `d493175242909ba0075ed4727ddbfba3e043c67c` on the isolated `codex/u2b-character-inventory-2026-12-06` branch. The World-only Character overview and five siblings use confirmed data from the existing native reader. Inventory has a separate shell shortcut and direct Character navigation. The receipt records ordinary World, separate native candidate and Classic verification, the source and build baseline, and the exact scope held for independent review. DEV-0.7.7 and Game `0.1.1-prealpha` / `INTEGRATED_LOOP` remain the master authority. [Checkpoint receipt](u2b-character-inventory-checkpoint-2026-12-06.md).
+
 **CURRENT HANDOFF (2026-12-06 Eastern; U2-A).** [Source readiness and work order](u2-character-inventory-readiness-2026-12-06.md) records native reader, actual 38 gear positions, catalog labels, confirmed read-only World views and regression migration. Existing #50 native-v3 review PR is separate; no PR transition. Local U2-B next, no executable proof by Connector.
 
 ## 2026-12-06 — U1 master integration accepted
