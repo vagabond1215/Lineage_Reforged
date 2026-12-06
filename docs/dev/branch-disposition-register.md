@@ -1,3 +1,9 @@
+## 2026-12-06 — U1 exact-head master integration
+
+- `codex/u1b-current-situation-2026-12-05` and the U1-A, U1-C, U1-D and integration preparation refs are `MERGED_RETIRE`. Master contains the first published candidate `b9587377759e99fcdddcf0e930ffa14f9a2737c6` and its independently accepted ancestor `3c33eafe52f4d0c84b1aad0dbabdd3be6266a6d5`. Review exact reachability, remaining named consumers, linked PRs and current worktree use in a separately authorized retirement pass. The isolated worktree remains in use for this receipt. [Publication and acceptance evidence](u1-master-integration-2026-12-06.md).
+- The reviewed preparation refs and exact heads are `gpt/u1-scene-first-readiness-2026-12-05` at `d21f8f01e151efbc2c5ca65f2a0c37e4b9b6cb02`, `gpt/u1c-contextual-soundings-readiness-2026-12-05` at `d8701bad747945722c2e8a4c70c9a59ed1270070`, `gpt/u1d-independent-acceptance-2026-12-05` at `6a39492ab7f5802f787c74f8bb05da6f3b85736d`, and `gpt/u1-master-integration-review-2026-12-05` at `b9587377759e99fcdddcf0e930ffa14f9a2737c6`.
+- Live inventory included 54 worktrees and 79 open repository PRs, with no matching U1, Current Situation, W1 or DEV-0.7.7 PR. Existing W1 retirement triggers and wider design provenance hold still apply, with review of remaining broader UI consumers at the next relevant priority decision. No PR transition or ref deletion occurred.
+
 ## 2026-12-05 Eastern — U1 master integration candidate
 
 - `gpt/u1-master-integration-review-2026-12-05` from 3c33eafe52f4d0c84b1aad0dbabdd3be6266a6d5: CANDIDATE_INTEGRATION, named consumer local exact-head U1 publication, [work order](evidence/u1-master-integration-review-2026-12-05.md). Docs only; retain U1-A/C/D preparation and isolated implementation until accepted destination and separate retirement checks. Master bed1b204bd46f868f7d5647e2fb3514e12ad8ca0, 79 open PRs, no matching U1/0.7.7/Current Situation title. No local worktree visibility, no PR/ref deletion.

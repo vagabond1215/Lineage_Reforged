@@ -1,3 +1,7 @@
+## 2026-12-06 — U1 integrated on master
+
+`U1_MASTER_INTEGRATED_LOCAL_ACCEPTED` followed the independently accepted isolated checkpoint below. The active primary is **DEV-0.7.7 - Scene-first Gameplay and Contextual Interactions**, with Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. U2/U3, W2/W3, broader economy, deployment and Game promotion keep their separate gates. [Exact integration receipt](u1-master-integration-2026-12-06.md).
+
 ## 2026-12-05 — U1 scene-first independent acceptance checkpoint
 
 The [acceptance receipt](u1d-independent-acceptance-checkpoint-2026-12-05.md) closes the unversioned local U1-D review of combined U1-B and U1-C. `U1_D_ACCEPTED_LOCAL_INTEGRATED_LOOP` is the isolated disposition. Master integration, milestone review, broader gameplay and deployment remain separate routes.

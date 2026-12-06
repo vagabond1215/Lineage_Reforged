@@ -1,5 +1,7 @@
 # Lineage: Reforged - Long-Term Project Roadmap
 
+**2026-12-06 technical checkpoint.** `DEV-0.7.7 - Scene-first Gameplay and Contextual Interactions` is accepted on master in the current `DEV-0.7.x` band. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. U2 versus further gameplay is a separate owner priority decision. [Exact integration receipt](u1-master-integration-2026-12-06.md).
+
 **2026-12-05 technical checkpoint.** `DEV-0.7.6 - Clear Quay Work and Payment` is accepted on master. A separate priority decision can open U1 readiness. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. [Exact integration receipt](starfall-w1-master-integration-2026-12-05.md).
 
 Last reviewed: 2026-09-14 during Soundings owner-contract and durable-completion route reconciliation

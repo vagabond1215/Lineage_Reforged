@@ -1,3 +1,7 @@
+## 2026-12-06 — U1 master acceptance
+
+`U1_MASTER_INTEGRATED_LOCAL_ACCEPTED` places **DEV-0.7.7 - Scene-first Gameplay and Contextual Interactions** on master within the `DEV-0.7.x` integrated-gameplay band, with development impact `advances_current_band` and Game-version impact `none`. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. The verified loop includes contextual Soundings and Clear Quay, the read-only journal and original-slot recovery. U2/U3, W2/W3, broader economy and deployment remain held. [Exact integration receipt](../dev/u1-master-integration-2026-12-06.md).
+
 ## 2026-12-05 — Independent U1 scene-first acceptance on the isolated lineage
 
 `U1_D_ACCEPTED_LOCAL_INTEGRATED_LOOP` covers the U1-B Current Situation and U1-C contextual Soundings UI at the exact scope in the [acceptance receipt](../dev/u1d-independent-acceptance-checkpoint-2026-12-05.md). Master remains at accepted DEV-0.7.6, Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. Integration, version decisions and broader activation require separately authorized work.

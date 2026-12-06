@@ -47,7 +47,7 @@ The repository is currently classified as:
 - **Game version:** `0.1.1-prealpha`
 - **Development phase:** Early Pre-Alpha / First Playable
 - **Playability posture:** `INTEGRATED_LOOP`
-- **Development milestone:** `DEV-0.7.6 - Clear Quay Work and Payment` is accepted within the existing integrated-gameplay band. [W1 master integration receipt](starfall-w1-master-integration-2026-12-05.md).
+- **Development milestone** `DEV-0.7.7 - Scene-first Gameplay and Contextual Interactions` is accepted within the existing integrated-gameplay band. Game-version impact `none`. [U1 master integration receipt](u1-master-integration-2026-12-06.md).
 - **Deployment posture:** owner-private hosted epoch version 3 is live under the accepted G10F cutover; the prior Game `0.1.1-prealpha` decision itself accepted its local development gameplay build only
 
 `0.1.1-prealpha` is accepted by `docs/design/game-0.1.1-prealpha-publication-acceptance-decision.md`. The previous `0.1.0-prealpha` path reached four survey shifts with Soundings active and unturned-in. The accepted patch adds authoritative four-tick no-fare return, immediate exact +5g submission, completed history, save/restart without replay, and later travel/save.
