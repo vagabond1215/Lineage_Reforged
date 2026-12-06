@@ -1,3 +1,9 @@
+## 2026-12-05 — U1-B Current Situation checkpoint
+
+- `codex/u1b-current-situation-2026-12-05` is `HOLD_NAMED_CONSUMER` for exact-source U1-B review. Implementation `634549cc185f401e2bee3f3f526c38116407de43` follows the reviewed documentation fast-forward `d21f8f01e151efbc2c5ca65f2a0c37e4b9b6cb02` on exact master `bed1b204bd46f868f7d5647e2fb3514e12ad8ca0`. The [checkpoint receipt](u1b-current-situation-checkpoint-2026-12-05.md) records the verification matrix and isolated publication. Revisit the disposition after independent U1-B review and a separately authorized routing decision.
+- `gpt/u1-scene-first-readiness-2026-12-05` at `d21f8f01e151efbc2c5ca65f2a0c37e4b9b6cb02` is `HOLD_NAMED_CONSUMER` for U1-B provenance review. Its five documentation paths are reachable on the isolated lineage. Revisit retirement after the accepted destination proves reachability and all named consumers close. The broader design ref keeps its U1 review trigger. W1 `MERGED_RETIRE` refs retain the dedicated worktree/consumer review.
+- The live repository query returned 79 open PRs with no matching U1, Current Situation or W1 PR. Publication is scoped to the U1-B branch. No PR transition or ref retirement was due.
+
 ## 2026-12-05 — U1-A readiness candidate
 
 - `gpt/u1-scene-first-readiness-2026-12-05` from bed1b204bd46f868f7d5647e2fb3514e12ad8ca0: CANDIDATE_INTEGRATION, named consumer local U1-B, [readiness packet](u1-scene-first-readiness-2026-12-05.md). Documentation only; no runtime changes, no PR or deletion. Existing W1 MERGED_RETIRE triggers preserved; broader UI design retained for U1. 79 open PRs, none with U1/scene-first/current situation title. Local worktrees unavailable; verify before implementation.
