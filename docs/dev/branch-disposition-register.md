@@ -1,3 +1,8 @@
+## 2026-12-07 Eastern — U3-B2 preparation (Connector)
+
+- `gpt/u3b2-journal-readiness-2026-12-07` from exact isolated B1 `6f072ad47e742bd7377c12d3d12c173063f5f28a`: `CANDIDATE_INTEGRATION` for docs-only fast-forward onto existing `codex/u3b1-contextual-interactions-2026-12-07`, named consumer [B2 implementation](u3b2-journal-work-order-2026-12-07.md); same safe worktree preferred. B1 source gate passed, master `0dbf9e6644dd9f2c70703a6a5801a301cc776657` unchanged, U3-C/master/milestone separate. Held debt audit is evidence only.
+- Earlier original and supplemental U3 prep refs retain source custody; U1/U2/wider design and historical #49/#50 keep existing triggers. No ref/PR deletion or transition. Refresh local worktree/ref/PR truth before execution.
+
 ## 2026-12-07 Eastern — U3-B1 contextual interaction grammar
 
 - `codex/u3b1-contextual-interactions-2026-12-07` is `HOLD_NAMED_CONSUMER` for GPT B1 source review before any separate downstream activation. Implementation `eef812e242df17a3ee9015db8d4b796551e728f4` on `codex/u3b1-contextual-interactions-2026-12-07`, accepted master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`. Original and supplemental preparations were consumed by normal fast-forward and remain held for source provenance. [U3-B1 checkpoint](u3b1-contextual-interaction-checkpoint-2026-12-07.md).
