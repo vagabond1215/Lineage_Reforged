@@ -1,3 +1,8 @@
+## 2026-12-07 Eastern — U2-E master publication preparation (Connector)
+
+- `gpt/u2-master-publication-2026-12-07` from `8676dfc0edffc83de8b7e48ca27d9e53a04fa91e`: `CANDIDATE_INTEGRATION` for docs-only ff reconciliation onto isolated U2 lineage, named consumer bounded local master-publication gate. [Work order](u2-master-publication-work-order-2026-12-07.md). Master `356e6833ed9f97a63d9db52d7536939482d6fd07`; candidate 15 ahead/0 behind before preparation. Conditional master publication only when owner executes and gates pass; milestone held separately.
+- `codex/u2b-character-inventory-2026-12-06` remains `CANDIDATE_INTEGRATION` for exact U2 publication after local preflight and bounded validation. Earlier U2 prep refs retained as provenance; no ref deletion, PR transition or other integration. Last U2-D local review 55 worktrees/237 refs/79 open PRs, live focused U2 refs reconfirmed before preparation. Refresh full local inventory and actual protections/workflows. Historical native #49/#50, wider UI design and U1 retirement remain separately routed. After successful publication review retirement separately, not in this run.
+
 ## 2026-12-07 Eastern — U2-D exact-head integration readiness
 
 - `codex/u2b-character-inventory-2026-12-06` remains `HOLD_NAMED_CONSUMER`. `U2_D_INTEGRATION_REVIEW_PASS / MASTER_PUBLICATION_HELD` on the documentation receipt atop exact tested candidate `a3b1a8a54364e07f306f9dae782cd4291582c34a`. Master `356e6833ed9f97a63d9db52d7536939482d6fd07`. Master publication requires separate owner authorization and a fresh exact-head and evidence check. Milestone advancement also requires a separate decision. [U2-D review receipt](u2d-exact-head-integration-readiness-2026-12-07.md).
