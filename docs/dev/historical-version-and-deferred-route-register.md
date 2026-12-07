@@ -1,3 +1,7 @@
+## 2026-12-07 Eastern — U2 master integration
+
+`U2_MASTER_INTEGRATED_LOCAL_ACCEPTED` records exact U2 Character and Inventory publication at `0c074fe6c18c3648df26357f293bc594476d3321` under DEV-0.7.7. Earlier isolated acceptance and repair evidence remains part of the same reachable lineage. Development milestone, Game-version and deployment decisions remain separately governed. [U2 master integration receipt](u2-master-integration-2026-12-07.md).
+
 ## 2026-12-07 Eastern — U2-D exact-head integration readiness
 
 `U2_D_INTEGRATION_REVIEW_PASS / MASTER_PUBLICATION_HELD` records the exact-head review under DEV-0.7.7, following local Character and Inventory acceptance at runtime `a645e83dcb35bf1023706eba288defa6b29bea00`. Master publication requires separate owner authorization and a fresh exact-head and evidence check. Milestone advancement also requires a separate decision. Milestone, Game-version and deployment decisions remain separately governed. [U2-D review receipt](u2d-exact-head-integration-readiness-2026-12-07.md).

@@ -1,3 +1,10 @@
+## 2026-12-07 Eastern — U2 master integration
+
+- **Disposition** `U2_MASTER_INTEGRATED_LOCAL_ACCEPTED`. Unversioned under DEV-0.7.7 - Scene-first Gameplay and Contextual Interactions, development and Game-version impact `none`. Game `0.1.1-prealpha`, playability `INTEGRATED_LOOP`.
+- **Files and exact source** Isolated pre-publication gate and focused integration receipt, current prompt/output/handoff, branch register, planning and historical anchors and roadmap. First master publication `0c074fe6c18c3648df26357f293bc594476d3321` from start `356e6833ed9f97a63d9db52d7536939482d6fd07`, with exact accepted runtime `a645e83dcb35bf1023706eba288defa6b29bea00`. The final coordination checkpoint is documentation only.
+- **Checks** 129 focused tests, three fresh serial browser drivers and browser readiness passed. Eight U2-D browser results were retained after exact source and environment checks. Pins, Node typecheck and direct Vite passed. The full UI build exited 2 with the same 118 inherited diagnostics and byte-identical U2-D master output. Exact master geography validation succeeded. FP-001 through FP-009, FP-011 through FP-019 and FP-021/022 as recorded in the [fresh and retained gate](u2e-master-publication-gate-2026-12-07.md).
+- **Branches, follow-up and commit** Reviewed 55 worktrees, 238 refs and 79 open PRs, including the separate #49/#50 native stack. Published to `codex/u2b-character-inventory-2026-12-06` and master by normal fast-forward. Record commit `docs: record U2 master integration`. Milestone classification and subsequent development priority remain separate owner decisions. [U2 master integration receipt](u2-master-integration-2026-12-07.md).
+
 ## 2026-12-07 Eastern — U2-E publication preparation (Connector)
 
 - **Disposition:** `U2_D_CONNECTOR_REVIEW_PASS / U2_E_PUBLICATION_READY_FOR_EXECUTION`. Unversioned, development and Game-version impact none. Master DEV-0.7.7 `356e6833ed9f97a63d9db52d7536939482d6fd07`, Game 0.1.1-prealpha / INTEGRATED_LOOP. U2-D receipt `8676dfc0edffc83de8b7e48ca27d9e53a04fa91e`, runtime `a645e83dcb35bf1023706eba288defa6b29bea00`.

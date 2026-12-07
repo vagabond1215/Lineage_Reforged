@@ -1,3 +1,8 @@
+## 2026-12-07 Eastern — U2 master integration
+
+- `codex/u2b-character-inventory-2026-12-06` is `HOLD_NAMED_CONSUMER` for exact publication provenance and a separate retirement review after confirming accepted destination, worktree state and named consumers. The first master publication `0c074fe6c18c3648df26357f293bc594476d3321` is reachable on master and the integration receipt records the documentation fast-forward to both branches. [U2 master integration receipt](u2-master-integration-2026-12-07.md).
+- `gpt/u2-master-publication-2026-12-07` at `a46a6e6149904ac7e3cf0ff55aa8e91738a04aa8` was consumed by normal fast-forward and remains `HOLD_NAMED_CONSUMER` for publication provenance. Earlier U2 preparation refs retain their evidence and review triggers. No current U2 integration PR among 79 examined. Native #49/#50, wider design and U1 retention keep their existing consumers.
+
 ## 2026-12-07 Eastern — U2-E master publication preparation (Connector)
 
 - `gpt/u2-master-publication-2026-12-07` from `8676dfc0edffc83de8b7e48ca27d9e53a04fa91e`: `CANDIDATE_INTEGRATION` for docs-only ff reconciliation onto isolated U2 lineage, named consumer bounded local master-publication gate. [Work order](u2-master-publication-work-order-2026-12-07.md). Master `356e6833ed9f97a63d9db52d7536939482d6fd07`; candidate 15 ahead/0 behind before preparation. Conditional master publication only when owner executes and gates pass; milestone held separately.
