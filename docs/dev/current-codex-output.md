@@ -1,3 +1,10 @@
+## 2026-12-07 Eastern — U2-D exact-head integration readiness
+
+- **Disposition** `U2_D_INTEGRATION_REVIEW_PASS / MASTER_PUBLICATION_HELD`. Unversioned review under DEV-0.7.7 - Scene-first Gameplay and Contextual Interactions. Development impact `none`, Game-version impact `none`. Master `356e6833ed9f97a63d9db52d7536939482d6fd07`, Game `0.1.1-prealpha`, playability `INTEGRATED_LOOP`.
+- **Files and exact source** Focused receipt, current prompt/handoff/output, branch register, planning anchor and historical/deferred register. Reviewed preparation `a3b1a8a54364e07f306f9dae782cd4291582c34a` fast-forwarded onto accepted isolated `4c0679b47dfe02fdf3850e128f219990665717cc`. Repaired runtime `a645e83dcb35bf1023706eba288defa6b29bea00`, test bytes and historic evidence preserved.
+- **Checks** 129 focused tests, two independent and nine existing browser regressions, source pins, Node typecheck and the direct Vite production build passed. Fresh master and candidate full UI builds both exited 2 with byte-identical output for the same 118 inherited TypeScript diagnostics. FP-001 through FP-009, FP-011 through FP-019 and FP-021/022 as applied to the exact-head work order. [U2-D review receipt](u2d-exact-head-integration-readiness-2026-12-07.md).
+- **Branches and follow-up** 55 worktrees, 237 refs and 79 open PRs inspected. The receipt is isolated on `codex/u2b-character-inventory-2026-12-06`. Historical native #49/#50 remain separate. Receipt commit `docs: record U2 exact-head integration readiness`. Master publication requires separate owner authorization and a fresh exact-head and evidence check. Milestone advancement also requires a separate decision.
+
 ## 2026-12-06 Eastern — U2-D integration review preparation (Connector)
 
 - **Disposition:** `U2_C_R1_SOURCE_REVIEW_PASS / U2_D_INTEGRATION_REVIEW_READY`. Unversioned, development and Game-version impact `none`. Accepted master DEV-0.7.7 at `356e6833ed9f97a63d9db52d7536939482d6fd07`, Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. Source receipt `4c0679b47dfe02fdf3850e128f219990665717cc`, exact repaired runtime `a645e83dcb35bf1023706eba288defa6b29bea00`.

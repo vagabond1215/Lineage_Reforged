@@ -1,3 +1,7 @@
+## 2026-12-07 Eastern — U2-D exact-head integration readiness
+
+`U2_D_INTEGRATION_REVIEW_PASS / MASTER_PUBLICATION_HELD` records the exact-head review under DEV-0.7.7, following local Character and Inventory acceptance at runtime `a645e83dcb35bf1023706eba288defa6b29bea00`. Master publication requires separate owner authorization and a fresh exact-head and evidence check. Milestone advancement also requires a separate decision. Milestone, Game-version and deployment decisions remain separately governed. [U2-D review receipt](u2d-exact-head-integration-readiness-2026-12-07.md).
+
 ## 2026-12-06 — U2-C-R1 independent repeat accepted locally
 
 `U2_C_ACCEPTED_LOCAL_CHARACTER_INVENTORY` applies to exact repair `a645e83dcb35bf1023706eba288defa6b29bea00` and preserves the blocked U2-C history below. Master integration and any new development milestone remain separate decisions. [Repair and independent retest](u2c-label-repair-and-retest-2026-12-06.md).

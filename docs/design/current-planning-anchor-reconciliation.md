@@ -1,3 +1,7 @@
+## 2026-12-07 Eastern — U2-D exact-head integration readiness
+
+`U2_D_INTEGRATION_REVIEW_PASS / MASTER_PUBLICATION_HELD` records local review of the repaired World Character and Inventory presentation on the isolated U2 branch. Master publication requires separate owner authorization and a fresh exact-head and evidence check. Milestone advancement also requires a separate decision. Master retains DEV-0.7.7 and Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. Existing gates on World item mutations, U3, W2/W3, broader gameplay and deployment remain in force. [U2-D review receipt](../dev/u2d-exact-head-integration-readiness-2026-12-07.md).
+
 ## 2026-12-06 — U2-C Character and Inventory accepted locally
 
 `U2_C_ACCEPTED_LOCAL_CHARACTER_INVENTORY` covers the independently retested, repaired presenter at `a645e83dcb35bf1023706eba288defa6b29bea00`. The isolated route pauses for separate integration authorization. Master retains DEV-0.7.7 and Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. [Repair and acceptance evidence](../dev/u2c-label-repair-and-retest-2026-12-06.md).

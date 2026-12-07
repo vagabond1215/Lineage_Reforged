@@ -1,3 +1,8 @@
+## 2026-12-07 Eastern — U2-D exact-head integration readiness
+
+- `codex/u2b-character-inventory-2026-12-06` remains `HOLD_NAMED_CONSUMER`. `U2_D_INTEGRATION_REVIEW_PASS / MASTER_PUBLICATION_HELD` on the documentation receipt atop exact tested candidate `a3b1a8a54364e07f306f9dae782cd4291582c34a`. Master `356e6833ed9f97a63d9db52d7536939482d6fd07`. Master publication requires separate owner authorization and a fresh exact-head and evidence check. Milestone advancement also requires a separate decision. [U2-D review receipt](u2d-exact-head-integration-readiness-2026-12-07.md).
+- `gpt/u2-master-integration-readiness-2026-12-06` at `a3b1a8a54364e07f306f9dae782cd4291582c34a` remains `HOLD_NAMED_CONSUMER` for provenance after its verified normal fast-forward into the isolated U2 branch. U2-A/C/R1 prep refs retain their earlier consumers. Reassess retention only with accepted destination and separate consumer/worktree checks. No U2 open PR among 79 examined. Historical native #49/#50, wider UI design and U1 retention keep their existing triggers.
+
 ## 2026-12-06 Eastern — U2-D integration review preparation (Connector)
 
 - `gpt/u2-master-integration-readiness-2026-12-06` from `4c0679b47dfe02fdf3850e128f219990665717cc`: `CANDIDATE_INTEGRATION` for docs-only reconciliation to existing isolated U2 branch, named consumer local exact-head integration-readiness review. [Work order](u2-master-integration-review-work-order-2026-12-06.md). Master remains `356e6833ed9f97a63d9db52d7536939482d6fd07`; isolated acceptance nine ahead/zero behind master. Master publication explicitly held until distinct owner authorization. No milestone promotion.
