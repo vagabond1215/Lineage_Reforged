@@ -2,7 +2,7 @@ import type { ReactNode, Ref } from 'react';
 
 type WorldInteractionDetailProps = {
   label: string;
-  title: string;
+  title: string | null;
   presentation: 'office' | 'scene' | 'outcome';
   headingRef?: Ref<HTMLHeadingElement>;
   summary?: string;
