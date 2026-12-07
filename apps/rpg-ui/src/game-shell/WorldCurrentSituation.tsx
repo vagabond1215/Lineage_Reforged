@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import type { NativeFreshCampaignSnapshot } from '../../../../packages/engines/game-engine/src/native-campaign-rules.js';
 import type { NativeClearQuayCommand } from '../../../../packages/engines/game-engine/src/native-clear-quay.js';
+import { validateNativeClearQuaySnapshot } from '../../../../packages/engines/game-engine/src/native-clear-quay-record.js';
 import { resolveNativeSoundingsTurnIn } from '../../../../packages/engines/game-engine/src/native-soundings-turn-in.js';
 import { resolvePlayerQuestAcceptancePlan } from '../../../../packages/engines/game-engine/src/player-quest-acceptance.js';
 import { getCurrentPlayerTravelLocationId, getCurrentPlayerTravelLocationLabel,
@@ -221,6 +222,14 @@ function questCategory(category: QuestJournalEntryState['category']) {
 
 const workFilters = { accepted: 'active', withdrawn: 'withdrawn', paid: 'completed' } as const;
 
+function canonicalWorkQuest(snapshot: NativeFreshCampaignSnapshot, phase: ClearQuayView['phase']) {
+  const record = snapshot.nativeClearQuay;
+  if ((phase !== 'accepted' && phase !== 'paid') || record?.phase !== phase) return undefined;
+  // The owner validator guarantees a unique canonical projection and matching phase indexes.
+  if (!validateNativeClearQuaySnapshot(snapshot)) return undefined;
+  return snapshot.sessionState.questJournal.find(quest => quest.id === record.occurrenceId);
+}
+
 export function WorldQuestJournal({ snapshot, work, workPending, onOpenHome, onOpenWorld }: {
   snapshot: NativeFreshCampaignSnapshot;
   work: ClearQuayView | undefined;
@@ -230,10 +239,11 @@ export function WorldQuestJournal({ snapshot, work, workPending, onOpenHome, onO
 }) {
   const [filter, setFilter] = useState<JournalFilter>('all');
   const { quest: soundings, shifts, offer, report, atSurvey, canTravel } = readSoundings(snapshot);
+  const phase = work?.phase;
+  const workQuest = canonicalWorkQuest(snapshot, phase);
   const visibleQuests = snapshot.sessionState.questJournal
     .map((quest, index) => ({ quest, index, category: questCategory(quest.category) }))
-    .filter(({ category }) => filter === 'all' || category.filter === filter);
-  const phase = work?.phase;
+    .filter(({ quest, category }) => quest !== workQuest && (filter === 'all' || category.filter === filter));
   const showWork = phase !== undefined && (filter === 'all' || workFilters[phase] === filter);
   const pendingAcceptance = work && workPending && !phase;
 
@@ -252,6 +262,11 @@ export function WorldQuestJournal({ snapshot, work, workPending, onOpenHome, onO
       {!showWork && visibleQuests.length === 0 && <p>{filter === 'all'
         ? 'No confirmed quests or commitments are recorded.' : 'No confirmed records in this view.'}</p>}
       {showWork && work && <article className={card} aria-label="A Clear Quay commitment">
+        {workQuest && <>
+          <h3 className="font-semibold">{workQuest.title}</h3>
+          <p>{workQuest.summary}</p>
+          <p className="text-xs">{questCategory(workQuest.category).label} · {workQuest.statusLabel}</p>
+        </>}
         <p>A Clear Quay · {clearQuayStatus(work)}</p>
         {phase === 'paid' && work.payment && <p>
           Payment received: {work.payment.copper} Copper Pennies for {work.payment.hours} hour of work.
