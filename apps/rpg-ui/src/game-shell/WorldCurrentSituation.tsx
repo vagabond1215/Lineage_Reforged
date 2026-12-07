@@ -203,6 +203,24 @@ export function WorldCurrentSituation({ snapshot, work, pending, hasRoutes, onOp
   </section>;
 }
 
+const journalFilters = [
+  ['all', 'All records'], ['known', 'Known offers'], ['active', 'Active'],
+  ['completed', 'Completed'], ['failed', 'Failed'], ['withdrawn', 'Withdrawn'],
+] as const;
+type JournalFilter = typeof journalFilters[number][0];
+
+function questCategory(category: QuestJournalEntryState['category']) {
+  switch (category) {
+    case 'contracts': return { filter: 'known', label: 'Known offer' } as const;
+    case 'active': return { filter: 'active', label: 'Active' } as const;
+    case 'completed': return { filter: 'completed', label: 'Completed' } as const;
+    case 'failed': return { filter: 'failed', label: 'Failed' } as const;
+    default: return { filter: 'all', label: 'Quest record' } as const;
+  }
+}
+
+const workFilters = { accepted: 'active', withdrawn: 'withdrawn', paid: 'completed' } as const;
+
 export function WorldQuestJournal({ snapshot, work, workPending, onOpenHome, onOpenWorld }: {
   snapshot: NativeFreshCampaignSnapshot;
   work: ClearQuayView | undefined;
@@ -210,30 +228,54 @@ export function WorldQuestJournal({ snapshot, work, workPending, onOpenHome, onO
   onOpenHome: (() => void) | undefined;
   onOpenWorld: (() => void) | undefined;
 }) {
+  const [filter, setFilter] = useState<JournalFilter>('all');
   const { quest: soundings, shifts, offer, report, atSurvey, canTravel } = readSoundings(snapshot);
-  const quests = snapshot.sessionState.questJournal;
+  const visibleQuests = snapshot.sessionState.questJournal
+    .map((quest, index) => ({ quest, index, category: questCategory(quest.category) }))
+    .filter(({ category }) => filter === 'all' || category.filter === filter);
+  const phase = work?.phase;
+  const showWork = phase !== undefined && (filter === 'all' || workFilters[phase] === filter);
+  const pendingAcceptance = work && workPending && !phase;
 
   return <section className="space-y-3 p-3" aria-label="Quests">
     <h2 className="text-lg font-semibold">Quests</h2>
-    {quests.length === 0 && <p>No quests are recorded.</p>}
-    {work && (work.phase || workPending) && <div className="space-y-2">
-      <p>A Clear Quay · {clearQuayStatus(work)}</p>
-      {work.phase !== 'paid' && <button className={button} type="button" onClick={onOpenHome}>View current surroundings</button>}
-    </div>}
-    {quests.map(quest => <article key={quest.id} className={card}>
-      <h3 className="font-semibold">{quest.title}</h3>
-      <p>{quest.summary}</p>
-      <p className="text-xs">{quest.category} · {quest.statusLabel}</p>
-      {quest === soundings && <>
-        {quest.category === 'active' && <p>Confirmed survey shifts: {shifts} / 4</p>}
-        {quest.category === 'completed' && snapshot.nativeSoundingsTurnIn && <p>
-          Soundings payment received: {snapshot.nativeSoundingsTurnIn.paymentGold} gold.
+    <div role="group" aria-label="Filter journal records" className="flex flex-wrap gap-2">
+      {journalFilters.map(([key, label]) => <button key={key} type="button"
+        className={`${button}${filter === key ? ' font-semibold border-[color:var(--color-border-active)]' : ''}`}
+        aria-pressed={filter === key} onClick={() => setFilter(key)}>{label}</button>)}
+    </div>
+    <div role="group" aria-label="Journal records" className="space-y-3">
+      {pendingAcceptance && <div className="space-y-2">
+        <p>A Clear Quay · Acceptance prepared, not saved.</p>
+        {onOpenHome && <button className={button} type="button" onClick={onOpenHome}>View current surroundings</button>}
+      </div>}
+      {!showWork && visibleQuests.length === 0 && <p>{filter === 'all'
+        ? 'No confirmed quests or commitments are recorded.' : 'No confirmed records in this view.'}</p>}
+      {showWork && work && <article className={card} aria-label="A Clear Quay commitment">
+        <p>A Clear Quay · {clearQuayStatus(work)}</p>
+        {phase === 'paid' && work.payment && <p>
+          Payment received: {work.payment.copper} Copper Pennies for {work.payment.hours} hour of work.
         </p>}
-        {offer && <button className={button} type="button" onClick={onOpenHome}>Visit the Harbormaster's Office</button>}
-        {report && <button className={button} type="button" onClick={onOpenHome}>View the submission office</button>}
-        {atSurvey && shifts < 4 && <button className={button} type="button" onClick={onOpenHome}>View Survey Anchorage</button>}
-        {canTravel && <button className={button} type="button" onClick={onOpenWorld}>View Soundings passage</button>}
-      </>}
-    </article>)}
+        {phase !== 'paid' && onOpenHome && <button className={button} type="button" onClick={onOpenHome}>View current surroundings</button>}
+      </article>}
+      {visibleQuests.map(({ quest, index, category }) => {
+        const status = typeof quest.statusLabel === 'string' && quest.statusLabel.trim() ? quest.statusLabel : undefined;
+        return <article key={`${quest.id}:${index}`} className={card}>
+          <h3 className="font-semibold">{quest.title}</h3>
+          <p>{quest.summary}</p>
+          <p className="text-xs">{category.label}{status && <> · {status}</>}</p>
+          {quest === soundings && <>
+            {quest.category === 'active' && <p>Confirmed survey shifts: {shifts} / 4</p>}
+            {quest.category === 'completed' && snapshot.nativeSoundingsTurnIn && <p>
+              Soundings payment received: {snapshot.nativeSoundingsTurnIn.paymentGold} gold.
+            </p>}
+            {offer && onOpenHome && <button className={button} type="button" onClick={onOpenHome}>Visit the Harbormaster's Office</button>}
+            {report && onOpenHome && <button className={button} type="button" onClick={onOpenHome}>View the submission office</button>}
+            {atSurvey && shifts < 4 && onOpenHome && <button className={button} type="button" onClick={onOpenHome}>View Survey Anchorage</button>}
+            {canTravel && onOpenWorld && <button className={button} type="button" onClick={onOpenWorld}>View Soundings passage</button>}
+          </>}
+        </article>;
+      })}
+    </div>
   </section>;
 }

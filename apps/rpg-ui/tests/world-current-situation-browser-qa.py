@@ -220,7 +220,8 @@ def inspect_preview(page, kind, campaign, location, projected_text, status=None)
             expect(journal.get_by_role("button", name=MUTATION)).to_have_count(0)
             if kind in ("quest", "turn_in"):
                 row = next(row for row in campaign["sessionState"]["questJournal"] if row["id"] == QUEST)
-                expect(journal).to_contain_text(f"{row['category']} · {row['statusLabel']}")
+                category = {"contracts": "Known offer", "active": "Active", "completed": "Completed", "failed": "Failed"}
+                expect(journal.get_by_text(f"{category[row['category']]} · {row['statusLabel']}", exact=True)).to_be_visible()
     expect(page.locator("header")).not_to_contain_text(projected_text)
     button(page, "Home").click()
     if kind == "clear_quay":

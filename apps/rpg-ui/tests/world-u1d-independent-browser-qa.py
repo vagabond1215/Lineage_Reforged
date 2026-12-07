@@ -108,6 +108,24 @@ def inventory(scope, enabled=(), disabled=()):
     assert sorted(actual) == sorted([[name, False] for name in enabled] + [[name, True] for name in disabled]), actual
 
 
+JOURNAL_FILTERS = ("All records", "Known offers", "Active", "Completed", "Failed", "Withdrawn")
+QUEST_FILTER = {"contracts": "Known offers", "active": "Active", "completed": "Completed", "failed": "Failed"}
+WORK_FILTER = {"accepted": "Active", "withdrawn": "Withdrawn", "paid": "Completed"}
+WORK_LINK = "View current surroundings"
+
+
+def journal_inventory(page, links, selection="All records"):
+    journal = region(page, "Quests")
+    filters = journal.get_by_role("group", name="Filter journal records", exact=True)
+    records = journal.get_by_role("group", name="Journal records", exact=True)
+    inventory(filters, JOURNAL_FILTERS)
+    expect(filters.get_by_role("button", pressed=True)).to_have_count(1)
+    expect(button(filters, selection)).to_have_attribute("aria-pressed", "true")
+    inventory(records, links)
+    expect(journal.get_by_role("button")).to_have_count(len(JOURNAL_FILTERS) + len(links))
+    return filters, records
+
+
 def retained(raw):
     head, = raw["worldPlayableHeadsV9"]
     slot, = raw["slots"]
@@ -231,7 +249,18 @@ def keyboard_matrix(page, origin, account, name, initial):
             dimensions(page, size)
             press(page, "Quests", "Space")
             expect(button(page, "Quests")).to_be_focused()
-            inventory(region(page, "Quests"), [OFFICE_LINK])
+            filters, records = journal_inventory(page, [OFFICE_LINK])
+            for label in JOURNAL_FILTERS[1:]:
+                selected = button(filters, label)
+                selected.press("Space")
+                expect(selected).to_be_focused()
+                journal_inventory(page, [OFFICE_LINK] if label == "Known offers" else [], label)
+                expect(records.get_by_role("heading", name=OFFER, exact=True)).to_have_count(int(label == "Known offers"))
+                expect(records.get_by_text("No confirmed records in this view.", exact=True)).to_have_count(int(label != "Known offers"))
+            press(filters, "All records")
+            journal_inventory(page, [OFFICE_LINK])
+            if size in ((320, 700), (844, 390)):
+                capture(page, f"b2-journal-{theme}-{size[0]}x{size[1]}")
             press(region(page, "Quests"), OFFICE_LINK)
             expect(heading(page, "Current situation")).to_be_focused()
             inventory(region(page, "Current situation"), [CONTACT])
@@ -271,7 +300,33 @@ def inventory_scene(page, scene, before, pending=None):
     links = [scene.link] if scene.link else []
     if phase in ("accepted", "withdrawn") or (pending and pending.kind == "clear_quay"):
         links.append("View current surroundings")
-    inventory(region(page, "Quests"), links)
+    filters, records = journal_inventory(page, links)
+    if pending or phase == "paid":
+        retained_quest = next(row for row in campaign["sessionState"]["questJournal"] if row["id"] == QUEST_ID)
+        quest_filter = QUEST_FILTER[retained_quest["category"]]
+        pending_work = pending is not None and pending.kind == "clear_quay" and phase is None
+        phase_filter = WORK_FILTER.get(phase)
+        prior_trace = page.evaluate("window.u1dTrace")
+        for label in JOURNAL_FILTERS[1:]:
+            press(filters, label)
+            expected = [scene.link] if scene.link and label == quest_filter else []
+            if pending_work or (phase in ("accepted", "withdrawn") and label == phase_filter):
+                expected.append(WORK_LINK)
+            journal_inventory(page, expected, label)
+            expect(records.get_by_role("heading", name=OFFER, exact=True)).to_have_count(int(label == quest_filter))
+            expect(records.get_by_role("article", name="A Clear Quay commitment")).to_have_count(int(label == phase_filter))
+            expect(records.get_by_text("A Clear Quay · Acceptance prepared, not saved.", exact=True)).to_have_count(int(pending_work))
+            expect(records.get_by_text("No confirmed records in this view.", exact=True)).to_have_count(
+                int(label != quest_filter and label != phase_filter))
+            if pending:
+                checked_preview(page, scene, before, pending)
+                expect(button(page, "Save")).to_be_enabled()
+        assert page.evaluate("window.u1dTrace") == prior_trace
+        assert graph(page) == before
+        if pending and pending.kind == "turn_in":
+            capture(page, "b2-journal-pending-report")
+        press(filters, "All records")
+        journal_inventory(page, links)
     if scene.link:
         press(region(page, "Quests"), scene.link)
         expect(heading(page, "World" if scene.link == PASSAGE_LINK else "Current situation")).to_be_focused()
@@ -595,6 +650,7 @@ def run(chromium, origin, order):
                     raw = exercise(page, name, raw, work_scene, work_action(WITHDRAW, "withdraw", "Withdrawal", "16g 8s 0c"))
                     assert retained(raw)[1]["nativeClearQuay"]["phase"] == "withdrawn"
                     stage(page, take)
+                    inventory_scene(page, work_scene, raw, take)
                     raw = save(page, raw)
                     assert retained(raw)[1]["nativeClearQuay"]["occurrenceId"] == occurrence
                     paid = exercise(page, name, raw, work_scene, work_action(COMPLETE, "complete", "Work", "16g 8s 9c"))

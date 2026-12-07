@@ -305,7 +305,9 @@ def run(chromium, origin):
             continue_game(page, name)
             button(page, "Quests").click()
             quest = next(quest for quest in paid["sessionState"]["questJournal"] if quest["id"] == "quest.ashen_reef_survey")
-            expect(page.get_by_text(f"{quest['category']} · {quest['statusLabel']}", exact=True)).to_be_visible()
+            assert quest["category"] == "completed"
+            journal = page.get_by_role("region", name="Quests")
+            expect(journal.get_by_text(f"Completed · {quest['statusLabel']}", exact=True)).to_be_visible()
             expect(button(page, "Submit Soundings — 5 gold")).to_have_count(0)
             expect(page.get_by_text("Soundings payment received: 5 gold.", exact=True)).to_be_visible()
             button(page, "Home").click()
