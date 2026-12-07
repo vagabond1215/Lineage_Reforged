@@ -8,6 +8,7 @@ import { getCurrentPlayerTravelLocationId, getCurrentPlayerTravelLocationLabel,
 import type { PlayerCurrencyState, QuestJournalEntryState, SaveSnapshot } from '../../../../packages/shared/types/src/index.js';
 import { canStageWorldAction, SOUNDINGS_PORT, SOUNDINGS_QUEST, SOUNDINGS_REEF } from './worldGameplayProgress.js';
 import type { NativeCandidateAction } from './NativeSelectedCandidatePanel.js';
+import { WorldInteractionDetail } from './WorldInteractionDetail.js';
 
 const button = 'rounded border border-[color:var(--color-border-soft)] px-2 py-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--color-border-active)] disabled:opacity-50';
 const card = 'space-y-2 rounded border border-[color:var(--color-border-soft)] p-3';
@@ -125,38 +126,34 @@ function Harbormaster({ work, offer, report, pending, sceneHeading, onAction }: 
           onClick={() => changeView('work', 'heading')}>A Clear Quay</button>}
       </div>
     </div>}
-    {soundings && <section className="space-y-2 border-t border-[color:var(--color-border-soft)] pt-2" aria-label="Soundings details">
-      <h4 ref={heading} tabIndex={-1} className="font-semibold">{shown === 'offer' ? soundings.title : 'Report Soundings findings'}</h4>
-      {shown === 'offer' ? <>
-        <p>{soundings.summary}</p>
-        <ol className="list-decimal space-y-1 pl-5">{soundings.objectives.map(objective => <li key={objective}>{objective}</li>)}</ol>
-      </> : <p>All four survey shifts are confirmed. Submit the completed survey packet at the office.</p>}
-      <p>{soundings.rewardLabel}</p>
-      <div className="flex flex-wrap gap-2">
-        {shown === 'offer' ? <button className={button} type="button" disabled={pending}
-          onClick={() => stage({ kind: 'quest', id: SOUNDINGS_QUEST })}>Accept quest</button>
-          : <button className={button} type="button" disabled={pending}
-            onClick={() => stage({ kind: 'turn_in' })}>Submit Soundings — 5 gold</button>}
-        <button className={button} type="button" onClick={backToTopics}>{shown === 'offer' && !pending ? 'Decline' : 'Back to topics'}</button>
-      </div>
-    </section>}
-    {shown === 'work' && work && <section className="space-y-2 border-t border-[color:var(--color-border-soft)] pt-2" aria-label="Harbor work">
-      <h4 ref={heading} tabIndex={-1} className="font-semibold">A Clear Quay</h4>
-      <p>Clear the three assigned debris groups on the safe dry cargo approach. Leave the loose board in place
-        and report it. Return the borrowed broom and basket.</p>
-      <p>One ordinary hour · 9 Copper Pennies · One finite assignment</p>
-      <p>{clearQuayStatus(work)}</p>
-      <div className="flex flex-wrap gap-2">
-        {work.status === 'offered' ? <button className={button} type="button" disabled={pending}
-          onClick={() => stageWork('accept')}>Accept assignment</button> : <>
-          <button className={button} type="button" disabled={pending}
-            onClick={() => stageWork('complete')}>Complete assigned work and report</button>
-          <button className={button} type="button" disabled={pending}
-            onClick={() => stageWork('withdraw')}>Withdraw before work</button>
-        </>}
-        <button className={button} type="button" onClick={backToTopics}>{work.status === 'offered' && !pending ? 'Decline' : 'Back to topics'}</button>
-      </div>
-    </section>}
+    {soundings && <WorldInteractionDetail label="Soundings details" presentation="office" headingRef={heading}
+      title={shown === 'offer' ? soundings.title : 'Report Soundings findings'}
+      summary={shown === 'offer' ? soundings.summary
+        : 'All four survey shifts are confirmed. Submit the completed survey packet at the office.'}
+      objectives={shown === 'offer' ? soundings.objectives : []}
+      terms={soundings.rewardLabel}
+      actions={shown === 'offer' ? <button className={button} type="button" disabled={pending}
+        onClick={() => stage({ kind: 'quest', id: SOUNDINGS_QUEST })}>Accept quest</button>
+        : <button className={button} type="button" disabled={pending}
+          onClick={() => stage({ kind: 'turn_in' })}>Submit Soundings — 5 gold</button>}
+      back={<button className={button} type="button" onClick={backToTopics}>
+        {shown === 'offer' && !pending ? 'Decline' : 'Back to topics'}
+      </button>} />}
+    {shown === 'work' && work && <WorldInteractionDetail label="Harbor work" presentation="office" headingRef={heading}
+      title="A Clear Quay"
+      summary="Clear the three assigned debris groups on the safe dry cargo approach. Leave the loose board in place and report it. Return the borrowed broom and basket."
+      terms="One ordinary hour · 9 Copper Pennies · One finite assignment"
+      status={clearQuayStatus(work)}
+      actions={work.status === 'offered' ? <button className={button} type="button" disabled={pending}
+        onClick={() => stageWork('accept')}>Accept assignment</button> : <>
+        <button className={button} type="button" disabled={pending}
+          onClick={() => stageWork('complete')}>Complete assigned work and report</button>
+        <button className={button} type="button" disabled={pending}
+          onClick={() => stageWork('withdraw')}>Withdraw before work</button>
+      </>}
+      back={<button className={button} type="button" onClick={backToTopics}>
+        {work.status === 'offered' && !pending ? 'Decline' : 'Back to topics'}
+      </button>} />}
   </article>;
 }
 
@@ -187,25 +184,21 @@ export function WorldCurrentSituation({ snapshot, work, pending, hasRoutes, onOp
     }} tabIndex={-1}>Current situation</h2>
     <p className="text-lg">{getCurrentPlayerTravelLocationLabel(snapshot as unknown as SaveSnapshot)}</p>
     <Harbormaster work={work} offer={offer} report={report} pending={pending} sceneHeading={sceneHeading} onAction={onAction} />
-    {work?.phase && work.status !== 'offered' && work.status !== 'accepted' && <article className={card} aria-label="Harbor work">
-      <h3 className="font-semibold">A Clear Quay</h3>
-      <p>{clearQuayStatus(work)}</p>
-      {work.payment && <>
+    {work?.phase && work.status !== 'offered' && work.status !== 'accepted' && <WorldInteractionDetail
+      label="Harbor work" presentation="outcome" title="A Clear Quay" status={clearQuayStatus(work)}
+      outcome={work.payment && <>
         <p>Payment received: {work.payment.copper} Copper Pennies for {work.payment.hours} hour of work.</p>
         <p>Last confirmed wallet: {work.committedWallet.gold}g {work.committedWallet.silver}s {work.committedWallet.copper}c</p>
-      </>}
-    </article>}
-    {quest?.category === 'active' && !report && <section className={card} aria-label="Soundings survey">
-      <h3 ref={surveyHeading} tabIndex={-1} className="font-semibold">
-        {atSurvey ? snapshot.playerState.location.siteLabel : quest.title}
-      </h3>
-      <p>Confirmed survey shifts: {shifts} / 4</p>
-      {atSurvey && shifts === 4 && <p>The survey packet is ready. Return to Starfall for submission.</p>}
-      {canSurvey && <button className={button} type="button" disabled={pending} onClick={() => {
+      </>} />}
+    {quest?.category === 'active' && !report && <WorldInteractionDetail
+      label="Soundings survey" presentation="scene" headingRef={surveyHeading}
+      title={atSurvey ? snapshot.playerState.location.siteLabel : quest.title}
+      status={`Confirmed survey shifts: ${shifts} / 4`}
+      outcome={atSurvey && shifts === 4 && <p>The survey packet is ready. Return to Starfall for submission.</p>}
+      actions={canSurvey && <button className={button} type="button" disabled={pending} onClick={() => {
         surveyHeading.current?.focus();
         onAction({ kind: 'survey' });
-      }}>Advance Ashen Reef survey shift</button>}
-    </section>}
+      }}>Advance Ashen Reef survey shift</button>} />}
     {hasRoutes && <button className={button} type="button" onClick={onOpenWorld}>View known routes</button>}
   </section>;
 }

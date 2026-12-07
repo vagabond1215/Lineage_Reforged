@@ -26,7 +26,7 @@ MUTATION = re.compile(r"^(?:Accept quest|Accept assignment|Withdraw before work|
                       r"Unequip|Equip .+|Use .+|Quick Save|Retire Character|Explore nearby|Enter nearby encounter|Advance combat)$")
 QUEST = "quest.ashen_reef_survey"
 PORT_OFFICE = "Starfall Harbormaster's Office"
-VIEWS = ((1280, 850), (768, 980), (375, 667), (320, 700), (844, 390))
+VIEWS = ((1280, 850), (768, 980), (375, 667), (320, 700), (844, 390), (640, 425))
 LABEL = {
     "clear_quay": "Work prepared, not saved",
     "quest": "Soundings acceptance prepared, not saved",
@@ -116,6 +116,15 @@ def width_matrix(page, origin, initial):
             expect(button(page, WORK)).to_be_focused()
             page.keyboard.press("Space")
             expect(page.get_by_role("heading", name=WORK, exact=True)).to_be_focused()
+            work = page.get_by_role("region", name="Harbor work")
+            for term in ("three assigned debris groups", "Leave the loose board in place and report it",
+                         "Return the borrowed broom and basket", "One ordinary hour · 9 Copper Pennies · One finite assignment",
+                         "Assignment not accepted."):
+                expect(work).to_contain_text(term)
+            expect(work.get_by_role("button")).to_have_text(["Accept assignment", "Decline"])
+            if os.environ.get("U1C_SCREENSHOTS") and width in (320, 844):
+                button(work, "Accept assignment").scroll_into_view_if_needed()
+                page.screenshot(path=str(Path(os.environ["U1C_SCREENSHOTS"]) / f"work-{theme}-{width}x{height}.png"))
             page.keyboard.press("Tab")
             expect(button(page, "Accept assignment")).to_be_focused()
             page.keyboard.press("Tab")
@@ -130,7 +139,7 @@ def width_matrix(page, origin, initial):
             button(page, "Home").click()
         assert snapshot(page) == initial
     page.set_viewport_size({"width": 1280, "height": 850})
-    print("PASS Home, compact header, three destinations and Inventory shortcut at five sizes in dark and light; keyboard/read-only graph unchanged")
+    print("PASS Home, compact header, three destinations and Inventory shortcut at six CSS viewport sizes in dark and light; keyboard/read-only graph unchanged")
 
 
 def stage(page, kind, tab, action):
@@ -341,6 +350,11 @@ def journey(context, origin):
     print("PASS all-pane pending suppression for W1 accept and withdrawal")
     exercise(page, context, origin, "clear_quay", "Home", COMPLETE,
              "Starfall Port", "Projected wallet: 16g 8s 9c")
+    paid = page.get_by_role("article", name="Harbor work")
+    expect(paid).to_contain_text("Completed and paid.")
+    expect(paid).to_contain_text("Payment received: 9 Copper Pennies for 1 hour of work.")
+    expect(paid).to_contain_text("Last confirmed wallet: 16g 8s 9c")
+    expect(paid.get_by_role("button")).to_have_count(0)
     exercise(page, context, origin, "quest", "Home", "Accept quest",
              "Starfall Port", "Projected journal:")
     expect(button(page, CONTACT)).to_have_count(0)
@@ -369,6 +383,20 @@ def journey(context, origin):
     b4["choose"](page, "World", "Travel to Starfall Port")
     game["save"](page, revision + 4)
     journal_link(page, "View the submission office", "Current situation", snapshot(page))
+    before_inspection = snapshot(page)
+    button(page, CONTACT).press("Enter")
+    button(page, "Report Soundings findings").press("Enter")
+    detail = page.get_by_role("region", name="Soundings details")
+    expect(detail.get_by_role("heading", name="Report Soundings findings")).to_be_focused()
+    expect(detail).to_contain_text("All four survey shifts are confirmed.")
+    expect(detail.get_by_role("button")).to_have_text([SUBMIT, "Back to topics"])
+    if os.environ.get("U1C_SCREENSHOTS"):
+        page.screenshot(path=str(Path(os.environ["U1C_SCREENSHOTS"]) / "b1-report.png"))
+    button(detail, "Back to topics").press("Enter")
+    expect(button(page, "Report Soundings findings")).to_be_focused()
+    button(page, "End conversation").press("Enter")
+    expect(button(page, CONTACT)).to_be_focused()
+    assert snapshot(page) == before_inspection
     expect(button(page, SURVEY)).to_have_count(0)
     exercise(page, context, origin, "turn_in", "Home", SUBMIT,
              PORT_OFFICE, "Projected wallet: 21g 8s 9c")
