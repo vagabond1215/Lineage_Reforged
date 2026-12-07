@@ -1,3 +1,8 @@
+## 2026-12-07 Eastern — U3-B1 activation preparation (Connector)
+
+- `gpt/u3b1-contextual-interaction-readiness-2026-12-07` from `0dbf9e6644dd9f2c70703a6a5801a301cc776657`: `CANDIDATE_INTEGRATION` for docs-only reconciliation into isolated `codex/u3b1-contextual-interactions-2026-12-07`, named consumer [bounded B1 implementation](u3b1-contextual-interaction-work-order-2026-12-07.md). No U3 runtime branch created by Connector. Use existing safe task worktree slot where possible; verify live branch/PR/worktree state before local edits. Master remains DEV-0.7.8, no publication authorized.
+- Prior milestone prep and accepted U2 isolated ref remain retained, historical #49/#50, U1 and wider design keep separate triggers. Focused U3 search only found the consumed milestone prep before this branch; no matching open U3 PR. Latest local classification inventory 55 worktrees/239 refs/79 open PRs is orientation, not fresh local inventory. No retirement, unrelated merge or PR transition.
+
 ## 2026-12-07 Eastern — Post-U2 milestone classification
 
 - `gpt/u2-milestone-u3-readiness-2026-12-07` at `91d498492738804acf5bc993f4297fb3b96c5622` remains `HOLD_NAMED_CONSUMER` for milestone and held U3 provenance following verified master fast-forward. `codex/u2b-character-inventory-2026-12-06` remains `HOLD_NAMED_CONSUMER` at `abb96d709c911ac0ae1e56ba493cf08cbe7ff1a9`. Reassess retention only after separate authorization and verification of destination, worktree and consumers. Earlier U2, native #49/#50, U1 and wider design retain their review triggers. [Classification receipt](u2-milestone-classification-2026-12-07.md).
