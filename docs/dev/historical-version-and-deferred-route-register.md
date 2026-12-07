@@ -1,3 +1,7 @@
+## 2026-12-07 Eastern — U3-B1 contextual interaction grammar
+
+`U3_B1_IMPLEMENTED_PENDING_SOURCE_REVIEW` covers isolated B1 under DEV-0.7.8. The supplemental journal, independent acceptance, W2/W3 and debt packets remain held. [U3-B1 checkpoint](u3b1-contextual-interaction-checkpoint-2026-12-07.md).
+
 ## 2026-12-07 Eastern — Post-U2 milestone classification
 
 **DEV-0.7.8 - World Character and Inventory Inspection** records the primary classification of integrated U2 after verified publication. Development impact `advances_current_band`, Game-version impact `none`. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. U3 awaits separate owner activation. [Classification receipt](u2-milestone-classification-2026-12-07.md).

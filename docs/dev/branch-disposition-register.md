@@ -1,3 +1,8 @@
+## 2026-12-07 Eastern — U3-B1 contextual interaction grammar
+
+- `codex/u3b1-contextual-interactions-2026-12-07` is `HOLD_NAMED_CONSUMER` for GPT B1 source review before any separate downstream activation. Implementation `eef812e242df17a3ee9015db8d4b796551e728f4` on `codex/u3b1-contextual-interactions-2026-12-07`, accepted master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`. Original and supplemental preparations were consumed by normal fast-forward and remain held for source provenance. [U3-B1 checkpoint](u3b1-contextual-interaction-checkpoint-2026-12-07.md).
+- Existing U1/U2 retention and native #49/#50 remain separate. Wider UI design retains its downstream consumers. No branch retirement or PR transition.
+
 ## 2026-12-07 Eastern — Parallel Connector preflight (supplemental, held)
 
 - `gpt/u3-parallel-connector-preflight-2026-12-07` from original B1 prep `166338f38492a880cecd3cbbf63c312318fc7378`: `HOLD_NAMED_CONSUMER` for [six-pass evidence](evidence/u3-parallel-connector-preflight-2026-12-07.md) and exact B1 source review before B2. May be consumed docs-only if B1 not started; otherwise read separately, no forced reconciliation of active worktree. Original B1 prep remains intact; master `0dbf9e6644dd9f2c70703a6a5801a301cc776657` unchanged. No new runtime branch or PR transition.

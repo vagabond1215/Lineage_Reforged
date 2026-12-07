@@ -1,0 +1,688 @@
+{
+  "master_commit": "0dbf9e6644dd9f2c70703a6a5801a301cc776657",
+  "candidate_commit": "eef812e242df17a3ee9015db8d4b796551e728f4",
+  "command": "npm run ui:build",
+  "scope": "TypeScript diagnostic path, code, message, continuation and multiplicity; line/column positions excluded",
+  "master": {
+    "exit": 2,
+    "count": 118,
+    "raw": "ce4fe5f44938ab5ce412a17bc4a659447245a2fa2ff02d5f2cafe7ae6c70b6c1",
+    "normalized": "3841584838ce595d98d4d45dff0a0563de54a4ad15dbe9eed5c197ffddc7eb53",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 0
+  },
+  "candidate": {
+    "exit": 2,
+    "count": 118,
+    "raw": "ce4fe5f44938ab5ce412a17bc4a659447245a2fa2ff02d5f2cafe7ae6c70b6c1",
+    "normalized": "3841584838ce595d98d4d45dff0a0563de54a4ad15dbe9eed5c197ffddc7eb53",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 0
+  },
+  "diagnostics": [
+    {
+      "path": "../../packages/engines/civilization-engine/src/content.ts",
+      "code": "TS2307",
+      "message": "Cannot find module 'node:fs' or its corresponding type declarations.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "../../packages/engines/civilization-engine/src/content.ts",
+      "code": "TS2345",
+      "message": "Argument of type 'FameBranchId' is not assignable to parameter of type 'never'.",
+      "continuation": [
+        "  Type '\"civic\"' is not assignable to type 'never'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "../../packages/engines/civilization-engine/src/content.ts",
+      "code": "TS2345",
+      "message": "Argument of type 'NotorietyCategoryId' is not assignable to parameter of type '\"theft\" | \"fraud\" | \"violent\" | \"murder\" | \"arson\" | \"banditry\" | \"treason\"'.",
+      "continuation": [
+        "  Type '\"sacrilege\"' is not assignable to type '\"theft\" | \"fraud\" | \"violent\" | \"murder\" | \"arson\" | \"banditry\" | \"treason\"'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "../../packages/engines/game-engine/src/account-estate.ts",
+      "code": "TS2375",
+      "message": "Type '{ continentId?: string | undefined; regionId?: string; settlementId?: string; }' is not assignable to type 'EstateAssetLocationState' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'continentId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "../../packages/engines/game-engine/src/account-estate.ts",
+      "code": "TS2550",
+      "message": "Property 'at' does not exist on type 'string[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "../../packages/engines/game-engine/src/account-estate.ts",
+      "code": "TS7006",
+      "message": "Parameter 'segment' implicitly has an 'any' type.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "../../packages/engines/player-engine/src/body-state.ts",
+      "code": "TS2379",
+      "message": "Argument of type '{ runDifficulty: Partial<RunDifficultyState> | null | undefined; recoveryAssessment: RecoveryAssessmentState | null | undefined; statGrowthRule: StatGrowthBalanceRuleState; }' is not assignable to parameter of type '{ runDifficulty?: Partial<RunDifficultyState> | null; recoveryAssessment: RecoveryAssessmentState | null | undefined; statGrowthRule: Pick<...>; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'runDifficulty' are incompatible.",
+        "    Type 'Partial<RunDifficultyState> | null | undefined' is not assignable to type 'Partial<RunDifficultyState> | null'.",
+        "      Type 'undefined' is not assignable to type 'Partial<RunDifficultyState> | null'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "../../packages/engines/player-engine/src/difficulty.ts",
+      "code": "TS2591",
+      "message": "Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "../../packages/engines/player-engine/src/index.ts",
+      "code": "TS2322",
+      "message": "Type 'PlayerReputationState' is not assignable to type 'Record<string, unknown>'.",
+      "continuation": [
+        "  Index signature for type 'string' is missing in type 'PlayerReputationState'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "../../packages/engines/player-engine/src/progression.ts",
+      "code": "TS2550",
+      "message": "Property 'at' does not exist on type 'SkillProgressionBandState[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "../../packages/engines/player-engine/src/reputation.ts",
+      "code": "TS2552",
+      "message": "Cannot find name 'SettlementContentRecord'. Did you mean 'SettlementRecord'?",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "../../packages/engines/player-engine/src/stat-growth.ts",
+      "code": "TS2379",
+      "message": "Argument of type '{ runDifficulty: Partial<RunDifficultyState> | null | undefined; recoveryAssessment: RecoveryAssessmentState | null | undefined; statGrowthRule: StatGrowthBalanceRuleState; }' is not assignable to parameter of type '{ runDifficulty?: Partial<RunDifficultyState> | null; recoveryAssessment: RecoveryAssessmentState | null | undefined; statGrowthRule: Pick<...>; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'runDifficulty' are incompatible.",
+        "    Type 'Partial<RunDifficultyState> | null | undefined' is not assignable to type 'Partial<RunDifficultyState> | null'.",
+        "      Type 'undefined' is not assignable to type 'Partial<RunDifficultyState> | null'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "../../packages/shared/types/src/settlement-institutions.ts",
+      "code": "TS2345",
+      "message": "Argument of type 'StartAuthorityTier' is not assignable to parameter of type '\"military\" | \"chartered\"'.",
+      "continuation": [
+        "  Type '\"temple\"' is not assignable to type '\"military\" | \"chartered\"'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/App.tsx",
+      "code": "TS2339",
+      "message": "Property 'activeSlotId' does not exist on type 'WelcomeAuthenticatedState | WorldLibraryGateState | InGameState'.",
+      "continuation": [
+        "  Property 'activeSlotId' does not exist on type 'WelcomeAuthenticatedState'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/App.tsx",
+      "code": "TS2339",
+      "message": "Property 'campaignSessionControl' does not exist on type 'WelcomeAuthenticatedState | WorldLibraryGateState | InGameState'.",
+      "continuation": [
+        "  Property 'campaignSessionControl' does not exist on type 'WelcomeAuthenticatedState'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/App.tsx",
+      "code": "TS2339",
+      "message": "Property 'hasUnsavedChanges' does not exist on type 'WelcomeAuthenticatedState | WorldLibraryGateState | InGameState'.",
+      "continuation": [
+        "  Property 'hasUnsavedChanges' does not exist on type 'WelcomeAuthenticatedState'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/App.tsx",
+      "code": "TS2339",
+      "message": "Property 'snapshot' does not exist on type 'WelcomeAuthenticatedState | WorldLibraryGateState | InGameState'.",
+      "continuation": [
+        "  Property 'snapshot' does not exist on type 'WelcomeAuthenticatedState'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/features/ActivityPanel.tsx",
+      "code": "TS2375",
+      "message": "Type '{ accent: string; primary: { title: string; summary: string; groups: DetailGroup[]; } | undefined; sectionDetail: WindowDetail | undefined; emptyTitle: string; emptyMessage: string; }' is not assignable to type 'PanelDetailStackProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'primary' are incompatible.",
+        "    Type '{ title: string; summary: string; groups: DetailGroup[]; } | undefined' is not assignable to type 'DetailCardData'.",
+        "      Type 'undefined' is not assignable to type 'DetailCardData'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/features/ActivityPanel.tsx",
+      "code": "TS2375",
+      "message": "Type '{ title: string; items: ListItem[]; selectedId: string | undefined; onSelect: (id: string) => void; pinnedIds: string[]; onTogglePin: (id: string) => void; accent: string; emptyMessage: string; }' is not assignable to type 'SelectionListProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'selectedId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/features/ChroniclePanel.tsx",
+      "code": "TS2375",
+      "message": "Type '{ accent: string; primary: { title: string; summary: string; groups: DetailGroup[]; } | undefined; sectionDetail: WindowDetail | undefined; emptyTitle: string; emptyMessage: string; }' is not assignable to type 'PanelDetailStackProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'primary' are incompatible.",
+        "    Type '{ title: string; summary: string; groups: DetailGroup[]; } | undefined' is not assignable to type 'DetailCardData'.",
+        "      Type 'undefined' is not assignable to type 'DetailCardData'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/features/ChroniclePanel.tsx",
+      "code": "TS2375",
+      "message": "Type '{ title: string; items: ListItem[]; selectedId: string | undefined; onSelect: Dispatch<SetStateAction<string>>; pinnedIds: string[]; onTogglePin: (id: string) => void; accent: string; emptyMessage: string; }' is not assignable to type 'SelectionListProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'selectedId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/features/CodexPanel.tsx",
+      "code": "TS2375",
+      "message": "Type '{ accent: string; primary: { title: string; summary: string; groups: DetailGroup[]; } | undefined; sectionDetail: WindowDetail | undefined; emptyTitle: string; emptyMessage: string; }' is not assignable to type 'PanelDetailStackProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'primary' are incompatible.",
+        "    Type '{ title: string; summary: string; groups: DetailGroup[]; } | undefined' is not assignable to type 'DetailCardData'.",
+        "      Type 'undefined' is not assignable to type 'DetailCardData'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/features/CodexPanel.tsx",
+      "code": "TS2375",
+      "message": "Type '{ title: string; items: ListItem[]; selectedId: string | undefined; onSelect: (id: string) => void; pinnedIds: string[]; onTogglePin: (id: string) => void; accent: string; emptyMessage: string; }' is not assignable to type 'SelectionListProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'selectedId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/features/QuestsPanel.tsx",
+      "code": "TS2375",
+      "message": "Type '{ accent: string; primary: { title: string; summary: string; groups: DetailGroup[]; } | undefined; sectionDetail: WindowDetail | undefined; emptyTitle: string; emptyMessage: string; }' is not assignable to type 'PanelDetailStackProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'primary' are incompatible.",
+        "    Type '{ title: string; summary: string; groups: DetailGroup[]; } | undefined' is not assignable to type 'DetailCardData'.",
+        "      Type 'undefined' is not assignable to type 'DetailCardData'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/features/QuestsPanel.tsx",
+      "code": "TS2375",
+      "message": "Type '{ title: string; items: ListItem[]; selectedId: string | undefined; onSelect: Dispatch<SetStateAction<string>>; pinnedIds: string[]; onTogglePin: (id: string) => void; accent: string; emptyMessage: string; }' is not assignable to type 'SelectionListProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'selectedId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/features/WorldPanel.tsx",
+      "code": "TS2375",
+      "message": "Type '{ accent: string; primary: { title: string; summary: string; groups: DetailGroup[]; } | undefined; sectionDetail: WindowDetail | undefined; emptyTitle: string; emptyMessage: string; }' is not assignable to type 'PanelDetailStackProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'primary' are incompatible.",
+        "    Type '{ title: string; summary: string; groups: DetailGroup[]; } | undefined' is not assignable to type 'DetailCardData'.",
+        "      Type 'undefined' is not assignable to type 'DetailCardData'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/features/WorldPanel.tsx",
+      "code": "TS2375",
+      "message": "Type '{ title: string; items: ListItem[]; selectedId: string | undefined; onSelect: (id: string) => void; pinnedIds: string[]; onTogglePin: (id: string) => void; accent: string; emptyMessage: string; }' is not assignable to type 'SelectionListProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'selectedId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/game-shell/achievementChroniclesPresentation.ts",
+      "code": "TS2550",
+      "message": "Property 'at' does not exist on type 'string[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "src/game-shell/achievementChroniclesPresentation.ts",
+      "code": "TS7006",
+      "message": "Parameter 'segment' implicitly has an 'any' type.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "src/game-shell/calendarClimatePresentation.ts",
+      "code": "TS2550",
+      "message": "Property 'at' does not exist on type 'string[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "src/game-shell/calendarClimatePresentation.ts",
+      "code": "TS7006",
+      "message": "Parameter 'word' implicitly has an 'any' type.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "src/game-shell/characterCreationIdentityOptions.ts",
+      "code": "TS2532",
+      "message": "Object is possibly 'undefined'.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "src/game-shell/characterCreationIdentityOptions.ts",
+      "code": "TS2591",
+      "message": "Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.",
+      "continuation": [],
+      "count": 3
+    },
+    {
+      "path": "src/game-shell/characterCreationMath.ts",
+      "code": "TS2591",
+      "message": "Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.",
+      "continuation": [],
+      "count": 3
+    },
+    {
+      "path": "src/game-shell/components/CharacterCreationNarrativeScreen.tsx",
+      "code": "TS2550",
+      "message": "Property 'at' does not exist on type 'string[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "src/game-shell/components/CharacterCreationNarrativeScreen.tsx",
+      "code": "TS7006",
+      "message": "Parameter 'word' implicitly has an 'any' type.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "src/game-shell/components/MainMenuScreen.tsx",
+      "code": "TS2375",
+      "message": "Type '{ children: Element; brand: Element; centerActions: Element | null; accountControls: Element; sidebar: Element; subBar: Element; notice: Element | null; contentInnerClassName: string | undefined; }' is not assignable to type '{ sidebar?: ReactNode; subBar?: ReactNode; notice?: ReactNode; contentClassName?: string; contentInnerClassName?: string; children: ReactNode; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'contentInnerClassName' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/game-shell/economyClarityPresentation.ts",
+      "code": "TS18048",
+      "message": "'current' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "src/game-shell/economyClarityPresentation.ts",
+      "code": "TS2550",
+      "message": "Property 'at' does not exist on type 'string[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "src/game-shell/economyClarityPresentation.ts",
+      "code": "TS7006",
+      "message": "Parameter 'word' implicitly has an 'any' type.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "src/game-shell/legacyLedgerPresentation.ts",
+      "code": "TS2550",
+      "message": "Property 'at' does not exist on type 'string[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "src/game-shell/legacyLedgerPresentation.ts",
+      "code": "TS7006",
+      "message": "Parameter 'segment' implicitly has an 'any' type.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "src/game-shell/worldSelectionCatalog.ts",
+      "code": "TS2550",
+      "message": "Property 'replaceAll' does not exist on type 'string'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2021' or later.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'activityLists.businesses' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'activityLists.contracts' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'activityLists.crafting' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'activityLists.employment' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'activityLists.military' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'activityLists.naval' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'activityLists.operations' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'activityLists.trade' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'characterLists.attributes' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'characterLists.discoveries' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'characterLists.equipment' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'characterLists.geographicKnowledge' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 4
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'characterLists.inventory' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'characterLists.reputation' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'characterLists.skills' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'characterLists.standing' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'characterLists.titles' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'characterLists.traits' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'worldLists.region' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'worldLists.settlement' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS18048",
+      "message": "'worldLists.travel' is possibly 'undefined'.",
+      "continuation": [],
+      "count": 2
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS2322",
+      "message": "Type '{ count: number | undefined; id: string; label: string; description?: string; }[]' is not assignable to type 'SidebarItem[]'.",
+      "continuation": [
+        "  Type '{ count: number | undefined; id: string; label: string; description?: string; }' is not assignable to type 'SidebarItem' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+        "    Types of property 'count' are incompatible.",
+        "      Type 'number | undefined' is not assignable to type 'number'.",
+        "        Type 'undefined' is not assignable to type 'number'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS2322",
+      "message": "Type '{ id: string; title: string; subtitle: string; meta: string; status: string | undefined; tags: string[]; detailTitle: string; detailSummary: string; detailGroups: DetailGroup[]; }[]' is not assignable to type 'ListItem[]'.",
+      "continuation": [
+        "  Type '{ id: string; title: string; subtitle: string; meta: string; status: string | undefined; tags: string[]; detailTitle: string; detailSummary: string; detailGroups: DetailGroup[]; }' is not assignable to type 'ListItem' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+        "    Types of property 'status' are incompatible.",
+        "      Type 'string | undefined' is not assignable to type 'string'.",
+        "        Type 'undefined' is not assignable to type 'string'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS2345",
+      "message": "Argument of type 'number | undefined' is not assignable to parameter of type 'number'.",
+      "continuation": [
+        "  Type 'undefined' is not assignable to type 'number'."
+      ],
+      "count": 7
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS2375",
+      "message": "Type '{ id: string; category: ChronicleCategory; title: string; subtitle: string; meta: string; status: string | undefined; tags: string[]; detailTitle: string; detailSummary: string; detailGroups: { ...; }[]; }' is not assignable to type 'ListItem' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'status' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS2375",
+      "message": "Type '{ id: string; category: PlayerDiscoveryCategory; title: string; subtitle: string; meta: string; status: string; tags: string[]; description: string | undefined; detailTitle: string; detailSummary: string; detailGroups: { ...; }[]; }' is not assignable to type 'ListItem' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'description' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS2375",
+      "message": "Type '{ id: string; category: QuestJournalCategory; title: string; subtitle: string; meta: string; status: string | undefined; tags: string[]; detailTitle: string; detailSummary: string; detailGroups: { ...; }[]; }' is not assignable to type 'ListItem' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'status' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS2375",
+      "message": "Type '{ id: string; category: string; title: string; subtitle: string | undefined; meta: string; status: string | undefined; tags: string[]; locked: boolean | undefined; detailTitle: string; detailSummary: string; detailGroups: DetailGroup[]; }' is not assignable to type 'ListItem' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'subtitle' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS2375",
+      "message": "Type '{ id: string; title: string; subtitle: string | undefined; meta: string | undefined; status: string | undefined; description: string; tags: string[]; detailTitle: string; detailSummary: string; detailGroups: DetailGroup[]; }' is not assignable to type 'ListItem' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'subtitle' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "count": 1
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS2532",
+      "message": "Object is possibly 'undefined'.",
+      "continuation": [],
+      "count": 5
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS2783",
+      "message": "'character.combat.entries' is specified more than once, so this usage will be overwritten.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS2783",
+      "message": "'character.crafting.entries' is specified more than once, so this usage will be overwritten.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS2783",
+      "message": "'character.discovery.entries' is specified more than once, so this usage will be overwritten.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS2783",
+      "message": "'character.quests.completed' is specified more than once, so this usage will be overwritten.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS2783",
+      "message": "'character.reputation.historical_total' is specified more than once, so this usage will be overwritten.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS2783",
+      "message": "'character.trade.entries' is specified more than once, so this usage will be overwritten.",
+      "continuation": [],
+      "count": 1
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "code": "TS2783",
+      "message": "'character.travel.entries' is specified more than once, so this usage will be overwritten.",
+      "continuation": [],
+      "count": 1
+    }
+  ]
+}

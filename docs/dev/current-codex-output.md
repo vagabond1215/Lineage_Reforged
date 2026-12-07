@@ -1,3 +1,9 @@
+## 2026-12-07 Eastern — U3-B1 contextual interaction grammar
+
+- **Disposition** `U3_B1_IMPLEMENTED_PENDING_SOURCE_REVIEW`. Unversioned under DEV-0.7.8 - World Character and Inventory Inspection. Development and Game-version impact `none`. Game `0.1.1-prealpha`, playability `INTEGRATED_LOOP`. Implementation `eef812e242df17a3ee9015db8d4b796551e728f4` on `codex/u3b1-contextual-interactions-2026-12-07`, accepted master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`.
+- **Files and checks** Two scene presentation files, additive Current Situation browser checks, three SSR cases, focused receipt, diagnostic inventory and coordination records. 132 focused tests, seven fresh serial browser drivers, source pins, Node typecheck and direct Vite passed. Exact master and candidate full builds both exited 2 on the same 118 inherited diagnostics. FP-001/002/003/004/005/006/007/008/009/011/012/013/014/015/016/017/018/019/021/022 documented in the receipt.
+- **Branches and follow-up** 55 worktrees, 241 prior refs and 79 open PRs examined. No U3 B1 PR. Native #49/#50, wider design and U1/U2 retain separate triggers. B1 commit `feat(ui): unify World contextual interaction presentation`. GPT source review is the next gate. Journal changes and independent U3 acceptance remain held. DEV-0.7.8, Game 0.1.1-prealpha / INTEGRATED_LOOP. [U3-B1 checkpoint](u3b1-contextual-interaction-checkpoint-2026-12-07.md).
+
 ## 2026-12-07 Eastern — Six-pass parallel Connector preflight (held evidence)
 
 - **Disposition:** `U3_B1_LOCAL_IMPLEMENTATION_REQUIRED / DOWNSTREAM_CONNECTOR_PREFLIGHT_COMPLETE_AT_SOURCE_SCOPE`. Master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`, original prep `166338f38492a880cecd3cbbf63c312318fc7378` preserved; isolated B1 not published at inspection, local progress unknown. Unversioned, development/Game-version impact none.
