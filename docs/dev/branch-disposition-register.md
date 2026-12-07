@@ -1,3 +1,8 @@
+## 2026-12-07 Eastern — Post-U2 milestone classification preparation (Connector)
+
+- `gpt/u2-milestone-u3-readiness-2026-12-07` from `abb96d709c911ac0ae1e56ba493cf08cbe7ff1a9`: `CANDIDATE_INTEGRATION` for bounded docs-only classification and held U3 orientation, named consumer local milestone publication gate. [Work order](u2-milestone-classification-work-order-2026-12-07.md) and [U3-A candidate](u3-contextual-interaction-readiness-candidate-2026-12-07.md). Accepted master remains DEV-0.7.7 until verified classification publication. Owner execution opens conditional master docs ff only, not runtime or U3 implementation.
+- Accepted isolated U2 and master currently identical at `abb96d709c911ac0ae1e56ba493cf08cbe7ff1a9`. U2 prep refs, historical native #49/#50, U1 and wider design retain separate review triggers; no retirement or unrelated merge. No U3 branch or matching open PR in focused live search, full local inventory/label collision check remains required. Preserve accepted isolated U2 ref at its publication checkpoint; this docs route does not need to extend it.
+
 ## 2026-12-07 Eastern — U2 master integration
 
 - `codex/u2b-character-inventory-2026-12-06` is `HOLD_NAMED_CONSUMER` for exact publication provenance and a separate retirement review after confirming accepted destination, worktree state and named consumers. The first master publication `0c074fe6c18c3648df26357f293bc594476d3321` is reachable on master and the integration receipt records the documentation fast-forward to both branches. [U2 master integration receipt](u2-master-integration-2026-12-07.md).
