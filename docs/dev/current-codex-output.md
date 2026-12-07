@@ -1,3 +1,10 @@
+## 2026-12-07 Eastern — U3-A readiness and B1 preparation (Connector)
+
+- **Disposition:** `U3_A_SOURCE_READY / U3_B1_LOCAL_IMPLEMENTATION_REQUIRED`. Unversioned, development/Game-version impact none. Master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`, DEV-0.7.8, Game 0.1.1-prealpha / INTEGRATED_LOOP.
+- **Checks:** exact live master and hosted CI success; seven-commit/twelve-doc delta from earlier orientation, held U3-A blob and eight source identities exact. Reviewed actual current Situation, U1-D and U2 test locator requirements; no matching open U3 PR, only prior milestone prep matches U3 ref search. Local orientation, transitive pin verification and executable tests remain required. No runtime/test or master edits by Connector.
+- **Files/branches:** [B1 work order](u3b1-contextual-interaction-work-order-2026-12-07.md), prompt/output/handoff and branch register on `gpt/u3b1-contextual-interaction-readiness-2026-12-07`. Preserve previous U2 and wider design/historical native refs. New isolated U3 branch only in local execution; no deletion/PR transition.
+- **Next:** bounded shared World contextual detail presentation with actual W1/Soundings; fresh focused tests and serial actual browser gate, isolated receipt, stop at `U3_B1_IMPLEMENTED_PENDING_SOURCE_REVIEW` or precise blocker. Journal B2, independent acceptance, master publication, milestone, Game-version, deployment and wider gameplay held.
+
 ## 2026-12-07 Eastern — Post-U2 milestone classification
 
 - **Disposition upon verified publication** `U2_MILESTONE_CLASSIFIED / DEV-0.7.8_ACCEPTED`. Primary **DEV-0.7.8 - World Character and Inventory Inspection**, starting master `abb96d709c911ac0ae1e56ba493cf08cbe7ff1a9`, runtime `a645e83dcb35bf1023706eba288defa6b29bea00`. Development impact `advances_current_band`, Game-version impact `none`. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. U3 awaits separate owner activation.
