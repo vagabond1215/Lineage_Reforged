@@ -1,3 +1,9 @@
+## 2026-12-07 Eastern — U3-B2 quest and commitment journal
+
+- **Disposition** `U3_B2_IMPLEMENTED_PENDING_SOURCE_REVIEW`. Unversioned under DEV-0.7.8 - World Character and Inventory Inspection. Development and Game-version impact `none`. Game `0.1.1-prealpha`, playability `INTEGRATED_LOOP`. Implementation `489b9fbce9980e32bef46ecc20895d4da074c531` on `codex/u3b1-contextual-interactions-2026-12-07`, accepted master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`.
+- **Files and checks** World journal, additive U1-D checks, precise Current Situation and P5 label migration, four SSR cases, focused receipt and coordination. 136 focused tests, eight fresh serial gameplay browser drivers, source pins, Node config typecheck and direct Vite passed. Master and candidate full UI build output remained byte-identical at 118 inherited diagnostics. FP-001/002/003/004/005/006/007/008/009/011/012/013/014/015/016/017/018/019/021/022 documented. [B2 checkpoint](u3b2-quest-and-commitment-journal-checkpoint-2026-12-07.md).
+- **Branches and follow-up** 55 worktrees, 244 refs, 79 open PRs. No B2 PR. Native #49/#50, wider design and U1/U2 retain existing triggers. Implementation commit `feat(ui): refine World quest and commitment journal`. DEV-0.7.8, Game 0.1.1-prealpha / INTEGRATED_LOOP. GPT source review is next. U3-C requires separate activation.
+
 ## 2026-12-07 Eastern — U3-B2 preparation and debt source audit (Connector)
 
 - **Disposition:** `U3_B1_CONNECTOR_SOURCE_REVIEW_PASS / U3_B2_LOCAL_IMPLEMENTATION_REQUIRED`. Unversioned, development/Game-version impact none. Isolated B1 `6f072ad47e742bd7377c12d3d12c173063f5f28a`, master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`, DEV-0.7.8, Game 0.1.1-prealpha / INTEGRATED_LOOP.
