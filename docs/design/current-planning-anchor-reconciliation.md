@@ -1,3 +1,7 @@
+## 2026-12-07 Eastern — U3-C independent contextual interaction and journal acceptance
+
+`U3_C_REPAIR_REQUIRED`. Combined production runtime and established tests remain at `489b9fbce9980e32bef46ecc20895d4da074c531`. Independent probes `4702da84f1f02d26812244779bc57626d7df45f5`. Isolated branch `codex/u3b1-contextual-interactions-2026-12-07`. Accepted master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`. DEV-0.7.8, Game 0.1.1-prealpha and INTEGRATED_LOOP. GPT review of the isolated receipt is next. Master integration and all wider activation are held. [U3-C receipt](../dev/u3c-independent-acceptance-checkpoint-2026-12-07.md).
+
 ## 2026-12-07 Eastern — U3-B2 quest and commitment journal
 
 `U3_B2_IMPLEMENTED_PENDING_SOURCE_REVIEW` records the bounded World read-only journal on the existing isolated U3 lineage. DEV-0.7.8, Game 0.1.1-prealpha / INTEGRATED_LOOP. GPT source review is next. U3-C requires separate activation. [B2 checkpoint](../dev/u3b2-quest-and-commitment-journal-checkpoint-2026-12-07.md).

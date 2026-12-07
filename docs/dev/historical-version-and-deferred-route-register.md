@@ -1,3 +1,7 @@
+## 2026-12-07 Eastern — U3-C independent contextual interaction and journal acceptance
+
+`U3_C_REPAIR_REQUIRED`. Isolated U3-C over the exact B1/B2 runtime under DEV-0.7.8. GPT review, integration readiness and possible master publication are separate gates. W2/W3, inherited debt and downstream classification remain held. [U3-C receipt](u3c-independent-acceptance-checkpoint-2026-12-07.md).
+
 ## 2026-12-07 Eastern — U3-B2 quest and commitment journal
 
 `U3_B2_IMPLEMENTED_PENDING_SOURCE_REVIEW` records isolated B2 under DEV-0.7.8. Supplemental debt, independent U3-C, W2/W3 and all wider activation remain held. [B2 checkpoint](u3b2-quest-and-commitment-journal-checkpoint-2026-12-07.md).

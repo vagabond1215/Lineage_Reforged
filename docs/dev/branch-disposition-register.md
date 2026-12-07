@@ -1,3 +1,8 @@
+## 2026-12-07 Eastern — U3-C independent contextual interaction and journal acceptance
+
+- `codex/u3b1-contextual-interactions-2026-12-07` is `HOLD_NAMED_CONSUMER` for GPT review. `U3_C_REPAIR_REQUIRED`. Combined production runtime and established tests remain at `489b9fbce9980e32bef46ecc20895d4da074c531`. Independent probes `4702da84f1f02d26812244779bc57626d7df45f5`. Isolated branch `codex/u3b1-contextual-interactions-2026-12-07`. Accepted master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`. U3-C preparation `612abaa83107c54b75ebef016e1f39471c60c017` was reconciled by normal fast-forward and retained for provenance. [U3-C receipt](u3c-independent-acceptance-checkpoint-2026-12-07.md).
+- Existing U1/U2, native #49/#50 and wider design retain their review triggers.
+
 ## 2026-12-07 Eastern — U3-C independent acceptance preparation (Connector)
 
 - `gpt/u3c-independent-acceptance-readiness-2026-12-07` from exact B2 `43c4fe3d23fbb8d8bfbc8b980b7a8faac4eb5fc1`: `CANDIDATE_INTEGRATION` for docs-only fast-forward onto existing `codex/u3b1-contextual-interactions-2026-12-07`, named consumer [independent U3-C](u3c-independent-acceptance-work-order-2026-12-07.md); no production edits or master publication. Fresh reviewer context and existing safe worktree preferred. Master `0dbf9e6644dd9f2c70703a6a5801a301cc776657` unchanged. Held downstream evidence separate.
