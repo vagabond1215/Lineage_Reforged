@@ -1,3 +1,9 @@
+## 2026-12-07 Eastern — Post-U2 milestone classification
+
+- **Disposition upon verified publication** `U2_MILESTONE_CLASSIFIED / DEV-0.7.8_ACCEPTED`. Primary **DEV-0.7.8 - World Character and Inventory Inspection**, starting master `abb96d709c911ac0ae1e56ba493cf08cbe7ff1a9`, runtime `a645e83dcb35bf1023706eba288defa6b29bea00`. Development impact `advances_current_band`, Game-version impact `none`. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. U3 awaits separate owner activation.
+- **Files and checks** Focused receipt, milestone and Game-version policies, roadmap, planning and historical anchors, current prompt/handoff/output and branch register. Label collision, exact custody, whitespace and prior hosted workflows verified. Retained U2 executable evidence, including 118 inherited full-build diagnostics. FP-002/007/008/009 apply.
+- **Branch and follow-up** 55 worktrees, 239 refs, 79 open PRs. Isolated U2 and historical #49/#50 retain their separate review triggers. Commit `docs: record DEV-0.7.8 World Character and Inventory milestone`. U3 remains held. [Classification receipt](u2-milestone-classification-2026-12-07.md).
+
 ## 2026-12-07 Eastern — Post-U2 milestone classification and held U3 readiness (Connector)
 
 - **Disposition:** `U2_E_CONNECTOR_REVIEW_PASS / U2_MILESTONE_CLASSIFICATION_READY_FOR_EXECUTION / U3_READINESS_CANDIDATE_HELD`. Unversioned preparation, development/Game-version impact none. Current master `abb96d709c911ac0ae1e56ba493cf08cbe7ff1a9`, DEV-0.7.7, Game 0.1.1-prealpha / INTEGRATED_LOOP.

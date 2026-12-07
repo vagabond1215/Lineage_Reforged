@@ -37,6 +37,7 @@ Current playability posture:
 
 Current development milestone posture:
 
+- `DEV-0.7.8 - World Character and Inventory Inspection` is the current primary after verified milestone publication. Development impact `advances_current_band`, Game-version impact `none`. [Classification receipt](../dev/u2-milestone-classification-2026-12-07.md).
 - `DEV-0.7.7 - Scene-first Gameplay and Contextual Interactions` accepted on master on 2026-12-06 with `advances_current_band`. The milestone covers scene-first Current Situation, contextual Soundings and Clear Quay, the read-only journal and original-slot Save with confirmed and projected state. Game-version impact `none`. [Exact integration and acceptance evidence](../dev/u1-master-integration-2026-12-06.md).
 - `DEV-0.7.6 - Clear Quay Work and Payment` accepted on master on 2026-12-05. The integrated capability covers the contextual offer, one finite paid occurrence, atomic World Save, and preserved original-slot replay and Soundings compatibility. [Exact integration and acceptance evidence](../dev/starfall-w1-master-integration-2026-12-05.md).
 - accepted technical work through legacy `Version 0.6.11` / `DEV-0.6.11`;
@@ -238,7 +239,7 @@ If there is no decision-complete answer, do not change `GAME_VERSION`.
 | --- | --- | --- |
 | Game version | `0.1.1-prealpha` | First Playable / Early Pre-Alpha |
 | Playability | `INTEGRATED_LOOP` | One real bounded multi-system persistent loop exists |
-| Development milestone | `DEV-0.7.7` accepted | Scene-first Gameplay and Contextual Interactions within the `DEV-0.7.x` integrated-gameplay band |
+| Development milestone | `DEV-0.7.8` accepted | World Character and Inventory Inspection within the `DEV-0.7.x` integrated-gameplay band |
 | World/save version | `worldVersion: 0.1.0` | Persisted world-state compatibility identity; separate |
 | Deployment | Sites version 2 | Owner-only preview revision; separate |
 | Build | Git SHA | Exact immutable source identity |

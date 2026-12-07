@@ -47,7 +47,7 @@ The repository is currently classified as:
 - **Game version:** `0.1.1-prealpha`
 - **Development phase:** Early Pre-Alpha / First Playable
 - **Playability posture:** `INTEGRATED_LOOP`
-- **Development milestone** `DEV-0.7.7 - Scene-first Gameplay and Contextual Interactions` is accepted within the existing integrated-gameplay band. Game-version impact `none`. [U1 master integration receipt](u1-master-integration-2026-12-06.md).
+- **Development milestone** `DEV-0.7.8 - World Character and Inventory Inspection` is the current primary after verified publication. Game-version impact `none`. [Classification receipt](u2-milestone-classification-2026-12-07.md).
 - **Deployment posture:** owner-private hosted epoch version 3 is live under the accepted G10F cutover; the prior Game `0.1.1-prealpha` decision itself accepted its local development gameplay build only
 
 `0.1.1-prealpha` is accepted by `docs/design/game-0.1.1-prealpha-publication-acceptance-decision.md`. The previous `0.1.0-prealpha` path reached four survey shifts with Soundings active and unturned-in. The accepted patch adds authoritative four-tick no-fare return, immediate exact +5g submission, completed history, save/restart without replay, and later travel/save.
@@ -315,7 +315,7 @@ Current crosswalk:
 
 The current sequence is:
 
-1. preserve accepted Game `0.1.1-prealpha`, `INTEGRATED_LOOP`, and accepted `DEV-0.7.1` with its documented persistence/operational limits;
+1. preserve accepted Game `0.1.1-prealpha`, `INTEGRATED_LOOP`, and current `DEV-0.7.8`, with the documented persistence and operational limits carried forward from `DEV-0.7.1`;
 2. preserve accepted Soundings closure and the completed post-Soundings Activity Revenue truthfulness repair;
 3. follow `docs/design/post-dev-0.7.1-playability-and-game-version-eligibility-decision.md`: `GAME_VERSION_NOT_READY` until a coherent player-facing delta is independently demonstrated;
 4. prove one bounded ordinary context-driven encounter victory/choice and Normal-Stakes continuation loop, then make a separate Game-version decision under §7 only if the complete proposed patch gate passes.

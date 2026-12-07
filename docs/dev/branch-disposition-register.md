@@ -1,3 +1,7 @@
+## 2026-12-07 Eastern — Post-U2 milestone classification
+
+- `gpt/u2-milestone-u3-readiness-2026-12-07` at `91d498492738804acf5bc993f4297fb3b96c5622` remains `HOLD_NAMED_CONSUMER` for milestone and held U3 provenance following verified master fast-forward. `codex/u2b-character-inventory-2026-12-06` remains `HOLD_NAMED_CONSUMER` at `abb96d709c911ac0ae1e56ba493cf08cbe7ff1a9`. Reassess retention only after separate authorization and verification of destination, worktree and consumers. Earlier U2, native #49/#50, U1 and wider design retain their review triggers. [Classification receipt](u2-milestone-classification-2026-12-07.md).
+
 ## 2026-12-07 Eastern — Post-U2 milestone classification preparation (Connector)
 
 - `gpt/u2-milestone-u3-readiness-2026-12-07` from `abb96d709c911ac0ae1e56ba493cf08cbe7ff1a9`: `CANDIDATE_INTEGRATION` for bounded docs-only classification and held U3 orientation, named consumer local milestone publication gate. [Work order](u2-milestone-classification-work-order-2026-12-07.md) and [U3-A candidate](u3-contextual-interaction-readiness-candidate-2026-12-07.md). Accepted master remains DEV-0.7.7 until verified classification publication. Owner execution opens conditional master docs ff only, not runtime or U3 implementation.

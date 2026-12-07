@@ -1,3 +1,7 @@
+## 2026-12-07 Eastern — Post-U2 milestone classification
+
+**DEV-0.7.8 - World Character and Inventory Inspection** records the primary classification of integrated U2 after verified publication. Development impact `advances_current_band`, Game-version impact `none`. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. U3 awaits separate owner activation. [Classification receipt](u2-milestone-classification-2026-12-07.md).
+
 ## 2026-12-07 Eastern — U2 master integration
 
 `U2_MASTER_INTEGRATED_LOCAL_ACCEPTED` records exact U2 Character and Inventory publication at `0c074fe6c18c3648df26357f293bc594476d3321` under DEV-0.7.7. Earlier isolated acceptance and repair evidence remains part of the same reachable lineage. Development milestone, Game-version and deployment decisions remain separately governed. [U2 master integration receipt](u2-master-integration-2026-12-07.md).
