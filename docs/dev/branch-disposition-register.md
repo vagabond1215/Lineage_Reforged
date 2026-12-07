@@ -1,3 +1,8 @@
+## 2026-12-07 Eastern — Parallel Connector preflight (supplemental, held)
+
+- `gpt/u3-parallel-connector-preflight-2026-12-07` from original B1 prep `166338f38492a880cecd3cbbf63c312318fc7378`: `HOLD_NAMED_CONSUMER` for [six-pass evidence](evidence/u3-parallel-connector-preflight-2026-12-07.md) and exact B1 source review before B2. May be consumed docs-only if B1 not started; otherwise read separately, no forced reconciliation of active worktree. Original B1 prep remains intact; master `0dbf9e6644dd9f2c70703a6a5801a301cc776657` unchanged. No new runtime branch or PR transition.
+- Live targeted master comparisons confirm 13 U1/U2/milestone/wider design refs have zero unique commits. Retain registered U1 MERGED_RETIRE conditional status and U2/wider design HOLD_NAMED_CONSUMER until separate local consumer/worktree/linked PR review; historical native #49/#50 unchanged. No retirement approval, local worktree claim or deletion.
+
 ## 2026-12-07 Eastern — U3-B1 activation preparation (Connector)
 
 - `gpt/u3b1-contextual-interaction-readiness-2026-12-07` from `0dbf9e6644dd9f2c70703a6a5801a301cc776657`: `CANDIDATE_INTEGRATION` for docs-only reconciliation into isolated `codex/u3b1-contextual-interactions-2026-12-07`, named consumer [bounded B1 implementation](u3b1-contextual-interaction-work-order-2026-12-07.md). No U3 runtime branch created by Connector. Use existing safe task worktree slot where possible; verify live branch/PR/worktree state before local edits. Master remains DEV-0.7.8, no publication authorized.
