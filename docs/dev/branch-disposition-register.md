@@ -1,3 +1,8 @@
+## 2026-12-07 Eastern — U3-C-R1 repair preparation (Connector)
+
+- `gpt/u3c-r1-journal-occurrence-repair-2026-12-07` from exact blocked C `c4c786ae45d756600faceaa12ea058ce56a7485c`: `CANDIDATE_INTEGRATION` for docs-only fast-forward onto existing `codex/u3b1-contextual-interactions-2026-12-07`, named consumer [R1 repair and retest](u3c-r1-journal-occurrence-repair-work-order-2026-12-07.md). Preserve failed C receipt, independent red probe and local evidence; no master publication. Master `0dbf9e6644dd9f2c70703a6a5801a301cc776657` unchanged. Existing safe worktree preferred.
+- Prior U3 preparations and blocked independent checkpoint retained for provenance; U1/U2, native #49/#50 and wider design keep review triggers. Last local inventory 55 worktrees/245 refs/79 open PRs, refresh before execution. No retirement, deletion or PR transition.
+
 ## 2026-12-07 Eastern — U3-C independent contextual interaction and journal acceptance
 
 - `codex/u3b1-contextual-interactions-2026-12-07` is `HOLD_NAMED_CONSUMER` for GPT review. `U3_C_REPAIR_REQUIRED`. Combined production runtime and established tests remain at `489b9fbce9980e32bef46ecc20895d4da074c531`. Independent probes `4702da84f1f02d26812244779bc57626d7df45f5`. Isolated branch `codex/u3b1-contextual-interactions-2026-12-07`. Accepted master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`. U3-C preparation `612abaa83107c54b75ebef016e1f39471c60c017` was reconciled by normal fast-forward and retained for provenance. [U3-C receipt](u3c-independent-acceptance-checkpoint-2026-12-07.md).
