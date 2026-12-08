@@ -1,3 +1,8 @@
+## 2026-12-08 Eastern — U3-E publication preparation (Connector)
+
+- `gpt/u3-master-publication-2026-12-08` from exact D `435e5794e6017e29b9a62f1a3d2d20233e4d72df`: `CANDIDATE_INTEGRATION` for docs-only normal ff onto existing `codex/u3b1-contextual-interactions-2026-12-07`, named consumer [U3-E publication gate](u3-master-publication-work-order-2026-12-08.md). Isolated D accepted for readiness, master `0dbf9e6644dd9f2c70703a6a5801a301cc776657` unchanged; 43 ahead/0 behind, 32 paths. Conditional master publication only upon separate explicit owner execution and all local gates. D prep and earlier U3 refs retained for provenance.
+- Six held sibling evidence branches, native #49/#50, U1/U2/W1 and wider design retain separate named consumers and retirement triggers. Last D local counts 55 worktrees/253 refs/79 open PRs; refresh locally. No master/isolated mutation, PR transition or retirement by Connector. No milestone or deployment authorization.
+
 ## 2026-12-08 Eastern — U3-D exact-head integration readiness
 
 - `codex/u3b1-contextual-interactions-2026-12-07` remains `HOLD_NAMED_CONSUMER` for a separate owner-authorized U3-E. `U3_D_INTEGRATION_REVIEW_PASS / MASTER_PUBLICATION_HELD`. Tested preparation `51b801802ab7d588e238e51da62ed51138c8975a`, published R1 `b833fc2cf1aad5ba71a90459396afc86541c987f`, isolated branch `codex/u3b1-contextual-interactions-2026-12-07`, accepted master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`. [U3-D receipt](u3-master-integration-review-checkpoint-2026-12-08.md).
