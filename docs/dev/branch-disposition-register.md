@@ -1,3 +1,8 @@
+## 2026-12-08 Eastern — Parallel encounter progression readiness (Connector, held)
+
+- `gpt/encounter-progression-readiness-2026-12-08` from U3-D preparation `51b801802ab7d588e238e51da62ed51138c8975a`: `HOLD_NAMED_CONSUMER` for explicit post-U3 encounter-context and combat disclosure prioritization. [Readiness evidence](evidence/encounter-progression-readiness-2026-12-08.md) reconciles existing Stonevein legacy context, Starfall-only ordinary World opening, coordinate-first/no-new-hex gate, native/Classic owner versus World replay, historical DEV-0.7.2.13 and recovery/selected outcome holds. No executable or canon changes; existing U3-D prompt/output/handoff remain controlling.
+- Master, Codex/U3-D preparation and independent debt/W2-W3 branches remain separate. No automatic integration, local worktree creation, PR transition, version, deployment or retirement. Retain until accepted destination/equivalent preservation and named consumer/worktree review.
+
 ## 2026-12-08 Eastern — U3-D integration readiness preparation (Connector)
 
 - `gpt/u3d-integration-readiness-2026-12-08` from exact isolated R1 `b833fc2cf1aad5ba71a90459396afc86541c987f`: `CANDIDATE_INTEGRATION` for docs-only ordinary fast-forward onto existing `codex/u3b1-contextual-interactions-2026-12-07`, named consumer [U3-D work order](u3-master-integration-review-work-order-2026-12-08.md). Master `0dbf9e6644dd9f2c70703a6a5801a301cc776657` unchanged. Existing isolated worktree preferred; verify exact refs, scope and local evidence. Retain prep for provenance until destination, worktree and consumer retirement review.
