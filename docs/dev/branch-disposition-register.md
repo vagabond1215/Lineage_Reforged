@@ -1,3 +1,8 @@
+## 2026-12-08 Eastern — U3-D integration readiness preparation (Connector)
+
+- `gpt/u3d-integration-readiness-2026-12-08` from exact isolated R1 `b833fc2cf1aad5ba71a90459396afc86541c987f`: `CANDIDATE_INTEGRATION` for docs-only ordinary fast-forward onto existing `codex/u3b1-contextual-interactions-2026-12-07`, named consumer [U3-D work order](u3-master-integration-review-work-order-2026-12-08.md). Master `0dbf9e6644dd9f2c70703a6a5801a301cc776657` unchanged. Existing isolated worktree preferred; verify exact refs, scope and local evidence. Retain prep for provenance until destination, worktree and consumer retirement review.
+- Isolated R1 remains held for local U3-D review; no master publication. Earlier U3 refs, failed C evidence, U1/U2, native #49/#50 and wider design retain their separate review triggers. Last local counts 55 worktrees/246 refs/79 open PRs, refresh locally. Targeted live search found no U3 integration PR. No PR transition, deletion or retirement.
+
 ## 2026-12-08 Eastern — U3-C-R1 Clear Quay journal occurrence retest
 
 - `codex/u3b1-contextual-interactions-2026-12-07` is `HOLD_NAMED_CONSUMER` for GPT review. `U3_C_R1_REPAIRED_LOCAL_RETEST_PASS / U3_C_ACCEPTED_LOCAL_CONTEXTUAL_INTERACTIONS_PENDING_GPT_REVIEW`. Repaired runtime `fa8ce9061e2b227f8e3b8b236e912c99edd4d625`, retest `dab8068d6d0172796ef11318110d0589744dd498`, isolated branch `codex/u3b1-contextual-interactions-2026-12-07`, accepted master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`. Preparation `c73bdadf0a77dac34263f3364594add3c0c51406` was reconciled by ordinary fast-forward from `c4c786ae45d756600faceaa12ea058ce56a7485c` and remains a provenance reference. [R1 receipt](u3c-r1-journal-occurrence-repair-checkpoint-2026-12-07.md).
