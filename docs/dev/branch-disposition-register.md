@@ -1,3 +1,8 @@
+## 2026-12-08 Eastern — Parallel Starfall W2/W3 gameplay readiness (Connector, held)
+
+- `gpt/starfall-w2-w3-readiness-2026-12-08` from U3-D preparation `51b801802ab7d588e238e51da62ed51138c8975a`: `HOLD_NAMED_CONSUMER` for post-U3 W2 exact context/terms decision and owner admission, W3 separately held for role/access and custody. [Readiness evidence](evidence/starfall-w2-w3-admission-readiness-2026-12-08.md) records partial-lot/receipt and endpoint/custody proposals, exact current owner/replay/pin boundaries and separate local acceptance gates. No canonical or executable change, no new milestone; existing U3-D prompt/output/handoff remain controlling.
+- Master, Codex/U3-D preparation and separate debt branch unchanged. No automatic integration into active U3 or dependency on debt packet. Preserve until accepted destination/equivalent preservation and named consumer/worktree review. No PR, local worktree, deployment or retirement authority.
+
 ## 2026-12-08 Eastern — U3-D integration readiness preparation (Connector)
 
 - `gpt/u3d-integration-readiness-2026-12-08` from exact isolated R1 `b833fc2cf1aad5ba71a90459396afc86541c987f`: `CANDIDATE_INTEGRATION` for docs-only ordinary fast-forward onto existing `codex/u3b1-contextual-interactions-2026-12-07`, named consumer [U3-D work order](u3-master-integration-review-work-order-2026-12-08.md). Master `0dbf9e6644dd9f2c70703a6a5801a301cc776657` unchanged. Existing isolated worktree preferred; verify exact refs, scope and local evidence. Retain prep for provenance until destination, worktree and consumer retirement review.
