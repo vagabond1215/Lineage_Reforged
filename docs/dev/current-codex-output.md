@@ -1,3 +1,9 @@
+## 2026-12-08 Eastern — U3-C-R1 Clear Quay journal occurrence retest
+
+- **Disposition** `U3_C_R1_REPAIRED_LOCAL_RETEST_PASS / U3_C_ACCEPTED_LOCAL_CONTEXTUAL_INTERACTIONS_PENDING_GPT_REVIEW`. Unversioned under DEV-0.7.8 - World Character and Inventory Inspection. Development and Game-version impact `none`. Repaired runtime `fa8ce9061e2b227f8e3b8b236e912c99edd4d625`, retest `dab8068d6d0172796ef11318110d0589744dd498`, isolated branch `codex/u3b1-contextual-interactions-2026-12-07`, accepted master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`.
+- **Files and checks** One World journal file, two additive retest files and the focused receipt and coordination. One confirmed Clear Quay occurrence now appears on one card. The unchanged red-to-green probe, independent Chromium probes, nine fresh established serial runs and 141 focused tests passed. The full-build diagnostic comparison remains exact at 118 inherited diagnostics. The FP guardrails, original red evidence, supplemental archive rerun and cleanup are in the [R1 receipt](u3c-r1-journal-occurrence-repair-checkpoint-2026-12-07.md).
+- **Branches and follow-up** Reviewed 55 worktrees, 246 refs and 79 open PRs. No U3 PR. Native #49/#50, U1/U2 and wider design keep their earlier review triggers. Repair commit `fix(ui): reconcile Clear Quay journal occurrences`. DEV-0.7.8, Game 0.1.1-prealpha and INTEGRATED_LOOP remain in effect. GPT review is next. Master integration and wider activation are held.
+
 ## 2026-12-07 Eastern — U3-C-R1 repair preparation (Connector)
 
 - **Disposition:** `U3_C_CONNECTOR_DEFECT_VERIFIED / U3_C_R1_READY_FOR_BOUNDED_REPAIR_AND_RETEST`. Blocked isolated `c4c786ae45d756600faceaa12ea058ce56a7485c`, exact runtime `489b9fbce9980e32bef46ecc20895d4da074c531`, master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`. Unversioned, development/Game-version impact none.

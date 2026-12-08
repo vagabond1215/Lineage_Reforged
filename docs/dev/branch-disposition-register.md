@@ -1,3 +1,8 @@
+## 2026-12-08 Eastern — U3-C-R1 Clear Quay journal occurrence retest
+
+- `codex/u3b1-contextual-interactions-2026-12-07` is `HOLD_NAMED_CONSUMER` for GPT review. `U3_C_R1_REPAIRED_LOCAL_RETEST_PASS / U3_C_ACCEPTED_LOCAL_CONTEXTUAL_INTERACTIONS_PENDING_GPT_REVIEW`. Repaired runtime `fa8ce9061e2b227f8e3b8b236e912c99edd4d625`, retest `dab8068d6d0172796ef11318110d0589744dd498`, isolated branch `codex/u3b1-contextual-interactions-2026-12-07`, accepted master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`. Preparation `c73bdadf0a77dac34263f3364594add3c0c51406` was reconciled by ordinary fast-forward from `c4c786ae45d756600faceaa12ea058ce56a7485c` and remains a provenance reference. [R1 receipt](u3c-r1-journal-occurrence-repair-checkpoint-2026-12-07.md).
+- No PR transition or branch retirement. Native #49/#50, U1/U2 and wider design retain earlier review triggers.
+
 ## 2026-12-07 Eastern — U3-C-R1 repair preparation (Connector)
 
 - `gpt/u3c-r1-journal-occurrence-repair-2026-12-07` from exact blocked C `c4c786ae45d756600faceaa12ea058ce56a7485c`: `CANDIDATE_INTEGRATION` for docs-only fast-forward onto existing `codex/u3b1-contextual-interactions-2026-12-07`, named consumer [R1 repair and retest](u3c-r1-journal-occurrence-repair-work-order-2026-12-07.md). Preserve failed C receipt, independent red probe and local evidence; no master publication. Master `0dbf9e6644dd9f2c70703a6a5801a301cc776657` unchanged. Existing safe worktree preferred.

@@ -1,3 +1,7 @@
+## 2026-12-08 Eastern — U3-C-R1 Clear Quay journal occurrence retest
+
+`U3_C_R1_REPAIRED_LOCAL_RETEST_PASS / U3_C_ACCEPTED_LOCAL_CONTEXTUAL_INTERACTIONS_PENDING_GPT_REVIEW`. The presentation repair reconciles the exact native occurrence with its canonical retained row. The failed U3-C receipt remains historical evidence. DEV-0.7.8, Game 0.1.1-prealpha and INTEGRATED_LOOP remain in effect. GPT review is next. Master integration and wider activation are held. [R1 receipt](u3c-r1-journal-occurrence-repair-checkpoint-2026-12-07.md).
+
 ## 2026-12-07 Eastern — U3-C independent contextual interaction and journal acceptance
 
 `U3_C_REPAIR_REQUIRED`. Isolated U3-C over the exact B1/B2 runtime under DEV-0.7.8. GPT review, integration readiness and possible master publication are separate gates. W2/W3, inherited debt and downstream classification remain held. [U3-C receipt](u3c-independent-acceptance-checkpoint-2026-12-07.md).
