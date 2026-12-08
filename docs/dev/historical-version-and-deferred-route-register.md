@@ -1,3 +1,7 @@
+## 2026-12-08 Eastern — U3-D exact-head integration readiness
+
+`U3_D_INTEGRATION_REVIEW_PASS / MASTER_PUBLICATION_HELD`. This is the isolated integration-readiness review of the accepted U3-R1 runtime. The original failed U3-C receipt and repaired retest remain historical evidence. DEV-0.7.8, Game 0.1.1-prealpha and INTEGRATED_LOOP remain in effect. U3-E requires separate owner authorization. Master publication and wider activation remain held. [U3-D receipt](u3-master-integration-review-checkpoint-2026-12-08.md).
+
 ## 2026-12-08 Eastern — U3-C-R1 Clear Quay journal occurrence retest
 
 `U3_C_R1_REPAIRED_LOCAL_RETEST_PASS / U3_C_ACCEPTED_LOCAL_CONTEXTUAL_INTERACTIONS_PENDING_GPT_REVIEW`. The presentation repair reconciles the exact native occurrence with its canonical retained row. The failed U3-C receipt remains historical evidence. DEV-0.7.8, Game 0.1.1-prealpha and INTEGRATED_LOOP remain in effect. GPT review is next. Master integration and wider activation are held. [R1 receipt](u3c-r1-journal-occurrence-repair-checkpoint-2026-12-07.md).

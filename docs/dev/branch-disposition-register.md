@@ -1,3 +1,8 @@
+## 2026-12-08 Eastern — U3-D exact-head integration readiness
+
+- `codex/u3b1-contextual-interactions-2026-12-07` remains `HOLD_NAMED_CONSUMER` for a separate owner-authorized U3-E. `U3_D_INTEGRATION_REVIEW_PASS / MASTER_PUBLICATION_HELD`. Tested preparation `51b801802ab7d588e238e51da62ed51138c8975a`, published R1 `b833fc2cf1aad5ba71a90459396afc86541c987f`, isolated branch `codex/u3b1-contextual-interactions-2026-12-07`, accepted master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`. [U3-D receipt](u3-master-integration-review-checkpoint-2026-12-08.md).
+- The U3-D preparation and held sibling preparations remain traceable. Native #49/#50, U1/U2 and wider design keep prior review triggers. No master publication, PR transition or retirement.
+
 ## 2026-12-08 Eastern — U3-D integration readiness preparation (Connector)
 
 - `gpt/u3d-integration-readiness-2026-12-08` from exact isolated R1 `b833fc2cf1aad5ba71a90459396afc86541c987f`: `CANDIDATE_INTEGRATION` for docs-only ordinary fast-forward onto existing `codex/u3b1-contextual-interactions-2026-12-07`, named consumer [U3-D work order](u3-master-integration-review-work-order-2026-12-08.md). Master `0dbf9e6644dd9f2c70703a6a5801a301cc776657` unchanged. Existing isolated worktree preferred; verify exact refs, scope and local evidence. Retain prep for provenance until destination, worktree and consumer retirement review.

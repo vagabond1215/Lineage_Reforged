@@ -1,3 +1,7 @@
+## 2026-12-08 Eastern — U3-D exact-head integration readiness
+
+`U3_D_INTEGRATION_REVIEW_PASS / MASTER_PUBLICATION_HELD`. Tested preparation `51b801802ab7d588e238e51da62ed51138c8975a`, published R1 `b833fc2cf1aad5ba71a90459396afc86541c987f`, isolated branch `codex/u3b1-contextual-interactions-2026-12-07`, accepted master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`. DEV-0.7.8, Game 0.1.1-prealpha and INTEGRATED_LOOP remain in effect. U3-E requires separate owner authorization. Master publication and wider activation remain held. [U3-D receipt](../dev/u3-master-integration-review-checkpoint-2026-12-08.md).
+
 ## 2026-12-08 Eastern — U3-C-R1 Clear Quay journal occurrence retest
 
 `U3_C_R1_REPAIRED_LOCAL_RETEST_PASS / U3_C_ACCEPTED_LOCAL_CONTEXTUAL_INTERACTIONS_PENDING_GPT_REVIEW`. Repaired runtime `fa8ce9061e2b227f8e3b8b236e912c99edd4d625`, retest `dab8068d6d0172796ef11318110d0589744dd498`, isolated branch `codex/u3b1-contextual-interactions-2026-12-07`, accepted master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`. DEV-0.7.8, Game 0.1.1-prealpha and INTEGRATED_LOOP remain in effect. GPT review is next. Master integration and wider activation are held. [R1 receipt](../dev/u3c-r1-journal-occurrence-repair-checkpoint-2026-12-07.md).
