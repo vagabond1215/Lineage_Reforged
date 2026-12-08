@@ -1,3 +1,10 @@
+## 2026-12-08 Eastern — U3-D integration readiness preparation (Connector)
+
+- **Disposition:** `U3_C_R1_CONNECTOR_SOURCE_REVIEW_PASS / U3_D_READY_FOR_LOCAL_INTEGRATION_REVIEW`. Unversioned, development/Game-version impact none. Master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`, isolated R1 `b833fc2cf1aad5ba71a90459396afc86541c987f`, runtime `fa8ce9061e2b227f8e3b8b236e912c99edd4d625`, retest `dab8068d6d0172796ef11318110d0589744dd498`.
+- **Checks:** remote 37 ahead/0 behind, 29 paths; exact R1 repair scope, existing owner validator, preserved independent tests and failed receipt, additive test sources reviewed. No new demonstrated source blocker. 141 focused tests, independent retests and nine serial regressions and supplemental ordinary pass are retained local reports, not Connector execution. Full build remains nonzero at 118 inherited diagnostics; no local screenshots/logs/process or evidence manifest verification by Connector.
+- **Files/branch:** [U3-D work order](u3-master-integration-review-work-order-2026-12-08.md), four coordination records on `gpt/u3d-integration-readiness-2026-12-08` from exact isolated R1. No production/test changes or master/isolated mutation, PR actions or retirement.
+- **Next:** owner execution opens bounded fresh local U3-D review on existing isolated lineage; stop at `U3_D_INTEGRATION_REVIEW_PASS / MASTER_PUBLICATION_HELD` or precise blocker. DEV-0.7.8, Game 0.1.1-prealpha / INTEGRATED_LOOP; master, milestone, W2/W3, debt, deployment and retirement held.
+
 ## 2026-12-08 Eastern — U3-C-R1 Clear Quay journal occurrence retest
 
 - **Disposition** `U3_C_R1_REPAIRED_LOCAL_RETEST_PASS / U3_C_ACCEPTED_LOCAL_CONTEXTUAL_INTERACTIONS_PENDING_GPT_REVIEW`. Unversioned under DEV-0.7.8 - World Character and Inventory Inspection. Development and Game-version impact `none`. Repaired runtime `fa8ce9061e2b227f8e3b8b236e912c99edd4d625`, retest `dab8068d6d0172796ef11318110d0589744dd498`, isolated branch `codex/u3b1-contextual-interactions-2026-12-07`, accepted master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`.
