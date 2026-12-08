@@ -1,3 +1,8 @@
+## 2026-12-08 Eastern — Parallel TypeScript debt decomposition (Connector, held)
+
+- `gpt/typecheck-debt-decomposition-2026-12-08` from U3-D preparation `51b801802ab7d588e238e51da62ed51138c8975a`: `HOLD_NAMED_CONSUMER` for separate post-U3 debt priority/activation and exact-source reconciliation. [Full diagnostic decomposition](evidence/typecheck-debt-decomposition-2026-12-08.md) partitions 118 occurrences across 25 paths; no executable or configuration edits. Existing U3-D prompt/output/handoff remain controlling. No merge into active U3 by default. Retain until accepted destination/equivalent preservation and local worktree/consumer review.
+- Master and existing Codex/U3-D preparation refs unchanged. No new local worktree, PR, deployment or retirement authority; no new DEV or Game version. Local compiler positions, transitive pins/worker closure and executable validation required before any repair.
+
 ## 2026-12-08 Eastern — U3-D integration readiness preparation (Connector)
 
 - `gpt/u3d-integration-readiness-2026-12-08` from exact isolated R1 `b833fc2cf1aad5ba71a90459396afc86541c987f`: `CANDIDATE_INTEGRATION` for docs-only ordinary fast-forward onto existing `codex/u3b1-contextual-interactions-2026-12-07`, named consumer [U3-D work order](u3-master-integration-review-work-order-2026-12-08.md). Master `0dbf9e6644dd9f2c70703a6a5801a301cc776657` unchanged. Existing isolated worktree preferred; verify exact refs, scope and local evidence. Retain prep for provenance until destination, worktree and consumer retirement review.
