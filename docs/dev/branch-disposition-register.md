@@ -1,3 +1,8 @@
+## 2026-12-08 Eastern — Parallel V8/worker source succession readiness (Connector, held)
+
+- `gpt/v8-worker-succession-readiness-2026-12-08` from U3-D preparation `51b801802ab7d588e238e51da62ed51138c8975a`: `HOLD_NAMED_CONSUMER` for post-U3 actual owner/source succession preflight and exact closure verification. [Evidence](evidence/v8-worker-source-succession-readiness-2026-12-08.md) independently recalculates V1–V8 fingerprints, matches 43 V8, 50 effective worker and 20 historical archive Git pins, and records separate genesis/replay/reader gates. U3-D exact-range erratum (30 paths, not 29) available immediately by reference; no change to current route or active coordination.
+- Master, Codex/U3-D preparation and sibling debt, W2/W3 and encounter refs remain separate. No executable change, new successor activation, PR, local worktree creation, retirement, deployment or milestone. Retain until accepted destination/equivalent preservation and named consumer/worktree review.
+
 ## 2026-12-08 Eastern — U3-D integration readiness preparation (Connector)
 
 - `gpt/u3d-integration-readiness-2026-12-08` from exact isolated R1 `b833fc2cf1aad5ba71a90459396afc86541c987f`: `CANDIDATE_INTEGRATION` for docs-only ordinary fast-forward onto existing `codex/u3b1-contextual-interactions-2026-12-07`, named consumer [U3-D work order](u3-master-integration-review-work-order-2026-12-08.md). Master `0dbf9e6644dd9f2c70703a6a5801a301cc776657` unchanged. Existing isolated worktree preferred; verify exact refs, scope and local evidence. Retain prep for provenance until destination, worktree and consumer retirement review.
