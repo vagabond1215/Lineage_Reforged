@@ -1,3 +1,8 @@
+## 2026-12-09 Eastern — T0a exact-master investigation checkpoint
+
+- `codex/typecheck-t0a-baseline-2026-12-09` is `HOLD_NAMED_CONSUMER` for independent GPT Connector review. It descends from `gpt/typecheck-t0a-preparation-2026-12-09` at `6fac3557e65507aa0079811c6fc91f91e7116d9c` and has a documentation-only delta from master `b980d7c0ffe7da157580aa0eee1ed28f997e1c33`. Retain preparation as traceable provenance through that review and any separately authorized lifecycle decision. [Checkpoint receipt](typecheck-t0a-baseline-investigation-receipt-2026-12-09.md).
+- Master and `codex/typecheck-d0-d2-2026-12-08` remain at `b980d7c0ffe7da157580aa0eee1ed28f997e1c33` as the accepted compiler and root-test comparison base. Retain `codex/u3b1-contextual-interactions-2026-12-07` at `2b4e95019d353959a8b66b0c3e1b3ff4f08d161f` for its accepted technical checkpoint. Relevant worktrees and refs and 79 open PRs reviewed. No overlapping T0a or D2 PR was found. No master integration, PR action or retirement.
+
 ## 2026-12-09 Eastern — T0a Connector preparation
 
 - `gpt/typecheck-t0a-preparation-2026-12-09` from exact master `b980d7c0ffe7da157580aa0eee1ed28f997e1c33`: `CANDIDATE_INTEGRATION` for named [T0a baseline investigation](typecheck-t0a-baseline-investigation-work-order-2026-12-09.md). Docs-only, noncontrolling pending separate owner execution. Review exact head/diff and consume by ordinary ancestry on isolated local branch if authorized; retain until local receipt, independent review, equivalent preservation and separate lifecycle authorization. D2 branch identical to accepted master; prior named evidence consumers and holds unchanged. No PR/retirement or master action.

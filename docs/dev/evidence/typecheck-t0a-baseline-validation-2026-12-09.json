@@ -1,0 +1,632 @@
+{
+  "status": "T0A_BASELINE_INVESTIGATED",
+  "accepted_master": "b980d7c0ffe7da157580aa0eee1ed28f997e1c33",
+  "preparation": "6fac3557e65507aa0079811c6fc91f91e7116d9c",
+  "accepted_d2_executable": "c69141a64a5480ab356f74481fbb9ed4490fb50f",
+  "isolated_branch": "codex/typecheck-t0a-baseline-2026-12-09",
+  "compile": {
+    "command": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "npm run ui:build"
+    ],
+    "exit": 2,
+    "stderr_bytes": 0,
+    "sha256": "f5548a4910e0ce7f38059c92bab9fd6be1bcd4a25cc4ec1730ce3866d275ee05",
+    "ordered_equal": true,
+    "paths": 19,
+    "signatures": 69,
+    "old_inventory_blob": "9221725732a165a047723ed76b5551c313f118f0",
+    "prior_build_sha256": "f5548a4910e0ce7f38059c92bab9fd6be1bcd4a25cc4ec1730ce3866d275ee05",
+    "same_after_line_endings_normalized": true,
+    "occurrences": 107
+  },
+  "root_commands": {
+    "historical-bare": [
+      "node",
+      "--test",
+      "tests/unit/first-world-founder-source.test.mjs",
+      "tests/unit/first-world-a1-source-pack.test.mjs",
+      "tests/unit/first-world-a2a-source.test.mjs",
+      "tests/unit/first-world-a2b-source.test.mjs",
+      "tests/unit/first-world-a4-typescript-source.test.mjs"
+    ],
+    "focused-bare": [
+      "node",
+      "--test",
+      "tests/unit/app-shell-content-classes.test.mjs",
+      "tests/unit/launcher-auth.test.mjs",
+      "tests/unit/legacy-ledger-presentation.test.mjs",
+      "tests/unit/arcane-compendium-codex.test.mjs",
+      "tests/unit/chronicle-run-end-summary-presentation.test.mjs",
+      "tests/unit/player-activity-selection-characterization.test.mjs",
+      "tests/unit/player-quest-tracking-characterization.test.mjs"
+    ],
+    "compatibility": [
+      "node",
+      "--import",
+      "file:///C:/Codex/EoL/.codex-local/selected-entry-20261123/node-compat.mjs",
+      "--test",
+      "tests/unit/app-shell-content-classes.test.mjs",
+      "tests/unit/launcher-auth.test.mjs",
+      "tests/unit/legacy-ledger-presentation.test.mjs",
+      "tests/unit/arcane-compendium-codex.test.mjs",
+      "tests/unit/chronicle-run-end-summary-presentation.test.mjs",
+      "tests/unit/player-activity-selection-command.test.mjs",
+      "tests/unit/player-quest-acceptance-command.test.mjs",
+      "tests/unit/player-quest-tracking-command.test.mjs"
+    ],
+    "historical-same-set-compat": [
+      "node",
+      "--import",
+      "file:///C:/Codex/EoL/.codex-local/selected-entry-20261123/node-compat.mjs",
+      "--test",
+      "tests/unit/first-world-founder-source.test.mjs",
+      "tests/unit/first-world-a1-source-pack.test.mjs",
+      "tests/unit/first-world-a2a-source.test.mjs",
+      "tests/unit/first-world-a2b-source.test.mjs",
+      "tests/unit/first-world-a4-typescript-source.test.mjs"
+    ],
+    "focused-same-set-compat": [
+      "node",
+      "--import",
+      "file:///C:/Codex/EoL/.codex-local/selected-entry-20261123/node-compat.mjs",
+      "--test",
+      "tests/unit/app-shell-content-classes.test.mjs",
+      "tests/unit/launcher-auth.test.mjs",
+      "tests/unit/legacy-ledger-presentation.test.mjs",
+      "tests/unit/arcane-compendium-codex.test.mjs",
+      "tests/unit/chronicle-run-end-summary-presentation.test.mjs",
+      "tests/unit/player-activity-selection-characterization.test.mjs",
+      "tests/unit/player-quest-tracking-characterization.test.mjs"
+    ],
+    "npm-dependency-list": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "npm --prefix ./apps/rpg-ui ls --all --json"
+    ],
+    "npm-version": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "npm --version"
+    ]
+  },
+  "baseline": {
+    "environment": {
+      "node": "v24.14.1",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "platform": "win32",
+      "architecture": "x64",
+      "cwd": "C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL",
+      "rootModules": "C:\\Codex\\EoL\\node_modules",
+      "appModules": "C:\\Codex\\EoL\\apps\\rpg-ui\\node_modules",
+      "compiler": "C:\\Codex\\EoL\\apps\\rpg-ui\\node_modules\\typescript\\bin\\tsc",
+      "typescript": "5.9.3",
+      "sha256": "8d5fa5bd883fec0979fc2004f1fe1d99aef40570155d550eadc0b03b55513bf0",
+      "tscJsSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+      "vite": "8.0.0",
+      "nodeOptions": null,
+      "nodePath": null,
+      "compiler_api_sha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+      "lock_blob": "62f7641444dc551ab52d4e2d0f8f1b98955a6ed7",
+      "npm": "11.11.0",
+      "dependencies": {
+        "react": "18.3.1",
+        "react-dom": "18.3.1",
+        "@cloudflare/vite-plugin": "1.37.1",
+        "@cloudflare/workers-types": "4.20260515.1",
+        "@openai/sites-vite-plugin": "0.2.0",
+        "@types/node": "22.19.19",
+        "@types/react": "18.3.28",
+        "@types/react-dom": "18.3.7",
+        "@vitejs/plugin-react": "6.1.1",
+        "autoprefixer": "10.4.27",
+        "postcss": "8.5.8",
+        "tailwindcss": "3.4.19",
+        "typescript": "5.9.3",
+        "vite": "8.0.0",
+        "wrangler": "4.92.0"
+      },
+      "direct_versions_match": true,
+      "retained_compiler_identity_matches": true
+    },
+    "dependency_inventory": {
+      "counts": {
+        "extraneous": 125,
+        "missing": 1287
+      },
+      "problem_strings_in_order_match": true,
+      "version_tree_matches": true,
+      "prior_capture_sha256": "351fba14fb95e844bf15d1c8e192f0dbc7b920f611ed419e18bc4f99a7c92f0e"
+    },
+    "fixture_blobs": {
+      "tests/unit/player-activity-selection-characterization.test.mjs": "a78ab6274da7212dd02b85420efe90663fb3c870",
+      "tests/unit/player-quest-tracking-characterization.test.mjs": "6490cc20e20454f83d421e7400a95eac07d10312",
+      "apps/rpg-ui/src/runtime/uiViewModel.ts": "d97408ac0a10307a8872b869f35bff65781ca0f3",
+      "apps/rpg-ui/src/game-shell/nativeSelectedCharacter.ts": "ce3ef2f6bf2263f46a4207bbe6f6e92d250c1c95",
+      "apps/rpg-ui/src/game-shell/firstWorldDurableRegistry.ts": "cf58c82d4703b6fbc209e7701233881cdad415f3",
+      "apps/rpg-ui/src/game-shell/firstWorldCreationContract.ts": "249f1c9b21d5166a1c9679383f335a38552ef3b9",
+      "tests/unit/legacy-ledger-presentation.test.mjs": "1a9e2a9b25e13dc6aa3738eedd9a1178163e3eec",
+      "apps/rpg-ui/src/game-shell/components/MainMenuScreen.tsx": "ddc39643f3409d962ce70f9d962165e091601ff4",
+      "tests/unit/first-world-a4-typescript-source.test.mjs": "ea33a788d0eb6194d806c9165c4b04dabc411f3f"
+    },
+    "root": {
+      "historical-bare": {
+        "stdout_sha256": "a12ac43c247e39995840435e29e6110dfd7f44d2bd867785c59142490821af13",
+        "stderr_bytes": 0,
+        "exit": 1,
+        "pass": 12,
+        "fail": 2,
+        "failures": [
+          "tests\\unit\\first-world-a2a-source.test.mjs",
+          "archived and successor engines produce exact raw, portable and rebuilt genesis output"
+        ],
+        "hash_failures": []
+      },
+      "focused-bare": {
+        "stdout_sha256": "e9babff4907cdd5ffc36743b97ec479994b14c7622937c8caa45c5728e7b9ddb",
+        "stderr_bytes": 0,
+        "exit": 1,
+        "pass": 33,
+        "fail": 4,
+        "failures": [
+          "tests\\unit\\arcane-compendium-codex.test.mjs",
+          "tests\\unit\\legacy-ledger-presentation.test.mjs",
+          "current activity selection success and missing behavior remain fully characterized",
+          "current quest track and untrack snapshots and notices remain fully characterized"
+        ],
+        "hash_failures": [
+          {
+            "actual": "69041851185180d8a7e65d4287bc2fb768d94a7e43dbb4741ac9989e89f13374",
+            "expected": "7dfaac848258b810a7ffe4cb5d6df26aea4a84440aef3e92105fb2ca269db55e"
+          },
+          {
+            "actual": "5d018718b149dba5723a9e8d0a8a052f586327704b3337ebcfa600320c7c914e",
+            "expected": "0a60952d4b9c001bc9147ba32dfb48f84f00543ed0d1854fd0c7f03bd8118687"
+          }
+        ]
+      },
+      "compatibility": {
+        "stdout_sha256": "ec25dc4681a99428bce15cfe16025c47fc1ca8b17bc9e41a8bbb871d0c48384e",
+        "stderr_bytes": 0,
+        "exit": 1,
+        "pass": 73,
+        "fail": 1,
+        "failures": [
+          "launcher shell owns account meta navigation and exposes compact legacy and chronicle copy"
+        ],
+        "hash_failures": []
+      },
+      "historical-same-set-compat": {
+        "stdout_sha256": "a82ec2fef3f4bffba6c140263a502f32e63628c95e8be33b45189d0098709bc2",
+        "stderr_bytes": 0,
+        "exit": 0,
+        "pass": 15,
+        "fail": 0,
+        "failures": [],
+        "hash_failures": []
+      },
+      "focused-same-set-compat": {
+        "stdout_sha256": "62177bee55c0428354ff1103c40d9b33b87464c4a17bfd90e7aa21929c011fc2",
+        "stderr_bytes": 0,
+        "exit": 1,
+        "pass": 48,
+        "fail": 3,
+        "failures": [
+          "launcher shell owns account meta navigation and exposes compact legacy and chronicle copy",
+          "current activity selection success and missing behavior remain fully characterized",
+          "current quest track and untrack snapshots and notices remain fully characterized"
+        ],
+        "hash_failures": [
+          {
+            "actual": "69041851185180d8a7e65d4287bc2fb768d94a7e43dbb4741ac9989e89f13374",
+            "expected": "7dfaac848258b810a7ffe4cb5d6df26aea4a84440aef3e92105fb2ca269db55e"
+          },
+          {
+            "actual": "5d018718b149dba5723a9e8d0a8a052f586327704b3337ebcfa600320c7c914e",
+            "expected": "0a60952d4b9c001bc9147ba32dfb48f84f00543ed0d1854fd0c7f03bd8118687"
+          }
+        ]
+      }
+    }
+  },
+  "resolver": {
+    "paths": [
+      {
+        "probe": "projection-trace-bare",
+        "event": "resolve-error",
+        "specifier": "../game-shell/nativeSelectedCharacter.js",
+        "parent": "apps/rpg-ui/src/runtime/uiViewModel.ts",
+        "code": "ERR_MODULE_NOT_FOUND",
+        "url": "apps/rpg-ui/src/game-shell/nativeSelectedCharacter.js"
+      },
+      {
+        "probe": "projection-trace-compat",
+        "event": "resolve",
+        "specifier": "../game-shell/nativeSelectedCharacter.js",
+        "parent": "apps/rpg-ui/src/runtime/uiViewModel.ts",
+        "url": "apps/rpg-ui/src/game-shell/nativeSelectedCharacter.ts",
+        "format": "module-typescript"
+      },
+      {
+        "probe": "a4-bare-historical",
+        "event": "resolve-error",
+        "specifier": "./firstWorldCreationContract.js",
+        "parent": "apps/rpg-ui/src/game-shell/firstWorldDurableRegistry.ts",
+        "code": "ERR_MODULE_NOT_FOUND",
+        "url": "apps/rpg-ui/src/game-shell/firstWorldCreationContract.js"
+      },
+      {
+        "probe": "a4-compat-historical",
+        "event": "resolve",
+        "specifier": "./firstWorldCreationContract.js",
+        "parent": "apps/rpg-ui/src/game-shell/firstWorldDurableRegistry.ts",
+        "url": "apps/rpg-ui/src/game-shell/firstWorldCreationContract.ts",
+        "format": "module-typescript"
+      }
+    ],
+    "controls": {
+      "bare": [
+        {
+          "specifier": "./both.js",
+          "value": "actual-js",
+          "builtin": false,
+          "indexedDB": false
+        },
+        {
+          "specifier": "./fallback.js",
+          "code": "ERR_MODULE_NOT_FOUND",
+          "url": "fallback.js"
+        },
+        {
+          "specifier": "./absent.js",
+          "code": "ERR_MODULE_NOT_FOUND",
+          "url": "absent.js"
+        },
+        {
+          "specifier": "./missing-mjs.mjs",
+          "code": "ERR_MODULE_NOT_FOUND",
+          "url": "missing-mjs.mjs"
+        },
+        {
+          "specifier": "./data.json",
+          "code": "ERR_IMPORT_ATTRIBUTE_MISSING"
+        },
+        {
+          "specifier": "node:path",
+          "builtin": true,
+          "indexedDB": false
+        },
+        {
+          "specifier": "fake-indexeddb",
+          "code": "ERR_MODULE_NOT_FOUND"
+        },
+        {
+          "specifier": "lineage-t0a-absent-package",
+          "code": "ERR_MODULE_NOT_FOUND"
+        }
+      ],
+      "compat": [
+        {
+          "specifier": "./both.js",
+          "value": "actual-js",
+          "builtin": false,
+          "indexedDB": false
+        },
+        {
+          "specifier": "./fallback.js",
+          "value": "fallback-ts",
+          "builtin": false,
+          "indexedDB": false
+        },
+        {
+          "specifier": "./absent.js",
+          "code": "ERR_MODULE_NOT_FOUND",
+          "url": "absent.js"
+        },
+        {
+          "specifier": "./missing-mjs.mjs",
+          "code": "ERR_MODULE_NOT_FOUND",
+          "url": "missing-mjs.mjs"
+        },
+        {
+          "specifier": "./data.json",
+          "value": 42,
+          "builtin": false,
+          "indexedDB": false
+        },
+        {
+          "specifier": "node:path",
+          "builtin": true,
+          "indexedDB": false
+        },
+        {
+          "specifier": "fake-indexeddb",
+          "builtin": false,
+          "indexedDB": true
+        },
+        {
+          "specifier": "lineage-t0a-absent-package",
+          "code": "ERR_MODULE_NOT_FOUND"
+        }
+      ]
+    },
+    "projection_json_resolutions": 27,
+    "projection_json_resolutions_with_type_attribute": 27,
+    "projection_fake_indexeddb_resolutions": 0,
+    "local_compatibility_package": {
+      "name": "fake-indexeddb",
+      "version": "6.2.8",
+      "package_json_sha256": "06a8a5c2fb42152d387b1a9c99cc0c98f48c7dcd347a756f5c652e5ce2d22f78",
+      "resolution_parent": "selected-entry-20261123/deps/package.json",
+      "resolved_module": "selected-entry-20261123/deps/node_modules/fake-indexeddb/build/esm/index.js"
+    }
+  },
+  "a4": {
+    "probe_sha256": "fbcfdc84f98ea8a7f33a0f906c6c4613949ca605fb961fe7bdd6d4678b66d97f",
+    "raw_sha256": "1cbf049831a725209c07cd0adde582ce05f97c8e7adb291065438f6d5e355b1d",
+    "byte_count": 20361747,
+    "payload_sha256": "2cc8f74dc8f13ca435013dacfff0db18d92902859e0fcdde5f06ead0e1397984",
+    "payload_bytes": 20361682,
+    "explicit_undefined_occurrences": 5,
+    "generation_rows": 2,
+    "exact_equal": true,
+    "children": {
+      "historical": {
+        "preload_forwarded": true,
+        "contract": "apps/rpg-ui/src/game-shell/firstWorldCreationContract.ts",
+        "economy_load_delegated": false
+      },
+      "successor": {
+        "preload_forwarded": true,
+        "contract": "apps/rpg-ui/src/game-shell/firstWorldCreationContract.ts",
+        "economy_load_delegated": true
+      }
+    },
+    "archive_verification": {
+      "checkout_crlf_files_differing_from_pin_bytes": 5,
+      "v2": "sha256:63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437",
+      "v4": "sha256:bc1620c7b63ca410aa38f3962ca958b3130289922ee52f9208221abd1b1e0370",
+      "template": "packages/content/base/world/templates/starfall_port_chronicle_v1.json",
+      "paths": [
+        {
+          "path": "packages/engines/civilization-engine/src/content.ts",
+          "historical": "05a5d88398026a551518ea435ea9fc61eb62ccc362bae749600bead7d89d2ca8",
+          "successor": "05a5d88398026a551518ea435ea9fc61eb62ccc362bae749600bead7d89d2ca8",
+          "onDiskCurrent": "7842089607305974eae7df5ae6aa1a2dc97bafd56dbc739918a8e5e368a1ba54",
+          "archive": null,
+          "equal": true,
+          "canonical_archive_match": false,
+          "canonical_successor_match": true
+        },
+        {
+          "path": "packages/engines/civilization-engine/src/starfall-base-economy.ts",
+          "historical": "90481a332a0b0a705fd672f27816e1fd1f9d0523486127ee25182a95592eb07a",
+          "successor": "90481a332a0b0a705fd672f27816e1fd1f9d0523486127ee25182a95592eb07a",
+          "onDiskCurrent": "c80fb0619f33d33a6dea9389156735843265b9b26ffe7704ed1367830916fd3b",
+          "archive": null,
+          "equal": true,
+          "canonical_archive_match": false,
+          "canonical_successor_match": true
+        },
+        {
+          "path": "packages/engines/civilization-engine/src/economy.ts",
+          "historical": "7dbd26b6b33c60ac0837d464d8030cc9fb88ec25888811f7b26b69708b3711aa",
+          "successor": "8c50ab865663c43833ddc922f7b46bd15100672117f9064a46bfcf11e09142c7",
+          "onDiskCurrent": "dc55524ada10ac7b6b1729384336162e11c6133905bbdda40cb2ff059dbad237",
+          "archive": "8ca172298e525b9a0b974ff978e4e3f090bf21e94853950d0fee28cba0cdf86f",
+          "equal": false,
+          "canonical_archive_match": true,
+          "canonical_successor_match": true
+        },
+        {
+          "path": "packages/engines/civilization-engine/src/runtime-economy.ts",
+          "historical": "1cbc4042a7f821375b38f128fca47ab43c92bf10b8b3bb3c80569a41850b7d78",
+          "successor": "16e329972803c3b3572c30f3ee4266cac55ca93ca6c772d3816760cd1002bed3",
+          "onDiskCurrent": "0194665dd2bb77cb431795e83b29a0ed40a8c7b7843120fdea27d225e1086b16",
+          "archive": "d4048f320f8cefeaadce79f5991553ee6718b7ddb3a691520b96ca6b4afbf87b",
+          "equal": false,
+          "canonical_archive_match": true,
+          "canonical_successor_match": true
+        },
+        {
+          "path": "packages/engines/civilization-engine/src/settlement-simulation.ts",
+          "historical": "b4811914c9443b05bc9a414e2d408ba1d4395b093b9a1096a4baf9751f330ca1",
+          "successor": "b759db07247575724f7153c4291034dc1a3ba0fc03b1c3c046ab1e30ad223684",
+          "onDiskCurrent": "6d7964e31af8fcfbb5831a7ce8cb1d7335a4f55173c7f3f0b4ec29b9bfd73fea",
+          "archive": "28537908f34c741eec249c10ce5344c2f5a257e71494070d8640398943fed6f9",
+          "equal": false,
+          "canonical_archive_match": true,
+          "canonical_successor_match": true
+        },
+        {
+          "path": "packages/engines/civilization-engine/src/spatial-world.ts",
+          "historical": "d3febb1aabf664a2ce74ee6feb17dd3d3375f9d8daac2b64e83f6caec9b3d870",
+          "successor": "e4026cf5954b2ed755e440a743dc5af406b2288d8cfeb274217e7c32f42040a2",
+          "onDiskCurrent": "efcf265126616ed013d50dfd05b32ae36144405fb34424e4059c579c67cad754",
+          "archive": "401ec82b12c74aef455b4e6def0399af7270046d35d35bd29ffc1dc1ed9c0d41",
+          "equal": false,
+          "canonical_archive_match": true,
+          "canonical_successor_match": true
+        },
+        {
+          "path": "packages/engines/civilization-engine/src/transport-runtime.ts",
+          "historical": "dc1afc9d583195f8e5089864e02d6febe4076f4d0857655068a3fae046210dff",
+          "successor": "0938e796a788e410de53a023f8903a14f7577aff84b5bfe90d85f63257237d77",
+          "onDiskCurrent": "f9b19d61995e6fb3697c6eda9a5a20e82e639276e880fa28e0e4e74b60a23e1e",
+          "archive": "b067837d30c26e268f04b69d4c6475f6070f5350998cef5e1ec839f5fa296723",
+          "equal": false,
+          "canonical_archive_match": true,
+          "canonical_successor_match": true
+        },
+        {
+          "path": "packages/engines/civilization-engine/src/resource-taxonomy.ts",
+          "historical": "6494fdd7e7fdf00dfbccdd89e2450d4576c1be714c4409484644b205dcb993f8",
+          "successor": "6494fdd7e7fdf00dfbccdd89e2450d4576c1be714c4409484644b205dcb993f8",
+          "onDiskCurrent": "d8d153c55698f7b3de3ff6cfe6457a7e8d401ffde66f021229c5d5af6c9e7f91",
+          "archive": null,
+          "equal": true,
+          "canonical_archive_match": false,
+          "canonical_successor_match": true
+        }
+      ]
+    }
+  },
+  "v8_worker": {
+    "count": 43,
+    "sourceFingerprint": "sha256:413d9771fbbfbe92ef2cdb917200bd0e35c923700c1583e4ef96d44e1f7db135",
+    "workerCount": 50,
+    "workerFingerprint": "sha256:63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437"
+  },
+  "retained_manifests": {
+    "u3c-diagnostics-2026-12-07/browser": {
+      "count": 62,
+      "manifest_sha256": "ab0187a839f56a00558a6edb08e6540c5cfeb6d2f6055b6d1aa95f5122ed5807",
+      "manifest": "SHA256.txt"
+    },
+    "u3c-r1-evidence-2026-12-07": {
+      "count": 81,
+      "manifest_sha256": "ea5f6b41a7e28e93a105d8b4ba116ae5e7a4a8b1fdfbe0868e29b4bc188f84f2",
+      "manifest": "SHA256.txt"
+    },
+    "u3d-evidence-2026-12-08": {
+      "count": 111,
+      "manifest_sha256": "54840fbce701927b22d7363bd125e61ca77dcc89a13df8b61ca4960fc34ddef3",
+      "manifest": "SHA256.txt"
+    },
+    "u3e-evidence-2026-12-08": {
+      "count": 61,
+      "manifest_sha256": "233defcf020ded5064540c1dc95dc43d80db669767884f3cfffdd66e3af2200f",
+      "manifest": "SHA256.txt"
+    },
+    "typecheck-d0-d2-evidence-2026-12-09": {
+      "count": 83,
+      "manifest_sha256": "9f9f3d1dcf22e96a809d079e9b7c5f43f5ddcf7b1d7b527af807bca8ae946b66",
+      "manifest": "D2-SHA256.txt"
+    },
+    "typecheck-d2-integration-review-evidence-2026-12-09": {
+      "count": 117,
+      "manifest_sha256": "e1261cd61e1c94d012074ec7a6dd0d5a8faf90897913afe9cb18586ba4e078eb",
+      "manifest": "REVIEW-SHA256.txt"
+    },
+    "typecheck-d2-master-publication-evidence-2026-12-09": {
+      "count": 95,
+      "manifest_sha256": "4f53f15879a750f2f24644a7efea47da02ccc8b8f014c28e81be12070a107b37",
+      "manifest": "PUBLICATION-SHA256.txt"
+    }
+  },
+  "cleanup": {
+    "managed_session": "lineage-typecheck-t0a-2026-12-09",
+    "tree_inspection_available": true,
+    "managed_entries": 0,
+    "matching_processes": 0,
+    "temporary_listeners_started": 0,
+    "temporary_dependency_junctions_removed": 2,
+    "isolated_pre_documentation_status": [],
+    "primary_untracked_grouped": 50,
+    "primary_tracked_status": [],
+    "isolated_executable_diff_against_accepted_master": "empty"
+  },
+  "fresh_local_evidence": {
+    "directory": ".codex-local/typecheck-t0a-baseline-evidence-2026-12-09",
+    "manifest": "T0A-SHA256.txt",
+    "manifest_sha256": "c7f075c453bdffcf5d25f0c9d6e346f026a977fff6add23e6c9f67c231e1619b",
+    "entries": 91,
+    "files": {
+      "a4-bare-historical.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "a4-bare-historical.stderr": "3db1026783eef01fb545fe40e919555af572d5a7514187aed7ecb92600bcc1d4",
+      "a4-bare-historical.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "a4-bare-historical.trace.jsonl": "5a9edde24b26f07a83f2f90912dac8e27e799d4d6409048e0b199b5820c8adb8",
+      "a4-bare-successor.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "a4-bare-successor.stderr": "3db1026783eef01fb545fe40e919555af572d5a7514187aed7ecb92600bcc1d4",
+      "a4-bare-successor.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "a4-bare-successor.trace.jsonl": "c51e52b34a9f2694d6cf31165e105fc79d09f5ff86430b547407450074b16a32",
+      "a4-compat-historical.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "a4-compat-historical.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "a4-compat-historical.stdout": "1cbf049831a725209c07cd0adde582ce05f97c8e7adb291065438f6d5e355b1d",
+      "a4-compat-historical.trace.jsonl": "5ebc01bb0d57eca1b562331a5853c907166b874e800f8e62c4f3edbcec8d774e",
+      "a4-compat-successor.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "a4-compat-successor.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "a4-compat-successor.stdout": "1cbf049831a725209c07cd0adde582ce05f97c8e7adb291065438f6d5e355b1d",
+      "a4-compat-successor.trace.jsonl": "fb55798cebe1a8918673ad971a39eb51ecc7f4a5657087ae2668ac8180b7d5da",
+      "a4-witness-verification.json": "3441f2266a545f0744973c17822a6fde535606c981d1430a96630f14968a8283",
+      "archive-pins.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "archive-pins.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archive-pins.stdout": "3308ef9adac5ab7f2985704327eaa7207dd5eef9fbb77121f641f42e3cf4cd8b",
+      "baseline-observations.json": "3dd99ae04ec15cf168f1f5dc7d67e4d6154bb4f13aab1fdbe3249c04b2158f57",
+      "cleanup.json": "ff7221785cd0a5db11f3342779c93df5aec11fdc6f443f4046e544df10a674c3",
+      "compatibility.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "compatibility.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compatibility.stdout": "ec25dc4681a99428bce15cfe16025c47fc1ca8b17bc9e41a8bbb871d0c48384e",
+      "controls-bare.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "controls-bare.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "controls-bare.stdout": "c3ff9e177edc0d19016ae995e5d8534ed2cd31d0a27215f6662daa52b206e4b2",
+      "controls-bare.trace.jsonl": "be1bce9da80fc7ec453856ba8c25b9c8777bd507fc460305fdce19ec33a7f924",
+      "controls-compat.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "controls-compat.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "controls-compat.stdout": "c114995fb8cc57ba4ab77380248fe6c4eb3cf41271e655fbe3c180fc802e25d7",
+      "controls-compat.trace.jsonl": "5a44fbb3920cc58ac7be2202f94fbf527e5303992c008bcc6d02a122a6da823d",
+      "environment.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "environment.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "environment.stdout": "72c8328e20665c46ecb3eda2666bebca4d7ce2ca321f51614821673be49ecd20",
+      "focused-bare.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "focused-bare.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "focused-bare.stdout": "e9babff4907cdd5ffc36743b97ec479994b14c7622937c8caa45c5728e7b9ddb",
+      "focused-same-set-compat.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "focused-same-set-compat.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "focused-same-set-compat.stdout": "62177bee55c0428354ff1103c40d9b33b87464c4a17bfd90e7aa21929c011fc2",
+      "followup-invocations.json": "986fb8c3f683962af7316dc9b071b8a6ded94ac3a201e62b8585351d0183f68e",
+      "fresh-build-comparison.json": "56203cf508ecf504ae619fd4ccf7d925279a346d699b1ae800aa27feaaf9fcc1",
+      "fresh-ui-build.exit": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+      "fresh-ui-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fresh-ui-build.stdout": "f5548a4910e0ce7f38059c92bab9fd6be1bcd4a25cc4ec1730ce3866d275ee05",
+      "historical-bare.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "historical-bare.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "historical-bare.stdout": "a12ac43c247e39995840435e29e6110dfd7f44d2bd867785c59142490821af13",
+      "historical-child-trace.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "historical-child-trace.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "historical-child-trace.stdout": "168fb34580580da319a1f24639497fc7c0bdf4f84f8dc863c933b7ff255aba5c",
+      "historical-child-trace.trace.jsonl": "e5701e0e51d2157875697295ddf06d318f5877dabd57873b1ed0456d5a7fe6e4",
+      "historical-same-set-compat.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "historical-same-set-compat.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "historical-same-set-compat.stdout": "a82ec2fef3f4bffba6c140263a502f32e63628c95e8be33b45189d0098709bc2",
+      "npm-dependency-list.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "npm-dependency-list.stderr": "f936a2f2698d5a1c360ec8173407148e087cb75d96d24a8132223760e9f8cf67",
+      "npm-dependency-list.stdout": "351fba14fb95e844bf15d1c8e192f0dbc7b920f611ed419e18bc4f99a7c92f0e",
+      "npm-version.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "npm-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "npm-version.stdout": "65466efd91a849afafa7c83a3065dce3ab1c73926dde1e0ba21184ba510d25b5",
+      "probe-invocations.json": "c0a9d28bf4758f35e54a7c112a9894a63f36f5f5060d566f8a8d117f880d1c37",
+      "probe/a4-exact-witness.txt": "fbcfdc84f98ea8a7f33a0f906c6c4613949ca605fb961fe7bdd6d4678b66d97f",
+      "probe/archive-probe.txt": "9cfc6ec1e75ea79438401be8a84379730cab7faa218f35e38f0f115085a057aa",
+      "probe/both.js": "cbfef644a388117d0d0741960caef9a3b5847da910a3c6c572e7bbe613f14b28",
+      "probe/both.ts": "ac399e16814156483ed4f44498c070e0cf136dfbe9c54f0efcc63a9daebbba1e",
+      "probe/controls.mjs": "70402c037d5fb5d26fb5ee174e47274451fe01b823479a5abe234695bd510d4e",
+      "probe/data.json": "7df4c3a5d2d577e3d08a941a2c77ba83defcee03618320b2e3643854336df3e4",
+      "probe/fallback.ts": "e7ebbc522a2b1c075311d6d130c2b54a6afa642dbf90ef10c090ebf4be81dc0a",
+      "probe/missing-mjs.ts": "e4e5f36d41cdf771b7de68e09e112d3ce6ee03d74f605f8cc29b02075445d620",
+      "probe/package.json": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae",
+      "probe/projection-attributes.mjs": "1c18cb29fcb3c8a98b7aa0fb1a0b7dc7b3f7f2c657fc4239b1b47e8a14cadb67",
+      "probe/trace.mjs": "0c334f21d34490c76b099e9465cdf6739d65beddcfc7ccc28d965afeede293c4",
+      "projection-attributes.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "projection-attributes.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projection-attributes.stdout": "fffdd38bc8b4512a91b7c043853908f54757661697abd2d5bdf08d5c331d385f",
+      "projection-trace-bare.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "projection-trace-bare.stderr": "5ff543fd8c3a7f2e1fdd46e8819e20027e66f77124cf93393ca245be7d76d2ce",
+      "projection-trace-bare.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projection-trace-bare.trace.jsonl": "da1c654b0e56f6f819651df43c6fc070f65698c146621837ebb0297d5856d6e0",
+      "projection-trace-compat.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "projection-trace-compat.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projection-trace-compat.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "projection-trace-compat.trace.jsonl": "56b50851973d0834f99eb5992cfa40c2361ccd6d21b601112b859c967f3b8f0c",
+      "retained-custody.json": "bc7872eb82c80614f803697c9bebf34a14388091a7574eb3ac6fbdbb788c0c4f",
+      "root-invocations.json": "a22fcc897fa997662e8b40c21021731d562782d47e604005ff0258f7149d60a3",
+      "v8-worker-pins.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "v8-worker-pins.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "v8-worker-pins.stdout": "949462d2d9e9dd96d04b0fb255ccc7d6e8981d9bc8c3be656d87fdf9bae6b130"
+    }
+  }
+}
