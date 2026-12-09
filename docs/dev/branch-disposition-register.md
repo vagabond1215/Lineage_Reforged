@@ -1,3 +1,8 @@
+## 2026-12-09 Eastern — D2 exact-head master integration
+
+- `codex/typecheck-d0-d2-2026-12-08` holds the accepted D2 source and integration receipt. First exact master publication `c51bcf5a0b80680f6dddbf1d734f9156bfe3e75a`, source `c69141a64a5480ab356f74481fbb9ed4490fb50f`. Retain for baseline and inherited-failure evidence, subsequent separately authorized consumer and lifecycle review. [Integration receipt](typecheck-d2-master-integration-2026-12-09.md).
+- `gpt/typecheck-d2-master-publication-2026-12-09` at `aa1b0e9c5423609a817d4344a4c0f6ce168e44f7` is reachable through ordinary fast-forward. Retain as provenance until an authorized lifecycle pass verifies reachability, checkout custody and named consumer closure. Earlier D0/D2 preparation and retained U3 at `2b4e95019d353959a8b66b0c3e1b3ff4f08d161f` keep their evidence roles. T0, L0-1, D4 and held sibling consumers remain separate. No PR action or retirement.
+
 ## 2026-12-09 Eastern — D2 master-publication preparation (Connector)
 
 - `gpt/typecheck-d2-master-publication-2026-12-09` from exact readiness `e8c7a3386798ef8691e51bd6dc98228b0954bd7a`: `CANDIDATE_INTEGRATION` for docs-only ordinary ff into `codex/typecheck-d0-d2-2026-12-08`, named consumer [D2 conditional publication gate](typecheck-d2-master-publication-work-order-2026-12-09.md). Master `0c1756917eae6f55656db61281d2df0e09cc686e` unchanged, independently verified complete 107-record candidate. Master publication only upon separate explicit owner execution and all local gates. Preserve debt and U3 provenance refs; [T0/L0-1 follow-up evidence](evidence/typecheck-d2-publication-followup-2026-12-09.md) separate held consumers after disposition.

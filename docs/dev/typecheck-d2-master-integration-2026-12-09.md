@@ -1,0 +1,21 @@
+# D2 exact-head master integration
+
+2026-12-09 Eastern. **`D2_MASTER_INTEGRATED_LOCAL_ACCEPTED`** upon exact readback and hosted validation of this final docs-only receipt. Unversioned maintenance under DEV-0.7.9 - Contextual Interactions and Commitment Journal. DEV-0.7.9, Game `0.1.1-prealpha`, Early Pre-Alpha / First Playable and `INTEGRATED_LOOP` continue. Development and Game-version impacts are `none`.
+
+| Boundary | Exact Git identity |
+| --- | --- |
+| Starting master | `0c1756917eae6f55656db61281d2df0e09cc686e` |
+| Retained U3 | `2b4e95019d353959a8b66b0c3e1b3ff4f08d161f` |
+| Historical D0 | `996596ab3ac3fe5e84aca2dc94a233e4ed696602` |
+| Accepted D2 executable and test source | `c69141a64a5480ab356f74481fbb9ed4490fb50f` |
+| Isolated D2 readiness | `e8c7a3386798ef8691e51bd6dc98228b0954bd7a` |
+| Tested publication preparation | `aa1b0e9c5423609a817d4344a4c0f6ce168e44f7` |
+| Isolated pending gate and first master publication | `c51bcf5a0b80680f6dddbf1d734f9156bfe3e75a` |
+
+The six documentation commits fast-forwarded onto the existing isolated debt branch. The pending receipt was published there and read back exactly before any master push. Verified owner push permission, unprotected master, no matching rules, hooks, Pages, environments or deployments, separate Sites saved versions and only the validation-only geography workflow matching master. Ordinary non-force publication advanced master to the exact gate SHA. The remote and local master matched, with the exact accepted D2 source reachable. The initial geography workflow and its job passed on the exact master push. GitHub recorded zero deployments at that head. The final receipt is a docs-only descendant and receives its own exact-head readback and workflow check. [Initial master validation](https://github.com/vagabond1215/Lineage_Reforged/actions/runs/48358462234) · [Publication gate](typecheck-d2-master-publication-gate-2026-12-09.md).
+
+The accepted master UI baseline is **107 diagnostics, 69 signatures, 19 paths**, with full `npm run ui:build` exit 2. D2 closed eleven optional-property diagnostics. The historical D0 baseline of 118 remains the comparison record. The other 107 position-aware records match exactly, with empty stderr and candidate raw SHA-256 `f5548a4910e0ce7f38059c92bab9fd6be1bcd4a25cc4ec1730ce3866d275ee05`. Fresh candidate app, coordinate, Node configuration, direct Vite, source/worker, geography and browser checks passed. The launcher witness matched the retained observations byte for byte. The authenticated U3 probes preserved original-slot Save, pending and confirmed graph, retry, exact occurrence and payments, and cold and archive readback. The retained master build and paired root failures were applicable to unchanged source, exact command, toolchain and evidence. All 515 prior entries and 95 fresh entries were verified. [Position-aware candidate inventory](evidence/typecheck-d2-integration-candidate-diagnostics-2026-12-09.json) · [Historical 118 diagnostics](evidence/typecheck-d0-diagnostic-inventory-2026-12-09.json) · [Publication evidence](evidence/typecheck-d2-master-publication-validation-2026-12-09.json).
+
+Bare Node stays at 33 passes and four failures, including the two now explicitly recorded projection imports. The distinct compatibility suite retains 73 passes and its inherited `Empty` source-text failure. Historical fixtures retain 12 passes and two failures. Junctioned npm listing still exits 1. The fresh Legacy capture reproduced the documented clock overlap under L0-1. The supplemental account-menu probe opened by pointer and stopped on duplicate responsive menu text. Its failed attempts are retained alongside the passing prescribed launcher and World checks. [Held follow-up evidence](evidence/typecheck-d2-publication-followup-2026-12-09.md).
+
+The debt branch retains both publication checkpoints and the prior evidence chain. Master and isolated receipt publication uses ordinary fast-forward. Preserve the reviewed preparation, the U3 checkpoint and existing named evidence consumers for separately authorized lifecycle review. Further debt and gameplay prioritization await a separate owner decision. T0, the L0-1 launcher overlap, D4, other debt repairs, deployment and branch retirement remain held.

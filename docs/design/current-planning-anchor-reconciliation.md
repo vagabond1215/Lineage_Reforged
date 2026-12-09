@@ -1,3 +1,7 @@
+## 2026-12-09 Eastern — D2 exact-head master integration
+
+`D2_MASTER_INTEGRATED_LOCAL_ACCEPTED` upon verified receipt publication. The accepted master UI baseline is **107 diagnostics, 69 signatures, 19 paths**, with full `npm run ui:build` exit 2. D2 closed eleven optional-property diagnostics. The historical D0 baseline of 118 remains the comparison record. DEV-0.7.9, Game `0.1.1-prealpha`, Early Pre-Alpha / First Playable and `INTEGRATED_LOOP` continue. Development and Game-version impacts are `none`. Further debt and gameplay prioritization await a separate owner decision. T0, the L0-1 launcher overlap, D4, other debt repairs, deployment and branch retirement remain held. [Integration receipt](../dev/typecheck-d2-master-integration-2026-12-09.md).
+
 ## 2026-12-08 Eastern — Post-U3 milestone classification
 
 `U3_MILESTONE_CLASSIFIED / DEV-0.7.9_ACCEPTED` upon verified master publication. **DEV-0.7.9 - Contextual Interactions and Commitment Journal**. Development impact `advances_current_band`, Game-version impact `none`. Game `0.1.1-prealpha`, Early Pre-Alpha / First Playable, `INTEGRATED_LOOP`. The accepted U3 scope covers interaction inspection and the read-only quest and commitment journal in the existing World loop. Further gameplay priority awaits a separate owner decision. W2/W3, encounter progression, TypeScript debt, achievement repairs, deployment and branch retirement remain held. [Classification receipt](../dev/u3-milestone-classification-2026-12-08.md).
