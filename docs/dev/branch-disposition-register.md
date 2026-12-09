@@ -1,3 +1,7 @@
+## 2026-12-09 Eastern — T0a Connector preparation
+
+- `gpt/typecheck-t0a-preparation-2026-12-09` from exact master `b980d7c0ffe7da157580aa0eee1ed28f997e1c33`: `CANDIDATE_INTEGRATION` for named [T0a baseline investigation](typecheck-t0a-baseline-investigation-work-order-2026-12-09.md). Docs-only, noncontrolling pending separate owner execution. Review exact head/diff and consume by ordinary ancestry on isolated local branch if authorized; retain until local receipt, independent review, equivalent preservation and separate lifecycle authorization. D2 branch identical to accepted master; prior named evidence consumers and holds unchanged. No PR/retirement or master action.
+
 ## 2026-12-09 Eastern — D2 exact-head master integration
 
 - `codex/typecheck-d0-d2-2026-12-08` holds the accepted D2 source and integration receipt. First exact master publication `c51bcf5a0b80680f6dddbf1d734f9156bfe3e75a`, source `c69141a64a5480ab356f74481fbb9ed4490fb50f`. Retain for baseline and inherited-failure evidence, subsequent separately authorized consumer and lifecycle review. [Integration receipt](typecheck-d2-master-integration-2026-12-09.md).
