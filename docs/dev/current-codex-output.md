@@ -1,3 +1,7 @@
+## 2026-12-09 Eastern — T0-B1 independent master integration review
+
+**`T0B1_MASTER_CONNECTOR_REVIEW_PASS / T0B1_CLOSED / T0C_CONNECTOR_PREPARED`**. Exact master and Codex a7cb6423e1d83a92404090a8002ae964e1917177; gate 95b20dd5fc479536598eafcd4178313694feeaa4; independently verified exact-head CI 48415109418 and 48415799632, two executable blobs unchanged, additive docs, fresh pair/control/compiler hash consistency and ten prior manifests plus 46 new entries (909 indexed). Separate raw post-push records local. [Review](evidence/typecheck-t0b1-master-connector-review-2026-12-09.md), [T0-C order](typecheck-t0c-legacy-slot-behavior-work-order-2026-12-09.md), [H0 readback](evidence/hosted-consolidation-t0b1-publication-readback-2026-12-09.md). No source/local execution/master/PR/hosting/retirement action by Connector. Separate local execution required; version unchanged.
+
 ## 2026-12-09 Eastern — T0-B1 master integration
 
 **`T0B1_MASTER_INTEGRATED_LOCAL_ACCEPTED`** upon verified final receipt publication. Unversioned test infrastructure under DEV-0.7.9, Game 0.1.1-prealpha / Early Pre-Alpha / First Playable / INTEGRATED_LOOP. Development and game-version impacts `none`. Starting master `b980d7c0ffe7da157580aa0eee1ed28f997e1c33`, exact executable `71e4b7a940f9235fe841b3cf38a6e18b89a02ff8`, readiness `9ae1e87cec3d77ba6c1a4166881557b664cccbeb`, preparation `e9d359572d140a6de00dd5e8ebee77e124ab419b`, isolated gate and first master `95b20dd5fc479536598eafcd4178313694feeaa4`.
