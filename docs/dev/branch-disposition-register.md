@@ -1,3 +1,8 @@
+## 2026-12-09 Eastern — D2 master-publication preparation (Connector)
+
+- `gpt/typecheck-d2-master-publication-2026-12-09` from exact readiness `e8c7a3386798ef8691e51bd6dc98228b0954bd7a`: `CANDIDATE_INTEGRATION` for docs-only ordinary ff into `codex/typecheck-d0-d2-2026-12-08`, named consumer [D2 conditional publication gate](typecheck-d2-master-publication-work-order-2026-12-09.md). Master `0c1756917eae6f55656db61281d2df0e09cc686e` unchanged, independently verified complete 107-record candidate. Master publication only upon separate explicit owner execution and all local gates. Preserve debt and U3 provenance refs; [T0/L0-1 follow-up evidence](evidence/typecheck-d2-publication-followup-2026-12-09.md) separate held consumers after disposition.
+- Last readiness inventory 55 worktrees/259 refs/169 hosted heads/79 open PRs, refresh locally. No master/isolated mutation, new repair, PR transition, retirement, milestone or deployment by Connector. Other debt/gameplay and retained historical consumers unchanged.
+
 ## 2026-12-09 Eastern — D2 reviewed isolated integration candidate
 
 - `codex/typecheck-d0-d2-2026-12-08` remains `HOLD_NAMED_CONSUMER` for a separately authorized bounded master publication gate. Exact accepted source `c69141a64a5480ab356f74481fbb9ed4490fb50f` and tested docs preparation `1c2755f0027d7e810c21f73df51f8eca8a6126ab`. [Readiness receipt](typecheck-d2-integration-review-receipt-2026-12-09.md).
