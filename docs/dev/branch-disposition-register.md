@@ -1,3 +1,8 @@
+## 2026-12-09 Eastern — D2 integration-readiness preparation (Connector)
+
+- `gpt/typecheck-d2-integration-readiness-2026-12-09` from exact D2 `de56e5389fa70c8922914d0c1a7e230502e12590`: `CANDIDATE_INTEGRATION` for docs-only ordinary ff into `codex/typecheck-d0-d2-2026-12-08`, named consumer [D2 integration review](typecheck-d2-integration-review-work-order-2026-12-09.md). Master `0c1756917eae6f55656db61281d2df0e09cc686e` unchanged. Local D2 source review pass, publication held; retain D0/D2 provenance and original decomposition for future slices. [Inherited test debt](evidence/typecheck-inherited-test-debt-2026-12-09.md) named consumer separate test-execution/characterization investigation after D2 disposition, no repair activation.
+- Retained U3 and other held sibling/historical consumers unchanged; last reported D0 inventory 55 worktrees/256 refs/79 open PRs, refresh locally. No master or isolated mutation, PR transition, retirement, milestone or deployment by Connector.
+
 ## 2026-12-09 Eastern — D2 isolated source and acceptance checkpoint
 
 - `codex/typecheck-d0-d2-2026-12-08` is `HOLD_NAMED_CONSUMER` for independent exact-head D2 source and acceptance review. Published D0 `996596ab3ac3fe5e84aca2dc94a233e4ed696602` precedes implementation `c69141a64a5480ab356f74481fbb9ed4490fb50f`. [Receipt](typecheck-d2-local-acceptance-2026-12-09.md). Master integration remains held for separate owner authorization.
