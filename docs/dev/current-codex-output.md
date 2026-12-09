@@ -1,3 +1,10 @@
+## 2026-12-08 Eastern — Post-U3 milestone classification preparation (Connector)
+
+- **Disposition:** `U3_E_CONNECTOR_PUBLICATION_REVIEW_PASS / U3_MILESTONE_CLASSIFICATION_READY_FOR_EXECUTION / NEXT_GAMEPLAY_PRIORITY_HELD`. Unversioned preparation; development/Game-version impact none. Master and isolated `2b4e95019d353959a8b66b0c3e1b3ff4f08d161f`, first master publication `f766489b35b7ff79643209c0a3b4c3c6260bf870`.
+- **Checks:** exact same master/isolated head, both hosted geography runs success, E delta docs only, corrected whitespace and reported missing D browser logs resolved via fresh W1/P5/B4. 141 focused, seven fresh/six retained browser cases, exact inherited 118 diagnostics reported; no Connector local execution. Milestone policy §§4/6 support proposed DEV-0.7.9 as material B1/B2 capability; no competing label in focused hosted searches before preparation, exhaustive local availability still required.
+- **Files/branch:** [Classification work order](u3-milestone-classification-work-order-2026-12-08.md), four coordination docs on `gpt/u3-milestone-classification-2026-12-08` from exact accepted master. No master/isolated change, runtime/test edit or PR action.
+- **Next:** separate owner execution opens bounded docs-only classification, verified master ff and readback conditional on all gates. `U3_MILESTONE_CLASSIFIED / DEV-0.7.9_ACCEPTED` or precise blocker. Current DEV-0.7.8 and Game 0.1.1-prealpha / INTEGRATED_LOOP unchanged until classification; Game version stays unchanged thereafter. Next priority and all downstream work, deployment and retirement held.
+
 ## 2026-12-08 Eastern — U3-E exact-head master integration
 
 - **Disposition** `U3_MASTER_INTEGRATED_LOCAL_ACCEPTED`. DEV-0.7.8 - World Character and Inventory Inspection. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. Development and Game-version impact `none`. Initial master publication `f766489b35b7ff79643209c0a3b4c3c6260bf870`. Repaired runtime `fa8ce9061e2b227f8e3b8b236e912c99edd4d625`.
