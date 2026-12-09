@@ -1,0 +1,1647 @@
+{
+  "date": "2026-12-09 Eastern",
+  "repository": "vagabond1215/Lineage_Reforged",
+  "master": "b980d7c0ffe7da157580aa0eee1ed28f997e1c33",
+  "inventory_scope": "remote branches and open pull requests only; pre-publication snapshot, not local inventory or full semantic review",
+  "branch_count": 173,
+  "open_pr_count": 79,
+  "branches": [
+    {
+      "ref": "admin/genesis-research-evidence-2026-08-13",
+      "sha": "210df5bcc017a8f31d621a553b5496c668540d29",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/a3b-chromium-matrix-2026-11-22",
+      "sha": "f705857c491b8841e97101a7e3f1fbb225d343c0",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/a3b-world-creator-integration-2026-11-22",
+      "sha": "4c38da5905f253cc704176f3f91dd7e7f44a61e6",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/character-first-ui",
+      "sha": "8610260fd40a7b371a4789e954f53fc884ad71df",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/compact-landscape-domain-rail",
+      "sha": "7cb72c3d05667ca92821246d0455c0e6c00eb43c",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/creator-cosmetic-color-continuity-2026-11-19",
+      "sha": "d6fb21d3452f56ecf962f2c7d11eae95394927ca",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/echo-dev-console",
+      "sha": "8ea456e03f12bb059ab5c12a63101749638786a9",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/echo-dev-hardening",
+      "sha": "4ce26ee1b4c3bbb5e2bbd4d77289aca3a79aa2f0",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/equipment-inventory-ux-stacked",
+      "sha": "2d140c4a2693345fa4f8188bb9e2e625b186538f",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/equipment-slot-reequip-repair",
+      "sha": "9f390e03a26011213dee53929da309f470adba62",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/first-world-option2-16k-source-intake-2026-11-15",
+      "sha": "805754e118f23cc8f4cc21e0eaa9d1ac44ddf8bc",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/functional-world-integration-preview-2026-11-22",
+      "sha": "bae33e656b8c1e472a3d9f7abb050d47829d48e6",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/gear-instance-fresh-epoch",
+      "sha": "0d6debe5c381db3835ff8062d88568fda11dee33",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/human-metabolic-reserve-contract",
+      "sha": "80c970493c29f2f076312cad07aaf0aca121c1c7",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/inventory-bag-exact-target-repair",
+      "sha": "c9581eb9834d9c1374560b3a4b26bbdf1dae210d",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/inventory-consume-stale-guard",
+      "sha": "7b6dccf592adbbef05361bb501fceb461dd1f5e5",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/inventory-ui-selection-safety",
+      "sha": "ce2fc143e7e5672c986d162d6ed714bad243ac46",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/l1-branded-welcome-account-entry-2026-11-11",
+      "sha": "14aa6380a3a6bb4aae35e0712169c302758d97d5",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/l1-welcome-mode-selection-preview-2026-11-12",
+      "sha": "d0393d4ba89ff7a7c893078123b479fddbdd7719",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/mobile-shell-usable-height",
+      "sha": "69215b6fa6b4bcc805363171541120645f365d8c",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-gear-contract-cutover",
+      "sha": "bcdedd4dd448158a326c0299c6ab19551ca53d59",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-gear-fresh-cutover",
+      "sha": "b1bb93c82b45dee9a6f64a496c0dd3b67ae1375e",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-gear-fungible-use",
+      "sha": "c1cc26289a5a77528decb62b732206af2015bdc6",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-gear-owner-action",
+      "sha": "f1fbe5f86efda7e4eefd483b4858ca634cf941a9",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-gear-positive-v3",
+      "sha": "1e93174129f0bc0f2ebb82b34c4db43c4bc4085c",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-gear-survey-readers",
+      "sha": "017080ff0556a7471950b5c9c51b349e8645a161",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-gear-v3-publication",
+      "sha": "2d7f809e34e5c90ff2a9c6c63a1bc735e9d1a1e4",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-account-descendant",
+      "sha": "a3f24c9177034adf4f4068f356d4b0c39337b207",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-character-panel",
+      "sha": "5fc741aa958528fe93c4b2032ce4d47e6a65d5b6",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-contextual-consumption-prework",
+      "sha": "6878141f7d27727a0b443cdbf08abe1a2d51b2d9",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-food-combat-legality",
+      "sha": "cc7ad40f6669b7063521e1170214fe5aa0f0e95c",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-food-selected-acceptance",
+      "sha": "72df5d6fb01c12447a0a131dfae6975b20dd2a53",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-harbormast-passage",
+      "sha": "747bd6cba50370c7891a72d6f2b958d1df1d8e2d",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-integration-audit",
+      "sha": "724f1cfc7b53bb5c2741412a9c38ce5c97679a4d",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-lifecycle-gate",
+      "sha": "4b68c864f8f8a58dffef6dededcdc75de429a43d",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-local-ordinary-entry-2026-11-10",
+      "sha": "2a90123e5d3222c5342d4c80b9f3f43a87ef04ba",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-master-integration-2026-11-09",
+      "sha": "eb6ceb1482c604c7092e3560473659f855bc4902",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-normal-defeat",
+      "sha": "8a03c461ad8f06e7ea70389a7c3d6304b2368473",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-passenger-sustenance",
+      "sha": "658111eff37a21fb02cee8831251a4f28b36ef3c",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-pending-defeat",
+      "sha": "022fe22def299cf9fc357058a0214e83875af24b",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-pr68-hosted-evidence",
+      "sha": "15329022285ba3b5a63d27549cdfd0c191eee460",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-pre-admission-recovery-2026-11-10",
+      "sha": "07b87798643f1ecb098697dbcf247e669440e02b",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-reef-return-repair",
+      "sha": "2b8214476bf0b11433c624fecf4207618b49fe9d",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-selected-activation",
+      "sha": "3201c1c715aae7c96357426691504fb5d394dba3",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-selected-atomic-gate",
+      "sha": "49bdc371ab7878eeb939c8726742cba88de188e8",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-selected-caller-gate",
+      "sha": "108224908073662eff97a782454d1315ec8d8377",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-selected-combat-host",
+      "sha": "c421db115b4e5ba5afcd69ce4e1fda9969be3a56",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-selected-epochapp",
+      "sha": "636ffa5cef6f971ea8b6f02be5b4dd2a2305a848",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-selected-fault-recovery",
+      "sha": "2558c57da07a37fa2e0aebed77ffbfba37351e08",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-selected-gameplay-host",
+      "sha": "5b8a36e76e0f4cf55fe420e520dc6a0f9cc0f318",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-selected-lifecycle-gate",
+      "sha": "760e78d9f649a6c74e5aca677e50c8b2ae9abd0b",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-selected-pending-host",
+      "sha": "9e7ae00f308851e18477e871648aae2e951bf487",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-selected-ration-ack-gate",
+      "sha": "9a878fe0a501d36510735f52e4852b460726bb1f",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-selected-render",
+      "sha": "a625cea2ac0ff5bfbba111cea724e6ae31aee56f",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-selected-route-candidate",
+      "sha": "519389a8e1683f62f2fba007bc6075091222b9c1",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-selected-session",
+      "sha": "586b0c67d0edf0bd1a67f20efaacd11bc7fdf3bb",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-selected-terminal-host",
+      "sha": "a1780cac75b15535842ee24c666cb97e9b88ee05",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-selected-use-defeat-failure",
+      "sha": "9f713750a35fec35a0d0e797d16ed3c3869e061a",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-selected-use-fault-gate",
+      "sha": "adc6fed796339b87fde47edeb105024c255772ad",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-soundings-turn-in",
+      "sha": "fad907301d85786feaeed9cf8fecf64bc9d37949",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-staging-candidate",
+      "sha": "8932e7422e4aeb406c2c5fbeecacf4e59c834fb6",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-staging-packaging",
+      "sha": "e4e4e641e763cd1b7c2046a0d8775c06ab9837cd",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-staging-publication-evidence",
+      "sha": "05d1c8533afe2295d29808a8cd7868a3db263738",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-survey-command",
+      "sha": "db1d9441c247494b92ed0258bbcb00370a366317",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-survey-four-stage",
+      "sha": "ed351578f57a6f44a257c79715b55b46c3c9617b",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-survey-ledger",
+      "sha": "f8efcff7510c2deebfa71d6948b32c8c4f054414",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-survey-mutation",
+      "sha": "d5983b481761f07ec7d74dc343a1ef5c145cf182",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-survey-retained",
+      "sha": "93a1b06c9fc1b83b14df264fb26ba96b9574e390",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/native-v3-survey-witness",
+      "sha": "83f4fc8f288a00899fa8ed0e6fb92f08ff887ad7",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/new-ui-mainline-final-2026-11-23",
+      "sha": "ae74fea0a17b1ec809ec5c12fc1a22fdeb090656",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/persistent-top-bar-ui",
+      "sha": "20825cce24703e5066fb827075d5f310e847fb34",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/selected-world-character-creator-2026-11-22",
+      "sha": "f415c5c4ab627b524b067189f289c70ee1fdb717",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/selected-world-creator-ux-2026-11-23",
+      "sha": "3789c12b99af439ab401f282f8d0302f79f7f210",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/selected-world-entry-creator-2026-11-23",
+      "sha": "acd4d61d6c8c14252d1d44330aa76a23a723e726",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/selective-ui-consolidation-2026-11-22",
+      "sha": "7d96447ecce76fce6b67a7928f0b9070941d4aee",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/stacked-top-resource-meters",
+      "sha": "c6d52a7a14f5f70cddcb7299e63e2a0f3ddb13f6",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/starfall-w1-b1-native-contract-2026-12-04",
+      "sha": "bed1b204bd46f868f7d5647e2fb3514e12ad8ca0",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/typecheck-d0-d2-2026-12-08",
+      "sha": "b980d7c0ffe7da157580aa0eee1ed28f997e1c33",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/typecheck-t0a-baseline-2026-12-09",
+      "sha": "f290def9ec42e96a06003fa644b7ad0c7b33f8eb",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/u1b-current-situation-2026-12-05",
+      "sha": "356e6833ed9f97a63d9db52d7536939482d6fd07",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/u2b-character-inventory-2026-12-06",
+      "sha": "abb96d709c911ac0ae1e56ba493cf08cbe7ff1a9",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/u3b1-contextual-interactions-2026-12-07",
+      "sha": "2b4e95019d353959a8b66b0c3e1b3ff4f08d161f",
+      "github_protected": false
+    },
+    {
+      "ref": "codex/ui-shell-account-first-slice-2026-11-21",
+      "sha": "7624adc2f54b72204717ad18a2e4294454d9bfb1",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/a3a-independent-review-a3b-codex-package-2026-11-22",
+      "sha": "fbd893cdef8d8e409e85e21539a28f33760a05b3",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/a3b-independent-connector-source-audit-2026-11-22",
+      "sha": "77afc6b51e1057b1dc3b389fbf19f10417a7c925",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/a3b-inert-a3a-source-stage-2026-11-22",
+      "sha": "cfa19afda16a11c01c56925dbce9a03022c389a5",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/area-atlas-gameplay-surface-preflight-2026-10-28",
+      "sha": "620c0e630dabd3d8d85966e253e715383135db1d",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/area-integration-source-evidence-2026-10-26",
+      "sha": "3c5dca8f0950b3ffed3ab8a98f2ea7c21b93b6b1",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/barebones-playable-ui-planning-2026-10-26",
+      "sha": "efc233f67c131073e39dc15f878e1486b80b6474",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/c1-coordinate-geography-registry-2026-11-13",
+      "sha": "6efb4a81583911c13657eb87d2c0ab009048c909",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/c1ae-voronoi-overlap-guard-2026-11-16",
+      "sha": "48513fb68bdb05cfbcda6923360910f8e8b9b750",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/c1f-kaelvar-placement-revision-2026-11-13",
+      "sha": "f646a504e34d63fa6bbe44def222a9dffdeeac30",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/c1g-kaelvar-coastal-salt-basin-evidence-2026-11-13",
+      "sha": "ccbdcd41a48e48ffdd558a027bc55e808813e18f",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/c1h-kaelvar-source-landform-diagnostics-2026-11-13",
+      "sha": "4295621d7ead2d4b0659604268b7ac16af6feb39",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/c1i-kaelvar-ink-water-separation-2026-11-13",
+      "sha": "78dca6f777fbec1423ffdd0229b8c432cb30a388",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/c1j-kaelvar-vector-coastline-intake-2026-11-13",
+      "sha": "9ece169f29c4560603060607aeb3d66abf09e08d",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/c1k-kaelvar-coast-informed-boundary-review-2026-11-14",
+      "sha": "dc640a5e689f31c0634fa0ba356b9adba0a8f1ef",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/c1l-kaelvar-landmass-coast-arc-adjudication-2026-11-14",
+      "sha": "7f42edd5dd2d7e87bf434091df610352956d4316",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/c1m-kharuun-shore-design-correction-2026-11-14",
+      "sha": "95e871700ef0e1b992990bbd9e942092293520ea",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/c1n-kaelvar-indexed-north-coast-atlas-2026-11-14",
+      "sha": "8c317d48ef405ca29830d4dc4959ce21f07693bb",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/c1o-kaelvar-regional-boundary-candidates-2026-11-14",
+      "sha": "ca804820297fd2f4d86a67e213eecb408a02f774",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/clean-equipment-save-epoch-2026-10-26",
+      "sha": "62d6cc7b00fdd9f17a4424aafd6527a754b1906c",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/design-attribute-quality-equipment-2026-10-25",
+      "sha": "9f427961ebcc2945522aa09e6a4b8985dfd01e65",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/echo-dev-acceptance-preflight-2026-10-26",
+      "sha": "222db93b649913ca3802a95b4a0395e7f2b5641d",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/first-world-g2e1-source-coast-owner-review-2026-11-16",
+      "sha": "4871adbcfbf26f87414824d0c735a1354344864d",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/first-world-g2e2-seven-site-source-review-2026-11-16",
+      "sha": "eb2a560cce7c615c576c72504ffc1eda5464e355",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/first-world-g2e4a-full-source-overview-2026-11-17",
+      "sha": "4cb1a2318310dc19c88d365974f5d09feb51e70a",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/first-world-kaelvar-layout-a-r3-sketch-2026-11-13",
+      "sha": "0db193e3fc30502bbfcd4eb7e8388586aec239a5",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/first-world-landmass-first-kaelvar-r0-r3-plan-2026-11-13",
+      "sha": "8731864d809bb8a18d6d74f4003b9cc941eb0e00",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/first-world-map-review-vite-2026-11-12",
+      "sha": "735020177638b1f5b69ac8327e06b5210e83f4c5",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/first-world-mixed-landmass-review-queue-2026-11-12",
+      "sha": "41a8ab1dd8c35cae12c8b392fa12da55c74401db",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/first-world-option2-g2-native-components-2026-11-16",
+      "sha": "9cca81259cc60c112d76d4b8bdcfa83b98247d6d",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/first-world-option2-g2c-semantic-source-gate-2026-11-16",
+      "sha": "b6f861a918cf0c2610c60a83103825bce2891e8c",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/first-world-option2-g2d-safe-provenance-2026-11-16",
+      "sha": "b8f7f5175ee99a9baaa182c0c9426ac84b79b176",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/first-world-option2-rendered-connectivity-evidence-2026-11-16",
+      "sha": "f4e502b9b742de9a43cce2b9bf0e0be93d8f28bd",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/first-world-option2-world-plan-landmarks-2026-11-16",
+      "sha": "1a5dec30d25b42fa9d5085e6862d8716ac05222a",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/first-world-option2-zipped-registration-review-2026-11-16",
+      "sha": "7d38ab4ba71b66e9dc3ecd5c4d04dec91c2e4cae",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/first-world-raster-macro-evidence-pilot-2026-11-12",
+      "sha": "da45c0d21c15f403bcd173016ed2e88149e98f30",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/first-world-settlement-distribution-policy-pilots-2026-11-12",
+      "sha": "ae4067b48125b64d0f253a2c0432010cec6bb7ef",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/founder-backstory-dev-spawner-2026-10-26",
+      "sha": "ecc688fd923a65228d868767a58e7b02f1d41bdd",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/functional-world-preview-independent-review-2026-11-22",
+      "sha": "f8649183ad2e9f891678dab4485c4c2f7def179e",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/g2e-image-history-export-reality-2026-11-16",
+      "sha": "bac9e0a730a68d0bbe6e7a35df857611dbe47f1a",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/gear-cutover-evidence-2026-10-26",
+      "sha": "38385da0f643cbaa6f0811d70fbc34c0e89d4639",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/l3a-world-v8-migration-preflight-2026-11-17",
+      "sha": "e74f9e1414d02cde60ba03aa088afc166f2634b1",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/new-ui-consolidation-audit-2026-11-22",
+      "sha": "73d73e9eff003abd6f5f81c0bd2c2d4663afae88",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/new-ui-mainline-cutover-preflight-2026-11-23",
+      "sha": "42ebf2e8fb120945e86231b8f8524025e7d6d44a",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/religion-elemental-cultural-faith-direction-2026-10-28",
+      "sha": "4208a485e00edfcc345cf81e260992267f9e4baa",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/tool-held-station-access-expansion-plan-2026-10-28",
+      "sha": "5e4196b5ed62f168cd1089cd240adea7127e1db7",
+      "github_protected": false
+    },
+    {
+      "ref": "connector/worktree-lifecycle-guardrails-2026-11-14",
+      "sha": "6dd27bfd2d5ba97a42d000fcf037f1679ab211b9",
+      "github_protected": false
+    },
+    {
+      "ref": "feature/character-creator-renovation-v1",
+      "sha": "d7d12467c6742ace060156f37fe19c134381bc20",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/achievement-semantic-readiness-2026-12-08",
+      "sha": "e7e18f15f72eaded05b91b377af665cb0a4b881f",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/branch-lifecycle-readiness-2026-12-08",
+      "sha": "754187d16ac7f7bd87c5c165bc90a28f854e3d27",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/encounter-progression-readiness-2026-12-08",
+      "sha": "d1bc0b228bcb86c00b58543d0ad1bfe357005562",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/gameplay-ui-evolution-plan-2026-12-04",
+      "sha": "df76478e34fd5a3319dba7918af89070ecf971bd",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/hosted-consolidation-preflight-2026-12-09",
+      "sha": "5d655ee7dc2f9cf2bef1128ce1fc0c94ad0ed75e",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/starfall-economic-capacity-audit-2026-12-03",
+      "sha": "21b9b617612430276250a8b41bb1c8ee9d561c23",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/starfall-post-audit-work-readiness-2026-12-03",
+      "sha": "b793c1e80efc1e18e3b911354a88ec937035824f",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/starfall-w1-admission-preflight-2026-12-04",
+      "sha": "a2621b3c80a985af24f1854b42cb6b77041cb06c",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/starfall-w1-master-integration-review-2026-12-05",
+      "sha": "d859823fb04f9a91f80ba0d58019baac370f005a",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/starfall-w1b-execution-hardening-2026-12-04",
+      "sha": "5d62a76bc12527f1670a120d9668204bc0fe2686",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/starfall-w1b2-owner-replay-preparation-2026-12-04",
+      "sha": "57f9ec1728508f463488904ed299af25f15006e0",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/starfall-w1b4-independent-acceptance-preparation-2026-12-05",
+      "sha": "b4c705c0ef085fc6aa8c6b9b1fa8c51b41499427",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/starfall-w2-w3-readiness-2026-12-08",
+      "sha": "b3694daeb0d3f8dd8565f6b67edea0b7f383c578",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/typecheck-d0-d2-readiness-2026-12-08",
+      "sha": "c3af5433be6bcbbd5b140c21992b520311572d86",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/typecheck-d2-integration-readiness-2026-12-09",
+      "sha": "1c2755f0027d7e810c21f73df51f8eca8a6126ab",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/typecheck-d2-master-publication-2026-12-09",
+      "sha": "aa1b0e9c5423609a817d4344a4c0f6ce168e44f7",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/typecheck-debt-decomposition-2026-12-08",
+      "sha": "768e78763747675c91e0c49d052f6536874c9226",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/typecheck-t0a-preparation-2026-12-09",
+      "sha": "6fac3557e65507aa0079811c6fc91f91e7116d9c",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/u1-master-integration-review-2026-12-05",
+      "sha": "b9587377759e99fcdddcf0e930ffa14f9a2737c6",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/u1-scene-first-readiness-2026-12-05",
+      "sha": "d21f8f01e151efbc2c5ca65f2a0c37e4b9b6cb02",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/u1c-contextual-soundings-readiness-2026-12-05",
+      "sha": "d8701bad747945722c2e8a4c70c9a59ed1270070",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/u1d-independent-acceptance-2026-12-05",
+      "sha": "6a39492ab7f5802f787c74f8bb05da6f3b85736d",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/u2-character-inventory-readiness-2026-12-06",
+      "sha": "d493175242909ba0075ed4727ddbfba3e043c67c",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/u2-master-integration-readiness-2026-12-06",
+      "sha": "a3b1a8a54364e07f306f9dae782cd4291582c34a",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/u2-master-publication-2026-12-07",
+      "sha": "a46a6e6149904ac7e3cf0ff55aa8e91738a04aa8",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/u2-milestone-u3-readiness-2026-12-07",
+      "sha": "91d498492738804acf5bc993f4297fb3b96c5622",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/u2c-independent-acceptance-2026-12-06",
+      "sha": "57c3930626e21ea7ae91471499ccd902f6a61b33",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/u2c-label-repair-readiness-2026-12-06",
+      "sha": "3c14875228e7f447b2a5d3cab1269139b43ed9cc",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/u3-master-publication-2026-12-08",
+      "sha": "eada037084b1fd69634424bcfe6ecf1fb2e8558f",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/u3-milestone-classification-2026-12-08",
+      "sha": "4864b3545d85a8133300f5741fadbddca171af9e",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/u3-parallel-connector-preflight-2026-12-07",
+      "sha": "d49066c6e792be69ed62357a93fdbe83cd75750d",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/u3b1-contextual-interaction-readiness-2026-12-07",
+      "sha": "166338f38492a880cecd3cbbf63c312318fc7378",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/u3b2-journal-readiness-2026-12-07",
+      "sha": "133007be51607167c76cb7610f803860b6c3c978",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/u3c-independent-acceptance-readiness-2026-12-07",
+      "sha": "612abaa83107c54b75ebef016e1f39471c60c017",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/u3c-r1-journal-occurrence-repair-2026-12-07",
+      "sha": "c73bdadf0a77dac34263f3364594add3c0c51406",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/u3d-integration-readiness-2026-12-08",
+      "sha": "51b801802ab7d588e238e51da62ed51138c8975a",
+      "github_protected": false
+    },
+    {
+      "ref": "gpt/v8-worker-succession-readiness-2026-12-08",
+      "sha": "b4ec49c9f9553db68c2ec73a33783133ae9d2f8f",
+      "github_protected": false
+    },
+    {
+      "ref": "master",
+      "sha": "b980d7c0ffe7da157580aa0eee1ed28f997e1c33",
+      "github_protected": false
+    },
+    {
+      "ref": "parallel/metabolic-reserve-nourishment-ux-decision-2026-10-21",
+      "sha": "8c7f471f3e2da3e0d940c7e23e11f40527000042",
+      "github_protected": false
+    },
+    {
+      "ref": "parallel/prompt-packaging-integrity-audit",
+      "sha": "58a34e37ee531aa1f6c87086b4a4a6d20d571f9f",
+      "github_protected": false
+    },
+    {
+      "ref": "parallel/ui-guidance-consolidation-2026-10-21",
+      "sha": "8980ea3875491bf631a18926feb75f90ffa1b55f",
+      "github_protected": false
+    },
+    {
+      "ref": "planning/character-creator-trait-system",
+      "sha": "2cf0cb6c5487fc231095415877c8ac7e49fa55b8",
+      "github_protected": false
+    },
+    {
+      "ref": "prep/integrated-gameplay-0-7-readiness-audit",
+      "sha": "59c103c3a06d55f35bffa735fd4b7814dffb583e",
+      "github_protected": false
+    }
+  ],
+  "open_prs": [
+    {
+      "number": 6,
+      "head": "parallel/metabolic-reserve-nourishment-ux-decision-2026-10-21",
+      "head_sha": "8c7f471f3e2da3e0d940c7e23e11f40527000042",
+      "base": "master",
+      "base_sha": "f56229dde859b9374a54368bd8a8fd2a9872daa1",
+      "draft": true
+    },
+    {
+      "number": 7,
+      "head": "codex/character-first-ui",
+      "head_sha": "8610260fd40a7b371a4789e954f53fc884ad71df",
+      "base": "master",
+      "base_sha": "f56229dde859b9374a54368bd8a8fd2a9872daa1",
+      "draft": true
+    },
+    {
+      "number": 8,
+      "head": "codex/persistent-top-bar-ui",
+      "head_sha": "20825cce24703e5066fb827075d5f310e847fb34",
+      "base": "master",
+      "base_sha": "f56229dde859b9374a54368bd8a8fd2a9872daa1",
+      "draft": true
+    },
+    {
+      "number": 9,
+      "head": "codex/mobile-shell-usable-height",
+      "head_sha": "69215b6fa6b4bcc805363171541120645f365d8c",
+      "base": "master",
+      "base_sha": "f56229dde859b9374a54368bd8a8fd2a9872daa1",
+      "draft": true
+    },
+    {
+      "number": 10,
+      "head": "codex/equipment-slot-reequip-repair",
+      "head_sha": "9f390e03a26011213dee53929da309f470adba62",
+      "base": "master",
+      "base_sha": "f56229dde859b9374a54368bd8a8fd2a9872daa1",
+      "draft": true
+    },
+    {
+      "number": 11,
+      "head": "codex/equipment-inventory-ux-stacked",
+      "head_sha": "2d140c4a2693345fa4f8188bb9e2e625b186538f",
+      "base": "codex/character-first-ui",
+      "base_sha": "8610260fd40a7b371a4789e954f53fc884ad71df",
+      "draft": true
+    },
+    {
+      "number": 12,
+      "head": "codex/inventory-consume-stale-guard",
+      "head_sha": "7b6dccf592adbbef05361bb501fceb461dd1f5e5",
+      "base": "codex/equipment-slot-reequip-repair",
+      "base_sha": "9f390e03a26011213dee53929da309f470adba62",
+      "draft": true
+    },
+    {
+      "number": 13,
+      "head": "codex/inventory-bag-exact-target-repair",
+      "head_sha": "c9581eb9834d9c1374560b3a4b26bbdf1dae210d",
+      "base": "codex/inventory-consume-stale-guard",
+      "base_sha": "7b6dccf592adbbef05361bb501fceb461dd1f5e5",
+      "draft": true
+    },
+    {
+      "number": 14,
+      "head": "codex/inventory-ui-selection-safety",
+      "head_sha": "ce2fc143e7e5672c986d162d6ed714bad243ac46",
+      "base": "codex/equipment-inventory-ux-stacked",
+      "base_sha": "2d140c4a2693345fa4f8188bb9e2e625b186538f",
+      "draft": true
+    },
+    {
+      "number": 15,
+      "head": "codex/compact-landscape-domain-rail",
+      "head_sha": "7cb72c3d05667ca92821246d0455c0e6c00eb43c",
+      "base": "codex/mobile-shell-usable-height",
+      "base_sha": "69215b6fa6b4bcc805363171541120645f365d8c",
+      "draft": true
+    },
+    {
+      "number": 16,
+      "head": "codex/stacked-top-resource-meters",
+      "head_sha": "c6d52a7a14f5f70cddcb7299e63e2a0f3ddb13f6",
+      "base": "codex/persistent-top-bar-ui",
+      "base_sha": "20825cce24703e5066fb827075d5f310e847fb34",
+      "draft": true
+    },
+    {
+      "number": 17,
+      "head": "connector/design-attribute-quality-equipment-2026-10-25",
+      "head_sha": "9f427961ebcc2945522aa09e6a4b8985dfd01e65",
+      "base": "master",
+      "base_sha": "5facfee1df8fc740a26191cb576e0d789c5cdfbb",
+      "draft": true
+    },
+    {
+      "number": 18,
+      "head": "connector/gear-cutover-evidence-2026-10-26",
+      "head_sha": "38385da0f643cbaa6f0811d70fbc34c0e89d4639",
+      "base": "master",
+      "base_sha": "a596112acf3945f2bf7c625e943f2511d12aa710",
+      "draft": true
+    },
+    {
+      "number": 19,
+      "head": "connector/clean-equipment-save-epoch-2026-10-26",
+      "head_sha": "62d6cc7b00fdd9f17a4424aafd6527a754b1906c",
+      "base": "master",
+      "base_sha": "a596112acf3945f2bf7c625e943f2511d12aa710",
+      "draft": true
+    },
+    {
+      "number": 20,
+      "head": "codex/gear-instance-fresh-epoch",
+      "head_sha": "0d6debe5c381db3835ff8062d88568fda11dee33",
+      "base": "master",
+      "base_sha": "a596112acf3945f2bf7c625e943f2511d12aa710",
+      "draft": true
+    },
+    {
+      "number": 21,
+      "head": "connector/founder-backstory-dev-spawner-2026-10-26",
+      "head_sha": "ecc688fd923a65228d868767a58e7b02f1d41bdd",
+      "base": "master",
+      "base_sha": "a596112acf3945f2bf7c625e943f2511d12aa710",
+      "draft": true
+    },
+    {
+      "number": 22,
+      "head": "codex/echo-dev-console",
+      "head_sha": "8ea456e03f12bb059ab5c12a63101749638786a9",
+      "base": "master",
+      "base_sha": "a596112acf3945f2bf7c625e943f2511d12aa710",
+      "draft": true
+    },
+    {
+      "number": 23,
+      "head": "connector/echo-dev-acceptance-preflight-2026-10-26",
+      "head_sha": "222db93b649913ca3802a95b4a0395e7f2b5641d",
+      "base": "master",
+      "base_sha": "a596112acf3945f2bf7c625e943f2511d12aa710",
+      "draft": true
+    },
+    {
+      "number": 24,
+      "head": "connector/barebones-playable-ui-planning-2026-10-26",
+      "head_sha": "efc233f67c131073e39dc15f878e1486b80b6474",
+      "base": "master",
+      "base_sha": "a596112acf3945f2bf7c625e943f2511d12aa710",
+      "draft": true
+    },
+    {
+      "number": 25,
+      "head": "codex/echo-dev-hardening",
+      "head_sha": "4ce26ee1b4c3bbb5e2bbd4d77289aca3a79aa2f0",
+      "base": "codex/echo-dev-console",
+      "base_sha": "8ea456e03f12bb059ab5c12a63101749638786a9",
+      "draft": true
+    },
+    {
+      "number": 26,
+      "head": "connector/area-integration-source-evidence-2026-10-26",
+      "head_sha": "3c5dca8f0950b3ffed3ab8a98f2ea7c21b93b6b1",
+      "base": "master",
+      "base_sha": "a596112acf3945f2bf7c625e943f2511d12aa710",
+      "draft": true
+    },
+    {
+      "number": 27,
+      "head": "codex/native-gear-fresh-cutover",
+      "head_sha": "b1bb93c82b45dee9a6f64a496c0dd3b67ae1375e",
+      "base": "codex/gear-instance-fresh-epoch",
+      "base_sha": "0d6debe5c381db3835ff8062d88568fda11dee33",
+      "draft": true
+    },
+    {
+      "number": 28,
+      "head": "codex/native-gear-contract-cutover",
+      "head_sha": "bcdedd4dd448158a326c0299c6ab19551ca53d59",
+      "base": "codex/native-gear-fresh-cutover",
+      "base_sha": "b1bb93c82b45dee9a6f64a496c0dd3b67ae1375e",
+      "draft": true
+    },
+    {
+      "number": 29,
+      "head": "codex/native-gear-positive-v3",
+      "head_sha": "1e93174129f0bc0f2ebb82b34c4db43c4bc4085c",
+      "base": "codex/native-gear-contract-cutover",
+      "base_sha": "bcdedd4dd448158a326c0299c6ab19551ca53d59",
+      "draft": true
+    },
+    {
+      "number": 30,
+      "head": "codex/native-gear-v3-publication",
+      "head_sha": "2d7f809e34e5c90ff2a9c6c63a1bc735e9d1a1e4",
+      "base": "codex/native-gear-positive-v3",
+      "base_sha": "1e93174129f0bc0f2ebb82b34c4db43c4bc4085c",
+      "draft": true
+    },
+    {
+      "number": 31,
+      "head": "codex/native-gear-owner-action",
+      "head_sha": "f1fbe5f86efda7e4eefd483b4858ca634cf941a9",
+      "base": "codex/native-gear-v3-publication",
+      "base_sha": "2d7f809e34e5c90ff2a9c6c63a1bc735e9d1a1e4",
+      "draft": true
+    },
+    {
+      "number": 32,
+      "head": "codex/native-gear-fungible-use",
+      "head_sha": "c1cc26289a5a77528decb62b732206af2015bdc6",
+      "base": "codex/native-gear-owner-action",
+      "base_sha": "f1fbe5f86efda7e4eefd483b4858ca634cf941a9",
+      "draft": true
+    },
+    {
+      "number": 33,
+      "head": "codex/native-gear-survey-readers",
+      "head_sha": "017080ff0556a7471950b5c9c51b349e8645a161",
+      "base": "codex/native-gear-fungible-use",
+      "base_sha": "c1cc26289a5a77528decb62b732206af2015bdc6",
+      "draft": true
+    },
+    {
+      "number": 34,
+      "head": "codex/native-v3-survey-witness",
+      "head_sha": "83f4fc8f288a00899fa8ed0e6fb92f08ff887ad7",
+      "base": "codex/native-gear-survey-readers",
+      "base_sha": "017080ff0556a7471950b5c9c51b349e8645a161",
+      "draft": true
+    },
+    {
+      "number": 35,
+      "head": "codex/native-v3-survey-command",
+      "head_sha": "db1d9441c247494b92ed0258bbcb00370a366317",
+      "base": "codex/native-v3-survey-witness",
+      "base_sha": "83f4fc8f288a00899fa8ed0e6fb92f08ff887ad7",
+      "draft": true
+    },
+    {
+      "number": 36,
+      "head": "codex/native-v3-survey-retained",
+      "head_sha": "93a1b06c9fc1b83b14df264fb26ba96b9574e390",
+      "base": "codex/native-v3-survey-command",
+      "base_sha": "db1d9441c247494b92ed0258bbcb00370a366317",
+      "draft": true
+    },
+    {
+      "number": 37,
+      "head": "codex/native-v3-survey-mutation",
+      "head_sha": "d5983b481761f07ec7d74dc343a1ef5c145cf182",
+      "base": "codex/native-v3-survey-retained",
+      "base_sha": "93a1b06c9fc1b83b14df264fb26ba96b9574e390",
+      "draft": true
+    },
+    {
+      "number": 38,
+      "head": "codex/native-v3-survey-ledger",
+      "head_sha": "f8efcff7510c2deebfa71d6948b32c8c4f054414",
+      "base": "codex/native-v3-survey-mutation",
+      "base_sha": "d5983b481761f07ec7d74dc343a1ef5c145cf182",
+      "draft": true
+    },
+    {
+      "number": 39,
+      "head": "codex/native-v3-survey-four-stage",
+      "head_sha": "ed351578f57a6f44a257c79715b55b46c3c9617b",
+      "base": "codex/native-v3-survey-ledger",
+      "base_sha": "f8efcff7510c2deebfa71d6948b32c8c4f054414",
+      "draft": true
+    },
+    {
+      "number": 40,
+      "head": "connector/tool-held-station-access-expansion-plan-2026-10-28",
+      "head_sha": "5e4196b5ed62f168cd1089cd240adea7127e1db7",
+      "base": "master",
+      "base_sha": "a596112acf3945f2bf7c625e943f2511d12aa710",
+      "draft": true
+    },
+    {
+      "number": 41,
+      "head": "codex/native-v3-account-descendant",
+      "head_sha": "a3f24c9177034adf4f4068f356d4b0c39337b207",
+      "base": "codex/native-v3-survey-four-stage",
+      "base_sha": "ed351578f57a6f44a257c79715b55b46c3c9617b",
+      "draft": true
+    },
+    {
+      "number": 42,
+      "head": "codex/native-v3-lifecycle-gate",
+      "head_sha": "4b68c864f8f8a58dffef6dededcdc75de429a43d",
+      "base": "codex/native-v3-account-descendant",
+      "base_sha": "a3f24c9177034adf4f4068f356d4b0c39337b207",
+      "draft": true
+    },
+    {
+      "number": 43,
+      "head": "codex/native-v3-normal-defeat",
+      "head_sha": "8a03c461ad8f06e7ea70389a7c3d6304b2368473",
+      "base": "codex/native-v3-lifecycle-gate",
+      "base_sha": "4b68c864f8f8a58dffef6dededcdc75de429a43d",
+      "draft": true
+    },
+    {
+      "number": 44,
+      "head": "codex/native-v3-pending-defeat",
+      "head_sha": "022fe22def299cf9fc357058a0214e83875af24b",
+      "base": "codex/native-v3-normal-defeat",
+      "base_sha": "8a03c461ad8f06e7ea70389a7c3d6304b2368473",
+      "draft": true
+    },
+    {
+      "number": 45,
+      "head": "connector/area-atlas-gameplay-surface-preflight-2026-10-28",
+      "head_sha": "620c0e630dabd3d8d85966e253e715383135db1d",
+      "base": "master",
+      "base_sha": "a596112acf3945f2bf7c625e943f2511d12aa710",
+      "draft": true
+    },
+    {
+      "number": 46,
+      "head": "connector/religion-elemental-cultural-faith-direction-2026-10-28",
+      "head_sha": "4208a485e00edfcc345cf81e260992267f9e4baa",
+      "base": "master",
+      "base_sha": "a596112acf3945f2bf7c625e943f2511d12aa710",
+      "draft": true
+    },
+    {
+      "number": 47,
+      "head": "codex/native-v3-selected-activation",
+      "head_sha": "3201c1c715aae7c96357426691504fb5d394dba3",
+      "base": "codex/native-v3-pending-defeat",
+      "base_sha": "022fe22def299cf9fc357058a0214e83875af24b",
+      "draft": true
+    },
+    {
+      "number": 48,
+      "head": "codex/native-v3-selected-caller-gate",
+      "head_sha": "108224908073662eff97a782454d1315ec8d8377",
+      "base": "codex/native-v3-selected-activation",
+      "base_sha": "3201c1c715aae7c96357426691504fb5d394dba3",
+      "draft": true
+    },
+    {
+      "number": 49,
+      "head": "codex/native-v3-selected-render",
+      "head_sha": "a625cea2ac0ff5bfbba111cea724e6ae31aee56f",
+      "base": "codex/native-v3-selected-caller-gate",
+      "base_sha": "108224908073662eff97a782454d1315ec8d8377",
+      "draft": true
+    },
+    {
+      "number": 50,
+      "head": "codex/native-v3-character-panel",
+      "head_sha": "5fc741aa958528fe93c4b2032ce4d47e6a65d5b6",
+      "base": "codex/native-v3-selected-render",
+      "base_sha": "a625cea2ac0ff5bfbba111cea724e6ae31aee56f",
+      "draft": true
+    },
+    {
+      "number": 51,
+      "head": "codex/native-v3-selected-session",
+      "head_sha": "586b0c67d0edf0bd1a67f20efaacd11bc7fdf3bb",
+      "base": "codex/native-v3-character-panel",
+      "base_sha": "5fc741aa958528fe93c4b2032ce4d47e6a65d5b6",
+      "draft": true
+    },
+    {
+      "number": 52,
+      "head": "codex/native-v3-selected-gameplay-host",
+      "head_sha": "5b8a36e76e0f4cf55fe420e520dc6a0f9cc0f318",
+      "base": "codex/native-v3-selected-session",
+      "base_sha": "586b0c67d0edf0bd1a67f20efaacd11bc7fdf3bb",
+      "draft": true
+    },
+    {
+      "number": 53,
+      "head": "codex/native-v3-selected-combat-host",
+      "head_sha": "c421db115b4e5ba5afcd69ce4e1fda9969be3a56",
+      "base": "codex/native-v3-selected-gameplay-host",
+      "base_sha": "5b8a36e76e0f4cf55fe420e520dc6a0f9cc0f318",
+      "draft": true
+    },
+    {
+      "number": 54,
+      "head": "codex/native-v3-selected-terminal-host",
+      "head_sha": "a1780cac75b15535842ee24c666cb97e9b88ee05",
+      "base": "codex/native-v3-selected-combat-host",
+      "base_sha": "c421db115b4e5ba5afcd69ce4e1fda9969be3a56",
+      "draft": true
+    },
+    {
+      "number": 55,
+      "head": "codex/native-v3-selected-pending-host",
+      "head_sha": "9e7ae00f308851e18477e871648aae2e951bf487",
+      "base": "codex/native-v3-selected-terminal-host",
+      "base_sha": "a1780cac75b15535842ee24c666cb97e9b88ee05",
+      "draft": true
+    },
+    {
+      "number": 56,
+      "head": "codex/native-v3-selected-atomic-gate",
+      "head_sha": "49bdc371ab7878eeb939c8726742cba88de188e8",
+      "base": "codex/native-v3-selected-pending-host",
+      "base_sha": "9e7ae00f308851e18477e871648aae2e951bf487",
+      "draft": true
+    },
+    {
+      "number": 57,
+      "head": "codex/native-v3-selected-epochapp",
+      "head_sha": "636ffa5cef6f971ea8b6f02be5b4dd2a2305a848",
+      "base": "codex/native-v3-selected-atomic-gate",
+      "base_sha": "49bdc371ab7878eeb939c8726742cba88de188e8",
+      "draft": true
+    },
+    {
+      "number": 58,
+      "head": "codex/native-v3-selected-route-candidate",
+      "head_sha": "519389a8e1683f62f2fba007bc6075091222b9c1",
+      "base": "codex/native-v3-selected-epochapp",
+      "base_sha": "636ffa5cef6f971ea8b6f02be5b4dd2a2305a848",
+      "draft": true
+    },
+    {
+      "number": 59,
+      "head": "codex/native-v3-selected-lifecycle-gate",
+      "head_sha": "760e78d9f649a6c74e5aca677e50c8b2ae9abd0b",
+      "base": "codex/native-v3-selected-route-candidate",
+      "base_sha": "519389a8e1683f62f2fba007bc6075091222b9c1",
+      "draft": true
+    },
+    {
+      "number": 60,
+      "head": "codex/native-v3-selected-use-defeat-failure",
+      "head_sha": "9f713750a35fec35a0d0e797d16ed3c3869e061a",
+      "base": "codex/native-v3-selected-lifecycle-gate",
+      "base_sha": "760e78d9f649a6c74e5aca677e50c8b2ae9abd0b",
+      "draft": true
+    },
+    {
+      "number": 61,
+      "head": "codex/native-v3-selected-use-fault-gate",
+      "head_sha": "adc6fed796339b87fde47edeb105024c255772ad",
+      "base": "codex/native-v3-selected-use-defeat-failure",
+      "base_sha": "9f713750a35fec35a0d0e797d16ed3c3869e061a",
+      "draft": true
+    },
+    {
+      "number": 62,
+      "head": "codex/native-v3-selected-ration-ack-gate",
+      "head_sha": "9a878fe0a501d36510735f52e4852b460726bb1f",
+      "base": "codex/native-v3-selected-use-fault-gate",
+      "base_sha": "adc6fed796339b87fde47edeb105024c255772ad",
+      "draft": true
+    },
+    {
+      "number": 63,
+      "head": "codex/native-v3-selected-fault-recovery",
+      "head_sha": "2558c57da07a37fa2e0aebed77ffbfba37351e08",
+      "base": "codex/native-v3-selected-ration-ack-gate",
+      "base_sha": "9a878fe0a501d36510735f52e4852b460726bb1f",
+      "draft": true
+    },
+    {
+      "number": 64,
+      "head": "codex/native-v3-staging-candidate",
+      "head_sha": "8932e7422e4aeb406c2c5fbeecacf4e59c834fb6",
+      "base": "codex/native-v3-integration-audit",
+      "base_sha": "724f1cfc7b53bb5c2741412a9c38ce5c97679a4d",
+      "draft": true
+    },
+    {
+      "number": 65,
+      "head": "codex/native-v3-staging-packaging",
+      "head_sha": "e4e4e641e763cd1b7c2046a0d8775c06ab9837cd",
+      "base": "codex/native-v3-staging-candidate",
+      "base_sha": "8932e7422e4aeb406c2c5fbeecacf4e59c834fb6",
+      "draft": true
+    },
+    {
+      "number": 66,
+      "head": "codex/native-v3-staging-publication-evidence",
+      "head_sha": "05d1c8533afe2295d29808a8cd7868a3db263738",
+      "base": "codex/native-v3-staging-packaging",
+      "base_sha": "e4e4e641e763cd1b7c2046a0d8775c06ab9837cd",
+      "draft": true
+    },
+    {
+      "number": 67,
+      "head": "codex/native-v3-harbormast-passage",
+      "head_sha": "747bd6cba50370c7891a72d6f2b958d1df1d8e2d",
+      "base": "codex/native-v3-staging-publication-evidence",
+      "base_sha": "05d1c8533afe2295d29808a8cd7868a3db263738",
+      "draft": true
+    },
+    {
+      "number": 68,
+      "head": "codex/native-v3-passenger-sustenance",
+      "head_sha": "658111eff37a21fb02cee8831251a4f28b36ef3c",
+      "base": "codex/native-v3-harbormast-passage",
+      "base_sha": "747bd6cba50370c7891a72d6f2b958d1df1d8e2d",
+      "draft": true
+    },
+    {
+      "number": 69,
+      "head": "codex/native-v3-reef-return-repair",
+      "head_sha": "2b8214476bf0b11433c624fecf4207618b49fe9d",
+      "base": "codex/native-v3-pr68-hosted-evidence",
+      "base_sha": "15329022285ba3b5a63d27549cdfd0c191eee460",
+      "draft": true
+    },
+    {
+      "number": 70,
+      "head": "codex/native-v3-soundings-turn-in",
+      "head_sha": "fad907301d85786feaeed9cf8fecf64bc9d37949",
+      "base": "codex/native-v3-reef-return-repair",
+      "base_sha": "2b8214476bf0b11433c624fecf4207618b49fe9d",
+      "draft": true
+    },
+    {
+      "number": 71,
+      "head": "codex/native-v3-contextual-consumption-prework",
+      "head_sha": "6878141f7d27727a0b443cdbf08abe1a2d51b2d9",
+      "base": "codex/native-v3-soundings-turn-in",
+      "base_sha": "fad907301d85786feaeed9cf8fecf64bc9d37949",
+      "draft": true
+    },
+    {
+      "number": 72,
+      "head": "codex/native-v3-food-combat-legality",
+      "head_sha": "cc7ad40f6669b7063521e1170214fe5aa0f0e95c",
+      "base": "codex/native-v3-soundings-turn-in",
+      "base_sha": "fad907301d85786feaeed9cf8fecf64bc9d37949",
+      "draft": true
+    },
+    {
+      "number": 73,
+      "head": "codex/native-v3-food-selected-acceptance",
+      "head_sha": "72df5d6fb01c12447a0a131dfae6975b20dd2a53",
+      "base": "codex/native-v3-food-combat-legality",
+      "base_sha": "cc7ad40f6669b7063521e1170214fe5aa0f0e95c",
+      "draft": true
+    },
+    {
+      "number": 76,
+      "head": "connector/first-world-settlement-distribution-policy-pilots-2026-11-12",
+      "head_sha": "ae4067b48125b64d0f253a2c0432010cec6bb7ef",
+      "base": "master",
+      "base_sha": "343d14ce79b17b5ad9badc06c65f986ebfd7ecf2",
+      "draft": true
+    },
+    {
+      "number": 77,
+      "head": "connector/first-world-map-review-vite-2026-11-12",
+      "head_sha": "735020177638b1f5b69ac8327e06b5210e83f4c5",
+      "base": "master",
+      "base_sha": "343d14ce79b17b5ad9badc06c65f986ebfd7ecf2",
+      "draft": true
+    },
+    {
+      "number": 78,
+      "head": "connector/first-world-mixed-landmass-review-queue-2026-11-12",
+      "head_sha": "41a8ab1dd8c35cae12c8b392fa12da55c74401db",
+      "base": "connector/first-world-map-review-vite-2026-11-12",
+      "base_sha": "735020177638b1f5b69ac8327e06b5210e83f4c5",
+      "draft": true
+    },
+    {
+      "number": 79,
+      "head": "connector/first-world-raster-macro-evidence-pilot-2026-11-12",
+      "head_sha": "da45c0d21c15f403bcd173016ed2e88149e98f30",
+      "base": "connector/first-world-mixed-landmass-review-queue-2026-11-12",
+      "base_sha": "41a8ab1dd8c35cae12c8b392fa12da55c74401db",
+      "draft": true
+    },
+    {
+      "number": 80,
+      "head": "connector/first-world-landmass-first-kaelvar-r0-r3-plan-2026-11-13",
+      "head_sha": "8731864d809bb8a18d6d74f4003b9cc941eb0e00",
+      "base": "connector/first-world-raster-macro-evidence-pilot-2026-11-12",
+      "base_sha": "da45c0d21c15f403bcd173016ed2e88149e98f30",
+      "draft": true
+    },
+    {
+      "number": 82,
+      "head": "connector/c1-coordinate-geography-registry-2026-11-13",
+      "head_sha": "6efb4a81583911c13657eb87d2c0ab009048c909",
+      "base": "master",
+      "base_sha": "68a0057b69ff1ab7ebf640dff5fc80c53dc07468",
+      "draft": true
+    },
+    {
+      "number": 83,
+      "head": "connector/c1f-kaelvar-placement-revision-2026-11-13",
+      "head_sha": "f646a504e34d63fa6bbe44def222a9dffdeeac30",
+      "base": "connector/c1-coordinate-geography-registry-2026-11-13",
+      "base_sha": "6efb4a81583911c13657eb87d2c0ab009048c909",
+      "draft": true
+    },
+    {
+      "number": 84,
+      "head": "connector/c1g-kaelvar-coastal-salt-basin-evidence-2026-11-13",
+      "head_sha": "ccbdcd41a48e48ffdd558a027bc55e808813e18f",
+      "base": "connector/c1f-kaelvar-placement-revision-2026-11-13",
+      "base_sha": "f646a504e34d63fa6bbe44def222a9dffdeeac30",
+      "draft": true
+    },
+    {
+      "number": 85,
+      "head": "connector/c1h-kaelvar-source-landform-diagnostics-2026-11-13",
+      "head_sha": "4295621d7ead2d4b0659604268b7ac16af6feb39",
+      "base": "connector/c1g-kaelvar-coastal-salt-basin-evidence-2026-11-13",
+      "base_sha": "ccbdcd41a48e48ffdd558a027bc55e808813e18f",
+      "draft": true
+    },
+    {
+      "number": 86,
+      "head": "connector/c1i-kaelvar-ink-water-separation-2026-11-13",
+      "head_sha": "78dca6f777fbec1423ffdd0229b8c432cb30a388",
+      "base": "connector/c1h-kaelvar-source-landform-diagnostics-2026-11-13",
+      "base_sha": "4295621d7ead2d4b0659604268b7ac16af6feb39",
+      "draft": true
+    },
+    {
+      "number": 87,
+      "head": "connector/c1j-kaelvar-vector-coastline-intake-2026-11-13",
+      "head_sha": "9ece169f29c4560603060607aeb3d66abf09e08d",
+      "base": "connector/c1i-kaelvar-ink-water-separation-2026-11-13",
+      "base_sha": "78dca6f777fbec1423ffdd0229b8c432cb30a388",
+      "draft": true
+    }
+  ],
+  "compared_refs": [
+    {
+      "ref": "codex/new-ui-mainline-final-2026-11-23",
+      "sha": "ae74fea0a17b1ec809ec5c12fc1a22fdeb090656",
+      "ahead": 0,
+      "behind": 247,
+      "changed_paths": 0,
+      "open_pr_numbers": []
+    },
+    {
+      "ref": "codex/selected-world-creator-ux-2026-11-23",
+      "sha": "3789c12b99af439ab401f282f8d0302f79f7f210",
+      "ahead": 0,
+      "behind": 250,
+      "changed_paths": 0,
+      "open_pr_numbers": []
+    },
+    {
+      "ref": "codex/selected-world-entry-creator-2026-11-23",
+      "sha": "acd4d61d6c8c14252d1d44330aa76a23a723e726",
+      "ahead": 0,
+      "behind": 251,
+      "changed_paths": 0,
+      "open_pr_numbers": []
+    },
+    {
+      "ref": "codex/selected-world-character-creator-2026-11-22",
+      "sha": "f415c5c4ab627b524b067189f289c70ee1fdb717",
+      "ahead": 0,
+      "behind": 253,
+      "changed_paths": 0,
+      "open_pr_numbers": []
+    },
+    {
+      "ref": "codex/functional-world-integration-preview-2026-11-22",
+      "sha": "bae33e656b8c1e472a3d9f7abb050d47829d48e6",
+      "ahead": 0,
+      "behind": 255,
+      "changed_paths": 0,
+      "open_pr_numbers": []
+    },
+    {
+      "ref": "codex/selective-ui-consolidation-2026-11-22",
+      "sha": "7d96447ecce76fce6b67a7928f0b9070941d4aee",
+      "ahead": 0,
+      "behind": 257,
+      "changed_paths": 0,
+      "open_pr_numbers": []
+    },
+    {
+      "ref": "codex/l1-branded-welcome-account-entry-2026-11-11",
+      "sha": "14aa6380a3a6bb4aae35e0712169c302758d97d5",
+      "ahead": 0,
+      "behind": 511,
+      "changed_paths": 0,
+      "open_pr_numbers": []
+    },
+    {
+      "ref": "codex/ui-shell-account-first-slice-2026-11-21",
+      "sha": "7624adc2f54b72204717ad18a2e4294454d9bfb1",
+      "ahead": 20,
+      "behind": 259,
+      "changed_paths": 30,
+      "open_pr_numbers": []
+    },
+    {
+      "ref": "codex/a3b-world-creator-integration-2026-11-22",
+      "sha": "4c38da5905f253cc704176f3f91dd7e7f44a61e6",
+      "ahead": 30,
+      "behind": 368,
+      "changed_paths": 61,
+      "open_pr_numbers": []
+    },
+    {
+      "ref": "codex/a3b-chromium-matrix-2026-11-22",
+      "sha": "f705857c491b8841e97101a7e3f1fbb225d343c0",
+      "ahead": 32,
+      "behind": 368,
+      "changed_paths": 62,
+      "open_pr_numbers": []
+    },
+    {
+      "ref": "connector/a3b-independent-connector-source-audit-2026-11-22",
+      "sha": "77afc6b51e1057b1dc3b389fbf19f10417a7c925",
+      "ahead": 32,
+      "behind": 368,
+      "changed_paths": 62,
+      "open_pr_numbers": []
+    },
+    {
+      "ref": "codex/typecheck-d0-d2-2026-12-08",
+      "sha": "b980d7c0ffe7da157580aa0eee1ed28f997e1c33",
+      "ahead": 0,
+      "behind": 0,
+      "changed_paths": 0,
+      "open_pr_numbers": []
+    },
+    {
+      "ref": "gpt/typecheck-d2-master-publication-2026-12-09",
+      "sha": "aa1b0e9c5423609a817d4344a4c0f6ce168e44f7",
+      "ahead": 0,
+      "behind": 2,
+      "changed_paths": 0,
+      "open_pr_numbers": []
+    },
+    {
+      "ref": "gpt/typecheck-d2-integration-readiness-2026-12-09",
+      "sha": "1c2755f0027d7e810c21f73df51f8eca8a6126ab",
+      "ahead": 0,
+      "behind": 9,
+      "changed_paths": 0,
+      "open_pr_numbers": []
+    },
+    {
+      "ref": "gpt/typecheck-t0a-preparation-2026-12-09",
+      "sha": "6fac3557e65507aa0079811c6fc91f91e7116d9c",
+      "ahead": 1,
+      "behind": 0,
+      "changed_paths": 6,
+      "open_pr_numbers": []
+    },
+    {
+      "ref": "codex/typecheck-t0a-baseline-2026-12-09",
+      "sha": "f290def9ec42e96a06003fa644b7ad0c7b33f8eb",
+      "ahead": 2,
+      "behind": 0,
+      "changed_paths": 8,
+      "open_pr_numbers": []
+    },
+    {
+      "ref": "gpt/hosted-consolidation-preflight-2026-12-09",
+      "sha": "5d655ee7dc2f9cf2bef1128ce1fc0c94ad0ed75e",
+      "ahead": 2,
+      "behind": 0,
+      "changed_paths": 2,
+      "open_pr_numbers": []
+    }
+  ]
+}
