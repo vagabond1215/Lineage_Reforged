@@ -1,3 +1,10 @@
+## 2026-12-08 Eastern — D0/D2 bounded debt preparation (Connector)
+
+- **Disposition:** `TYPECHECK_D0_D2_READY_FOR_LOCAL_EXECUTION / MASTER_PUBLICATION_HELD`. Unversioned under DEV-0.7.9, Game 0.1.1-prealpha / INTEGRATED_LOOP. Master `0c1756917eae6f55656db61281d2df0e09cc686e` unchanged. Development/Game-version impact none.
+- **Checks:** D tested base to current master 14 commits/16 docs only; exact prior decomposition evidence from `768e78763747675c91e0c49d052f6536874c9226`, current six caller and three receiver sources reviewed. Eleven targeted TS2375 diagnostics, predicted 107 remaining only on exact reduction, no clean-build claim. Bare-Node spot-check errors from classification require local runner/evidence investigation. No local tests or compiler run by Connector.
+- **Files:** [D0/D2 work order](typecheck-d0-d2-work-order-2026-12-08.md), [original decomposition](evidence/typecheck-debt-decomposition-2026-12-08.md), four coordination docs on `gpt/typecheck-d0-d2-readiness-2026-12-08` from exact master. No stale sibling merge or executable edits.
+- **Next:** separate owner execution, D0 checkpoint then conditional D2 six-caller repair, local source closure, fresh affected tests and browser checks, exact diagnostic delta, isolated remote receipt. Stop at `TYPECHECK_D0_RECONCILED / D2_OPTIONAL_PROP_REPAIR_LOCAL_PASS / MASTER_PUBLICATION_HELD` or precise blocker. Other clusters, gameplay, milestone, retirement and deployment held.
+
 ## 2026-12-08 Eastern — Post-U3 milestone classification
 
 - **Disposition.** `U3_MILESTONE_CLASSIFIED / DEV-0.7.9_ACCEPTED` upon verified master publication. **DEV-0.7.9 - Contextual Interactions and Commitment Journal**. Development impact `advances_current_band`, Game-version impact `none`. Game `0.1.1-prealpha`, Early Pre-Alpha / First Playable, `INTEGRATED_LOOP`. Primary development milestone, no parent. Package S, authenticated local Codex checkout with Git, bounded source verification and GitHub readback. First durable checkpoint is the classification receipt.
