@@ -53,6 +53,7 @@ export function WorldPanel({ accent, searchQuery, pinnedIds, onTogglePin }: Worl
   );
   const selectedItem =
     filteredItems.find((item) => item.id === selectedIds[activeSection]) ?? filteredItems[0];
+  const selectedItemId = selectedItem?.id;
   const selectedWorldLocation =
     worldData.locations.find((location) => location.id === selectedIds['world-map']) ??
     worldData.locations[0];
@@ -306,7 +307,7 @@ export function WorldPanel({ accent, searchQuery, pinnedIds, onTogglePin }: Worl
           <SelectionList
             title={worldData.sections.find((section) => section.id === activeSection)?.label ?? 'World'}
             items={filteredItems}
-            selectedId={selectedItem?.id}
+            {...(selectedItemId !== undefined ? { selectedId: selectedItemId } : {})}
             onSelect={(id) =>
               setSelectedIds((current) => ({
                 ...current,
@@ -323,8 +324,8 @@ export function WorldPanel({ accent, searchQuery, pinnedIds, onTogglePin }: Worl
       detailPanel={
         <PanelDetailStack
           accent={accent}
-          primary={primaryDetail}
-          sectionDetail={windowDetail}
+          {...(primaryDetail !== undefined ? { primary: primaryDetail } : {})}
+          {...(windowDetail !== undefined ? { sectionDetail: windowDetail } : {})}
           emptyTitle="Details"
           emptyMessage="Select a world record to inspect."
         />

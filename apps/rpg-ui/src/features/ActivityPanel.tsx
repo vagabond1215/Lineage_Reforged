@@ -75,6 +75,7 @@ export function ActivityPanel({
   );
   const selectedItem =
     filteredItems.find((item) => item.id === selectedIds[activeSection]) ?? filteredItems[0];
+  const selectedItemId = selectedItem?.id;
   const currentLocationLabel = getCurrentLocationLabel(snapshot);
   const windowDetail = activityData.windowDetails[activeSection];
   const primaryDetail = selectedItem
@@ -354,7 +355,7 @@ export function ActivityPanel({
           <SelectionList
             title={activityData.sections.find((section) => section.id === activeSection)?.label ?? 'Activity'}
             items={filteredItems}
-            selectedId={selectedItem?.id}
+            {...(selectedItemId !== undefined ? { selectedId: selectedItemId } : {})}
             onSelect={(id) =>
               setSelectedIds((current) => ({
                 ...current,
@@ -372,8 +373,8 @@ export function ActivityPanel({
       detailPanel={
         <PanelDetailStack
           accent={accent}
-          primary={primaryDetail}
-          sectionDetail={windowDetail}
+          {...(primaryDetail !== undefined ? { primary: primaryDetail } : {})}
+          {...(windowDetail !== undefined ? { sectionDetail: windowDetail } : {})}
           emptyTitle="Details"
           emptyMessage="Select an operation, business, or job to inspect."
         />

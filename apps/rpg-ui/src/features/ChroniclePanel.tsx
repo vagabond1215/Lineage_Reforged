@@ -31,6 +31,7 @@ export function ChroniclePanel({
     return sectionMatches && matchesQuery(searchQuery, item.title, item.subtitle, item.tags, item.detailSummary);
   });
   const selectedItem = filteredItems.find((item) => item.id === selectedId) ?? filteredItems[0];
+  const selectedItemId = selectedItem?.id;
   const windowDetail = chronicleData.windowDetails[activeSection];
   const primaryDetail = selectedItem
     ? {
@@ -75,7 +76,7 @@ export function ChroniclePanel({
           <SelectionList
             title={chronicleData.sections.find((section) => section.id === activeSection)?.label ?? 'Chronicle'}
             items={filteredItems}
-            selectedId={selectedItem?.id}
+            {...(selectedItemId !== undefined ? { selectedId: selectedItemId } : {})}
             onSelect={setSelectedId}
             pinnedIds={pinnedIds}
             onTogglePin={onTogglePin}
@@ -87,8 +88,8 @@ export function ChroniclePanel({
       detailPanel={
         <PanelDetailStack
           accent={accent}
-          primary={primaryDetail}
-          sectionDetail={windowDetail}
+          {...(primaryDetail !== undefined ? { primary: primaryDetail } : {})}
+          {...(windowDetail !== undefined ? { sectionDetail: windowDetail } : {})}
           emptyTitle="Details"
           emptyMessage="Choose a chronicle entry to inspect event outcomes."
         />

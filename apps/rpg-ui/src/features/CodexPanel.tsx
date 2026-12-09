@@ -67,6 +67,7 @@ export function CodexPanel({ accent, searchQuery, pinnedIds, onTogglePin, initia
 
   const selectedItem =
     filteredItems.find((item) => item.id === selectedIds[activeSection]) ?? filteredItems[0];
+  const selectedItemId = selectedItem?.id;
   const geographicDetail = viewModel.character.windowDetails['geographic-knowledge'];
   const windowDetail = activeSection === 'atlas' && geographicDetail
     ? {
@@ -142,7 +143,7 @@ export function CodexPanel({ accent, searchQuery, pinnedIds, onTogglePin, initia
           <SelectionList
             title={activeSectionLabel}
             items={filteredItems}
-            selectedId={selectedItem?.id}
+            {...(selectedItemId !== undefined ? { selectedId: selectedItemId } : {})}
             onSelect={(id) =>
               setSelectedIds((current) => ({
                 ...current,
@@ -159,8 +160,8 @@ export function CodexPanel({ accent, searchQuery, pinnedIds, onTogglePin, initia
       detailPanel={
         <PanelDetailStack
           accent={accent}
-          primary={primaryDetail}
-          sectionDetail={windowDetail}
+          {...(primaryDetail !== undefined ? { primary: primaryDetail } : {})}
+          {...(windowDetail !== undefined ? { sectionDetail: windowDetail } : {})}
           emptyTitle="Details"
           emptyMessage="Choose a codex entry to inspect."
         />

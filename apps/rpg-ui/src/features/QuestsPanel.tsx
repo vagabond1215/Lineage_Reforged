@@ -42,6 +42,7 @@ export function QuestsPanel({ accent, searchQuery, pinnedIds, onTogglePin }: Que
     return sectionMatches && matchesQuery(searchQuery, item.title, item.subtitle, item.tags, item.detailSummary);
   });
   const selectedItem = filteredItems.find((item) => item.id === selectedId) ?? filteredItems[0];
+  const selectedItemId = selectedItem?.id;
   const questCommandState = selectedItem ? getQuestCommandState(snapshot, selectedItem.id) : null;
   const isSoundings = selectedItem?.id === 'quest.ashen_reef_survey';
   const soundingsPlan = isSoundings ? resolvePlayerSoundingsTurnIn(snapshot) : null;
@@ -164,7 +165,7 @@ export function QuestsPanel({ accent, searchQuery, pinnedIds, onTogglePin }: Que
           <SelectionList
             title={questData.sections.find((section) => section.id === activeSection)?.label ?? 'Quests'}
             items={filteredItems}
-            selectedId={selectedItem?.id}
+            {...(selectedItemId !== undefined ? { selectedId: selectedItemId } : {})}
             onSelect={setSelectedId}
             pinnedIds={pinnedIds}
             onTogglePin={onTogglePin}
@@ -176,8 +177,8 @@ export function QuestsPanel({ accent, searchQuery, pinnedIds, onTogglePin }: Que
       detailPanel={
         <PanelDetailStack
           accent={accent}
-          primary={primaryDetail}
-          sectionDetail={windowDetail}
+          {...(primaryDetail !== undefined ? { primary: primaryDetail } : {})}
+          {...(windowDetail !== undefined ? { sectionDetail: windowDetail } : {})}
           emptyTitle="Details"
           emptyMessage="Choose a quest to inspect objectives and rewards."
         />
