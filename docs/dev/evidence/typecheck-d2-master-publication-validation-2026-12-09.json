@@ -1,0 +1,507 @@
+{
+  "master": "0c1756917eae6f55656db61281d2df0e09cc686e",
+  "tested_candidate": "aa1b0e9c5423609a817d4344a4c0f6ce168e44f7",
+  "reviewed_candidate": "1c2755f0027d7e810c21f73df51f8eca8a6126ab",
+  "compiler": {
+    "master": {
+      "fresh": false,
+      "exit": 2,
+      "stderr_bytes": 0,
+      "occurrences": 118,
+      "signatures": 80,
+      "paths": 25,
+      "raw_sha256": "ce4fe5f44938ab5ce412a17bc4a659447245a2fa2ff02d5f2cafe7ae6c70b6c1",
+      "crlf_sha256": "3841584838ce595d98d4d45dff0a0563de54a4ad15dbe9eed5c197ffddc7eb53"
+    },
+    "candidate": {
+      "fresh": true,
+      "exit": 2,
+      "stderr_bytes": 0,
+      "occurrences": 107,
+      "signatures": 69,
+      "paths": 19,
+      "raw_sha256": "f5548a4910e0ce7f38059c92bab9fd6be1bcd4a25cc4ec1730ce3866d275ee05",
+      "crlf_sha256": "171a1ddd036af0d05a00f0555b80c272775fc0ebf3c28db3c2c95177b726ce0d"
+    }
+  },
+  "removed": [
+    {
+      "path": "src/features/ActivityPanel.tsx",
+      "row": 354,
+      "column": 12,
+      "code": "TS2375",
+      "message": "Type '{ title: string; items: ListItem[]; selectedId: string | undefined; onSelect: (id: string) => void; pinnedIds: string[]; onTogglePin: (id: string) => void; accent: string; emptyMessage: string; }' is not assignable to type 'SelectionListProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'selectedId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/ActivityPanel.tsx",
+      "row": 373,
+      "column": 10,
+      "code": "TS2375",
+      "message": "Type '{ accent: string; primary: { title: string; summary: string; groups: DetailGroup[]; } | undefined; sectionDetail: WindowDetail | undefined; emptyTitle: string; emptyMessage: string; }' is not assignable to type 'PanelDetailStackProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'primary' are incompatible.",
+        "    Type '{ title: string; summary: string; groups: DetailGroup[]; } | undefined' is not assignable to type 'DetailCardData'.",
+        "      Type 'undefined' is not assignable to type 'DetailCardData'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/ChroniclePanel.tsx",
+      "row": 75,
+      "column": 12,
+      "code": "TS2375",
+      "message": "Type '{ title: string; items: ListItem[]; selectedId: string | undefined; onSelect: Dispatch<SetStateAction<string>>; pinnedIds: string[]; onTogglePin: (id: string) => void; accent: string; emptyMessage: string; }' is not assignable to type 'SelectionListProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'selectedId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/ChroniclePanel.tsx",
+      "row": 88,
+      "column": 10,
+      "code": "TS2375",
+      "message": "Type '{ accent: string; primary: { title: string; summary: string; groups: DetailGroup[]; } | undefined; sectionDetail: WindowDetail | undefined; emptyTitle: string; emptyMessage: string; }' is not assignable to type 'PanelDetailStackProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'primary' are incompatible.",
+        "    Type '{ title: string; summary: string; groups: DetailGroup[]; } | undefined' is not assignable to type 'DetailCardData'.",
+        "      Type 'undefined' is not assignable to type 'DetailCardData'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/CodexPanel.tsx",
+      "row": 142,
+      "column": 12,
+      "code": "TS2375",
+      "message": "Type '{ title: string; items: ListItem[]; selectedId: string | undefined; onSelect: (id: string) => void; pinnedIds: string[]; onTogglePin: (id: string) => void; accent: string; emptyMessage: string; }' is not assignable to type 'SelectionListProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'selectedId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/CodexPanel.tsx",
+      "row": 160,
+      "column": 10,
+      "code": "TS2375",
+      "message": "Type '{ accent: string; primary: { title: string; summary: string; groups: DetailGroup[]; } | undefined; sectionDetail: WindowDetail | undefined; emptyTitle: string; emptyMessage: string; }' is not assignable to type 'PanelDetailStackProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'primary' are incompatible.",
+        "    Type '{ title: string; summary: string; groups: DetailGroup[]; } | undefined' is not assignable to type 'DetailCardData'.",
+        "      Type 'undefined' is not assignable to type 'DetailCardData'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/QuestsPanel.tsx",
+      "row": 164,
+      "column": 12,
+      "code": "TS2375",
+      "message": "Type '{ title: string; items: ListItem[]; selectedId: string | undefined; onSelect: Dispatch<SetStateAction<string>>; pinnedIds: string[]; onTogglePin: (id: string) => void; accent: string; emptyMessage: string; }' is not assignable to type 'SelectionListProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'selectedId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/QuestsPanel.tsx",
+      "row": 177,
+      "column": 10,
+      "code": "TS2375",
+      "message": "Type '{ accent: string; primary: { title: string; summary: string; groups: DetailGroup[]; } | undefined; sectionDetail: WindowDetail | undefined; emptyTitle: string; emptyMessage: string; }' is not assignable to type 'PanelDetailStackProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'primary' are incompatible.",
+        "    Type '{ title: string; summary: string; groups: DetailGroup[]; } | undefined' is not assignable to type 'DetailCardData'.",
+        "      Type 'undefined' is not assignable to type 'DetailCardData'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/WorldPanel.tsx",
+      "row": 306,
+      "column": 12,
+      "code": "TS2375",
+      "message": "Type '{ title: string; items: ListItem[]; selectedId: string | undefined; onSelect: (id: string) => void; pinnedIds: string[]; onTogglePin: (id: string) => void; accent: string; emptyMessage: string; }' is not assignable to type 'SelectionListProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'selectedId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/WorldPanel.tsx",
+      "row": 324,
+      "column": 10,
+      "code": "TS2375",
+      "message": "Type '{ accent: string; primary: { title: string; summary: string; groups: DetailGroup[]; } | undefined; sectionDetail: WindowDetail | undefined; emptyTitle: string; emptyMessage: string; }' is not assignable to type 'PanelDetailStackProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'primary' are incompatible.",
+        "    Type '{ title: string; summary: string; groups: DetailGroup[]; } | undefined' is not assignable to type 'DetailCardData'.",
+        "      Type 'undefined' is not assignable to type 'DetailCardData'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/game-shell/components/MainMenuScreen.tsx",
+      "row": 234,
+      "column": 8,
+      "code": "TS2375",
+      "message": "Type '{ children: Element; brand: Element; centerActions: Element | null; accountControls: Element; sidebar: Element; subBar: Element; notice: Element | null; contentInnerClassName: string | undefined; }' is not assignable to type '{ sidebar?: ReactNode; subBar?: ReactNode; notice?: ReactNode; contentClassName?: string; contentInnerClassName?: string; children: ReactNode; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'contentInnerClassName' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D2"
+    }
+  ],
+  "unchanged_candidate_diagnostics": 107,
+  "environment": {
+    "node": "v24.14.1",
+    "npm": "11.11.0",
+    "python": "3.14.3",
+    "typescript": "5.9.3",
+    "vite": "8.0.0",
+    "typescript_sha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+    "lock_blob": "62f7641444dc551ab52d4e2d0f8f1b98955a6ed7",
+    "dependency_target": "C:\\Codex\\EoL\\apps\\rpg-ui\\node_modules",
+    "dependencies": {
+      "react": "18.3.1",
+      "react-dom": "18.3.1",
+      "@cloudflare/vite-plugin": "1.37.1",
+      "@cloudflare/workers-types": "4.20260515.1",
+      "@openai/sites-vite-plugin": "0.2.0",
+      "@types/node": "22.19.19",
+      "@types/react": "18.3.28",
+      "@types/react-dom": "18.3.7",
+      "@vitejs/plugin-react": "6.1.1",
+      "autoprefixer": "10.4.27",
+      "postcss": "8.5.8",
+      "tailwindcss": "3.4.19",
+      "typescript": "5.9.3",
+      "vite": "8.0.0",
+      "wrangler": "4.92.0"
+    },
+    "loader": "file:///C:/Codex/EoL/.codex-local/selected-entry-20261123/node-compat.mjs",
+    "loader_sha256": "bf43b151bf7378e8e7d9e3f6746d4643358a06cdd749b5a36f4d1b784c5393d8"
+  },
+  "prior_evidence_manifests": {
+    "u3c-diagnostics-2026-12-07/browser": {
+      "count": 62,
+      "manifest_sha256": "ab0187a839f56a00558a6edb08e6540c5cfeb6d2f6055b6d1aa95f5122ed5807"
+    },
+    "u3c-r1-evidence-2026-12-07": {
+      "count": 81,
+      "manifest_sha256": "ea5f6b41a7e28e93a105d8b4ba116ae5e7a4a8b1fdfbe0868e29b4bc188f84f2"
+    },
+    "u3d-evidence-2026-12-08": {
+      "count": 111,
+      "manifest_sha256": "54840fbce701927b22d7363bd125e61ca77dcc89a13df8b61ca4960fc34ddef3"
+    },
+    "u3e-evidence-2026-12-08": {
+      "count": 61,
+      "manifest_sha256": "233defcf020ded5064540c1dc95dc43d80db669767884f3cfffdd66e3af2200f"
+    },
+    "typecheck-d0-d2-evidence-2026-12-09": {
+      "count": 83,
+      "manifest_sha256": "9f9f3d1dcf22e96a809d079e9b7c5f43f5ddcf7b1d7b527af807bca8ae946b66"
+    },
+    "typecheck-d2-integration-review-evidence-2026-12-09": {
+      "count": 117,
+      "manifest_sha256": "e1261cd61e1c94d012074ec7a6dd0d5a8faf90897913afe9cb18586ba4e078eb"
+    }
+  },
+  "npm_dependency_listing": {
+    "exit": 1,
+    "installed_version_tree_exact": true,
+    "all_diagnostic_strings_and_multiplicities_exact": true,
+    "reported_problem_counts": {
+      "extraneous": 125,
+      "missing": 1287
+    },
+    "reference": "Retained D0 junctioned npm ls stdout",
+    "retained": true,
+    "stdout_sha256": "351fba14fb95e844bf15d1c8e192f0dbc7b920f611ed419e18bc4f99a7c92f0e"
+  },
+  "retained_root_failures": {
+    "focused": {
+      "retained": true,
+      "command": [
+        "node",
+        "--test",
+        "tests/unit/app-shell-content-classes.test.mjs",
+        "tests/unit/launcher-auth.test.mjs",
+        "tests/unit/legacy-ledger-presentation.test.mjs",
+        "tests/unit/arcane-compendium-codex.test.mjs",
+        "tests/unit/chronicle-run-end-summary-presentation.test.mjs",
+        "tests/unit/player-activity-selection-characterization.test.mjs",
+        "tests/unit/player-quest-tracking-characterization.test.mjs"
+      ],
+      "heads": {
+        "master": {
+          "source": "0c1756917eae6f55656db61281d2df0e09cc686e",
+          "stdout_sha256": "2b0acfd5bb1f15af656a1cc8ba3f48f55fe9cd42922ba3c99348ccfc0f5b8569",
+          "exit": 1,
+          "stderr_bytes": 0,
+          "outcome": {
+            "tests": 37,
+            "pass": 33,
+            "fail": 4
+          }
+        },
+        "candidate": {
+          "source": "1c2755f0027d7e810c21f73df51f8eca8a6126ab",
+          "stdout_sha256": "15ed209a3d9eabb80073a22c0cc8cde1f13f5e95686cd05bdb1c36b4d55db2b3",
+          "exit": 1,
+          "stderr_bytes": 0,
+          "outcome": {
+            "tests": 37,
+            "pass": 33,
+            "fail": 4
+          }
+        }
+      },
+      "projection_import_failures_on_each_head": [
+        {
+          "test": "tests/unit/arcane-compendium-codex.test.mjs",
+          "test_import_line": 8,
+          "test_import": "../../apps/rpg-ui/src/runtime/uiViewModel.ts",
+          "code": "ERR_MODULE_NOT_FOUND",
+          "message": "Cannot find module 'C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\src\\game-shell\\nativeSelectedCharacter.js' imported from C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\src\\runtime\\uiViewModel.ts",
+          "resolved_missing_path": "C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\src\\game-shell\\nativeSelectedCharacter.js",
+          "importer": "C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\src\\runtime\\uiViewModel.ts",
+          "source_import_specifier": "../game-shell/nativeSelectedCharacter.js",
+          "source_import_line": 65
+        },
+        {
+          "test": "tests/unit/legacy-ledger-presentation.test.mjs",
+          "test_import_line": 17,
+          "test_import": "../../apps/rpg-ui/src/runtime/uiViewModel.ts",
+          "code": "ERR_MODULE_NOT_FOUND",
+          "message": "Cannot find module 'C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\src\\game-shell\\nativeSelectedCharacter.js' imported from C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\src\\runtime\\uiViewModel.ts",
+          "resolved_missing_path": "C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\src\\game-shell\\nativeSelectedCharacter.js",
+          "importer": "C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\src\\runtime\\uiViewModel.ts",
+          "source_import_specifier": "../game-shell/nativeSelectedCharacter.js",
+          "source_import_line": 65
+        }
+      ],
+      "characterization_failures_on_each_head": [
+        {
+          "file": "tests/unit/player-activity-selection-characterization.test.mjs",
+          "line": 25,
+          "column": 10,
+          "assertion": "assert.equal(hash(selected.snapshot), SELECTED_SNAPSHOT_HASH);",
+          "actual": "69041851185180d8a7e65d4287bc2fb768d94a7e43dbb4741ac9989e89f13374",
+          "expected": "7dfaac848258b810a7ffe4cb5d6df26aea4a84440aef3e92105fb2ca269db55e"
+        },
+        {
+          "file": "tests/unit/player-quest-tracking-characterization.test.mjs",
+          "line": 29,
+          "column": 12,
+          "assertion": "assert.equal(hash(result.snapshot), snapshotHash);",
+          "actual": "5d018718b149dba5723a9e8d0a8a052f586327704b3337ebcfa600320c7c914e",
+          "expected": "0a60952d4b9c001bc9147ba32dfb48f84f00543ed0d1854fd0c7f03bd8118687"
+        }
+      ]
+    },
+    "compat": {
+      "retained": true,
+      "command": [
+        "node",
+        "--import",
+        "file:///C:/Codex/EoL/.codex-local/selected-entry-20261123/node-compat.mjs",
+        "--test",
+        "tests/unit/app-shell-content-classes.test.mjs",
+        "tests/unit/launcher-auth.test.mjs",
+        "tests/unit/legacy-ledger-presentation.test.mjs",
+        "tests/unit/arcane-compendium-codex.test.mjs",
+        "tests/unit/chronicle-run-end-summary-presentation.test.mjs",
+        "tests/unit/player-activity-selection-command.test.mjs",
+        "tests/unit/player-quest-acceptance-command.test.mjs",
+        "tests/unit/player-quest-tracking-command.test.mjs"
+      ],
+      "heads": {
+        "master": {
+          "source": "0c1756917eae6f55656db61281d2df0e09cc686e",
+          "stdout_sha256": "0fd3c954c60830e3c00ce626ce67ce50284b10be6b80d77351d08648e938807d",
+          "exit": 1,
+          "stderr_bytes": 0,
+          "outcome": {
+            "tests": 74,
+            "pass": 73,
+            "fail": 1
+          }
+        },
+        "candidate": {
+          "source": "1c2755f0027d7e810c21f73df51f8eca8a6126ab",
+          "stdout_sha256": "5b1ae561978696cd3d1ac10c287814f72b31e5af87123d8231b14893cf6461e5",
+          "exit": 1,
+          "stderr_bytes": 0,
+          "outcome": {
+            "tests": 74,
+            "pass": 73,
+            "fail": 1
+          }
+        }
+      },
+      "failure": {
+        "file": "tests/unit/legacy-ledger-presentation.test.mjs",
+        "line": 928,
+        "column": 10,
+        "code": "ERR_ASSERTION",
+        "expected_regex": "/>\\s*Empty\\s*</",
+        "actual_excerpt_difference": "9513 to 9516 more characters, exact authorized MainMenuScreen prop replacement"
+      }
+    },
+    "historical_fixtures": {
+      "retained": true,
+      "scope": "D0 bare Node fixture set, unchanged source and compiler/Node environment",
+      "exit": 1,
+      "outcome": {
+        "pass": 12,
+        "fail": 2
+      },
+      "stdout_sha256": "189a1026ec9d305f66be84ea7665d2456ac3d825df319be00e5e0840e13105c7"
+    }
+  },
+  "github_preflight": {
+    "repository": "vagabond1215/Lineage_Reforged",
+    "defaultBranch": "master",
+    "gitOwner": "vagabond1215",
+    "ownerPermission": "admin",
+    "push": true,
+    "master": "0c1756917eae6f55656db61281d2df0e09cc686e",
+    "protected": false,
+    "checks": {
+      "/deployments?per_page=100": 0,
+      "/rulesets?includes_parents=true": 0,
+      "/rules/branches/master": 0,
+      "/hooks?per_page=100": 0
+    },
+    "environments": 0,
+    "pages": false,
+    "workflowCount": 11,
+    "workflows": [
+      {
+        "id": 417786895,
+        "path": ".github/workflows/coordinate-first-geography-guard.yml",
+        "state": "active"
+      },
+      {
+        "id": 421523813,
+        "path": ".github/workflows/first-world-chronicle-genesis-l2.yml",
+        "state": "active"
+      },
+      {
+        "id": 421534197,
+        "path": ".github/workflows/first-world-l3a-v8-migration-probe.yml",
+        "state": "active"
+      },
+      {
+        "id": 420533645,
+        "path": ".github/workflows/first-world-option2-fixed-window-audit.yml",
+        "state": "active"
+      },
+      {
+        "id": 420551178,
+        "path": ".github/workflows/first-world-option2-g2-native-component-review.yml",
+        "state": "active"
+      },
+      {
+        "id": 420565910,
+        "path": ".github/workflows/first-world-option2-g2c-crosswalk.yml",
+        "state": "active"
+      },
+      {
+        "id": 420592079,
+        "path": ".github/workflows/first-world-option2-g2d-provenance-gate.yml",
+        "state": "active"
+      },
+      {
+        "id": 420724098,
+        "path": ".github/workflows/first-world-option2-g2e1-owner-review.yml",
+        "state": "active"
+      },
+      {
+        "id": 420847993,
+        "path": ".github/workflows/first-world-option2-g2e2-source-review.yml",
+        "state": "active"
+      },
+      {
+        "id": 420962986,
+        "path": ".github/workflows/first-world-option2-g2e4a-full-atlas.yml",
+        "state": "active"
+      },
+      {
+        "id": 418539891,
+        "path": ".github/workflows/kaelvar-c1p-native-noncanonical-review.yml",
+        "state": "active"
+      }
+    ]
+  },
+  "sites_preflight": [
+    {
+      "name": "Lineage: Reforged",
+      "saved_version": 16,
+      "source": "5ce989ff0a7f4e49be7d95b017854e65513686d9",
+      "deployment": "appgdep_6adf4bca03948191a73097051ad9bf9b",
+      "status": "succeeded",
+      "enabled_schedules": 0
+    },
+    {
+      "name": "Lineage: Reforged Native V3 Staging",
+      "saved_version": 6,
+      "source": "7c883179c744b61ab5d411cd71059e133e127eae",
+      "deployment": "appgdep_6af007b5d8188191bd42323d10c16b1e",
+      "status": "succeeded",
+      "enabled_schedules": 0
+    }
+  ],
+  "cleanup": {
+    "ownedViteGraceful": true,
+    "registeredReconciled": 5,
+    "registeredStillLive": 0,
+    "ownedChromiumStillLive": 0,
+    "listenerAbsent": true,
+    "junctionsRemoved": 2,
+    "runtimeAbsent": true,
+    "buildInfoAbsent": true,
+    "isolatedWranglerPointerAbsent": true,
+    "primaryWranglerPointerSha256": "568e64df708db1aab4d2f625c38f8d590251e28ea783e073d6d1d03f5d0f00cb",
+    "priorDistPreserved": true
+  },
+  "fresh_browser": {
+    "playwright": "1.65.3",
+    "chromium": "158.0.8127.108",
+    "strict_origin": "http://127.0.0.1:41889",
+    "candidate_observations_match_retained_both_heads": true,
+    "panel_observations_sha256": "07da9b8bbb8908fe288839505bcd3583221a4e679211eabd77b862faa7165f05",
+    "u3_ordinary_exit": 0,
+    "u3_work_identity_exit": 0,
+    "supplemental_overlap_attempt_exits": [
+      1,
+      1,
+      1
+    ],
+    "supplemental_scope": "The pointer menu expanded before a duplicate text locator stopped the supplemental witness; the full optional witness remains failed.",
+    "legacy_overlap": "Observed at 1440x1000 on both readiness heads and the fresh publication candidate; no clock repair."
+  },
+  "fresh_evidence": {
+    "entries": 95,
+    "manifest_sha256": "4f53f15879a750f2f24644a7efea47da02ccc8b8f014c28e81be12070a107b37"
+  }
+}
