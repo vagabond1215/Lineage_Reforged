@@ -1,3 +1,10 @@
+## 2026-12-09 Eastern — D2 integration-readiness preparation (Connector)
+
+- **Disposition:** `D2_CONNECTOR_SOURCE_REVIEW_PASS / D2_INTEGRATION_READINESS_READY_FOR_EXECUTION / MASTER_PUBLICATION_HELD`. Unversioned under DEV-0.7.9, Game 0.1.1-prealpha / INTEGRATED_LOOP. Master `0c1756917eae6f55656db61281d2df0e09cc686e`, isolated `de56e5389fa70c8922914d0c1a7e230502e12590` unchanged.
+- **Checks:** exact 9 ahead/0 behind, 19 paths (6 production,3 tests,10 docs); six narrow conditional-omission patches and three additive test files reviewed. D0 signature multiset equals original; removed D2 records equal all eleven targets. Full candidate records absent from published delta; 107 compiler occurrences and inherited root failure equivalence are Codex-reported, not Connector execution. No demonstrated new source blocker.
+- **Files:** [D2 integration work order](typecheck-d2-integration-review-work-order-2026-12-09.md), [inherited test debt register](evidence/typecheck-inherited-test-debt-2026-12-09.md), four coordination docs on `gpt/typecheck-d2-integration-readiness-2026-12-09` from exact D2. No runtime/test/runner edit, isolated/master mutation or PR action.
+- **Next:** separate owner execution opens local exact-head review only, complete fresh diagnostic records, paired root comparisons, panel/launcher and U3 serial checks, 398 prior evidence entries and scoped cleanup. Stop at `D2_INTEGRATION_REVIEW_PASS / MASTER_PUBLICATION_HELD` or exact blocker. No publication, other debt repair, gameplay, milestone, retirement or deployment.
+
 ## 2026-12-09 Eastern — D2 optional-property repair and local acceptance
 
 **`TYPECHECK_D0_RECONCILED / D2_OPTIONAL_PROP_REPAIR_LOCAL_PASS / MASTER_PUBLICATION_HELD`**. Bounded M unversioned maintenance under DEV-0.7.9. Game `0.1.1-prealpha`, Early Pre-Alpha and `INTEGRATED_LOOP`. Development and Game-version impacts `none`. Starting master `0c1756917eae6f55656db61281d2df0e09cc686e`, preparation `c3af5433be6bcbbd5b140c21992b520311572d86`, verified published D0 `996596ab3ac3fe5e84aca2dc94a233e4ed696602` and D2 source/test commit `c69141a64a5480ab356f74481fbb9ed4490fb50f` on the isolated debt branch.
