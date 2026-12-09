@@ -1,3 +1,8 @@
+## 2026-12-09 Eastern — D2 isolated source and acceptance checkpoint
+
+- `codex/typecheck-d0-d2-2026-12-08` is `HOLD_NAMED_CONSUMER` for independent exact-head D2 source and acceptance review. Published D0 `996596ab3ac3fe5e84aca2dc94a233e4ed696602` precedes implementation `c69141a64a5480ab356f74481fbb9ed4490fb50f`. [Receipt](typecheck-d2-local-acceptance-2026-12-09.md). Master integration remains held for separate owner authorization.
+- Retain `gpt/typecheck-d0-d2-readiness-2026-12-08` at `c3af5433be6bcbbd5b140c21992b520311572d86` as provenance until independent review and separately authorized worktree, reachability and consumer review. The original decomposition branch stays held for the other diagnostic groups. U3 stays at `2b4e95019d353959a8b66b0c3e1b3ff4f08d161f` for exact technical custody and separate lifecycle review. Existing PR and downstream consumer triggers continue.
+
 ## 2026-12-09 Eastern — D0 isolated baseline
 
 - `codex/typecheck-d0-d2-2026-12-08` is `ACTIVE_WORK` for admitted D2 following exact isolated publication of the [D0 checkpoint](typecheck-d0-baseline-checkpoint-2026-12-09.md). Exact preparation `c3af5433be6bcbbd5b140c21992b520311572d86` is its provenance ancestor. Original decomposition ref remains held for the other named diagnostic consumers.

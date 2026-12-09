@@ -1,3 +1,7 @@
+## 2026-12-09 Eastern — D2 isolated local acceptance
+
+**`TYPECHECK_D0_RECONCILED / D2_OPTIONAL_PROP_REPAIR_LOCAL_PASS / MASTER_PUBLICATION_HELD`**. [D2 receipt](typecheck-d2-local-acceptance-2026-12-09.md). D0 `996596ab3ac3fe5e84aca2dc94a233e4ed696602` published first; D2 source/test checkpoint `c69141a64a5480ab356f74481fbb9ed4490fb50f` on `codex/typecheck-d0-d2-2026-12-08`. Exact 11 optional-prop diagnostics removed and all 107 retained diagnostics unchanged. The full UI build remains nonzero. The real Chromium witnesses and scoped app and custody gates passed. Inherited root failures are individually reconciled against D0. Next consumer is separate exact-head review only. DEV-0.7.9, Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. Master and the retained U3 checkpoint carry their existing authority.
+
 ## 2026-12-09 Eastern — D0 baseline reconciliation
 
 **`TYPECHECK_D0_RECONCILED / D2_ADMITTED / MASTER_PUBLICATION_HELD`**. [D0 checkpoint](typecheck-d0-baseline-checkpoint-2026-12-09.md) records the exact position-aware 118 baseline and the six allowlisted callers on `codex/typecheck-d0-d2-2026-12-08`. Verify the isolated D0 publication before D2. Other diagnostic groups and gameplay remain held. DEV-0.7.9 and Game `0.1.1-prealpha` / `INTEGRATED_LOOP` continue.

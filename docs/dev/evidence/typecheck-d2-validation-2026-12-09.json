@@ -1,0 +1,563 @@
+{
+  "target_count": 11,
+  "remaining_count": 107,
+  "status": "exact",
+  "candidate_exit": 2,
+  "candidate_stdout_sha256": "f5548a4910e0ce7f38059c92bab9fd6be1bcd4a25cc4ec1730ce3866d275ee05",
+  "candidate_stdout_crlf_sha256": "171a1ddd036af0d05a00f0555b80c272775fc0ebf3c28db3c2c95177b726ce0d",
+  "candidate_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "pre_and_post_browser_stdout_sha256": "07da9b8bbb8908fe288839505bcd3583221a4e679211eabd77b862faa7165f05",
+  "removed": [
+    {
+      "path": "src/features/ActivityPanel.tsx",
+      "row": 354,
+      "column": 12,
+      "code": "TS2375",
+      "message": "Type '{ title: string; items: ListItem[]; selectedId: string | undefined; onSelect: (id: string) => void; pinnedIds: string[]; onTogglePin: (id: string) => void; accent: string; emptyMessage: string; }' is not assignable to type 'SelectionListProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'selectedId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/ActivityPanel.tsx",
+      "row": 373,
+      "column": 10,
+      "code": "TS2375",
+      "message": "Type '{ accent: string; primary: { title: string; summary: string; groups: DetailGroup[]; } | undefined; sectionDetail: WindowDetail | undefined; emptyTitle: string; emptyMessage: string; }' is not assignable to type 'PanelDetailStackProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'primary' are incompatible.",
+        "    Type '{ title: string; summary: string; groups: DetailGroup[]; } | undefined' is not assignable to type 'DetailCardData'.",
+        "      Type 'undefined' is not assignable to type 'DetailCardData'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/ChroniclePanel.tsx",
+      "row": 75,
+      "column": 12,
+      "code": "TS2375",
+      "message": "Type '{ title: string; items: ListItem[]; selectedId: string | undefined; onSelect: Dispatch<SetStateAction<string>>; pinnedIds: string[]; onTogglePin: (id: string) => void; accent: string; emptyMessage: string; }' is not assignable to type 'SelectionListProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'selectedId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/ChroniclePanel.tsx",
+      "row": 88,
+      "column": 10,
+      "code": "TS2375",
+      "message": "Type '{ accent: string; primary: { title: string; summary: string; groups: DetailGroup[]; } | undefined; sectionDetail: WindowDetail | undefined; emptyTitle: string; emptyMessage: string; }' is not assignable to type 'PanelDetailStackProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'primary' are incompatible.",
+        "    Type '{ title: string; summary: string; groups: DetailGroup[]; } | undefined' is not assignable to type 'DetailCardData'.",
+        "      Type 'undefined' is not assignable to type 'DetailCardData'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/CodexPanel.tsx",
+      "row": 142,
+      "column": 12,
+      "code": "TS2375",
+      "message": "Type '{ title: string; items: ListItem[]; selectedId: string | undefined; onSelect: (id: string) => void; pinnedIds: string[]; onTogglePin: (id: string) => void; accent: string; emptyMessage: string; }' is not assignable to type 'SelectionListProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'selectedId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/CodexPanel.tsx",
+      "row": 160,
+      "column": 10,
+      "code": "TS2375",
+      "message": "Type '{ accent: string; primary: { title: string; summary: string; groups: DetailGroup[]; } | undefined; sectionDetail: WindowDetail | undefined; emptyTitle: string; emptyMessage: string; }' is not assignable to type 'PanelDetailStackProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'primary' are incompatible.",
+        "    Type '{ title: string; summary: string; groups: DetailGroup[]; } | undefined' is not assignable to type 'DetailCardData'.",
+        "      Type 'undefined' is not assignable to type 'DetailCardData'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/QuestsPanel.tsx",
+      "row": 164,
+      "column": 12,
+      "code": "TS2375",
+      "message": "Type '{ title: string; items: ListItem[]; selectedId: string | undefined; onSelect: Dispatch<SetStateAction<string>>; pinnedIds: string[]; onTogglePin: (id: string) => void; accent: string; emptyMessage: string; }' is not assignable to type 'SelectionListProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'selectedId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/QuestsPanel.tsx",
+      "row": 177,
+      "column": 10,
+      "code": "TS2375",
+      "message": "Type '{ accent: string; primary: { title: string; summary: string; groups: DetailGroup[]; } | undefined; sectionDetail: WindowDetail | undefined; emptyTitle: string; emptyMessage: string; }' is not assignable to type 'PanelDetailStackProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'primary' are incompatible.",
+        "    Type '{ title: string; summary: string; groups: DetailGroup[]; } | undefined' is not assignable to type 'DetailCardData'.",
+        "      Type 'undefined' is not assignable to type 'DetailCardData'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/WorldPanel.tsx",
+      "row": 306,
+      "column": 12,
+      "code": "TS2375",
+      "message": "Type '{ title: string; items: ListItem[]; selectedId: string | undefined; onSelect: (id: string) => void; pinnedIds: string[]; onTogglePin: (id: string) => void; accent: string; emptyMessage: string; }' is not assignable to type 'SelectionListProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'selectedId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/WorldPanel.tsx",
+      "row": 324,
+      "column": 10,
+      "code": "TS2375",
+      "message": "Type '{ accent: string; primary: { title: string; summary: string; groups: DetailGroup[]; } | undefined; sectionDetail: WindowDetail | undefined; emptyTitle: string; emptyMessage: string; }' is not assignable to type 'PanelDetailStackProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'primary' are incompatible.",
+        "    Type '{ title: string; summary: string; groups: DetailGroup[]; } | undefined' is not assignable to type 'DetailCardData'.",
+        "      Type 'undefined' is not assignable to type 'DetailCardData'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/game-shell/components/MainMenuScreen.tsx",
+      "row": 234,
+      "column": 8,
+      "code": "TS2375",
+      "message": "Type '{ children: Element; brand: Element; centerActions: Element | null; accountControls: Element; sidebar: Element; subBar: Element; notice: Element | null; contentInnerClassName: string | undefined; }' is not assignable to type '{ sidebar?: ReactNode; subBar?: ReactNode; notice?: ReactNode; contentClassName?: string; contentInnerClassName?: string; children: ReactNode; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'contentInnerClassName' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D2"
+    }
+  ],
+  "remaining_clusters": {
+    "D1a": 54,
+    "D1b": 7,
+    "D1c": 7,
+    "D3": 4,
+    "D4": 16,
+    "D5": 9,
+    "D6": 10
+  },
+  "positions": "All retained path, row, and column values match exactly",
+  "d0_commit": "996596ab3ac3fe5e84aca2dc94a233e4ed696602",
+  "source_commit": "c69141a64a5480ab356f74481fbb9ed4490fb50f",
+  "regression_observations": {
+    "launcher": {
+      "graphPreserved": true,
+      "layouts": [
+        [
+          "Characters",
+          "w-full p-0"
+        ],
+        [
+          "Legacy",
+          "mx-auto w-full max-w-7xl p-4 sm:p-5 lg:p-6"
+        ],
+        [
+          "Chronicles",
+          "mx-auto w-full max-w-7xl p-4 sm:p-5 lg:p-6"
+        ],
+        [
+          "Bloodlines",
+          "mx-auto w-full max-w-7xl p-4 sm:p-5 lg:p-6"
+        ],
+        [
+          "Characters",
+          "w-full p-0"
+        ]
+      ]
+    },
+    "panels": {
+      "activity": {
+        "pin": "fixture.zephyr",
+        "pinned": [
+          "fixture.amber",
+          "fixture.zephyr"
+        ],
+        "states": [
+          [
+            "Amber record",
+            [
+              "Amber details"
+            ]
+          ],
+          [
+            "Amber record",
+            [
+              "Amber details"
+            ]
+          ],
+          [
+            "Zephyr record",
+            [
+              "Zephyr details"
+            ]
+          ],
+          [
+            "Zephyr record",
+            [
+              "Zephyr details",
+              "Fixture section note"
+            ]
+          ],
+          [
+            "Amber record",
+            [
+              "Amber details",
+              "Fixture section note"
+            ]
+          ],
+          [
+            null,
+            [
+              "Fixture section note"
+            ]
+          ],
+          [
+            null,
+            []
+          ],
+          [
+            "Zephyr record",
+            [
+              "Zephyr details"
+            ]
+          ]
+        ]
+      },
+      "chronicle": {
+        "pin": "fixture.zephyr",
+        "pinned": [
+          "fixture.amber",
+          "fixture.zephyr"
+        ],
+        "states": [
+          [
+            "Amber record",
+            [
+              "Amber details"
+            ]
+          ],
+          [
+            "Amber record",
+            [
+              "Amber details"
+            ]
+          ],
+          [
+            "Zephyr record",
+            [
+              "Zephyr details"
+            ]
+          ],
+          [
+            "Zephyr record",
+            [
+              "Zephyr details",
+              "Fixture section note"
+            ]
+          ],
+          [
+            "Amber record",
+            [
+              "Amber details",
+              "Fixture section note"
+            ]
+          ],
+          [
+            null,
+            [
+              "Fixture section note"
+            ]
+          ],
+          [
+            null,
+            []
+          ],
+          [
+            "Zephyr record",
+            [
+              "Zephyr details"
+            ]
+          ]
+        ]
+      },
+      "codex": {
+        "pin": "fixture.zephyr",
+        "pinned": [
+          "fixture.amber",
+          "fixture.zephyr"
+        ],
+        "states": [
+          [
+            "Amber record",
+            [
+              "Amber details"
+            ]
+          ],
+          [
+            "Amber record",
+            [
+              "Amber details"
+            ]
+          ],
+          [
+            "Zephyr record",
+            [
+              "Zephyr details"
+            ]
+          ],
+          [
+            "Zephyr record",
+            [
+              "Zephyr details",
+              "Fixture section note"
+            ]
+          ],
+          [
+            "Amber record",
+            [
+              "Amber details",
+              "Fixture section note"
+            ]
+          ],
+          [
+            null,
+            [
+              "Fixture section note"
+            ]
+          ],
+          [
+            null,
+            []
+          ],
+          [
+            "Zephyr record",
+            [
+              "Zephyr details"
+            ]
+          ]
+        ]
+      },
+      "quests": {
+        "pin": "fixture.zephyr",
+        "pinned": [
+          "fixture.amber",
+          "fixture.zephyr"
+        ],
+        "states": [
+          [
+            "Amber record",
+            [
+              "Amber details"
+            ]
+          ],
+          [
+            "Amber record",
+            [
+              "Amber details"
+            ]
+          ],
+          [
+            "Zephyr record",
+            [
+              "Zephyr details"
+            ]
+          ],
+          [
+            "Zephyr record",
+            [
+              "Zephyr details",
+              "Fixture section note"
+            ]
+          ],
+          [
+            "Amber record",
+            [
+              "Amber details",
+              "Fixture section note"
+            ]
+          ],
+          [
+            null,
+            [
+              "Fixture section note"
+            ]
+          ],
+          [
+            null,
+            []
+          ],
+          [
+            "Zephyr record",
+            [
+              "Zephyr details"
+            ]
+          ]
+        ]
+      },
+      "world": {
+        "pin": "fixture.zephyr",
+        "pinned": [
+          "fixture.amber",
+          "fixture.zephyr"
+        ],
+        "states": [
+          [
+            "Amber record",
+            [
+              "Amber details"
+            ]
+          ],
+          [
+            "Amber record",
+            [
+              "Amber details"
+            ]
+          ],
+          [
+            "Zephyr record",
+            [
+              "Zephyr details"
+            ]
+          ],
+          [
+            "Zephyr record",
+            [
+              "Zephyr details",
+              "Fixture section note"
+            ]
+          ],
+          [
+            "Amber record",
+            [
+              "Amber details",
+              "Fixture section note"
+            ]
+          ],
+          [
+            null,
+            [
+              "Fixture section note"
+            ]
+          ],
+          [
+            null,
+            []
+          ],
+          [
+            "Zephyr record",
+            [
+              "Zephyr details"
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "root_gate_baseline_comparison": {
+    "focused": {
+      "baseline_and_candidate_exit": 1,
+      "passed": 33,
+      "failed": [
+        "tests\\unit\\arcane-compendium-codex.test.mjs",
+        "tests\\unit\\legacy-ledger-presentation.test.mjs",
+        "current activity selection success and missing behavior remain fully characterized",
+        "current quest track and untrack snapshots and notices remain fully characterized"
+      ],
+      "runner": [],
+      "files": [
+        "app-shell-content-classes.test.mjs",
+        "launcher-auth.test.mjs",
+        "legacy-ledger-presentation.test.mjs",
+        "arcane-compendium-codex.test.mjs",
+        "chronicle-run-end-summary-presentation.test.mjs",
+        "player-activity-selection-characterization.test.mjs",
+        "player-quest-tracking-characterization.test.mjs"
+      ]
+    },
+    "compat": {
+      "baseline_and_candidate_exit": 1,
+      "passed": 73,
+      "failed": [
+        "launcher shell owns account meta navigation and exposes compact legacy and chronicle copy"
+      ],
+      "runner": [
+        "--import",
+        "file:///C:/Codex/EoL/.codex-local/selected-entry-20261123/node-compat.mjs"
+      ],
+      "files": [
+        "app-shell-content-classes.test.mjs",
+        "launcher-auth.test.mjs",
+        "legacy-ledger-presentation.test.mjs",
+        "arcane-compendium-codex.test.mjs",
+        "chronicle-run-end-summary-presentation.test.mjs",
+        "player-activity-selection-command.test.mjs",
+        "player-quest-acceptance-command.test.mjs",
+        "player-quest-tracking-command.test.mjs"
+      ]
+    }
+  },
+  "historical_u3_evidence": {
+    "u3c-diagnostics-2026-12-07/browser": {
+      "count": 62,
+      "manifest_sha256": "ab0187a839f56a00558a6edb08e6540c5cfeb6d2f6055b6d1aa95f5122ed5807"
+    },
+    "u3c-r1-evidence-2026-12-07": {
+      "count": 81,
+      "manifest_sha256": "ea5f6b41a7e28e93a105d8b4ba116ae5e7a4a8b1fdfbe0868e29b4bc188f84f2"
+    },
+    "u3d-evidence-2026-12-08": {
+      "count": 111,
+      "manifest_sha256": "54840fbce701927b22d7363bd125e61ca77dcc89a13df8b61ca4960fc34ddef3"
+    },
+    "u3e-evidence-2026-12-08": {
+      "count": 61,
+      "manifest_sha256": "233defcf020ded5064540c1dc95dc43d80db669767884f3cfffdd66e3af2200f"
+    }
+  },
+  "cleanup": {
+    "process": {
+      "listenerClosed": true,
+      "escalatedOwnedListenerStop": true,
+      "gracefulSignalSent": false,
+      "registeredReconciled": 7,
+      "registeredLive": 0,
+      "taskChromium": 0,
+      "treeInspectionAvailable": true
+    },
+    "artifact": {
+      "junctionsRemoved": 2,
+      "isolatedWranglerPointerAbsent": true,
+      "primaryPointerSha256": "568e64df708db1aab4d2f625c38f8d590251e28ea783e073d6d1d03f5d0f00cb",
+      "taskRuntimeRemoved": true,
+      "nodeBuildInfoRemoved": true,
+      "preexistingDistPreserved": true
+    }
+  },
+  "local_evidence_manifest_sha256": "9f9f3d1dcf22e96a809d079e9b7c5f43f5ddcf7b1d7b527af807bca8ae946b66",
+  "local_evidence_manifest_entries": 83
+}
