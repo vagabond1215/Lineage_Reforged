@@ -1,3 +1,7 @@
+## 2026-12-09 Eastern — T0-B1 readiness review and master-publication preparation
+
+- Maintain `gpt/typecheck-t0b1-preparation-2026-12-09` as same-topic `CANDIDATE_INTEGRATION` for separately authorized exact-head master publication; descendant of reviewed readiness `9ae1e87cec3d77ba6c1a4166881557b664cccbeb`, previous prep `22fe24a74830816426f0b6cb501236f1e729bd2f`, executable `71e4b7a940f9235fe841b3cf38a6e18b89a02ff8`. [Order](typecheck-t0b1-master-publication-work-order-2026-12-09.md). Retain Codex candidate and prior T0a/Connector SHAs through publication review and explicit lifecycle decision. Master/D2 unchanged; preserve U3 named checkout. Parallel hosted consolidation remains held for H0/H1/H2 and custody, [fresh readback evidence](evidence/hosted-consolidation-readiness-preflight-refresh-2026-12-09.md) named consumer only. No new branch, merge, PR, retirement or Sites action.
+
 ## 2026-12-09 Eastern — T0-B1 exact-candidate readiness checkpoint
 
 - `codex/typecheck-t0b1-projection-runner-2026-12-09` remains `HOLD_NAMED_CONSUMER` for independent GPT Connector review and separately authorized publication. Ordinary fast-forward from `2094e220a8511f9e439572cbf991da778d2ca15f` to preparation `22fe24a74830816426f0b6cb501236f1e729bd2f`, then documentation-only readiness receipt. Retain both exact identities and executable `71e4b7a940f9235fe841b3cf38a6e18b89a02ff8` for provenance. [Readiness receipt](typecheck-t0b1-integration-readiness-receipt-2026-12-09.md).
