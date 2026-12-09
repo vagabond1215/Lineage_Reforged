@@ -1,3 +1,8 @@
+## 2026-12-08 Eastern — Post-U3 milestone classification preparation (Connector)
+
+- `gpt/u3-milestone-classification-2026-12-08` from exact master/retained isolated U3 `2b4e95019d353959a8b66b0c3e1b3ff4f08d161f`: `CANDIDATE_INTEGRATION` for separately authorized [docs-only classification gate](u3-milestone-classification-work-order-2026-12-08.md), ordinary ff-only master publication after all gates. DEV-0.7.9 proposal unallocated; preserve accepted DEV-0.7.8 until verified publication. Isolated U3 and its preparation refs `HOLD_NAMED_CONSUMER` for exact publication provenance, classification and separate lifecycle review; no need to extend isolated U3.
+- Six downstream held packets and historical #49/#50, U1/U2/W1, wider design retain their separate consumers and retirement triggers. Last E local inventory 55 worktrees/254 refs/79 open PRs; refresh before execution. No PR transition, branch retirement, master/isolated mutation or next priority activation by Connector.
+
 ## 2026-12-08 Eastern — U3-E exact-head master integration
 
 - `codex/u3b1-contextual-interactions-2026-12-07` contains the exact U3 master integration and receipt. Initial master publication `f766489b35b7ff79643209c0a3b4c3c6260bf870`. Repaired runtime `fa8ce9061e2b227f8e3b8b236e912c99edd4d625`. Retained for source custody and separately authorized classification/priority and lifecycle review. Its preparation, six held sibling packets and related historical branches remain in their existing dispositions. [U3 integration receipt](u3-master-integration-2026-12-08.md).
