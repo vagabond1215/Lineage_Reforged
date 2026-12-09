@@ -1,3 +1,8 @@
+## 2026-12-09 Eastern — D0 isolated baseline
+
+- `codex/typecheck-d0-d2-2026-12-08` is `ACTIVE_WORK` for admitted D2 following exact isolated publication of the [D0 checkpoint](typecheck-d0-baseline-checkpoint-2026-12-09.md). Exact preparation `c3af5433be6bcbbd5b140c21992b520311572d86` is its provenance ancestor. Original decomposition ref remains held for the other named diagnostic consumers.
+- Master and retained U3 remain at the accepted heads in the work order. The exact U3 source custody, six downstream packets and existing historical review triggers continue. Master integration requires distinct authorization. No PR action or branch retirement.
+
 ## 2026-12-08 Eastern — D0/D2 bounded debt preparation (Connector)
 
 - `gpt/typecheck-d0-d2-readiness-2026-12-08` from master `0c1756917eae6f55656db61281d2df0e09cc686e`: `CANDIDATE_INTEGRATION` for separately owner-executed [D0/D2 work order](typecheck-d0-d2-work-order-2026-12-08.md) on new safe isolated debt lineage. Original `gpt/typecheck-debt-decomposition-2026-12-08` at `768e78763747675c91e0c49d052f6536874c9226` remains `HOLD_NAMED_CONSUMER` for full debt sequence; exact evidence blob c62ce63f6eca4ba53e3937e9f759c881ac769c1a copied without stale coordination merge. Reassess after actual consumers and separate lifecycle review. No master publication.

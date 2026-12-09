@@ -1,3 +1,7 @@
+## 2026-12-09 Eastern — D0 TypeScript baseline reconciliation
+
+**`TYPECHECK_D0_RECONCILED / D2_ADMITTED / MASTER_PUBLICATION_HELD`**. Unversioned maintenance under DEV-0.7.9, Game `0.1.1-prealpha` / `INTEGRATED_LOOP`, development/Game-version impacts `none`. Local source `c3af5433be6bcbbd5b140c21992b520311572d86` on `codex/typecheck-d0-d2-2026-12-08`, master `0c1756917eae6f55656db61281d2df0e09cc686e`. Exact 118 compiler occurrences, 80 signatures and 25 paths, both raw U3-E baselines, all 315 evidence hashes, source pins and 11 D2 targets verified. Two inherited bare-Node fixture import failures reproduced outside the retained acceptance runner. [D0 checkpoint and exact evidence](typecheck-d0-baseline-checkpoint-2026-12-09.md). D2 only after isolated remote checkpoint readback. Suggested commit `docs: reconcile D0 TypeScript baseline`.
+
 ## 2026-12-08 Eastern — D0/D2 bounded debt preparation (Connector)
 
 - **Disposition:** `TYPECHECK_D0_D2_READY_FOR_LOCAL_EXECUTION / MASTER_PUBLICATION_HELD`. Unversioned under DEV-0.7.9, Game 0.1.1-prealpha / INTEGRATED_LOOP. Master `0c1756917eae6f55656db61281d2df0e09cc686e` unchanged. Development/Game-version impact none.
