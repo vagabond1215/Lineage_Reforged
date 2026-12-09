@@ -1,3 +1,8 @@
+## 2026-12-08 Eastern — D0/D2 bounded debt preparation (Connector)
+
+- `gpt/typecheck-d0-d2-readiness-2026-12-08` from master `0c1756917eae6f55656db61281d2df0e09cc686e`: `CANDIDATE_INTEGRATION` for separately owner-executed [D0/D2 work order](typecheck-d0-d2-work-order-2026-12-08.md) on new safe isolated debt lineage. Original `gpt/typecheck-debt-decomposition-2026-12-08` at `768e78763747675c91e0c49d052f6536874c9226` remains `HOLD_NAMED_CONSUMER` for full debt sequence; exact evidence blob c62ce63f6eca4ba53e3937e9f759c881ac769c1a copied without stale coordination merge. Reassess after actual consumers and separate lifecycle review. No master publication.
+- Retain isolated U3 technical checkpoint `2b4e95019d353959a8b66b0c3e1b3ff4f08d161f`, other held siblings and existing historical triggers. Last classification inventory 55 worktrees/255 refs/166 hosted heads/79 open PRs; refresh locally. No PR transition, retirement, runtime edits, milestone or deployment by Connector.
+
 ## 2026-12-08 Eastern — Post-U3 milestone classification
 
 - `gpt/u3-milestone-classification-2026-12-08` at `4864b3545d85a8133300f5741fadbddca171af9e` is integrated into master upon verified fast-forward publication of the receipt-bearing descendant. Retain the unchanged preparation as classification provenance until a separately authorized review verifies destination reachability, worktree custody and consumer closure. [Classification receipt](u3-milestone-classification-2026-12-08.md).
