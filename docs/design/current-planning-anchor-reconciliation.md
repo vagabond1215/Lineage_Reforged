@@ -1,3 +1,7 @@
+## 2026-12-08 Eastern — Post-U3 milestone classification
+
+`U3_MILESTONE_CLASSIFIED / DEV-0.7.9_ACCEPTED` upon verified master publication. **DEV-0.7.9 - Contextual Interactions and Commitment Journal**. Development impact `advances_current_band`, Game-version impact `none`. Game `0.1.1-prealpha`, Early Pre-Alpha / First Playable, `INTEGRATED_LOOP`. The accepted U3 scope covers interaction inspection and the read-only quest and commitment journal in the existing World loop. Further gameplay priority awaits a separate owner decision. W2/W3, encounter progression, TypeScript debt, achievement repairs, deployment and branch retirement remain held. [Classification receipt](../dev/u3-milestone-classification-2026-12-08.md).
+
 ## 2026-12-08 Eastern — U3-E exact-head master integration
 
 `U3_MASTER_INTEGRATED_LOCAL_ACCEPTED`. Initial master publication `f766489b35b7ff79643209c0a3b4c3c6260bf870`. Repaired runtime `fa8ce9061e2b227f8e3b8b236e912c99edd4d625`. DEV-0.7.8 - World Character and Inventory Inspection. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. Development and Game-version impact `none`. Milestone classification, development priority, deployment and further gameplay activation remain separate owner decisions. [U3 integration receipt](../dev/u3-master-integration-2026-12-08.md).

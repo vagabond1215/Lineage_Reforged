@@ -1,3 +1,9 @@
+## 2026-12-08 Eastern — Post-U3 milestone classification
+
+- `gpt/u3-milestone-classification-2026-12-08` at `4864b3545d85a8133300f5741fadbddca171af9e` is integrated into master upon verified fast-forward publication of the receipt-bearing descendant. Retain the unchanged preparation as classification provenance until a separately authorized review verifies destination reachability, worktree custody and consumer closure. [Classification receipt](u3-milestone-classification-2026-12-08.md).
+- `codex/u3b1-contextual-interactions-2026-12-07` at `2b4e95019d353959a8b66b0c3e1b3ff4f08d161f` remains `HOLD_NAMED_CONSUMER` for exact technical publication and source custody. Review retention only in a separately authorized lifecycle run after confirming all evidence consumers, destination reachability and local worktree custody.
+- Refreshed 55 worktrees, 255 local refs, 166 live branch heads, 182 pull refs and 79 open PRs. No active U3 integration PR. The six downstream packets, native #49/#50, U1/U2/W1 and wider design keep their existing review triggers. Branch and PR retirement remain held.
+
 ## 2026-12-08 Eastern — Post-U3 milestone classification preparation (Connector)
 
 - `gpt/u3-milestone-classification-2026-12-08` from exact master/retained isolated U3 `2b4e95019d353959a8b66b0c3e1b3ff4f08d161f`: `CANDIDATE_INTEGRATION` for separately authorized [docs-only classification gate](u3-milestone-classification-work-order-2026-12-08.md), ordinary ff-only master publication after all gates. DEV-0.7.9 proposal unallocated; preserve accepted DEV-0.7.8 until verified publication. Isolated U3 and its preparation refs `HOLD_NAMED_CONSUMER` for exact publication provenance, classification and separate lifecycle review; no need to extend isolated U3.
