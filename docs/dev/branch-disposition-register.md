@@ -1,3 +1,7 @@
+## 2026-12-08 Eastern — U3-E exact-head master integration
+
+- `codex/u3b1-contextual-interactions-2026-12-07` contains the exact U3 master integration and receipt. Initial master publication `f766489b35b7ff79643209c0a3b4c3c6260bf870`. Repaired runtime `fa8ce9061e2b227f8e3b8b236e912c99edd4d625`. Retained for source custody and separately authorized classification/priority and lifecycle review. Its preparation, six held sibling packets and related historical branches remain in their existing dispositions. [U3 integration receipt](u3-master-integration-2026-12-08.md).
+
 ## 2026-12-08 Eastern — U3-E publication preparation (Connector)
 
 - `gpt/u3-master-publication-2026-12-08` from exact D `435e5794e6017e29b9a62f1a3d2d20233e4d72df`: `CANDIDATE_INTEGRATION` for docs-only normal ff onto existing `codex/u3b1-contextual-interactions-2026-12-07`, named consumer [U3-E publication gate](u3-master-publication-work-order-2026-12-08.md). Isolated D accepted for readiness, master `0dbf9e6644dd9f2c70703a6a5801a301cc776657` unchanged; 43 ahead/0 behind, 32 paths. Conditional master publication only upon separate explicit owner execution and all local gates. D prep and earlier U3 refs retained for provenance.

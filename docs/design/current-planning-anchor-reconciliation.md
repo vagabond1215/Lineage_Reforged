@@ -1,3 +1,7 @@
+## 2026-12-08 Eastern — U3-E exact-head master integration
+
+`U3_MASTER_INTEGRATED_LOCAL_ACCEPTED`. Initial master publication `f766489b35b7ff79643209c0a3b4c3c6260bf870`. Repaired runtime `fa8ce9061e2b227f8e3b8b236e912c99edd4d625`. DEV-0.7.8 - World Character and Inventory Inspection. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. Development and Game-version impact `none`. Milestone classification, development priority, deployment and further gameplay activation remain separate owner decisions. [U3 integration receipt](../dev/u3-master-integration-2026-12-08.md).
+
 ## 2026-12-08 Eastern — U3-D exact-head integration readiness
 
 `U3_D_INTEGRATION_REVIEW_PASS / MASTER_PUBLICATION_HELD`. Tested preparation `51b801802ab7d588e238e51da62ed51138c8975a`, published R1 `b833fc2cf1aad5ba71a90459396afc86541c987f`, isolated branch `codex/u3b1-contextual-interactions-2026-12-07`, accepted master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`. DEV-0.7.8, Game 0.1.1-prealpha and INTEGRATED_LOOP remain in effect. U3-E requires separate owner authorization. Master publication and wider activation remain held. [U3-D receipt](../dev/u3-master-integration-review-checkpoint-2026-12-08.md).

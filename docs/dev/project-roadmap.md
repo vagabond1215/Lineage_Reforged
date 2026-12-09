@@ -1,5 +1,7 @@
 # Lineage: Reforged - Long-Term Project Roadmap
 
+**2026-12-08 technical checkpoint.** `U3_MASTER_INTEGRATED_LOCAL_ACCEPTED` places U3 contextual interaction details and read-only journal filtering on master, including the Clear Quay occurrence reconciliation. DEV-0.7.8 - World Character and Inventory Inspection. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. Development and Game-version impact `none`. Milestone classification, development priority, deployment and further gameplay activation remain separate owner decisions. [U3 integration receipt](u3-master-integration-2026-12-08.md).
+
 **2026-12-07 milestone checkpoint.** **DEV-0.7.8 - World Character and Inventory Inspection** classifies accepted U2 within the current integrated-gameplay band after verified publication. Development impact `advances_current_band`, Game-version impact `none`. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. U3 awaits separate owner activation. [Classification receipt](u2-milestone-classification-2026-12-07.md).
 
 **2026-12-07 technical checkpoint.** `U2_MASTER_INTEGRATED_LOCAL_ACCEPTED` places read-only World Character and Inventory inspection on master under DEV-0.7.7 - Scene-first Gameplay and Contextual Interactions. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. Milestone classification and subsequent development priority remain separate owner decisions. [U2 master integration receipt](u2-master-integration-2026-12-07.md).

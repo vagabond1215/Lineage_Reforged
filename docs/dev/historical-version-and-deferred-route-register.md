@@ -1,3 +1,7 @@
+## 2026-12-08 Eastern — U3-E exact-head master integration
+
+`U3_MASTER_INTEGRATED_LOCAL_ACCEPTED`. U3 contextual details, journal filters and exact Clear Quay occurrence reconciliation are integrated in the existing World loop. Original failure, R1 and D receipts remain provenance. DEV-0.7.8 - World Character and Inventory Inspection. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. Development and Game-version impact `none`. Milestone classification, development priority, deployment and further gameplay activation remain separate owner decisions. [U3 integration receipt](u3-master-integration-2026-12-08.md).
+
 ## 2026-12-08 Eastern — U3-D exact-head integration readiness
 
 `U3_D_INTEGRATION_REVIEW_PASS / MASTER_PUBLICATION_HELD`. This is the isolated integration-readiness review of the accepted U3-R1 runtime. The original failed U3-C receipt and repaired retest remain historical evidence. DEV-0.7.8, Game 0.1.1-prealpha and INTEGRATED_LOOP remain in effect. U3-E requires separate owner authorization. Master publication and wider activation remain held. [U3-D receipt](u3-master-integration-review-checkpoint-2026-12-08.md).

@@ -1,3 +1,9 @@
+## 2026-12-08 Eastern — U3-E exact-head master integration
+
+- **Disposition** `U3_MASTER_INTEGRATED_LOCAL_ACCEPTED`. DEV-0.7.8 - World Character and Inventory Inspection. Game `0.1.1-prealpha` / `INTEGRATED_LOOP`. Development and Game-version impact `none`. Initial master publication `f766489b35b7ff79643209c0a3b4c3c6260bf870`. Repaired runtime `fa8ce9061e2b227f8e3b8b236e912c99edd4d625`.
+- **Files and checks** Documentation-only publication and governing records. 141 fresh focused tests, four fresh independent browser probes, fresh W1/P5/B4, six retained U3-D cases, exact source and build equivalence. The full UI build retains 118 inherited diagnostics. See the isolated gate and receipt for applicable FP guardrails, historical custody and cleanup. [Exact initial master workflow run](https://github.com/vagabond1215/Lineage_Reforged/actions/runs/48215246898).
+- **Branches and follow-up** 55 worktrees, 254 refs, 79 open PRs. The isolated branch and preparation refs remain held for separate lifecycle review. No U3 integration PR. Suggested commit `docs: record verified U3 master integration`. Milestone classification, development priority, deployment and further gameplay activation remain separate owner decisions. [U3 integration receipt](u3-master-integration-2026-12-08.md).
+
 ## 2026-12-08 Eastern — U3-E master publication preparation (Connector)
 
 - **Disposition:** `U3_D_CONNECTOR_REVIEW_PASS / U3_E_PUBLICATION_READY_FOR_EXECUTION / MASTER_PUBLICATION_HELD`. Unversioned, development/Game-version impact none. Master `0dbf9e6644dd9f2c70703a6a5801a301cc776657`, D `435e5794e6017e29b9a62f1a3d2d20233e4d72df`, tested `51b801802ab7d588e238e51da62ed51138c8975a`.
