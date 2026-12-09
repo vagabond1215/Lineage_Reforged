@@ -1,3 +1,7 @@
+## 2026-12-09 Eastern — T0a review and T0-B1 preparation
+
+- `gpt/typecheck-t0b1-preparation-2026-12-09` descends exact T0a `f290def9ec42e96a06003fa644b7ad0c7b33f8eb`, `CANDIDATE_INTEGRATION` for named T0-B1 local runner candidate; docs-only, noncontrolling pending separate owner execution. [Order](typecheck-t0b1-projection-runner-work-order-2026-12-09.md). Retain T0a and GPT preparation through repair review, evidence custody and separately authorized lifecycle review. Master/D2 unchanged. Parallel consolidation branch gpt/hosted-consolidation-preflight-2026-12-09 at 651edf33be8052d4a537b17005fdc109f6b662d5 is HOLD_NAMED_CONSUMER for H0/H1/H2 and first local lifecycle custody review; no merge into T0 route. Retain unique history, no PR or retirement.
+
 ## 2026-12-09 Eastern — T0a exact-master investigation checkpoint
 
 - `codex/typecheck-t0a-baseline-2026-12-09` is `HOLD_NAMED_CONSUMER` for independent GPT Connector review. It descends from `gpt/typecheck-t0a-preparation-2026-12-09` at `6fac3557e65507aa0079811c6fc91f91e7116d9c` and has a documentation-only delta from master `b980d7c0ffe7da157580aa0eee1ed28f997e1c33`. Retain preparation as traceable provenance through that review and any separately authorized lifecycle decision. [Checkpoint receipt](typecheck-t0a-baseline-investigation-receipt-2026-12-09.md).

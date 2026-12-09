@@ -1,3 +1,7 @@
+## 2026-12-09 Eastern — T0a independent Connector review
+
+**`T0A_CONNECTOR_REVIEW_PASS_PUBLISHED_EVIDENCE / T0B1_CONNECTOR_PREPARED / LOCAL_EXECUTION_HELD`**. Reviewed f290def9ec42e96a06003fa644b7ad0c7b33f8eb, master b980d7c0ffe7da157580aa0eee1ed28f997e1c33. [Review](evidence/typecheck-t0a-connector-review-2026-12-09.md) verifies exact docs-only delta, complete preserved prefixes, 9 fixture blobs, published log hashes and prior manifest identities. T0a local reports historical 15/0 and focused 48/3 with same-set preload; 107 compiler records retained. No raw local rehash or executable acceptance by Connector. Reused checkout closeout detail needed before reuse. [T0-B1 proposed order](typecheck-t0b1-projection-runner-work-order-2026-12-09.md), separate execution required. No runtime or test changes, master/PR/deployment/retirement, version change.
+
 ## 2026-12-09 Eastern — T0a exact-master baseline and resolver investigation
 
 **`T0A_BASELINE_INVESTIGATED`**. Unversioned S investigation under DEV-0.7.9. Game 0.1.1-prealpha, Early Pre-Alpha / First Playable and INTEGRATED_LOOP continue. Development and game-version impacts are `none`. Tested master executable tree `b980d7c0ffe7da157580aa0eee1ed28f997e1c33`, starting documents `6fac3557e65507aa0079811c6fc91f91e7116d9c`, isolated `codex/typecheck-t0a-baseline-2026-12-09`. Master, retained D2 and U3 keep their accepted checkpoints.
