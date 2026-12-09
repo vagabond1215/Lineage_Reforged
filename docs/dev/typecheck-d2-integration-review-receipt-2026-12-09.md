@@ -1,0 +1,45 @@
+# D2 exact-head integration-readiness receipt
+
+2026-12-09 Eastern. **`D2_INTEGRATION_REVIEW_PASS / MASTER_PUBLICATION_HELD`**. Unversioned bounded review under DEV-0.7.9 - Contextual Interactions and Commitment Journal. Development and Game-version impacts `none`. Game `0.1.1-prealpha`, Early Pre-Alpha / First Playable, `INTEGRATED_LOOP`.
+
+| Boundary | Exact Git identity |
+| --- | --- |
+| Tested master | `0c1756917eae6f55656db61281d2df0e09cc686e` |
+| Retained U3 | `2b4e95019d353959a8b66b0c3e1b3ff4f08d161f` |
+| D0 compiler baseline | `996596ab3ac3fe5e84aca2dc94a233e4ed696602` |
+| Accepted D2 source and tests | `c69141a64a5480ab356f74481fbb9ed4490fb50f` |
+| Starting isolated D2 receipt | `de56e5389fa70c8922914d0c1a7e230502e12590` |
+| Reviewed preparation and tested candidate | `1c2755f0027d7e810c21f73df51f8eca8a6126ab` |
+
+All six preparation commits fast-forwarded onto `codex/typecheck-d0-d2-2026-12-08`. Exact master to the prior isolated receipt was nine commits ahead and zero behind across six production, three test and ten documentation paths. Preparation adds six docs-only commits across six documentation paths. The complete non-doc tree equals the accepted D2 source and test checkpoint. The review preserves the six caller bytes, three receiver blobs, the three fixture blobs and all existing test and runner bytes. All local or tracking ref names were inventoried, including 259 local refs, 169 live branch heads and 55 worktrees. The 79 open PRs include no targeted D2 PR. The primary checkout's 50 unrelated untracked paths were preserved. The existing clean isolated worktree served both tested heads without advancing the U3 ref. [Work order](typecheck-d2-integration-review-work-order-2026-12-09.md) · [D2 local acceptance](typecheck-d2-local-acceptance-2026-12-09.md).
+
+## Compiler and dependency evidence
+
+Fresh exact root `npm run ui:build` exited 2 with empty stderr on both heads. Master produced **118 diagnostics, 80 signatures, 25 paths**. Candidate produced **107 diagnostics, 69 signatures, 19 paths**. All 11 removed records are the authorized D2 TS2375 occurrences. The other 107 records retain their exact path, line, column, code, complete message, continuation, order and multiplicity. Both raw outputs match their retained captures byte for byte. The additive inventory lists every candidate record, the eleven removals, both raw and normalized hashes, exit codes and compiler environment. [Full candidate inventory](evidence/typecheck-d2-integration-candidate-diagnostics-2026-12-09.json) · [Original D0 inventory](evidence/typecheck-d0-diagnostic-inventory-2026-12-09.json).
+
+Node 24.14.1, npm 11.11.0, TypeScript 5.9.3, Vite 8.0.0, Python 3.14.3, Playwright 1.65.3, Chromium 158.0.8127.108. Both heads used the same physical dependency target, same compiler SHA-256 and the 15 direct versions recorded in lock blob `62f7641444dc551ab52d4e2d0f8f1b98955a6ed7`. Junctioned `npm ls --all --json` still exits 1. Its resolved version tree and every problem string match the retained D0 result, including 125 extraneous and 1,287 missing reports. This is the inherited T0-D dependency listing result, separate from compiler or test verdicts.
+
+An independent traversal followed the 101 logical V1–V8 pin roots, the historical pinned readers, and JavaScript/TypeScript alternatives to 228 repository paths and 212 executable variants. The Cloudflare asset wrapper adds only its own path. None of the six D2 callers or three receivers enters that closure. The callers and receivers have no tracked JS/TS sibling mirrors to synchronize. The Vite worker transform enforces the pinned byte boundary. The exact 43-entry V8 and 50-entry worker fingerprints passed. Source archives, dependency lock, owner code, config, GAME_VERSION, and W1 patches and their existing `-blank-at-eol` were verified.
+
+## Paired root suites and fresh checks
+
+| Check | Master | Candidate |
+| --- | --- | --- |
+| Seven-file bare-Node root set | 33 pass, 4 fail, exit 1 | 33 pass, 4 fail, exit 1 |
+| Eight-file root set with existing compatibility loader | 73 pass, 1 fail, exit 1 | 73 pass, 1 fail, exit 1 |
+| Five-panel and authenticated launcher witness | Pass | Pass |
+| Ordinary U3 and separate work-identity probes | Retained prior evidence | Both pass, empty stderr |
+
+Each paired root failure matched its prior side, including test identity, error or assertion, and expected/actual data. The bare-Node failures are the two projection imports and two unchanged characterization hashes. The compatibility failure still expects literal JSX `>Empty<` at line 928. Its truncated actual-source excerpt is three characters longer on the candidate, exactly matching the single authorized MainMenuScreen prop change. The loader SHA-256 `bf43b151bf7378e8e7d9e3f6746d4643358a06cdd749b5a36f4d1b784c5393d8` and invocation are exact. The inherited T0-A five-file run remains 12 pass and two import failures in retained D0 evidence. Its historical inputs, bare Node environment and failing import closure are outside the D2 delta. Original failure logs and assertions are retained. [Inherited test-debt register](evidence/typecheck-inherited-test-debt-2026-12-09.md).
+
+Fresh candidate 13/13 app and 22/22 coordinate tests passed. Python syntax, Node config typecheck, direct Vite production build, the held geography audit and the no-new-hex check passed. The latter scanned 901 code files with zero new dependencies. The two fresh panel and launcher outputs match each other and the previous observations byte for byte at `07da9b8bbb8908fe288839505bcd3583221a4e679211eabd57b862faa7165f05`. Detached master received temporary copies of the exact accepted fixtures, which were removed after its run. The real five-panel fixture exercises selected and pinned IDs, search, fallback, independent detail states and empty content, keyboard and absence of gameplay writes. Authenticated Characters, Legacy, Chronicles, Bloodlines and return verified exact layout classes, focus and unchanged account graph.
+
+Both strict loopback stages verified HTTP 200, the actual account form and optimized React. The candidate ordinary U3 journey and work-identity probe verified original-slot Save, pending/confirmed graph separation, exact retry after abort and lost acknowledgement, one Clear Quay occurrence, +9c for 3,600 seconds and Soundings +5g once, final 21g/8s/9c, cold continuation and authenticated archive. Inspected master and candidate World detail, Characters and Legacy screenshots, plus candidate narrow journal, work detail, pending Soundings and pending Clear Quay screenshots. The launcher clock overlaps the end of the account label in both Legacy captures, outside the content wrapper changed by D2. The panel screenshots come from the fixture. Native and other unrelated U3-E coverage remains historical evidence for the unchanged routes and commands, with matching environment and exact manifest custody. This review does not extend the authorized routes or repeat the whole U3 matrix.
+
+## Custody, cleanup and stop boundary
+
+Reverified **398 prior evidence entries** before and after the run: 62 C, 81 R1, 111 D, 61 E and 83 D0/D2. The prior D2 manifest SHA-256 is `9f9f3d1dcf22e96a809d079e9b7c5f43f5ddcf7b1d7b527af807bca8ae946b66`. Fresh logs, screenshots, invocation records and SHA-256 manifest are retained in `C:/Codex/EoL/.codex-local/typecheck-d2-integration-review-evidence-2026-12-09`. The candidate inventory records that manifest identity without replacing prior evidence. Both registered Vite servers exited gracefully. Four task registrations were reconciled with zero live registrations, owned Chromium sessions or listeners. Both junctions, scratch runtime, build info and isolated Wrangler pointer were removed. Existing dist and dependency targets were preserved, and the primary Wrangler pointer retained SHA-256 `568e64df708db1aab4d2f625c38f8d590251e28ea783e073d6d1d03f5d0f00cb`.
+
+FP-001 and FP-017 separate real authenticated callers from the retained panel fixture. FP-002 distinguishes the exact readiness review from integration or broader debt acceptance. FP-007 preserves complete coordination records and all prior failure evidence. FP-008 verifies executable equality, preserved owner boundaries and exact baseline/candidate comparison. FP-009 distinguishes tested, prior published and receipt-bearing identities. FP-010 and FP-022 cover exact occurrence identity and retained failure records. Plain full-range and staged whitespace checks pass under the existing attributes. [Accepted master validation](https://github.com/vagabond1215/Lineage_Reforged/actions/runs/48231581162) · [U3 initial validation](https://github.com/vagabond1215/Lineage_Reforged/actions/runs/48215246898) · [U3 technical validation](https://github.com/vagabond1215/Lineage_Reforged/actions/runs/48215415907).
+
+The docs-only receipt is publishable on the isolated debt branch. Master publication requires separate owner authorization and a bounded protection, permission and hosting preflight. Other diagnostic clusters, inherited test repairs, gameplay, version changes, deployment and retirement remain held.

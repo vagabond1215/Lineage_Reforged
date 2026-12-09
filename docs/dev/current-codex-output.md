@@ -1,3 +1,9 @@
+## 2026-12-09 Eastern — D2 exact-head integration-readiness review
+
+**`D2_INTEGRATION_REVIEW_PASS / MASTER_PUBLICATION_HELD`**. Unversioned bounded M review under DEV-0.7.9, Game `0.1.1-prealpha` / Early Pre-Alpha / `INTEGRATED_LOOP`. Development and Game-version impacts `none`. Exact master `0c1756917eae6f55656db61281d2df0e09cc686e`, starting isolated `de56e5389fa70c8922914d0c1a7e230502e12590`, tested preparation `1c2755f0027d7e810c21f73df51f8eca8a6126ab`. Six preparation commits reconciled docs-only. The receipt-bearing descendant is the isolated publication candidate.
+
+[Review receipt](typecheck-d2-integration-review-receipt-2026-12-09.md) and [complete candidate inventory](evidence/typecheck-d2-integration-candidate-diagnostics-2026-12-09.json) record exact 118 to 107, both paired inherited nonzero root outcomes, 13 app and 22 coordinate passes, serial matching panel/launcher and U3 browser witnesses, pins, all 398 inherited hashes and scoped cleanup. Reviewed 55 worktrees, 259 refs, 169 live heads and 79 open PRs. FP-001/002/007/008/009/010/017/022 evidence is in the receipt. Suggested commit `docs: record D2 exact-head integration readiness`. A separately authorized master publication gate is the next named consumer. Other debt and gameplay routes remain held.
+
 ## 2026-12-09 Eastern — D2 integration-readiness preparation (Connector)
 
 - **Disposition:** `D2_CONNECTOR_SOURCE_REVIEW_PASS / D2_INTEGRATION_READINESS_READY_FOR_EXECUTION / MASTER_PUBLICATION_HELD`. Unversioned under DEV-0.7.9, Game 0.1.1-prealpha / INTEGRATED_LOOP. Master `0c1756917eae6f55656db61281d2df0e09cc686e`, isolated `de56e5389fa70c8922914d0c1a7e230502e12590` unchanged.

@@ -1,0 +1,1352 @@
+{
+  "tested_master": "0c1756917eae6f55656db61281d2df0e09cc686e",
+  "tested_candidate": "1c2755f0027d7e810c21f73df51f8eca8a6126ab",
+  "accepted_executable_source": "c69141a64a5480ab356f74481fbb9ed4490fb50f",
+  "published_d0_inventory_blob": "c1835b12d62528365ef83dbfd788a15e36ae4255",
+  "command": "npm run ui:build",
+  "run_at": "repository root",
+  "master": {
+    "exit": 2,
+    "raw_sha256": "ce4fe5f44938ab5ce412a17bc4a659447245a2fa2ff02d5f2cafe7ae6c70b6c1",
+    "crlf_sha256": "3841584838ce595d98d4d45dff0a0563de54a4ad15dbe9eed5c197ffddc7eb53",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 0,
+    "occurrences": 118,
+    "distinct_signatures": 80,
+    "affected_paths": 25
+  },
+  "candidate": {
+    "exit": 2,
+    "raw_sha256": "f5548a4910e0ce7f38059c92bab9fd6be1bcd4a25cc4ec1730ce3866d275ee05",
+    "crlf_sha256": "171a1ddd036af0d05a00f0555b80c272775fc0ebf3c28db3c2c95177b726ce0d",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 0,
+    "occurrences": 107,
+    "distinct_signatures": 69,
+    "affected_paths": 19
+  },
+  "logs_match_retained_bytes": true,
+  "comparison": {
+    "identical_retained_records_in_order": 107,
+    "expected_removals": 11,
+    "new_records": 0,
+    "changed_remaining_positions": 0,
+    "retained_groups": {
+      "D1a": 54,
+      "D1b": 7,
+      "D1c": 7,
+      "D3": 4,
+      "D4": 16,
+      "D5": 9,
+      "D6": 10
+    }
+  },
+  "environment": {
+    "node": "v24.14.1",
+    "npm": "11.11.0",
+    "python": "3.14.3",
+    "typescript": "5.9.3",
+    "vite": "8.0.0",
+    "typescript_sha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+    "lock_blob": "62f7641444dc551ab52d4e2d0f8f1b98955a6ed7",
+    "dependency_target": "C:\\Codex\\EoL\\apps\\rpg-ui\\node_modules",
+    "dependencies": {
+      "react": "18.3.1",
+      "react-dom": "18.3.1",
+      "@cloudflare/vite-plugin": "1.37.1",
+      "@cloudflare/workers-types": "4.20260515.1",
+      "@openai/sites-vite-plugin": "0.2.0",
+      "@types/node": "22.19.19",
+      "@types/react": "18.3.28",
+      "@types/react-dom": "18.3.7",
+      "@vitejs/plugin-react": "6.1.1",
+      "autoprefixer": "10.4.27",
+      "postcss": "8.5.8",
+      "tailwindcss": "3.4.19",
+      "typescript": "5.9.3",
+      "vite": "8.0.0",
+      "wrangler": "4.92.0"
+    },
+    "loader": "file:///C:/Codex/EoL/.codex-local/selected-entry-20261123/node-compat.mjs",
+    "loader_sha256": "bf43b151bf7378e8e7d9e3f6746d4643358a06cdd749b5a36f4d1b784c5393d8"
+  },
+  "removed": [
+    {
+      "path": "src/features/ActivityPanel.tsx",
+      "row": 354,
+      "column": 12,
+      "code": "TS2375",
+      "message": "Type '{ title: string; items: ListItem[]; selectedId: string | undefined; onSelect: (id: string) => void; pinnedIds: string[]; onTogglePin: (id: string) => void; accent: string; emptyMessage: string; }' is not assignable to type 'SelectionListProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'selectedId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/ActivityPanel.tsx",
+      "row": 373,
+      "column": 10,
+      "code": "TS2375",
+      "message": "Type '{ accent: string; primary: { title: string; summary: string; groups: DetailGroup[]; } | undefined; sectionDetail: WindowDetail | undefined; emptyTitle: string; emptyMessage: string; }' is not assignable to type 'PanelDetailStackProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'primary' are incompatible.",
+        "    Type '{ title: string; summary: string; groups: DetailGroup[]; } | undefined' is not assignable to type 'DetailCardData'.",
+        "      Type 'undefined' is not assignable to type 'DetailCardData'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/ChroniclePanel.tsx",
+      "row": 75,
+      "column": 12,
+      "code": "TS2375",
+      "message": "Type '{ title: string; items: ListItem[]; selectedId: string | undefined; onSelect: Dispatch<SetStateAction<string>>; pinnedIds: string[]; onTogglePin: (id: string) => void; accent: string; emptyMessage: string; }' is not assignable to type 'SelectionListProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'selectedId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/ChroniclePanel.tsx",
+      "row": 88,
+      "column": 10,
+      "code": "TS2375",
+      "message": "Type '{ accent: string; primary: { title: string; summary: string; groups: DetailGroup[]; } | undefined; sectionDetail: WindowDetail | undefined; emptyTitle: string; emptyMessage: string; }' is not assignable to type 'PanelDetailStackProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'primary' are incompatible.",
+        "    Type '{ title: string; summary: string; groups: DetailGroup[]; } | undefined' is not assignable to type 'DetailCardData'.",
+        "      Type 'undefined' is not assignable to type 'DetailCardData'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/CodexPanel.tsx",
+      "row": 142,
+      "column": 12,
+      "code": "TS2375",
+      "message": "Type '{ title: string; items: ListItem[]; selectedId: string | undefined; onSelect: (id: string) => void; pinnedIds: string[]; onTogglePin: (id: string) => void; accent: string; emptyMessage: string; }' is not assignable to type 'SelectionListProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'selectedId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/CodexPanel.tsx",
+      "row": 160,
+      "column": 10,
+      "code": "TS2375",
+      "message": "Type '{ accent: string; primary: { title: string; summary: string; groups: DetailGroup[]; } | undefined; sectionDetail: WindowDetail | undefined; emptyTitle: string; emptyMessage: string; }' is not assignable to type 'PanelDetailStackProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'primary' are incompatible.",
+        "    Type '{ title: string; summary: string; groups: DetailGroup[]; } | undefined' is not assignable to type 'DetailCardData'.",
+        "      Type 'undefined' is not assignable to type 'DetailCardData'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/QuestsPanel.tsx",
+      "row": 164,
+      "column": 12,
+      "code": "TS2375",
+      "message": "Type '{ title: string; items: ListItem[]; selectedId: string | undefined; onSelect: Dispatch<SetStateAction<string>>; pinnedIds: string[]; onTogglePin: (id: string) => void; accent: string; emptyMessage: string; }' is not assignable to type 'SelectionListProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'selectedId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/QuestsPanel.tsx",
+      "row": 177,
+      "column": 10,
+      "code": "TS2375",
+      "message": "Type '{ accent: string; primary: { title: string; summary: string; groups: DetailGroup[]; } | undefined; sectionDetail: WindowDetail | undefined; emptyTitle: string; emptyMessage: string; }' is not assignable to type 'PanelDetailStackProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'primary' are incompatible.",
+        "    Type '{ title: string; summary: string; groups: DetailGroup[]; } | undefined' is not assignable to type 'DetailCardData'.",
+        "      Type 'undefined' is not assignable to type 'DetailCardData'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/WorldPanel.tsx",
+      "row": 306,
+      "column": 12,
+      "code": "TS2375",
+      "message": "Type '{ title: string; items: ListItem[]; selectedId: string | undefined; onSelect: (id: string) => void; pinnedIds: string[]; onTogglePin: (id: string) => void; accent: string; emptyMessage: string; }' is not assignable to type 'SelectionListProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'selectedId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/features/WorldPanel.tsx",
+      "row": 324,
+      "column": 10,
+      "code": "TS2375",
+      "message": "Type '{ accent: string; primary: { title: string; summary: string; groups: DetailGroup[]; } | undefined; sectionDetail: WindowDetail | undefined; emptyTitle: string; emptyMessage: string; }' is not assignable to type 'PanelDetailStackProps' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'primary' are incompatible.",
+        "    Type '{ title: string; summary: string; groups: DetailGroup[]; } | undefined' is not assignable to type 'DetailCardData'.",
+        "      Type 'undefined' is not assignable to type 'DetailCardData'."
+      ],
+      "group": "D2"
+    },
+    {
+      "path": "src/game-shell/components/MainMenuScreen.tsx",
+      "row": 234,
+      "column": 8,
+      "code": "TS2375",
+      "message": "Type '{ children: Element; brand: Element; centerActions: Element | null; accountControls: Element; sidebar: Element; subBar: Element; notice: Element | null; contentInnerClassName: string | undefined; }' is not assignable to type '{ sidebar?: ReactNode; subBar?: ReactNode; notice?: ReactNode; contentClassName?: string; contentInnerClassName?: string; children: ReactNode; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'contentInnerClassName' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D2"
+    }
+  ],
+  "candidate_diagnostics": [
+    {
+      "path": "src/App.tsx",
+      "row": 2678,
+      "column": 25,
+      "code": "TS2339",
+      "message": "Property 'snapshot' does not exist on type 'WelcomeAuthenticatedState | WorldLibraryGateState | InGameState'.",
+      "continuation": [
+        "  Property 'snapshot' does not exist on type 'WelcomeAuthenticatedState'."
+      ],
+      "group": "D3"
+    },
+    {
+      "path": "src/App.tsx",
+      "row": 2679,
+      "column": 39,
+      "code": "TS2339",
+      "message": "Property 'campaignSessionControl' does not exist on type 'WelcomeAuthenticatedState | WorldLibraryGateState | InGameState'.",
+      "continuation": [
+        "  Property 'campaignSessionControl' does not exist on type 'WelcomeAuthenticatedState'."
+      ],
+      "group": "D3"
+    },
+    {
+      "path": "src/App.tsx",
+      "row": 2681,
+      "column": 29,
+      "code": "TS2339",
+      "message": "Property 'activeSlotId' does not exist on type 'WelcomeAuthenticatedState | WorldLibraryGateState | InGameState'.",
+      "continuation": [
+        "  Property 'activeSlotId' does not exist on type 'WelcomeAuthenticatedState'."
+      ],
+      "group": "D3"
+    },
+    {
+      "path": "src/App.tsx",
+      "row": 2682,
+      "column": 34,
+      "code": "TS2339",
+      "message": "Property 'hasUnsavedChanges' does not exist on type 'WelcomeAuthenticatedState | WorldLibraryGateState | InGameState'.",
+      "continuation": [
+        "  Property 'hasUnsavedChanges' does not exist on type 'WelcomeAuthenticatedState'."
+      ],
+      "group": "D3"
+    },
+    {
+      "path": "src/game-shell/achievementChroniclesPresentation.ts",
+      "row": 42,
+      "column": 40,
+      "code": "TS2550",
+      "message": "Property 'at' does not exist on type 'string[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.",
+      "continuation": [],
+      "group": "D4"
+    },
+    {
+      "path": "src/game-shell/achievementChroniclesPresentation.ts",
+      "row": 46,
+      "column": 11,
+      "code": "TS7006",
+      "message": "Parameter 'segment' implicitly has an 'any' type.",
+      "continuation": [],
+      "group": "D4"
+    },
+    {
+      "path": "src/game-shell/calendarClimatePresentation.ts",
+      "row": 146,
+      "column": 40,
+      "code": "TS2550",
+      "message": "Property 'at' does not exist on type 'string[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.",
+      "continuation": [],
+      "group": "D4"
+    },
+    {
+      "path": "src/game-shell/calendarClimatePresentation.ts",
+      "row": 149,
+      "column": 11,
+      "code": "TS7006",
+      "message": "Parameter 'word' implicitly has an 'any' type.",
+      "continuation": [],
+      "group": "D4"
+    },
+    {
+      "path": "src/game-shell/calendarClimatePresentation.ts",
+      "row": 157,
+      "column": 11,
+      "code": "TS7006",
+      "message": "Parameter 'word' implicitly has an 'any' type.",
+      "continuation": [],
+      "group": "D4"
+    },
+    {
+      "path": "src/game-shell/characterCreationIdentityOptions.ts",
+      "row": 635,
+      "column": 5,
+      "code": "TS2532",
+      "message": "Object is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D6"
+    },
+    {
+      "path": "src/game-shell/characterCreationIdentityOptions.ts",
+      "row": 690,
+      "column": 14,
+      "code": "TS2591",
+      "message": "Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.",
+      "continuation": [],
+      "group": "D5"
+    },
+    {
+      "path": "src/game-shell/characterCreationIdentityOptions.ts",
+      "row": 690,
+      "column": 48,
+      "code": "TS2591",
+      "message": "Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.",
+      "continuation": [],
+      "group": "D5"
+    },
+    {
+      "path": "src/game-shell/characterCreationIdentityOptions.ts",
+      "row": 691,
+      "column": 12,
+      "code": "TS2591",
+      "message": "Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.",
+      "continuation": [],
+      "group": "D5"
+    },
+    {
+      "path": "src/game-shell/characterCreationMath.ts",
+      "row": 82,
+      "column": 14,
+      "code": "TS2591",
+      "message": "Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.",
+      "continuation": [],
+      "group": "D5"
+    },
+    {
+      "path": "src/game-shell/characterCreationMath.ts",
+      "row": 82,
+      "column": 48,
+      "code": "TS2591",
+      "message": "Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.",
+      "continuation": [],
+      "group": "D5"
+    },
+    {
+      "path": "src/game-shell/characterCreationMath.ts",
+      "row": 83,
+      "column": 12,
+      "code": "TS2591",
+      "message": "Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.",
+      "continuation": [],
+      "group": "D5"
+    },
+    {
+      "path": "src/game-shell/components/CharacterCreationNarrativeScreen.tsx",
+      "row": 196,
+      "column": 36,
+      "code": "TS2550",
+      "message": "Property 'at' does not exist on type 'string[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.",
+      "continuation": [],
+      "group": "D4"
+    },
+    {
+      "path": "src/game-shell/components/CharacterCreationNarrativeScreen.tsx",
+      "row": 204,
+      "column": 11,
+      "code": "TS7006",
+      "message": "Parameter 'word' implicitly has an 'any' type.",
+      "continuation": [],
+      "group": "D4"
+    },
+    {
+      "path": "src/game-shell/economyClarityPresentation.ts",
+      "row": 153,
+      "column": 40,
+      "code": "TS2550",
+      "message": "Property 'at' does not exist on type 'string[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.",
+      "continuation": [],
+      "group": "D4"
+    },
+    {
+      "path": "src/game-shell/economyClarityPresentation.ts",
+      "row": 156,
+      "column": 11,
+      "code": "TS7006",
+      "message": "Parameter 'word' implicitly has an 'any' type.",
+      "continuation": [],
+      "group": "D4"
+    },
+    {
+      "path": "src/game-shell/economyClarityPresentation.ts",
+      "row": 164,
+      "column": 11,
+      "code": "TS7006",
+      "message": "Parameter 'word' implicitly has an 'any' type.",
+      "continuation": [],
+      "group": "D4"
+    },
+    {
+      "path": "src/game-shell/economyClarityPresentation.ts",
+      "row": 655,
+      "column": 70,
+      "code": "TS18048",
+      "message": "'current' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D6"
+    },
+    {
+      "path": "src/game-shell/legacyLedgerPresentation.ts",
+      "row": 42,
+      "column": 40,
+      "code": "TS2550",
+      "message": "Property 'at' does not exist on type 'string[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.",
+      "continuation": [],
+      "group": "D4"
+    },
+    {
+      "path": "src/game-shell/legacyLedgerPresentation.ts",
+      "row": 46,
+      "column": 11,
+      "code": "TS7006",
+      "message": "Parameter 'segment' implicitly has an 'any' type.",
+      "continuation": [],
+      "group": "D4"
+    },
+    {
+      "path": "src/game-shell/worldSelectionCatalog.ts",
+      "row": 775,
+      "column": 49,
+      "code": "TS2550",
+      "message": "Property 'replaceAll' does not exist on type 'string'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2021' or later.",
+      "continuation": [],
+      "group": "D4"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 298,
+      "column": 20,
+      "code": "TS2532",
+      "message": "Object is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 559,
+      "column": 3,
+      "code": "TS2375",
+      "message": "Type '{ id: string; title: string; subtitle: string | undefined; meta: string | undefined; status: string | undefined; description: string; tags: string[]; detailTitle: string; detailSummary: string; detailGroups: DetailGroup[]; }' is not assignable to type 'ListItem' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'subtitle' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D1b"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 574,
+      "column": 3,
+      "code": "TS2375",
+      "message": "Type '{ id: string; category: string; title: string; subtitle: string | undefined; meta: string; status: string | undefined; tags: string[]; locked: boolean | undefined; detailTitle: string; detailSummary: string; detailGroups: DetailGroup[]; }' is not assignable to type 'ListItem' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'subtitle' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D1b"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 610,
+      "column": 5,
+      "code": "TS2783",
+      "message": "'character.combat.entries' is specified more than once, so this usage will be overwritten.",
+      "continuation": [],
+      "group": "D1c"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 611,
+      "column": 5,
+      "code": "TS2783",
+      "message": "'character.travel.entries' is specified more than once, so this usage will be overwritten.",
+      "continuation": [],
+      "group": "D1c"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 612,
+      "column": 5,
+      "code": "TS2783",
+      "message": "'character.discovery.entries' is specified more than once, so this usage will be overwritten.",
+      "continuation": [],
+      "group": "D1c"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 613,
+      "column": 5,
+      "code": "TS2783",
+      "message": "'character.crafting.entries' is specified more than once, so this usage will be overwritten.",
+      "continuation": [],
+      "group": "D1c"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 614,
+      "column": 5,
+      "code": "TS2783",
+      "message": "'character.trade.entries' is specified more than once, so this usage will be overwritten.",
+      "continuation": [],
+      "group": "D1c"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 615,
+      "column": 5,
+      "code": "TS2783",
+      "message": "'character.quests.completed' is specified more than once, so this usage will be overwritten.",
+      "continuation": [],
+      "group": "D1c"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 616,
+      "column": 5,
+      "code": "TS2783",
+      "message": "'character.reputation.historical_total' is specified more than once, so this usage will be overwritten.",
+      "continuation": [],
+      "group": "D1c"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 777,
+      "column": 3,
+      "code": "TS2375",
+      "message": "Type '{ id: string; category: QuestJournalCategory; title: string; subtitle: string; meta: string; status: string | undefined; tags: string[]; detailTitle: string; detailSummary: string; detailGroups: { ...; }[]; }' is not assignable to type 'ListItem' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'status' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D1b"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 813,
+      "column": 3,
+      "code": "TS2375",
+      "message": "Type '{ id: string; category: ChronicleCategory; title: string; subtitle: string; meta: string; status: string | undefined; tags: string[]; detailTitle: string; detailSummary: string; detailGroups: { ...; }[]; }' is not assignable to type 'ListItem' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'status' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D1b"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 837,
+      "column": 3,
+      "code": "TS2375",
+      "message": "Type '{ id: string; category: PlayerDiscoveryCategory; title: string; subtitle: string; meta: string; status: string; tags: string[]; description: string | undefined; detailTitle: string; detailSummary: string; detailGroups: { ...; }[]; }' is not assignable to type 'ListItem' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'description' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D1b"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1177,
+      "column": 5,
+      "code": "TS2322",
+      "message": "Type '{ id: string; title: string; subtitle: string; meta: string; status: string | undefined; tags: string[]; detailTitle: string; detailSummary: string; detailGroups: DetailGroup[]; }[]' is not assignable to type 'ListItem[]'.",
+      "continuation": [
+        "  Type '{ id: string; title: string; subtitle: string; meta: string; status: string | undefined; tags: string[]; detailTitle: string; detailSummary: string; detailGroups: DetailGroup[]; }' is not assignable to type 'ListItem' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+        "    Types of property 'status' are incompatible.",
+        "      Type 'string | undefined' is not assignable to type 'string'.",
+        "        Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D1b"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1188,
+      "column": 3,
+      "code": "TS2322",
+      "message": "Type '{ count: number | undefined; id: string; label: string; description?: string; }[]' is not assignable to type 'SidebarItem[]'.",
+      "continuation": [
+        "  Type '{ count: number | undefined; id: string; label: string; description?: string; }' is not assignable to type 'SidebarItem' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+        "    Types of property 'count' are incompatible.",
+        "      Type 'number | undefined' is not assignable to type 'number'.",
+        "        Type 'undefined' is not assignable to type 'number'."
+      ],
+      "group": "D1b"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1300,
+      "column": 47,
+      "code": "TS18048",
+      "message": "'characterLists.attributes' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1322,
+      "column": 43,
+      "code": "TS18048",
+      "message": "'characterLists.skills' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1342,
+      "column": 43,
+      "code": "TS18048",
+      "message": "'characterLists.inventory' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1387,
+      "column": 43,
+      "code": "TS18048",
+      "message": "'characterLists.traits' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1407,
+      "column": 40,
+      "code": "TS18048",
+      "message": "'characterLists.geographicKnowledge' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1408,
+      "column": 42,
+      "code": "TS18048",
+      "message": "'characterLists.geographicKnowledge' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1409,
+      "column": 46,
+      "code": "TS18048",
+      "message": "'characterLists.geographicKnowledge' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1427,
+      "column": 45,
+      "code": "TS18048",
+      "message": "'characterLists.standing' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1447,
+      "column": 47,
+      "code": "TS18048",
+      "message": "'characterLists.reputation' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1463,
+      "column": 43,
+      "code": "TS18048",
+      "message": "'characterLists.titles' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1548,
+      "column": 43,
+      "code": "TS18048",
+      "message": "'worldLists.region' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1572,
+      "column": 47,
+      "code": "TS18048",
+      "message": "'worldLists.settlement' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1596,
+      "column": 42,
+      "code": "TS2532",
+      "message": "Object is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1616,
+      "column": 43,
+      "code": "TS18048",
+      "message": "'worldLists.travel' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1636,
+      "column": 43,
+      "code": "TS2532",
+      "message": "Object is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1664,
+      "column": 47,
+      "code": "TS18048",
+      "message": "'activityLists.employment' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1684,
+      "column": 45,
+      "code": "TS18048",
+      "message": "'activityLists.businesses' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1704,
+      "column": 45,
+      "code": "TS18048",
+      "message": "'activityLists.crafting' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1724,
+      "column": 42,
+      "code": "TS18048",
+      "message": "'activityLists.trade' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1744,
+      "column": 45,
+      "code": "TS18048",
+      "message": "'activityLists.contracts' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1764,
+      "column": 45,
+      "code": "TS18048",
+      "message": "'activityLists.military' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1784,
+      "column": 42,
+      "code": "TS18048",
+      "message": "'activityLists.naval' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1804,
+      "column": 46,
+      "code": "TS18048",
+      "message": "'activityLists.operations' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1940,
+      "column": 52,
+      "code": "TS2345",
+      "message": "Argument of type 'number | undefined' is not assignable to parameter of type 'number'.",
+      "continuation": [
+        "  Type 'undefined' is not assignable to type 'number'."
+      ],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1945,
+      "column": 52,
+      "code": "TS2345",
+      "message": "Argument of type 'number | undefined' is not assignable to parameter of type 'number'.",
+      "continuation": [
+        "  Type 'undefined' is not assignable to type 'number'."
+      ],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1950,
+      "column": 58,
+      "code": "TS2345",
+      "message": "Argument of type 'number | undefined' is not assignable to parameter of type 'number'.",
+      "continuation": [
+        "  Type 'undefined' is not assignable to type 'number'."
+      ],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1955,
+      "column": 52,
+      "code": "TS2345",
+      "message": "Argument of type 'number | undefined' is not assignable to parameter of type 'number'.",
+      "continuation": [
+        "  Type 'undefined' is not assignable to type 'number'."
+      ],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1960,
+      "column": 56,
+      "code": "TS2345",
+      "message": "Argument of type 'number | undefined' is not assignable to parameter of type 'number'.",
+      "continuation": [
+        "  Type 'undefined' is not assignable to type 'number'."
+      ],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1965,
+      "column": 58,
+      "code": "TS2345",
+      "message": "Argument of type 'number | undefined' is not assignable to parameter of type 'number'.",
+      "continuation": [
+        "  Type 'undefined' is not assignable to type 'number'."
+      ],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 1970,
+      "column": 52,
+      "code": "TS2345",
+      "message": "Argument of type 'number | undefined' is not assignable to parameter of type 'number'.",
+      "continuation": [
+        "  Type 'undefined' is not assignable to type 'number'."
+      ],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2226,
+      "column": 17,
+      "code": "TS18048",
+      "message": "'characterLists.attributes' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2227,
+      "column": 13,
+      "code": "TS18048",
+      "message": "'characterLists.skills' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2228,
+      "column": 16,
+      "code": "TS18048",
+      "message": "'characterLists.inventory' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2229,
+      "column": 16,
+      "code": "TS18048",
+      "message": "'characterLists.equipment' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2230,
+      "column": 13,
+      "code": "TS18048",
+      "message": "'characterLists.traits' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2231,
+      "column": 29,
+      "code": "TS18048",
+      "message": "'characterLists.geographicKnowledge' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2232,
+      "column": 15,
+      "code": "TS18048",
+      "message": "'characterLists.standing' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2233,
+      "column": 17,
+      "code": "TS18048",
+      "message": "'characterLists.reputation' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2234,
+      "column": 13,
+      "code": "TS18048",
+      "message": "'characterLists.titles' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2235,
+      "column": 18,
+      "code": "TS18048",
+      "message": "'characterLists.discoveries' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2239,
+      "column": 13,
+      "code": "TS18048",
+      "message": "'worldLists.region' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2240,
+      "column": 17,
+      "code": "TS18048",
+      "message": "'worldLists.settlement' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2241,
+      "column": 21,
+      "code": "TS2532",
+      "message": "Object is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2242,
+      "column": 13,
+      "code": "TS18048",
+      "message": "'worldLists.travel' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2243,
+      "column": 21,
+      "code": "TS2532",
+      "message": "Object is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2246,
+      "column": 17,
+      "code": "TS18048",
+      "message": "'activityLists.employment' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2247,
+      "column": 17,
+      "code": "TS18048",
+      "message": "'activityLists.businesses' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2248,
+      "column": 15,
+      "code": "TS18048",
+      "message": "'activityLists.crafting' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2249,
+      "column": 12,
+      "code": "TS18048",
+      "message": "'activityLists.trade' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2250,
+      "column": 16,
+      "code": "TS18048",
+      "message": "'activityLists.contracts' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2251,
+      "column": 15,
+      "code": "TS18048",
+      "message": "'activityLists.military' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2252,
+      "column": 12,
+      "code": "TS18048",
+      "message": "'activityLists.naval' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "src/runtime/uiViewModel.ts",
+      "row": 2253,
+      "column": 26,
+      "code": "TS18048",
+      "message": "'activityLists.operations' is possibly 'undefined'.",
+      "continuation": [],
+      "group": "D1a"
+    },
+    {
+      "path": "../../packages/engines/civilization-engine/src/content.ts",
+      "row": 1,
+      "column": 30,
+      "code": "TS2307",
+      "message": "Cannot find module 'node:fs' or its corresponding type declarations.",
+      "continuation": [],
+      "group": "D5"
+    },
+    {
+      "path": "../../packages/engines/civilization-engine/src/content.ts",
+      "row": 1284,
+      "column": 37,
+      "code": "TS2345",
+      "message": "Argument of type 'FameBranchId' is not assignable to parameter of type 'never'.",
+      "continuation": [
+        "  Type '\"civic\"' is not assignable to type 'never'."
+      ],
+      "group": "D6"
+    },
+    {
+      "path": "../../packages/engines/civilization-engine/src/content.ts",
+      "row": 1298,
+      "column": 82,
+      "code": "TS2345",
+      "message": "Argument of type 'NotorietyCategoryId' is not assignable to parameter of type '\"theft\" | \"fraud\" | \"violent\" | \"murder\" | \"arson\" | \"banditry\" | \"treason\"'.",
+      "continuation": [
+        "  Type '\"sacrilege\"' is not assignable to type '\"theft\" | \"fraud\" | \"violent\" | \"murder\" | \"arson\" | \"banditry\" | \"treason\"'."
+      ],
+      "group": "D6"
+    },
+    {
+      "path": "../../packages/engines/game-engine/src/account-estate.ts",
+      "row": 216,
+      "column": 3,
+      "code": "TS2375",
+      "message": "Type '{ continentId?: string | undefined; regionId?: string; settlementId?: string; }' is not assignable to type 'EstateAssetLocationState' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'continentId' are incompatible.",
+        "    Type 'string | undefined' is not assignable to type 'string'.",
+        "      Type 'undefined' is not assignable to type 'string'."
+      ],
+      "group": "D6"
+    },
+    {
+      "path": "../../packages/engines/game-engine/src/account-estate.ts",
+      "row": 344,
+      "column": 40,
+      "code": "TS2550",
+      "message": "Property 'at' does not exist on type 'string[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.",
+      "continuation": [],
+      "group": "D4"
+    },
+    {
+      "path": "../../packages/engines/game-engine/src/account-estate.ts",
+      "row": 348,
+      "column": 11,
+      "code": "TS7006",
+      "message": "Parameter 'segment' implicitly has an 'any' type.",
+      "continuation": [],
+      "group": "D4"
+    },
+    {
+      "path": "../../packages/engines/player-engine/src/body-state.ts",
+      "row": 838,
+      "column": 44,
+      "code": "TS2379",
+      "message": "Argument of type '{ runDifficulty: Partial<RunDifficultyState> | null | undefined; recoveryAssessment: RecoveryAssessmentState | null | undefined; statGrowthRule: StatGrowthBalanceRuleState; }' is not assignable to parameter of type '{ runDifficulty?: Partial<RunDifficultyState> | null; recoveryAssessment: RecoveryAssessmentState | null | undefined; statGrowthRule: Pick<...>; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'runDifficulty' are incompatible.",
+        "    Type 'Partial<RunDifficultyState> | null | undefined' is not assignable to type 'Partial<RunDifficultyState> | null'.",
+        "      Type 'undefined' is not assignable to type 'Partial<RunDifficultyState> | null'."
+      ],
+      "group": "D6"
+    },
+    {
+      "path": "../../packages/engines/player-engine/src/difficulty.ts",
+      "row": 40,
+      "column": 17,
+      "code": "TS2591",
+      "message": "Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.",
+      "continuation": [],
+      "group": "D5"
+    },
+    {
+      "path": "../../packages/engines/player-engine/src/difficulty.ts",
+      "row": 40,
+      "column": 44,
+      "code": "TS2591",
+      "message": "Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.",
+      "continuation": [],
+      "group": "D5"
+    },
+    {
+      "path": "../../packages/engines/player-engine/src/index.ts",
+      "row": 242,
+      "column": 5,
+      "code": "TS2322",
+      "message": "Type 'PlayerReputationState' is not assignable to type 'Record<string, unknown>'.",
+      "continuation": [
+        "  Index signature for type 'string' is missing in type 'PlayerReputationState'."
+      ],
+      "group": "D6"
+    },
+    {
+      "path": "../../packages/engines/player-engine/src/progression.ts",
+      "row": 544,
+      "column": 29,
+      "code": "TS2550",
+      "message": "Property 'at' does not exist on type 'SkillProgressionBandState[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.",
+      "continuation": [],
+      "group": "D4"
+    },
+    {
+      "path": "../../packages/engines/player-engine/src/reputation.ts",
+      "row": 481,
+      "column": 49,
+      "code": "TS2552",
+      "message": "Cannot find name 'SettlementContentRecord'. Did you mean 'SettlementRecord'?",
+      "continuation": [],
+      "group": "D6"
+    },
+    {
+      "path": "../../packages/engines/player-engine/src/stat-growth.ts",
+      "row": 491,
+      "column": 44,
+      "code": "TS2379",
+      "message": "Argument of type '{ runDifficulty: Partial<RunDifficultyState> | null | undefined; recoveryAssessment: RecoveryAssessmentState | null | undefined; statGrowthRule: StatGrowthBalanceRuleState; }' is not assignable to parameter of type '{ runDifficulty?: Partial<RunDifficultyState> | null; recoveryAssessment: RecoveryAssessmentState | null | undefined; statGrowthRule: Pick<...>; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.",
+      "continuation": [
+        "  Types of property 'runDifficulty' are incompatible.",
+        "    Type 'Partial<RunDifficultyState> | null | undefined' is not assignable to type 'Partial<RunDifficultyState> | null'.",
+        "      Type 'undefined' is not assignable to type 'Partial<RunDifficultyState> | null'."
+      ],
+      "group": "D6"
+    },
+    {
+      "path": "../../packages/shared/types/src/settlement-institutions.ts",
+      "row": 1111,
+      "column": 7,
+      "code": "TS2345",
+      "message": "Argument of type 'StartAuthorityTier' is not assignable to parameter of type '\"military\" | \"chartered\"'.",
+      "continuation": [
+        "  Type '\"temple\"' is not assignable to type '\"military\" | \"chartered\"'."
+      ],
+      "group": "D6"
+    }
+  ],
+  "retained_evidence_verified": {
+    "u3c-diagnostics-2026-12-07/browser": {
+      "count": 62,
+      "manifest_sha256": "ab0187a839f56a00558a6edb08e6540c5cfeb6d2f6055b6d1aa95f5122ed5807"
+    },
+    "u3c-r1-evidence-2026-12-07": {
+      "count": 81,
+      "manifest_sha256": "ea5f6b41a7e28e93a105d8b4ba116ae5e7a4a8b1fdfbe0868e29b4bc188f84f2"
+    },
+    "u3d-evidence-2026-12-08": {
+      "count": 111,
+      "manifest_sha256": "54840fbce701927b22d7363bd125e61ca77dcc89a13df8b61ca4960fc34ddef3"
+    },
+    "u3e-evidence-2026-12-08": {
+      "count": 61,
+      "manifest_sha256": "233defcf020ded5064540c1dc95dc43d80db669767884f3cfffdd66e3af2200f"
+    },
+    "typecheck-d0-d2-evidence-2026-12-09": {
+      "count": 83,
+      "manifest_sha256": "9f9f3d1dcf22e96a809d079e9b7c5f43f5ddcf7b1d7b527af807bca8ae946b66"
+    }
+  },
+  "browser_observations": {
+    "fresh_master_and_candidate_raw_sha256": "07da9b8bbb8908fe288839505bcd3583221a4e679211eabd77b862faa7165f05",
+    "retained_master_and_candidate_raw_sha256": "07da9b8bbb8908fe288839505bcd3583221a4e679211eabd77b862faa7165f05",
+    "bytes": 2400,
+    "all_observations_exact": true
+  },
+  "root_test_outcomes": {
+    "focused": {
+      "counts_on_each_head": {
+        "tests": 37,
+        "pass": 33,
+        "fail": 4
+      },
+      "exit_on_each_head": 1,
+      "failing_tests": [
+        "tests\\unit\\arcane-compendium-codex.test.mjs",
+        "tests\\unit\\legacy-ledger-presentation.test.mjs",
+        "current activity selection success and missing behavior remain fully characterized",
+        "current quest track and untrack snapshots and notices remain fully characterized"
+      ],
+      "each_failure_body_matches_retained_excluding_duration": true,
+      "expected_actual_digest_rows_repeated": [
+        "    actual: '69041851185180d8a7e65d4287bc2fb768d94a7e43dbb4741ac9989e89f13374',",
+        "    expected: '7dfaac848258b810a7ffe4cb5d6df26aea4a84440aef3e92105fb2ca269db55e',",
+        "    actual: '5d018718b149dba5723a9e8d0a8a052f586327704b3337ebcfa600320c7c914e',",
+        "    expected: '0a60952d4b9c001bc9147ba32dfb48f84f00543ed0d1854fd0c7f03bd8118687',"
+      ],
+      "unresolved_imports": [],
+      "authorized_report_difference": null
+    },
+    "compat": {
+      "counts_on_each_head": {
+        "tests": 74,
+        "pass": 73,
+        "fail": 1
+      },
+      "exit_on_each_head": 1,
+      "failing_tests": [
+        "launcher shell owns account meta navigation and exposes compact legacy and chronicle copy"
+      ],
+      "each_failure_body_matches_retained_excluding_duration": true,
+      "expected_actual_digest_rows_repeated": [],
+      "unresolved_imports": [],
+      "authorized_report_difference": "The truncated MainMenuScreen source preview is three characters longer on D2, matching the exact allowed single-line prop change."
+    }
+  },
+  "npm_dependency_listing": {
+    "exit": 1,
+    "installed_version_tree_exact": true,
+    "all_diagnostic_strings_and_multiplicities_exact": true,
+    "reported_problem_counts": {
+      "extraneous": 125,
+      "missing": 1287
+    },
+    "reference": "Retained D0 junctioned npm ls stdout"
+  },
+  "cleanup": {
+    "stoppedServers": 2,
+    "graceful": true,
+    "registeredReconciled": 4,
+    "registeredStillLive": 0,
+    "ownedChromiumStillLive": 0,
+    "listenerAbsent": true,
+    "disposableBaselineFixturesRestored": true,
+    "junctionsRemoved": 2,
+    "ownedRuntimeRemoved": true,
+    "nodeBuildInfoAbsent": true,
+    "isolatedWranglerPointerAbsent": true,
+    "primaryPointerSha256": "568e64df708db1aab4d2f625c38f8d590251e28ea783e073d6d1d03f5d0f00cb",
+    "distPreserved": true
+  },
+  "fresh_local_evidence": {
+    "manifest_sha256": "e1261cd61e1c94d012074ec7a6dd0d5a8faf90897913afe9cb18586ba4e078eb",
+    "entries": 117
+  }
+}
