@@ -1,0 +1,1012 @@
+{
+  "stage": "T0B1_PUBLICATION_GATE_PASS / MASTER_PUBLICATION_PENDING",
+  "starting_master": "b980d7c0ffe7da157580aa0eee1ed28f997e1c33",
+  "accepted_executable": "71e4b7a940f9235fe841b3cf38a6e18b89a02ff8",
+  "reviewed_readiness": "9ae1e87cec3d77ba6c1a4166881557b664cccbeb",
+  "tested_preparation": "e9d359572d140a6de00dd5e8ebee77e124ab419b",
+  "candidate_blobs": {
+    "tests/helpers/projection-relative-ts-resolver.mjs": "d2ac4c5b17dd6af6210b369de7d85daa53c39031",
+    "tests/unit/projection-relative-ts-resolver.test.mjs": "017827c9c371979be3e4a95a419423123eb5fd77"
+  },
+  "isolated_branch": "codex/typecheck-t0b1-projection-runner-2026-12-09",
+  "commands": {
+    "pair-bare": [
+      "node",
+      "--test",
+      "tests/unit/arcane-compendium-codex.test.mjs",
+      "tests/unit/legacy-ledger-presentation.test.mjs"
+    ],
+    "pair-old": [
+      "node",
+      "--import",
+      "file:///C:/Codex/EoL/.codex-local/selected-entry-20261123/node-compat.mjs",
+      "--test",
+      "tests/unit/arcane-compendium-codex.test.mjs",
+      "tests/unit/legacy-ledger-presentation.test.mjs"
+    ],
+    "pair-candidate": [
+      "node",
+      "--import",
+      "./tests/helpers/projection-relative-ts-resolver.mjs",
+      "--test",
+      "tests/unit/arcane-compendium-codex.test.mjs",
+      "tests/unit/legacy-ledger-presentation.test.mjs"
+    ],
+    "root-discovery": [
+      "node",
+      "--expose-internals",
+      "--input-type=commonjs",
+      "-e",
+      "const {kDefaultPattern}=require('internal/test_runner/utils');const {Glob}=require('internal/fs/glob');const files=new Glob([kDefaultPattern],{__proto__:null,cwd:process.cwd(),exclude:name=>name==='node_modules'}).globSync().sort();console.log(JSON.stringify({pattern:kDefaultPattern,files},null,2));"
+    ],
+    "control-fresh": [
+      "node",
+      "--test",
+      "tests/unit/projection-relative-ts-resolver.test.mjs"
+    ],
+    "retained-environment": [
+      "node",
+      "--input-type=module",
+      "-e",
+      "import fs from 'node:fs';import {createRequire} from 'node:module';import {createHash} from 'node:crypto';const req=createRequire(import.meta.resolve('./apps/rpg-ui/package.json'));const real=p=>fs.realpathSync(p);const digest=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');const lock=JSON.parse(fs.readFileSync('apps/rpg-ui/package-lock.json'));const pkg=JSON.parse(fs.readFileSync('apps/rpg-ui/package.json'));const deps=Object.keys({...pkg.dependencies,...pkg.devDependencies});console.log(JSON.stringify({node:process.version,executable:real(process.execPath),platform:process.platform,architecture:process.arch,rootModules:real('node_modules'),appModules:real('apps/rpg-ui/node_modules'),typescript:req('typescript/package.json').version,apiSha256:digest(req.resolve('typescript/lib/typescript.js')),tscShimSha256:digest(req.resolve('typescript/bin/tsc')),tscJsSha256:digest(req.resolve('typescript/lib/_tsc.js')),vite:req('vite/package.json').version,locked:deps.map(x=>[x,JSON.parse(fs.readFileSync('apps/rpg-ui/node_modules/'+x+'/package.json')).version,lock.packages['node_modules/'+x].version]),nodeOptions:process.env.NODE_OPTIONS??null,nodePath:process.env.NODE_PATH??null},null,2));"
+    ],
+    "fresh-ui-build": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "npm run ui:build"
+    ],
+    "geography-guard": [
+      "node",
+      "scripts/check-no-new-hex-dependencies.mjs",
+      "--check"
+    ],
+    "coordinate-tests": [
+      "node",
+      "--test",
+      "tests/unit/world-coordinate-geometry.test.mjs",
+      "tests/unit/legacy-hex-forward-gate.test.mjs",
+      "tests/unit/kaelvar-five-region-candidate-audit.test.mjs"
+    ],
+    "locality-ecology": [
+      "node",
+      "scripts/kaelvar-five-region-candidate-audit.mjs",
+      "--check"
+    ],
+    "v8-worker-pins": [
+      "node",
+      "--input-type=module",
+      "-e",
+      "import { verifyWorldWorkSource } from './apps/rpg-ui/build/first-world-work-source-v8.mjs';const v=verifyWorldWorkSource();console.log(JSON.stringify({count:v.count,sourceFingerprint:v.sourceFingerprint,workerCount:v.workerSource.bytes.size,workerFingerprint:v.workerSource.runtimeFingerprint}));"
+    ],
+    "npm-version": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "npm --version"
+    ],
+    "master-dry-run": [
+      "git",
+      "push",
+      "--dry-run",
+      "--no-follow-tags",
+      "--porcelain",
+      "origin",
+      "HEAD:refs/heads/master"
+    ]
+  },
+  "checkout_closeout": {
+    "retained_path": "C:/Users/vagab/.codex/worktrees/u2b-character-inventory/EoL",
+    "branch": "codex/u3b1-contextual-interactions-2026-12-07",
+    "HEAD": "2b4e95019d353959a8b66b0c3e1b3ff4f08d161f",
+    "upstream": null,
+    "worktree_count": 55,
+    "tracked_or_untracked_changes": [],
+    "ignored": [
+      "!! apps/rpg-ui/dist/"
+    ],
+    "status": "retained at accepted U3 checkpoint",
+    "primary_tracked_changes": 0,
+    "primary_grouped_untracked": 50,
+    "task_dependency_junctions_removed": 2,
+    "matching_task_processes": 0,
+    "managed_entries": 0,
+    "task_listeners_started": 0,
+    "tree_inspection_available": true
+  },
+  "old_loader_sha256": "bf43b151bf7378e8e7d9e3f6746d4643358a06cdd749b5a36f4d1b784c5393d8",
+  "retained_manifests": {
+    "u3c-diagnostics-2026-12-07/browser": {
+      "count": 62,
+      "manifest_sha256": "ab0187a839f56a00558a6edb08e6540c5cfeb6d2f6055b6d1aa95f5122ed5807",
+      "manifest": "SHA256.txt"
+    },
+    "u3c-r1-evidence-2026-12-07": {
+      "count": 81,
+      "manifest_sha256": "ea5f6b41a7e28e93a105d8b4ba116ae5e7a4a8b1fdfbe0868e29b4bc188f84f2",
+      "manifest": "SHA256.txt"
+    },
+    "u3d-evidence-2026-12-08": {
+      "count": 111,
+      "manifest_sha256": "54840fbce701927b22d7363bd125e61ca77dcc89a13df8b61ca4960fc34ddef3",
+      "manifest": "SHA256.txt"
+    },
+    "u3e-evidence-2026-12-08": {
+      "count": 61,
+      "manifest_sha256": "233defcf020ded5064540c1dc95dc43d80db669767884f3cfffdd66e3af2200f",
+      "manifest": "SHA256.txt"
+    },
+    "typecheck-d0-d2-evidence-2026-12-09": {
+      "count": 83,
+      "manifest_sha256": "9f9f3d1dcf22e96a809d079e9b7c5f43f5ddcf7b1d7b527af807bca8ae946b66",
+      "manifest": "D2-SHA256.txt"
+    },
+    "typecheck-d2-integration-review-evidence-2026-12-09": {
+      "count": 117,
+      "manifest_sha256": "e1261cd61e1c94d012074ec7a6dd0d5a8faf90897913afe9cb18586ba4e078eb",
+      "manifest": "REVIEW-SHA256.txt"
+    },
+    "typecheck-d2-master-publication-evidence-2026-12-09": {
+      "count": 95,
+      "manifest_sha256": "4f53f15879a750f2f24644a7efea47da02ccc8b8f014c28e81be12070a107b37",
+      "manifest": "PUBLICATION-SHA256.txt"
+    },
+    "typecheck-t0a-baseline-evidence-2026-12-09": {
+      "manifest": "T0A-SHA256.txt",
+      "count": 91,
+      "manifest_sha256": "c7f075c453bdffcf5d25f0c9d6e346f026a977fff6add23e6c9f67c231e1619b"
+    },
+    "typecheck-t0b1-projection-runner-evidence-2026-12-09": {
+      "manifest": "T0B1-SHA256.txt",
+      "manifest_sha256": "48a8f4a66c4d968f2943de619a627d143282e1442521234ed9effa84550af599",
+      "count": 85
+    },
+    "typecheck-t0b1-readiness-evidence-2026-12-09": {
+      "manifest": "READINESS-SHA256.txt",
+      "manifest_sha256": "9e11e24409ee99727648b5dab3aec320494f252c0d476c579bb04d407d3e426c",
+      "count": 77
+    }
+  },
+  "fresh_evidence": {
+    "directory": ".codex-local/typecheck-t0b1-master-publication-evidence-2026-12-09",
+    "name": "PUBLICATION-SHA256.txt",
+    "manifest_sha256": "d5a7bedc43ad5ab94621ddd0667695a7d3d8825e144acfe49febf3909ef0dee1",
+    "entries": 46,
+    "files": {
+      "cleanup.json": "52be40e2ae4fe8687700c03b610e12b3df55245b4e62e4278b1bc73e18017548",
+      "comparisons.json": "73bf63940d2b61f919c70c0d6ef52eb3119c7ea2483a6870643475d5e7877649",
+      "control-fresh.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "control-fresh.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "control-fresh.stdout": "3772a54c592302dda467c7cdc1f22f3bddb4d1ead63c0d5e52f1bdd90537b471",
+      "coordinate-tests.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "coordinate-tests.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "coordinate-tests.stdout": "8b51e783f9be6ec90791880e6b36944b3f56c46f372eaee0401b6408a0b26cc5",
+      "fresh-diagnostics.json": "1115f0b6bf89373728416e2990c5dd10bd085b3617171652815023db750da620",
+      "fresh-ui-build.exit": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+      "fresh-ui-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fresh-ui-build.stdout": "f5548a4910e0ce7f38059c92bab9fd6be1bcd4a25cc4ec1730ce3866d275ee05",
+      "geography-guard.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "geography-guard.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "geography-guard.stdout": "78dd859245560f1a7b4e8b68f1ae577ccd3070e82ddf633bafab71b84467cb5f",
+      "hosting-preflight.json": "16a4a4d0ff35947755d012466009f6d1d48e6bad1bbe8a5c9f8b70a353cc6cad",
+      "invocations.json": "15104e0089ced57c48a9d18f26476c9370ed747d734837e013ab4a5c2e0e0cde",
+      "locality-ecology.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "locality-ecology.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "locality-ecology.stdout": "ba2e9cd0073b60902bac2f565c1b9d0b666b5810640a9b426d27b9b49cda24d6",
+      "master-dry-run-command.json": "aa268be1f45db8d432f0757fc0970c632268f7463fd8b3d391a79ae07eeb2386",
+      "master-dry-run.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "master-dry-run.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "master-dry-run.stdout": "448f4b31f6a2079ff9ad5740b6dafc824db232727bd8ae0e9f06ab66d7628873",
+      "npm-version.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "npm-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "npm-version.stdout": "65466efd91a849afafa7c83a3065dce3ab1c73926dde1e0ba21184ba510d25b5",
+      "pair-bare.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "pair-bare.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pair-bare.stdout": "678e497382563e849f3a2ed81440b6a64215e7c19b02be6405e274041edac54a",
+      "pair-candidate.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "pair-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pair-candidate.stdout": "1b57e9167a037e34ac38115be6338ab2db3f922787ec1430c21ef91ecba3c93b",
+      "pair-old.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "pair-old.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pair-old.stdout": "7eef6bed399bd1f799c97312ae5d63ec595e20ef7d5a3319a3d30a4ac75169de",
+      "retained-custody.json": "466bc1bd09991309d39d5fb604f4cdfa7857ed244570ff4e93018fb6bb39785c",
+      "retained-environment.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "retained-environment.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retained-environment.stdout": "02c2ea3f04f4968e7f4d0329fdadcfcd3c22860bb167b750cbef1a14bb0852ce",
+      "root-discovery.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "root-discovery.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "root-discovery.stdout": "096a137db69f4eaac25d0267f11ac63645c2be63cca72fd949e7f32032b411ac",
+      "v8-worker-pins.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "v8-worker-pins.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "v8-worker-pins.stdout": "949462d2d9e9dd96d04b0fb255ccc7d6e8981d9bc8c3be656d87fdf9bae6b130"
+    }
+  },
+  "preflight": {
+    "github": {
+      "repo_status": 200,
+      "master_status": 200,
+      "default_branch": "master",
+      "login": "vagabond1215",
+      "owner_permission": "admin",
+      "permission_status": 200,
+      "push": true,
+      "admin": true,
+      "has_pages": false,
+      "sha": "b980d7c0ffe7da157580aa0eee1ed28f997e1c33",
+      "protected": false,
+      "lists": {
+        "/rules/branches/master": {
+          "http": 200,
+          "count": 0
+        },
+        "/rulesets?includes_parents=true": {
+          "http": 200,
+          "count": 0
+        },
+        "/deployments?per_page=100": {
+          "http": 200,
+          "count": 0
+        },
+        "/environments": {
+          "http": 200,
+          "count": 0
+        },
+        "/hooks?per_page=100": {
+          "http": 200,
+          "count": 0
+        },
+        "/actions/workflows?per_page=100": {
+          "http": 200,
+          "count": 11,
+          "records": [
+            {
+              "path": ".github/workflows/coordinate-first-geography-guard.yml",
+              "state": "active",
+              "id": 417786895
+            },
+            {
+              "path": ".github/workflows/first-world-chronicle-genesis-l2.yml",
+              "state": "active",
+              "id": 421523813
+            },
+            {
+              "path": ".github/workflows/first-world-l3a-v8-migration-probe.yml",
+              "state": "active",
+              "id": 421534197
+            },
+            {
+              "path": ".github/workflows/first-world-option2-fixed-window-audit.yml",
+              "state": "active",
+              "id": 420533645
+            },
+            {
+              "path": ".github/workflows/first-world-option2-g2-native-component-review.yml",
+              "state": "active",
+              "id": 420551178
+            },
+            {
+              "path": ".github/workflows/first-world-option2-g2c-crosswalk.yml",
+              "state": "active",
+              "id": 420565910
+            },
+            {
+              "path": ".github/workflows/first-world-option2-g2d-provenance-gate.yml",
+              "state": "active",
+              "id": 420592079
+            },
+            {
+              "path": ".github/workflows/first-world-option2-g2e1-owner-review.yml",
+              "state": "active",
+              "id": 420724098
+            },
+            {
+              "path": ".github/workflows/first-world-option2-g2e2-source-review.yml",
+              "state": "active",
+              "id": 420847993
+            },
+            {
+              "path": ".github/workflows/first-world-option2-g2e4a-full-atlas.yml",
+              "state": "active",
+              "id": 420962986
+            },
+            {
+              "path": ".github/workflows/kaelvar-c1p-native-noncanonical-review.yml",
+              "state": "active",
+              "id": 418539891
+            }
+          ]
+        },
+        "/commits/b980d7c0ffe7da157580aa0eee1ed28f997e1c33/check-suites?per_page=100": {
+          "http": 200,
+          "count": 1,
+          "apps": [
+            {
+              "status": "completed",
+              "conclusion": "success",
+              "slug": "github-actions"
+            }
+          ]
+        }
+      },
+      "installation_read": {
+        "app_slugs": [
+          null
+        ],
+        "http": 403,
+        "total_count": null
+      }
+    },
+    "sites": [
+      {
+        "project_id": "appgprj_6a92239b7f5c8191a91bcf4ee1f0e136",
+        "version_number": 16,
+        "source": "5ce989ff0a7f4e49be7d95b017854e65513686d9",
+        "version_id": "appgprj_6a92239b7f5c8191a91bcf4ee1f0e136~appgver_ca2540f2880481919ed69fbf38f2749a",
+        "deployment_id": "appgdep_6adf4bca03948191a73097051ad9bf9b",
+        "status": "succeeded",
+        "type": "publish",
+        "url": "https://lineage-reforged-preview.vagabond1215.chatgpt.site",
+        "updated_at": "2026-10-26T12:48:14.856885+00:00"
+      },
+      {
+        "project_id": "appgprj_6ae8f44b4dac8191a443654a1aad84a9",
+        "version_number": 6,
+        "source": "7c883179c744b61ab5d411cd71059e133e127eae",
+        "version_id": "appgprj_6ae8f44b4dac8191a443654a1aad84a9~appgver_80c64af1c7c8819188f2f8005a594857",
+        "deployment_id": "appgdep_6af007b5d8188191bd42323d10c16b1e",
+        "status": "succeeded",
+        "type": "publish",
+        "url": "https://lineage-reforged-native-v3-stage.vagabond1215.chatgpt.site",
+        "updated_at": "2026-11-08T05:25:18.318536+00:00"
+      }
+    ],
+    "site_metadata": [
+      {
+        "project_id": "appgprj_6a92239b7f5c8191a91bcf4ee1f0e136",
+        "automations": [],
+        "metadata_returned_source_credential": false,
+        "live_url": "https://lineage-reforged-preview.vagabond1215.chatgpt.site",
+        "access_mode": "custom"
+      },
+      {
+        "project_id": "appgprj_6ae8f44b4dac8191a443654a1aad84a9",
+        "automations": [],
+        "metadata_returned_source_credential": false,
+        "live_url": "https://lineage-reforged-native-v3-stage.vagabond1215.chatgpt.site",
+        "access_mode": "custom"
+      }
+    ],
+    "managed_main_source": {
+      "source_root": "C:/Codex/lineage-reforged-site-source",
+      "scheme": "https",
+      "host_name": "git.chatgpt-team.site",
+      "repository_path": "/1572ad84-781d-4753-a784-a0bc73590122/appgprj_6a92239b7f5c8191a91bcf4ee1f0e136.git",
+      "branch": "main",
+      "head": "5ce989ff0a7f4e49be7d95b017854e65513686d9"
+    },
+    "companion_remote_readback": {
+      "exit": 128,
+      "authentication": "provider credentials unavailable for a read-only remote Git query"
+    },
+    "github_wrapper": {
+      "repository": "vagabond1215/cloudflare_artifact",
+      "main": "8a7252d9c513256b29575e7cf01d76f8395ad835",
+      "exit": 0
+    },
+    "site_source_commits_in_lineage_git": false,
+    "open_pull_requests": 79,
+    "overlapping_pull_requests": 0,
+    "local_master_has_checkout": false,
+    "account_installation_web_read": "browser not signed in",
+    "independent_cloudflare_account_inspected": false
+  },
+  "environment": {
+    "node": "v24.14.1",
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "platform": "win32",
+    "architecture": "x64",
+    "rootModules": "C:\\Codex\\EoL\\node_modules",
+    "appModules": "C:\\Codex\\EoL\\apps\\rpg-ui\\node_modules",
+    "typescript": "5.9.3",
+    "apiSha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+    "tscShimSha256": "8d5fa5bd883fec0979fc2004f1fe1d99aef40570155d550eadc0b03b55513bf0",
+    "tscJsSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+    "vite": "8.0.0",
+    "locked": [
+      [
+        "react",
+        "18.3.1",
+        "18.3.1"
+      ],
+      [
+        "react-dom",
+        "18.3.1",
+        "18.3.1"
+      ],
+      [
+        "@cloudflare/vite-plugin",
+        "1.37.1",
+        "1.37.1"
+      ],
+      [
+        "@cloudflare/workers-types",
+        "4.20260515.1",
+        "4.20260515.1"
+      ],
+      [
+        "@openai/sites-vite-plugin",
+        "0.2.0",
+        "0.2.0"
+      ],
+      [
+        "@types/node",
+        "22.19.19",
+        "22.19.19"
+      ],
+      [
+        "@types/react",
+        "18.3.28",
+        "18.3.28"
+      ],
+      [
+        "@types/react-dom",
+        "18.3.7",
+        "18.3.7"
+      ],
+      [
+        "@vitejs/plugin-react",
+        "6.1.1",
+        "6.1.1"
+      ],
+      [
+        "autoprefixer",
+        "10.4.27",
+        "10.4.27"
+      ],
+      [
+        "postcss",
+        "8.5.8",
+        "8.5.8"
+      ],
+      [
+        "tailwindcss",
+        "3.4.19",
+        "3.4.19"
+      ],
+      [
+        "typescript",
+        "5.9.3",
+        "5.9.3"
+      ],
+      [
+        "vite",
+        "8.0.0",
+        "8.0.0"
+      ],
+      [
+        "wrangler",
+        "4.92.0",
+        "4.92.0"
+      ]
+    ],
+    "nodeOptions": null,
+    "nodePath": null,
+    "npm": "11.11.0",
+    "lock_blob": "62f7641444dc551ab52d4e2d0f8f1b98955a6ed7"
+  },
+  "fresh_control": {
+    "exit": 0,
+    "pass": 4,
+    "fail": 0,
+    "stdout_sha256": "3772a54c592302dda467c7cdc1f22f3bddb4d1ead63c0d5e52f1bdd90537b471",
+    "tests": [
+      {
+        "name": "fallback preserves context and existing Node resolutions",
+        "pass": true
+      },
+      {
+        "name": "missing or ineligible modules preserve the original errors",
+        "pass": true
+      },
+      {
+        "name": "bare and unrelated invocations do not receive the fallback",
+        "pass": true
+      },
+      {
+        "name": "projection preload only resolves canonical relative TypeScript siblings for a selected test process",
+        "pass": true
+      }
+    ],
+    "failure_details": {}
+  },
+  "fresh_pair": {
+    "bare": {
+      "exit": 1,
+      "pass": 0,
+      "fail": 2,
+      "stdout_sha256": "678e497382563e849f3a2ed81440b6a64215e7c19b02be6405e274041edac54a",
+      "tests": [
+        {
+          "name": "tests\\unit\\arcane-compendium-codex.test.mjs",
+          "pass": false
+        },
+        {
+          "name": "tests\\unit\\legacy-ledger-presentation.test.mjs",
+          "pass": false
+        }
+      ],
+      "failure_details": {
+        "tests\\unit\\arcane-compendium-codex.test.mjs": "85f9d526314e494e0f29d0f49c945693b2ad0767d844c2b0369215e2e49db065",
+        "tests\\unit\\legacy-ledger-presentation.test.mjs": "85f9d526314e494e0f29d0f49c945693b2ad0767d844c2b0369215e2e49db065"
+      },
+      "stderr_bytes": 0
+    },
+    "old": {
+      "exit": 1,
+      "pass": 15,
+      "fail": 1,
+      "stdout_sha256": "7eef6bed399bd1f799c97312ae5d63ec595e20ef7d5a3319a3d30a4ac75169de",
+      "tests": [
+        {
+          "name": "Codex view model exposes Arcane Compendium with all authored spell references",
+          "pass": true
+        },
+        {
+          "name": "Arcane Compendium entries are independent from player spell state",
+          "pass": true
+        },
+        {
+          "name": "Arcane Compendium entries expose no command, acquisition, or player spell-state fields",
+          "pass": true
+        },
+        {
+          "name": "legacy ledger summary keeps full history but shows the five most recent transactions newest first",
+          "pass": true
+        },
+        {
+          "name": "player-facing view models expose Growth Tier and never Legacy Growth",
+          "pass": true
+        },
+        {
+          "name": "codex sections include Deeds and Chronicles",
+          "pass": true
+        },
+        {
+          "name": "chronicles summary exposes total account achievements and empty state before unlocks",
+          "pass": true
+        },
+        {
+          "name": "account meta view model exposes real unlock catalog state and chronicle summary counts",
+          "pass": true
+        },
+        {
+          "name": "account meta labels live start-resource upgrades as new-character permanent upgrades",
+          "pass": true
+        },
+        {
+          "name": "empty account meta chronicles do not fabricate placeholder records",
+          "pass": true
+        },
+        {
+          "name": "chronicle tiles surface compact lineage cues, deed titles, and deleted-record limits",
+          "pass": true
+        },
+        {
+          "name": "account meta estate summary exposes read-only claim previews and location locks",
+          "pass": true
+        },
+        {
+          "name": "account meta view model reflects purchased Legacy unlock state from refreshed profile",
+          "pass": true
+        },
+        {
+          "name": "account meta view model exposes preparation capacity and selection state",
+          "pass": true
+        },
+        {
+          "name": "account meta view model reflects finalized grouped-choice selections",
+          "pass": true
+        },
+        {
+          "name": "launcher shell owns account meta navigation and exposes compact legacy and chronicle copy",
+          "pass": false
+        }
+      ],
+      "failure_details": {
+        "launcher shell owns account meta navigation and exposes compact legacy and chronicle copy": "633b8eb0c7baaad49357f56aa53aade86d4abc7dfa92cfe2be58af8736b7ac50"
+      },
+      "stderr_bytes": 0
+    },
+    "candidate": {
+      "exit": 1,
+      "pass": 15,
+      "fail": 1,
+      "stdout_sha256": "1b57e9167a037e34ac38115be6338ab2db3f922787ec1430c21ef91ecba3c93b",
+      "tests": [
+        {
+          "name": "Codex view model exposes Arcane Compendium with all authored spell references",
+          "pass": true
+        },
+        {
+          "name": "Arcane Compendium entries are independent from player spell state",
+          "pass": true
+        },
+        {
+          "name": "Arcane Compendium entries expose no command, acquisition, or player spell-state fields",
+          "pass": true
+        },
+        {
+          "name": "legacy ledger summary keeps full history but shows the five most recent transactions newest first",
+          "pass": true
+        },
+        {
+          "name": "player-facing view models expose Growth Tier and never Legacy Growth",
+          "pass": true
+        },
+        {
+          "name": "codex sections include Deeds and Chronicles",
+          "pass": true
+        },
+        {
+          "name": "chronicles summary exposes total account achievements and empty state before unlocks",
+          "pass": true
+        },
+        {
+          "name": "account meta view model exposes real unlock catalog state and chronicle summary counts",
+          "pass": true
+        },
+        {
+          "name": "account meta labels live start-resource upgrades as new-character permanent upgrades",
+          "pass": true
+        },
+        {
+          "name": "empty account meta chronicles do not fabricate placeholder records",
+          "pass": true
+        },
+        {
+          "name": "chronicle tiles surface compact lineage cues, deed titles, and deleted-record limits",
+          "pass": true
+        },
+        {
+          "name": "account meta estate summary exposes read-only claim previews and location locks",
+          "pass": true
+        },
+        {
+          "name": "account meta view model reflects purchased Legacy unlock state from refreshed profile",
+          "pass": true
+        },
+        {
+          "name": "account meta view model exposes preparation capacity and selection state",
+          "pass": true
+        },
+        {
+          "name": "account meta view model reflects finalized grouped-choice selections",
+          "pass": true
+        },
+        {
+          "name": "launcher shell owns account meta navigation and exposes compact legacy and chronicle copy",
+          "pass": false
+        }
+      ],
+      "failure_details": {
+        "launcher shell owns account meta navigation and exposes compact legacy and chronicle copy": "633b8eb0c7baaad49357f56aa53aade86d4abc7dfa92cfe2be58af8736b7ac50"
+      },
+      "stderr_bytes": 0
+    }
+  },
+  "retained_focused": {
+    "bare": {
+      "exit": 1,
+      "pass": 33,
+      "fail": 4,
+      "stdout_sha256": "2f44e5bbb168288786300dc1cdd4672ef0871aec619e2a46bee0d871d56d49cf",
+      "failure_details": {
+        "tests\\unit\\arcane-compendium-codex.test.mjs": "85f9d526314e494e0f29d0f49c945693b2ad0767d844c2b0369215e2e49db065",
+        "tests\\unit\\legacy-ledger-presentation.test.mjs": "85f9d526314e494e0f29d0f49c945693b2ad0767d844c2b0369215e2e49db065",
+        "current activity selection success and missing behavior remain fully characterized": "ecd1661fbfc4212aabe741606fb0dabe455de8c8c27880b40851330094c64f8a",
+        "current quest track and untrack snapshots and notices remain fully characterized": "c55aea63aeb0f83926c3d39109cf0426dbdfb10d22007adea3efdc4057122ed2"
+      },
+      "stderr_bytes": 0
+    },
+    "old": {
+      "exit": 1,
+      "pass": 48,
+      "fail": 3,
+      "stdout_sha256": "3a5bb80cf420896a966b6e7eaaa1f06b0da66ede9e0f47198da4af754d800633",
+      "failure_details": {
+        "launcher shell owns account meta navigation and exposes compact legacy and chronicle copy": "633b8eb0c7baaad49357f56aa53aade86d4abc7dfa92cfe2be58af8736b7ac50",
+        "current activity selection success and missing behavior remain fully characterized": "ecd1661fbfc4212aabe741606fb0dabe455de8c8c27880b40851330094c64f8a",
+        "current quest track and untrack snapshots and notices remain fully characterized": "c55aea63aeb0f83926c3d39109cf0426dbdfb10d22007adea3efdc4057122ed2"
+      },
+      "stderr_bytes": 0
+    },
+    "candidate": {
+      "exit": 1,
+      "pass": 48,
+      "fail": 3,
+      "stdout_sha256": "43a850d19a39caedda2fce6004989d54dacf9e2b9524f6eb90ee4a700249f7ee",
+      "failure_details": {
+        "launcher shell owns account meta navigation and exposes compact legacy and chronicle copy": "633b8eb0c7baaad49357f56aa53aade86d4abc7dfa92cfe2be58af8736b7ac50",
+        "current activity selection success and missing behavior remain fully characterized": "ecd1661fbfc4212aabe741606fb0dabe455de8c8c27880b40851330094c64f8a",
+        "current quest track and untrack snapshots and notices remain fully characterized": "c55aea63aeb0f83926c3d39109cf0426dbdfb10d22007adea3efdc4057122ed2"
+      },
+      "stderr_bytes": 0
+    }
+  },
+  "exact_retained_digest_pairs": [
+    {
+      "actual": "69041851185180d8a7e65d4287bc2fb768d94a7e43dbb4741ac9989e89f13374",
+      "expected": "7dfaac848258b810a7ffe4cb5d6df26aea4a84440aef3e92105fb2ca269db55e"
+    },
+    {
+      "actual": "5d018718b149dba5723a9e8d0a8a052f586327704b3337ebcfa600320c7c914e",
+      "expected": "0a60952d4b9c001bc9147ba32dfb48f84f00543ed0d1854fd0c7f03bd8118687"
+    }
+  ],
+  "retained_legacy_failure": {
+    "path": "tests/unit/legacy-ledger-presentation.test.mjs",
+    "line": 928,
+    "assertion": "/>\\s*Empty\\s*</",
+    "actual_source": "slot.status === 'descendant_unsupported' ? 'Campaign unavailable' : 'Empty'"
+  },
+  "root_discovery": {
+    "fresh_identical_bytes_to_readiness": true,
+    "files": 202,
+    "retained_shards_and_hook_witnesses": {
+      "pattern": "**/{test,test/**/*,test-*,*[._-]test}.{js,mjs,cjs,ts,mts,cts}",
+      "files": 202,
+      "all_discovered_files_tracked": true,
+      "helper_discovered": false,
+      "control_shard": "173/202",
+      "projection_bare_shard": "51/202",
+      "unrelated_shard": "50/202",
+      "hook_registrations": {
+        "tests/helpers/projection-relative-ts-resolver.mjs": 0,
+        "tests/unit/app-shell-content-classes.test.mjs": 0,
+        "tests/unit/arcane-compendium-codex.test.mjs": 1
+      },
+      "test_runs": {
+        "control-fresh": {
+          "exit": 0,
+          "pass": 4,
+          "fail": 0,
+          "stdout_sha256": "c49cb3a191311c9aa7928000fd1512d298586f1cc97b6ad182373fcd336c6801",
+          "stderr_bytes": 0,
+          "tests": [
+            {
+              "name": "fallback preserves context and existing Node resolutions",
+              "pass": true
+            },
+            {
+              "name": "missing or ineligible modules preserve the original errors",
+              "pass": true
+            },
+            {
+              "name": "bare and unrelated invocations do not receive the fallback",
+              "pass": true
+            },
+            {
+              "name": "projection preload only resolves canonical relative TypeScript siblings for a selected test process",
+              "pass": true
+            }
+          ],
+          "failure_details": {}
+        },
+        "default-control-shard": {
+          "exit": 0,
+          "pass": 4,
+          "fail": 0,
+          "stdout_sha256": "d54816b71ecc6b50734c61f90841a0a974dddefce5d34c3794deacb14672f59f",
+          "stderr_bytes": 0,
+          "tests": [
+            {
+              "name": "fallback preserves context and existing Node resolutions",
+              "pass": true
+            },
+            {
+              "name": "missing or ineligible modules preserve the original errors",
+              "pass": true
+            },
+            {
+              "name": "bare and unrelated invocations do not receive the fallback",
+              "pass": true
+            },
+            {
+              "name": "projection preload only resolves canonical relative TypeScript siblings for a selected test process",
+              "pass": true
+            }
+          ],
+          "failure_details": {}
+        },
+        "default-bare-projection-shard": {
+          "exit": 1,
+          "pass": 0,
+          "fail": 1,
+          "stdout_sha256": "346f8ab6b59abc69a2cd9d0eedd985f0dce54c50f91da6d4aa29bdbfd7129b6f",
+          "stderr_bytes": 0,
+          "tests": [
+            {
+              "name": "tests\\unit\\arcane-compendium-codex.test.mjs",
+              "pass": false
+            }
+          ],
+          "failure_details": {
+            "tests\\unit\\arcane-compendium-codex.test.mjs": "85f9d526314e494e0f29d0f49c945693b2ad0767d844c2b0369215e2e49db065"
+          }
+        },
+        "observe-unrelated-with-preload": {
+          "exit": 0,
+          "pass": 4,
+          "fail": 0,
+          "stdout_sha256": "1757997a621fa387c0c9a17e01e1a4ff154b924cf61ddbe95bacf713ce61af0f",
+          "stderr_bytes": 0,
+          "tests": [
+            {
+              "name": "AppShell preserves absent content-class semantics",
+              "pass": true
+            },
+            {
+              "name": "AppShell preserves undefined content-class semantics",
+              "pass": true
+            },
+            {
+              "name": "AppShell preserves empty content-class semantics",
+              "pass": true
+            },
+            {
+              "name": "AppShell preserves custom content-class semantics",
+              "pass": true
+            }
+          ],
+          "failure_details": {}
+        },
+        "observe-projection-with-preload": {
+          "exit": 0,
+          "pass": 3,
+          "fail": 0,
+          "stdout_sha256": "c5f5614a9eb986cfa9500232efc7a282d30e3024c99f5086244ebb2f465cb8b2",
+          "stderr_bytes": 0,
+          "tests": [
+            {
+              "name": "Codex view model exposes Arcane Compendium with all authored spell references",
+              "pass": true
+            },
+            {
+              "name": "Arcane Compendium entries are independent from player spell state",
+              "pass": true
+            },
+            {
+              "name": "Arcane Compendium entries expose no command, acquisition, or player spell-state fields",
+              "pass": true
+            }
+          ],
+          "failure_details": {}
+        }
+      }
+    }
+  },
+  "historical_bare": {
+    "retained": true,
+    "pass": 12,
+    "fail": 2,
+    "exit": 1,
+    "retained_capture": "typecheck-t0a-baseline-evidence-2026-12-09/historical-bare.stdout",
+    "applicability": "Existing historical test, fixture, runtime and root scripts match accepted master after excluding the two new files. The bare command has no preload."
+  },
+  "compiler": {
+    "exit": 2,
+    "stderr_bytes": 0,
+    "expected_diagnostics": 107,
+    "diagnostics": 107,
+    "paths": 19,
+    "signatures": 69,
+    "stdout_sha256": "f5548a4910e0ce7f38059c92bab9fd6be1bcd4a25cc4ec1730ce3866d275ee05",
+    "ordered_equal": true,
+    "raw_equal": true
+  },
+  "geography": {
+    "guard": {
+      "status": "NO_NEW_LEGACY_HEX_DEPENDENCIES",
+      "baseline": "1731975e3ec3675089b12d72513b50434ef71f23",
+      "scannedCodeFiles": 903,
+      "grandfatheredLegacyReferencesAllowed": true,
+      "newLegacyDependencies": 0,
+      "findings": []
+    },
+    "coordinates_passed": 22,
+    "locality_exit": 0
+  },
+  "pins": {
+    "count": 43,
+    "sourceFingerprint": "sha256:413d9771fbbfbe92ef2cdb917200bd0e35c923700c1583e4ef96d44e1f7db135",
+    "workerCount": 50,
+    "workerFingerprint": "sha256:63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437"
+  },
+  "tracked_workflows": {
+    ".github/workflows/coordinate-first-geography-guard.yml": {
+      "push_branch": "master",
+      "path_filters": [],
+      "applies": true
+    },
+    ".github/workflows/first-world-chronicle-genesis-l2.yml": {
+      "push_branch": "master",
+      "path_filters": [
+        "apps/rpg-ui/src/game-shell/firstWorldCreationContract.ts",
+        "tests/unit/first-world-creation-contract.test.mjs",
+        "docs/design/first-world-playable-vertical-slice-implementation-plan-2026-11-17.md",
+        ".github/workflows/first-world-chronicle-genesis-l2.yml"
+      ],
+      "applies": false
+    },
+    ".github/workflows/first-world-option2-fixed-window-audit.yml": {
+      "push_branch": "master",
+      "path_filters": [
+        "scripts/first-world-option2-fixed-window-audit.py",
+        "docs/design/first-world-option2-fixed-window-coast-audit-2026-11-16.json",
+        "tests/unit/first-world-option2-fixed-window-coast.test.mjs",
+        ".github/workflows/first-world-option2-fixed-window-audit.yml"
+      ],
+      "applies": false
+    },
+    ".github/workflows/first-world-option2-g2-native-component-review.yml": {
+      "push_branch": "master",
+      "path_filters": [
+        "scripts/first-world-option2-g2-component-audit.py",
+        "docs/design/first-world-option2-g2-native-physical-component-review-2026-11-16.*",
+        "tests/unit/first-world-option2-g2-evidence.test.mjs",
+        ".github/workflows/first-world-option2-g2-native-component-review.yml"
+      ],
+      "applies": false
+    },
+    ".github/workflows/first-world-option2-g2c-crosswalk.yml": {
+      "push_branch": "master",
+      "path_filters": [
+        "scripts/first-world-option2-g2c-crosswalk.py",
+        "docs/design/first-world-option2-g2c-native-classifier-correspondence-2026-11-16.json",
+        "tests/unit/first-world-option2-g2c-crosswalk.test.mjs",
+        ".github/workflows/first-world-option2-g2c-crosswalk.yml"
+      ],
+      "applies": false
+    },
+    ".github/workflows/first-world-option2-g2d-provenance-gate.yml": {
+      "push_branch": "master",
+      "path_filters": [
+        "scripts/first-world-option2-g2d-provenance.py",
+        "tests/unit/test_first_world_option2_g2d_provenance.py",
+        ".github/workflows/first-world-option2-g2d-provenance-gate.yml"
+      ],
+      "applies": false
+    },
+    ".github/workflows/first-world-option2-g2e1-owner-review.yml": {
+      "push_branch": "master",
+      "path_filters": [
+        "scripts/first-world-option2-g2e1-owner-coast-review.py",
+        "docs/design/first-world-option2-g2e1-valtherion-owner-review-2026-11-16.*",
+        "tests/unit/first-world-option2-g2e1-owner-review.test.mjs",
+        ".github/workflows/first-world-option2-g2e1-owner-review.yml"
+      ],
+      "applies": false
+    },
+    ".github/workflows/first-world-option2-g2e2-source-review.yml": {
+      "push_branch": "master",
+      "path_filters": [
+        "scripts/first-world-option2-g2e2-source-review.py",
+        "docs/design/first-world-option2-g2e2-seven-site-source-review-2026-11-16.*",
+        "tests/unit/first-world-option2-g2e2-source-review.test.mjs",
+        ".github/workflows/first-world-option2-g2e2-source-review.yml"
+      ],
+      "applies": false
+    },
+    ".github/workflows/first-world-option2-g2e4a-full-atlas.yml": {
+      "push_branch": "master",
+      "path_filters": [
+        "scripts/first-world-option2-g2e4a-full-atlas.py",
+        ".github/workflows/first-world-option2-g2e4a-full-atlas.yml"
+      ],
+      "applies": false
+    }
+  },
+  "applicable_master_push_workflows": [
+    ".github/workflows/coordinate-first-geography-guard.yml"
+  ]
+}
