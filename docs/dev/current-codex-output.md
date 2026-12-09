@@ -1,3 +1,7 @@
+## 2026-12-09 Eastern — T0-B1 Connector review and readiness preparation
+
+**`T0B1_CONNECTOR_SOURCE_REVIEW_PASS / T0B1_INTEGRATION_READINESS_PREPARED / MASTER_PUBLICATION_HELD`**. Reviewed 2094e220a8511f9e439572cbf991da778d2ca15f, source 71e4b7a940f9235fe841b3cf38a6e18b89a02ff8; master b980d7c0ffe7da157580aa0eee1ed28f997e1c33. [Review](evidence/typecheck-t0b1-connector-review-2026-12-09.md) confirms exact two-file source delta, four preserved coordination suffixes, 28/28 graph edges in 12 importers, all 12 log index hashes, matching named outcomes/failure details and prior manifest identities. 786 retained entries locally reported. [Readiness order](typecheck-t0b1-integration-readiness-work-order-2026-12-09.md); [T0-C discovery](evidence/typecheck-t0c-legacy-slot-source-map-2026-12-09.md). No source changes or master/PR/deploy/retirement, local execution or raw rehash. Version unchanged.
+
 ## 2026-12-09 Eastern — T0-B1 projection test runner candidate
 
 **`T0B1_RUNNER_CANDIDATE_READY_FOR_CONNECTOR_REVIEW`**. Unversioned S infrastructure under DEV-0.7.9, Game 0.1.1-prealpha / Early Pre-Alpha / First Playable / INTEGRATED_LOOP. Development and game-version impacts `none`. Exact master `b980d7c0ffe7da157580aa0eee1ed28f997e1c33`, reviewed T0a `f290def9ec42e96a06003fa644b7ad0c7b33f8eb`, preparation `ef05bb9b5f0c33f14c0fc83d4f5b4515f89ea6c8`, two-file source and passing control checkpoint `71e4b7a940f9235fe841b3cf38a6e18b89a02ff8`. Candidate receipt is on `codex/typecheck-t0b1-projection-runner-2026-12-09`.

@@ -1,3 +1,7 @@
+## 2026-12-09 Eastern — T0-B1 review and readiness
+
+- Maintain `gpt/typecheck-t0b1-preparation-2026-12-09` same-topic `CANDIDATE_INTEGRATION` lane; original prep SHA ef05bb9b5f0c33f14c0fc83d4f5b4515f89ea6c8, new review descendant of exact Codex receipt 2094e220a8511f9e439572cbf991da778d2ca15f, source 71e4b7a940f9235fe841b3cf38a6e18b89a02ff8. [Order](typecheck-t0b1-integration-readiness-work-order-2026-12-09.md). Retain Codex, T0a and prep identities for readiness, independent review, separately authorized publication/lifecycle. No new topic ref, master/PR/retirement. U3 checkout named consumer retained. Parallel consolidation at last inspected 3410966bfd4d34471e2e25576663597fd9f1e12a separate H0/H1/H2/custody consumers; no merge. T0-C held.
+
 ## 2026-12-09 Eastern — T0-B1 isolated runner candidate
 
 - `codex/typecheck-t0b1-projection-runner-2026-12-09` is `HOLD_NAMED_CONSUMER` for independent GPT Connector review and a later separate integration decision. Preparation `gpt/typecheck-t0b1-preparation-2026-12-09` at `ef05bb9b5f0c33f14c0fc83d4f5b4515f89ea6c8` is retained as review provenance. The accepted and retained T0a checkpoint `f290def9ec42e96a06003fa644b7ad0c7b33f8eb` stays immutable through review and a separately authorized lifecycle pass. [T0-B1 receipt](typecheck-t0b1-projection-runner-receipt-2026-12-09.md).
