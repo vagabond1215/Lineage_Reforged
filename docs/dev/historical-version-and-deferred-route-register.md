@@ -1,3 +1,7 @@
+## 2026-12-09 Eastern — T0-B1 exact-head master integration
+
+`T0B1_MASTER_INTEGRATED_LOCAL_ACCEPTED` upon verified final receipt. First master publication `95b20dd5fc479536598eafcd4178313694feeaa4` contains accepted projection-only test runner and focused control `71e4b7a940f9235fe841b3cf38a6e18b89a02ff8`. This unversioned maintenance step retains the accepted 107-diagnostic compiler baseline, historical 118 comparison, and inherited test failures. DEV-0.7.9, Game 0.1.1-prealpha and INTEGRATED_LOOP continue. Independent review is next. T0-C/T0-A/T0-B2/T0-D, L0-1, D1/D4, later development, deployment and retirement remain separately held. [Receipt](typecheck-t0b1-master-integration-2026-12-09.md).
+
 ## 2026-12-09 Eastern — D2 exact-head master integration
 
 `D2_MASTER_INTEGRATED_LOCAL_ACCEPTED` upon verified receipt publication. First master `c51bcf5a0b80680f6dddbf1d734f9156bfe3e75a`. The accepted master UI baseline is **107 diagnostics, 69 signatures, 19 paths**, with full `npm run ui:build` exit 2. D2 closed eleven optional-property diagnostics. The historical D0 baseline of 118 remains the comparison record. Separate T0 and L0-1 evidence remains held. DEV-0.7.9, Game `0.1.1-prealpha`, Early Pre-Alpha / First Playable and `INTEGRATED_LOOP` continue. Development and Game-version impacts are `none`. [Integration receipt](typecheck-d2-master-integration-2026-12-09.md).

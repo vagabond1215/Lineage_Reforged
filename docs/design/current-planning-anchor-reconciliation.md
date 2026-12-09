@@ -1,3 +1,7 @@
+## 2026-12-09 Eastern — T0-B1 exact-head master integration
+
+`T0B1_MASTER_INTEGRATED_LOCAL_ACCEPTED` upon verified final receipt. The scoped projection test runner and its control reached initial master `95b20dd5fc479536598eafcd4178313694feeaa4`. The strict UI build still exits 2 with the same 107 ordered diagnostics. DEV-0.7.9, Game 0.1.1-prealpha and INTEGRATED_LOOP continue. Independent GPT Connector review is the next consumer. Further repair, gameplay, hosting and lifecycle decisions require separate owner direction. [Integration receipt](../dev/typecheck-t0b1-master-integration-2026-12-09.md).
+
 ## 2026-12-09 Eastern — D2 exact-head master integration
 
 `D2_MASTER_INTEGRATED_LOCAL_ACCEPTED` upon verified receipt publication. The accepted master UI baseline is **107 diagnostics, 69 signatures, 19 paths**, with full `npm run ui:build` exit 2. D2 closed eleven optional-property diagnostics. The historical D0 baseline of 118 remains the comparison record. DEV-0.7.9, Game `0.1.1-prealpha`, Early Pre-Alpha / First Playable and `INTEGRATED_LOOP` continue. Development and Game-version impacts are `none`. Further debt and gameplay prioritization await a separate owner decision. T0, the L0-1 launcher overlap, D4, other debt repairs, deployment and branch retirement remain held. [Integration receipt](../dev/typecheck-d2-master-integration-2026-12-09.md).
