@@ -1085,8 +1085,13 @@ test("launcher shell owns account meta navigation and exposes compact legacy and
     readFileSync(new URL("../../apps/rpg-ui/src/game-shell/cleanEpochFirstCampaignAdapter.ts", import.meta.url), "utf8"),
     /const source = sourceRunId \? resolveHeirSourceById\(account\.profile, sourceRunId\) : null;\s*if \(sourceRunId && !source\)\s*throw new CampaignStoreError\("conflict", "Selected lineage source is no longer available\."\);/
   );
-  assert.match(appSource, /appliedLegacyPreparationIds: preparationSelection\.selectedUnlockIds/);
-  assert.match(appSource, /appliedLegacyPreparationChoices: preparationSelection\.selectedChoicePayloads/);
+  const preparationCreatorOptions = readFileSync(
+    new URL("../../apps/rpg-ui/src/game-shell/cleanEpochFirstCampaignAdapter.ts", import.meta.url), "utf8"
+  ).match(
+    /const selection = resolveLegacyPreparationSelection\(account\.profile\);[\s\S]*?const creator = this\.format === 'native_v3' \? createNativeNewGameSnapshot : createNewGameSnapshot;\s*const snapshot = creator\(form, accountId, \{([^}]*?)\s*accountProfile: account\.profile,/
+  )?.[1] ?? "";
+  assert.match(preparationCreatorOptions, /^\s*appliedLegacyPreparationIds: selection\.selectedUnlockIds,$/m);
+  assert.match(preparationCreatorOptions, /^\s*appliedLegacyPreparationChoices: selection\.selectedChoicePayloads,$/m);
   assert.match(appSource, /sourceRunId: selectedSourceRunId/);
   assert.match(appSource, /selectedHeirSource\.lineageId !== state\.form\.lineageId/);
   assert.match(appSource, /crossLineageStart: true/);
