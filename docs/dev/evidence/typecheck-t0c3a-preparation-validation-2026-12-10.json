@@ -1,0 +1,1005 @@
+{
+  "status": "T0C3A_CANDIDATE_READY_FOR_CONNECTOR_REVIEW / T0C3B_HELD / MASTER_PUBLICATION_HELD",
+  "run": "T0-C3A Persisted Legacy Preparation Authority",
+  "date_eastern": "2026-12-10",
+  "run_class": "unversioned",
+  "development_milestone": "DEV-0.7.9 - Contextual Interactions and Commitment Journal",
+  "game_version": "0.1.1-prealpha",
+  "playability": "Early Pre-Alpha / First Playable / INTEGRATED_LOOP",
+  "development_milestone_impact": "none",
+  "game_version_impact": "none",
+  "master": "a7cb6423e1d83a92404090a8002ae964e1917177",
+  "prior_isolated": "ca72a717af7f9103e4902be1fa5ed842a63708e4",
+  "preparation_fast_forward": "4c825ebd26656133676e7d27eeac545f916b53e1",
+  "pre_edit_baseline": "b38b78054aaaa863eb80f964dc8c725addb4c64f",
+  "exact_tested_candidate": "4ff39dabff0bc03ef9787fe3c1ed357799df317d",
+  "branch": "codex/typecheck-t0c-legacy-slot-behavior-2026-12-09",
+  "test_blob": {
+    "baseline": "029738f1823c5f15f5799ddcf91fa51bddef9770",
+    "candidate": "be6e1bfca004ede99ebf3a519c16c4bb3f3cf115"
+  },
+  "witness_blobs": {
+    "apps/rpg-ui/tests/fixtures/t0c3-preparation-authority.html": "2e2af87f4a2bc92aff3c322d3eb70e6dbef70d1a",
+    "apps/rpg-ui/tests/fixtures/t0c3-preparation-authority.tsx": "fdc4f723db7a6e8aadcff0ad5cdb9d9fd2b55c56",
+    "apps/rpg-ui/tests/t0c3-preparation-browser-qa.py": "99e6d5f852e5aac8519c31916614545d626d83bf"
+  },
+  "baseline_remote_readback": "baseline-remote-readback.txt",
+  "baseline_github_blob_readback": "baseline-github-blob-readback.json",
+  "candidate_remote_readback": "candidate-remote-readback.txt",
+  "baseline_existing_assertion": {
+    "line": 1088,
+    "exit": 1,
+    "passed": 12,
+    "failed": 1,
+    "regex": "/appliedLegacyPreparationIds: preparationSelection\\.selectedUnlockIds/"
+  },
+  "baseline_commands_and_exits": {
+    "commands": {
+      "preparation": [
+        "C:\\Python314\\python.exe",
+        "C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\tests\\t0c3-preparation-browser-qa.py",
+        "http://127.0.0.1:41923",
+        "C:\\Codex\\EoL\\.codex-local\\typecheck-t0c3a-preparation-evidence-2026-12-10\\witness-baseline-retry\\preparation-screenshots"
+      ],
+      "root-discovery": [
+        "node",
+        "--expose-internals",
+        "--input-type=commonjs",
+        "-e",
+        "const {kDefaultPattern}=require('internal/test_runner/utils');const {Glob}=require('internal/fs/glob');const files=new Glob([kDefaultPattern],{__proto__:null,cwd:process.cwd(),exclude:name=>name==='node_modules'}).globSync().sort();console.log(JSON.stringify({pattern:kDefaultPattern,files},null,2));"
+      ],
+      "legacy-baseline": [
+        "node",
+        "--import",
+        "./tests/helpers/projection-relative-ts-resolver.mjs",
+        "--test",
+        "tests/unit/legacy-ledger-presentation.test.mjs"
+      ],
+      "npm-version": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "npm --version"
+      ],
+      "environment": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "import fs from 'node:fs';import {createRequire} from 'node:module';import {createHash} from 'node:crypto';const req=createRequire(import.meta.resolve('./apps/rpg-ui/package.json'));const real=p=>fs.realpathSync(p);const digest=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');const lock=JSON.parse(fs.readFileSync('apps/rpg-ui/package-lock.json'));const pkg=JSON.parse(fs.readFileSync('apps/rpg-ui/package.json'));const deps=Object.keys({...pkg.dependencies,...pkg.devDependencies});console.log(JSON.stringify({node:process.version,executable:real(process.execPath),platform:process.platform,architecture:process.arch,rootModules:real('node_modules'),appModules:real('apps/rpg-ui/node_modules'),typescript:req('typescript/package.json').version,apiSha256:digest(req.resolve('typescript/lib/typescript.js')),tscShimSha256:digest(req.resolve('typescript/bin/tsc')),tscJsSha256:digest(req.resolve('typescript/lib/_tsc.js')),vite:req('vite/package.json').version,locked:deps.map(x=>[x,JSON.parse(fs.readFileSync('apps/rpg-ui/node_modules/'+x+'/package.json')).version,lock.packages['node_modules/'+x].version]),nodeOptions:process.env.NODE_OPTIONS??null,nodePath:process.env.NODE_PATH??null},null,2));"
+      ],
+      "lineage": [
+        "C:\\Python314\\python.exe",
+        "C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\tests\\t0c2-lineage-source-browser-qa.py",
+        "http://127.0.0.1:41923",
+        "C:\\Codex\\EoL\\.codex-local\\typecheck-t0c3a-preparation-evidence-2026-12-10\\pre-edit\\lineage-screenshots"
+      ],
+      "slot": [
+        "C:\\Python314\\python.exe",
+        "C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\tests\\t0c-legacy-slot-browser-qa.py",
+        "http://127.0.0.1:41923",
+        "C:\\Codex\\EoL\\.codex-local\\typecheck-t0c3a-preparation-evidence-2026-12-10\\pre-edit\\slot-screenshots"
+      ]
+    },
+    "exits": {
+      "root-discovery": 0,
+      "legacy-baseline": 1,
+      "npm-version": 0,
+      "environment": 0,
+      "lineage": 0,
+      "slot": 0,
+      "preparation": 0
+    }
+  },
+  "tests": {
+    "legacy": {
+      "passed": 12,
+      "failed": 1,
+      "exit": 1,
+      "cases": [
+        {
+          "name": "legacy ledger summary keeps full history but shows the five most recent transactions newest first",
+          "pass": true
+        },
+        {
+          "name": "player-facing view models expose Growth Tier and never Legacy Growth",
+          "pass": true
+        },
+        {
+          "name": "codex sections include Deeds and Chronicles",
+          "pass": true
+        },
+        {
+          "name": "chronicles summary exposes total account achievements and empty state before unlocks",
+          "pass": true
+        },
+        {
+          "name": "account meta view model exposes real unlock catalog state and chronicle summary counts",
+          "pass": true
+        },
+        {
+          "name": "account meta labels live start-resource upgrades as new-character permanent upgrades",
+          "pass": true
+        },
+        {
+          "name": "empty account meta chronicles do not fabricate placeholder records",
+          "pass": true
+        },
+        {
+          "name": "chronicle tiles surface compact lineage cues, deed titles, and deleted-record limits",
+          "pass": true
+        },
+        {
+          "name": "account meta estate summary exposes read-only claim previews and location locks",
+          "pass": true
+        },
+        {
+          "name": "account meta view model reflects purchased Legacy unlock state from refreshed profile",
+          "pass": true
+        },
+        {
+          "name": "account meta view model exposes preparation capacity and selection state",
+          "pass": true
+        },
+        {
+          "name": "account meta view model reflects finalized grouped-choice selections",
+          "pass": true
+        },
+        {
+          "name": "launcher shell owns account meta navigation and exposes compact legacy and chronicle copy",
+          "pass": false
+        }
+      ]
+    },
+    "arcane": {
+      "passed": 3,
+      "failed": 0,
+      "exit": 0,
+      "cases": [
+        {
+          "name": "Codex view model exposes Arcane Compendium with all authored spell references",
+          "pass": true
+        },
+        {
+          "name": "Arcane Compendium entries are independent from player spell state",
+          "pass": true
+        },
+        {
+          "name": "Arcane Compendium entries expose no command, acquisition, or player spell-state fields",
+          "pass": true
+        }
+      ]
+    },
+    "pair-candidate": {
+      "passed": 15,
+      "failed": 1,
+      "exit": 1,
+      "cases": [
+        {
+          "name": "Codex view model exposes Arcane Compendium with all authored spell references",
+          "pass": true
+        },
+        {
+          "name": "Arcane Compendium entries are independent from player spell state",
+          "pass": true
+        },
+        {
+          "name": "Arcane Compendium entries expose no command, acquisition, or player spell-state fields",
+          "pass": true
+        },
+        {
+          "name": "legacy ledger summary keeps full history but shows the five most recent transactions newest first",
+          "pass": true
+        },
+        {
+          "name": "player-facing view models expose Growth Tier and never Legacy Growth",
+          "pass": true
+        },
+        {
+          "name": "codex sections include Deeds and Chronicles",
+          "pass": true
+        },
+        {
+          "name": "chronicles summary exposes total account achievements and empty state before unlocks",
+          "pass": true
+        },
+        {
+          "name": "account meta view model exposes real unlock catalog state and chronicle summary counts",
+          "pass": true
+        },
+        {
+          "name": "account meta labels live start-resource upgrades as new-character permanent upgrades",
+          "pass": true
+        },
+        {
+          "name": "empty account meta chronicles do not fabricate placeholder records",
+          "pass": true
+        },
+        {
+          "name": "chronicle tiles surface compact lineage cues, deed titles, and deleted-record limits",
+          "pass": true
+        },
+        {
+          "name": "account meta estate summary exposes read-only claim previews and location locks",
+          "pass": true
+        },
+        {
+          "name": "account meta view model reflects purchased Legacy unlock state from refreshed profile",
+          "pass": true
+        },
+        {
+          "name": "account meta view model exposes preparation capacity and selection state",
+          "pass": true
+        },
+        {
+          "name": "account meta view model reflects finalized grouped-choice selections",
+          "pass": true
+        },
+        {
+          "name": "launcher shell owns account meta navigation and exposes compact legacy and chronicle copy",
+          "pass": false
+        }
+      ]
+    },
+    "pair-bare": {
+      "passed": 0,
+      "failed": 2,
+      "exit": 1,
+      "cases": [
+        {
+          "name": "tests\\unit\\arcane-compendium-codex.test.mjs",
+          "pass": false
+        },
+        {
+          "name": "tests\\unit\\legacy-ledger-presentation.test.mjs",
+          "pass": false
+        }
+      ]
+    },
+    "focused-candidate": {
+      "passed": 48,
+      "failed": 3,
+      "exit": 1,
+      "cases": [
+        {
+          "name": "AppShell preserves absent content-class semantics",
+          "pass": true
+        },
+        {
+          "name": "AppShell preserves undefined content-class semantics",
+          "pass": true
+        },
+        {
+          "name": "AppShell preserves empty content-class semantics",
+          "pass": true
+        },
+        {
+          "name": "AppShell preserves custom content-class semantics",
+          "pass": true
+        },
+        {
+          "name": "Codex view model exposes Arcane Compendium with all authored spell references",
+          "pass": true
+        },
+        {
+          "name": "Arcane Compendium entries are independent from player spell state",
+          "pass": true
+        },
+        {
+          "name": "Arcane Compendium entries expose no command, acquisition, or player spell-state fields",
+          "pass": true
+        },
+        {
+          "name": "missing runRecord returns safe missing-record summary with warnings and no actions",
+          "pass": true
+        },
+        {
+          "name": "active records render non-terminal context without claiming payout resolution",
+          "pass": true
+        },
+        {
+          "name": "retained retired records render retirement, retained slots, inheritance count, and no estate claim",
+          "pass": true
+        },
+        {
+          "name": "archived death records render death outcome, survival, Echo, deeds, and stored payout rows",
+          "pass": true
+        },
+        {
+          "name": "hardcore death records render a distinct hardcore death label",
+          "pass": true
+        },
+        {
+          "name": "deleted records render non-authoritative warnings and no payout, estate, or action claims",
+          "pass": true
+        },
+        {
+          "name": "stored payout metadata is displayed without importing or calling the payout resolver",
+          "pass": true
+        },
+        {
+          "name": "contradictory payout fixtures display stored values instead of recomputing",
+          "pass": true
+        },
+        {
+          "name": "known achievement ids resolve titles and unknown ids use conservative fallback labels",
+          "pass": true
+        },
+        {
+          "name": "missing optional family, location, and duration fields produce safe labels",
+          "pass": true
+        },
+        {
+          "name": "lineageId is never treated as familyId",
+          "pass": true
+        },
+        {
+          "name": "sourceRunId can display source context without creating parent-child copy",
+          "pass": true
+        },
+        {
+          "name": "estate rows read only stored deposits and assets matching the run source id",
+          "pass": true
+        },
+        {
+          "name": "estate rows never expose claim, transfer, bequest, or heirloom actions",
+          "pass": true
+        },
+        {
+          "name": "lifecycle clearedSlotIds and retainedSlotIds produce read-only slot impact rows only",
+          "pass": true
+        },
+        {
+          "name": "actionIds is always empty",
+          "pass": true
+        },
+        {
+          "name": "projection does not represent deferred Chronicle, Bloodlines, or mutation systems",
+          "pass": true
+        },
+        {
+          "name": "bootstrap shows create-first-account when no local accounts exist",
+          "pass": true
+        },
+        {
+          "name": "create-account stores verifier metadata without plaintext password and can restore a persisted session",
+          "pass": true
+        },
+        {
+          "name": "bootstrap falls back to picker when credential-backed accounts exist without a valid local session",
+          "pass": true
+        },
+        {
+          "name": "authless stored profiles are ignored by the picker and duplicate display names remain allowed",
+          "pass": true
+        },
+        {
+          "name": "sign-in requires the correct password and non-persistent sign-in does not write a stored session",
+          "pass": true
+        },
+        {
+          "name": "stale or malformed auth storage clears only auth records and preserves account data",
+          "pass": true
+        },
+        {
+          "name": "stale persisted session referencing a missing account is cleared and falls back safely",
+          "pass": true
+        },
+        {
+          "name": "logout clears only the launcher session and keeps the account profile intact",
+          "pass": true
+        },
+        {
+          "name": "reset-account requires the password and clears saves, Prestige, achievements, and history",
+          "pass": true
+        },
+        {
+          "name": "delete-account requires the correct password and removes auth, profile, and saves",
+          "pass": true
+        },
+        {
+          "name": "constant-time byte comparison distinguishes equal and non-equal verifiers",
+          "pass": true
+        },
+        {
+          "name": "launcher auth UI surfaces expose account login, create, delete, and logout copy",
+          "pass": true
+        },
+        {
+          "name": "legacy ledger summary keeps full history but shows the five most recent transactions newest first",
+          "pass": true
+        },
+        {
+          "name": "player-facing view models expose Growth Tier and never Legacy Growth",
+          "pass": true
+        },
+        {
+          "name": "codex sections include Deeds and Chronicles",
+          "pass": true
+        },
+        {
+          "name": "chronicles summary exposes total account achievements and empty state before unlocks",
+          "pass": true
+        },
+        {
+          "name": "account meta view model exposes real unlock catalog state and chronicle summary counts",
+          "pass": true
+        },
+        {
+          "name": "account meta labels live start-resource upgrades as new-character permanent upgrades",
+          "pass": true
+        },
+        {
+          "name": "empty account meta chronicles do not fabricate placeholder records",
+          "pass": true
+        },
+        {
+          "name": "chronicle tiles surface compact lineage cues, deed titles, and deleted-record limits",
+          "pass": true
+        },
+        {
+          "name": "account meta estate summary exposes read-only claim previews and location locks",
+          "pass": true
+        },
+        {
+          "name": "account meta view model reflects purchased Legacy unlock state from refreshed profile",
+          "pass": true
+        },
+        {
+          "name": "account meta view model exposes preparation capacity and selection state",
+          "pass": true
+        },
+        {
+          "name": "account meta view model reflects finalized grouped-choice selections",
+          "pass": true
+        },
+        {
+          "name": "launcher shell owns account meta navigation and exposes compact legacy and chronicle copy",
+          "pass": false
+        },
+        {
+          "name": "current activity selection success and missing behavior remain fully characterized",
+          "pass": false
+        },
+        {
+          "name": "current quest track and untrack snapshots and notices remain fully characterized",
+          "pass": false
+        }
+      ]
+    },
+    "control-fresh": {
+      "passed": 4,
+      "failed": 0,
+      "exit": 0,
+      "cases": [
+        {
+          "name": "fallback preserves context and existing Node resolutions",
+          "pass": true
+        },
+        {
+          "name": "missing or ineligible modules preserve the original errors",
+          "pass": true
+        },
+        {
+          "name": "bare and unrelated invocations do not receive the fallback",
+          "pass": true
+        },
+        {
+          "name": "projection preload only resolves canonical relative TypeScript siblings for a selected test process",
+          "pass": true
+        }
+      ]
+    },
+    "coordinate-tests": {
+      "passed": 22,
+      "failed": 0,
+      "exit": 0,
+      "cases": [
+        {
+          "name": "Two proposed regions exceed existing catalog field completeness without active publication",
+          "pass": true
+        },
+        {
+          "name": "Five candidate populations conserve existing 40 million, with existing child records unchanged",
+          "pass": true
+        },
+        {
+          "name": "Changing the new region parent or adding a fourth wrong region is held",
+          "pass": true
+        },
+        {
+          "name": "Population inflation or invented demographic percentages are rejected",
+          "pass": true
+        },
+        {
+          "name": "Names cannot silently duplicate active world regions or other settlements",
+          "pass": true
+        },
+        {
+          "name": "Eight localities and candidate environment zones retain place identity but have no approved geometry",
+          "pass": true
+        },
+        {
+          "name": "No settlement can acquire coordinates, canonical identity or a different parent",
+          "pass": true
+        },
+        {
+          "name": "All eight ecological habitats and generation dependencies are nonempty",
+          "pass": true
+        },
+        {
+          "name": "Large northeast island, existing Shattercap islands and canonical-publishing guards cannot be relaxed",
+          "pass": true
+        },
+        {
+          "name": "CLI cannot write canonical region, locality, settlement or route content",
+          "pass": true
+        },
+        {
+          "name": "Legacy hex names and reference fields are recognized without matching generic coordinates",
+          "pass": true
+        },
+        {
+          "name": "Original legacy lines are grandfathered but newly authored dependencies are rejected",
+          "pass": true
+        },
+        {
+          "name": "The three approved route index assertions consume existing source references only",
+          "pass": true
+        },
+        {
+          "name": "Unrelated coordinate geometry may change without a hex coupling",
+          "pass": true
+        },
+        {
+          "name": "Live repository source from frozen pretransition commit has no newly introduced dependencies",
+          "pass": true
+        },
+        {
+          "name": "The scanner refuses an invalid baseline rather than implicitly allowing all new files",
+          "pass": true
+        },
+        {
+          "name": "Registered world reference scale preserves original pixel map without a grid",
+          "pass": true
+        },
+        {
+          "name": "Continuous fractional positions are allowed; out-of-frame and NaN are held",
+          "pass": true
+        },
+        {
+          "name": "Irregular polygon supports holes without making a boundary or lake own the hole",
+          "pass": true
+        },
+        {
+          "name": "Disjoint islands can be authored as distinct polygons without forced equal size",
+          "pass": true
+        },
+        {
+          "name": "Broken rings, zero-area, intersecting holes and out-of-bounds vertices fail closed",
+          "pass": true
+        },
+        {
+          "name": "Nearby coordinates are not a substitute for an explicitly approved directed travel connection",
+          "pass": true
+        }
+      ]
+    }
+  },
+  "bare_import_failures": [
+    "Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\src\\game-shell\\nativeSelectedCharacter.js' imported from C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\src\\runtime\\uiViewModel.ts",
+    "Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\src\\game-shell\\nativeSelectedCharacter.js' imported from C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\src\\runtime\\uiViewModel.ts"
+  ],
+  "exact_digest_failures": [
+    {
+      "actual": "69041851185180d8a7e65d4287bc2fb768d94a7e43dbb4741ac9989e89f13374",
+      "expected": "7dfaac848258b810a7ffe4cb5d6df26aea4a84440aef3e92105fb2ca269db55e"
+    },
+    {
+      "actual": "5d018718b149dba5723a9e8d0a8a052f586327704b3337ebcfa600320c7c914e",
+      "expected": "0a60952d4b9c001bc9147ba32dfb48f84f00543ed0d1854fd0c7f03bd8118687"
+    }
+  ],
+  "next_inherited_assertion": {
+    "original_candidate_line": 1125,
+    "displaced_line": 1130,
+    "column": 10,
+    "regex": "/overflow-x-auto pb-1/"
+  },
+  "compiler": {
+    "exit": 2,
+    "diagnostics": 107,
+    "signatures": 69,
+    "paths": 19,
+    "ordered_records_equal": true,
+    "stdout_sha256": "f5548a4910e0ce7f38059c92bab9fd6be1bcd4a25cc4ec1730ce3866d275ee05"
+  },
+  "default_discovery_bytes_unchanged": true,
+  "geography_guard": {
+    "status": "NO_NEW_LEGACY_HEX_DEPENDENCIES",
+    "baseline": "1731975e3ec3675089b12d72513b50434ef71f23",
+    "scannedCodeFiles": 906,
+    "grandfatheredLegacyReferencesAllowed": true,
+    "newLegacyDependencies": 0,
+    "findings": []
+  },
+  "locality_ecology_exit": 0,
+  "pins": {
+    "count": 43,
+    "sourceFingerprint": "sha256:413d9771fbbfbe92ef2cdb917200bd0e35c923700c1583e4ef96d44e1f7db135",
+    "workerCount": 50,
+    "workerFingerprint": "sha256:63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437"
+  },
+  "dependency_closure": {
+    "node": "v24.14.1",
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "platform": "win32",
+    "architecture": "x64",
+    "rootModules": "C:\\Codex\\EoL\\node_modules",
+    "appModules": "C:\\Codex\\EoL\\apps\\rpg-ui\\node_modules",
+    "typescript": "5.9.3",
+    "apiSha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+    "tscShimSha256": "8d5fa5bd883fec0979fc2004f1fe1d99aef40570155d550eadc0b03b55513bf0",
+    "tscJsSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+    "vite": "8.0.0",
+    "locked": [
+      [
+        "react",
+        "18.3.1",
+        "18.3.1"
+      ],
+      [
+        "react-dom",
+        "18.3.1",
+        "18.3.1"
+      ],
+      [
+        "@cloudflare/vite-plugin",
+        "1.37.1",
+        "1.37.1"
+      ],
+      [
+        "@cloudflare/workers-types",
+        "4.20260515.1",
+        "4.20260515.1"
+      ],
+      [
+        "@openai/sites-vite-plugin",
+        "0.2.0",
+        "0.2.0"
+      ],
+      [
+        "@types/node",
+        "22.19.19",
+        "22.19.19"
+      ],
+      [
+        "@types/react",
+        "18.3.28",
+        "18.3.28"
+      ],
+      [
+        "@types/react-dom",
+        "18.3.7",
+        "18.3.7"
+      ],
+      [
+        "@vitejs/plugin-react",
+        "6.1.1",
+        "6.1.1"
+      ],
+      [
+        "autoprefixer",
+        "10.4.27",
+        "10.4.27"
+      ],
+      [
+        "postcss",
+        "8.5.8",
+        "8.5.8"
+      ],
+      [
+        "tailwindcss",
+        "3.4.19",
+        "3.4.19"
+      ],
+      [
+        "typescript",
+        "5.9.3",
+        "5.9.3"
+      ],
+      [
+        "vite",
+        "8.0.0",
+        "8.0.0"
+      ],
+      [
+        "wrangler",
+        "4.92.0",
+        "4.92.0"
+      ]
+    ],
+    "nodeOptions": null,
+    "nodePath": null
+  },
+  "npm_version": "11.11.0",
+  "preparation_witness": {
+    "prepare": {
+      "eligibility": "synthetic Legacy grant via production calculator and revisioned account owner",
+      "catalog": {
+        "capacity": 2,
+        "purchase_costs": [
+          4,
+          10,
+          2,
+          4
+        ]
+      },
+      "ids": [
+        "legacy.unlock.preparation.storehouse_keys",
+        "legacy.unlock.preparation.martial_legacy"
+      ],
+      "choices": {
+        "legacy.unlock.preparation.martial_legacy": "STR"
+      },
+      "revision": 8,
+      "attempt_id": "new_campaign_attempt.1080f3f3-d180-4125-a94b-9347c4f192dd",
+      "input_fingerprint_sha256": "e07b9b51ac5e75034d8eaa0a5f3ff70951621c76f93a08bc3ad624269198082e",
+      "preparation_fingerprint": "{\"selectedPreparationUnlockIds\":[\"legacy.unlock.preparation.storehouse_keys\",\"legacy.unlock.preparation.martial_legacy\"],\"selectedPreparationChoicePayloads\":{\"legacy.unlock.preparation.martial_legacy\":\"STR\"},\"sourceRunId\":null}",
+      "consumer_plans": [
+        {
+          "kind": "active_history",
+          "payloadFingerprint": "{\"slotId\":\"slot-1\",\"capturedAtTick\":0,\"characterAchievementIds\":[]}"
+        },
+        {
+          "kind": "account_achievements",
+          "payloadFingerprint": "{\"slotId\":\"slot-1\",\"capturedAtTick\":0,\"characterAchievementIds\":[]}"
+        },
+        {
+          "kind": "legacy_rewards",
+          "payloadFingerprint": "{\"slotId\":\"slot-1\",\"capturedAtTick\":0,\"characterAchievementIds\":[]}"
+        },
+        {
+          "kind": "last_played",
+          "payloadFingerprint": "{\"slotId\":\"slot-1\",\"capturedAtTick\":0,\"characterAchievementIds\":[]}"
+        },
+        {
+          "kind": "preparation_consumption",
+          "payloadFingerprint": "{\"selectedPreparationUnlockIds\":[\"legacy.unlock.preparation.storehouse_keys\",\"legacy.unlock.preparation.martial_legacy\"],\"selectedPreparationChoicePayloads\":{\"legacy.unlock.preparation.martial_legacy\":\"STR\"},\"sourceRunId\":null}"
+        }
+      ],
+      "snapshot_sha256": "9e24958696adcfa1c88e7e53ac1d57158de6a82d62863798156239a110cf8950",
+      "fresh_stale_choice": "stale_head",
+      "reserved_alternate_input": "conflict",
+      "prepared_graph_sha256": "b80d238bbdf003d00ff01ccae23c6ec273aee0289e18688270d1c7e5cf584039"
+    },
+    "complete": {
+      "attempt_id": "new_campaign_attempt.1080f3f3-d180-4125-a94b-9347c4f192dd",
+      "publication_id": "publication.2409cd80-40fa-4716-b97c-ebaef86e7fb7",
+      "artifact_id": "artifact.d8e6f40c-344e-4dad-ad8d-e90fe0d67ec7",
+      "revision_before": 8,
+      "revision_after": 9,
+      "receipt_count": 1,
+      "preparation_fingerprint": "{\"selectedPreparationUnlockIds\":[\"legacy.unlock.preparation.storehouse_keys\",\"legacy.unlock.preparation.martial_legacy\"],\"selectedPreparationChoicePayloads\":{\"legacy.unlock.preparation.martial_legacy\":\"STR\"},\"sourceRunId\":null}",
+      "prepared_graph_sha256": "b80d238bbdf003d00ff01ccae23c6ec273aee0289e18688270d1c7e5cf584039",
+      "accepted_graph_sha256": "1c2f40bb8c8fd54d84bf38d7c1b721df989cc60ab82475b045f16932d3a26746"
+    },
+    "reopen": {
+      "publication_id": "publication.2409cd80-40fa-4716-b97c-ebaef86e7fb7",
+      "artifact_id": "artifact.d8e6f40c-344e-4dad-ad8d-e90fe0d67ec7",
+      "revision": 9,
+      "accepted_graph_sha256": "1c2f40bb8c8fd54d84bf38d7c1b721df989cc60ab82475b045f16932d3a26746"
+    }
+  },
+  "slot_and_lineage_witness_exit": {
+    "slot": 0,
+    "lineage": 0
+  },
+  "command_arrays": {
+    "arcane": [
+      "node",
+      "--import",
+      "./tests/helpers/projection-relative-ts-resolver.mjs",
+      "--test",
+      "tests/unit/arcane-compendium-codex.test.mjs"
+    ],
+    "control-fresh": [
+      "node",
+      "--test",
+      "tests/unit/projection-relative-ts-resolver.test.mjs"
+    ],
+    "coordinate-tests": [
+      "node",
+      "--test",
+      "tests/unit/world-coordinate-geometry.test.mjs",
+      "tests/unit/legacy-hex-forward-gate.test.mjs",
+      "tests/unit/kaelvar-five-region-candidate-audit.test.mjs"
+    ],
+    "environment": [
+      "node",
+      "--input-type=module",
+      "-e",
+      "import fs from 'node:fs';import {createRequire} from 'node:module';import {createHash} from 'node:crypto';const req=createRequire(import.meta.resolve('./apps/rpg-ui/package.json'));const real=p=>fs.realpathSync(p);const digest=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');const lock=JSON.parse(fs.readFileSync('apps/rpg-ui/package-lock.json'));const pkg=JSON.parse(fs.readFileSync('apps/rpg-ui/package.json'));const deps=Object.keys({...pkg.dependencies,...pkg.devDependencies});console.log(JSON.stringify({node:process.version,executable:real(process.execPath),platform:process.platform,architecture:process.arch,rootModules:real('node_modules'),appModules:real('apps/rpg-ui/node_modules'),typescript:req('typescript/package.json').version,apiSha256:digest(req.resolve('typescript/lib/typescript.js')),tscShimSha256:digest(req.resolve('typescript/bin/tsc')),tscJsSha256:digest(req.resolve('typescript/lib/_tsc.js')),vite:req('vite/package.json').version,locked:deps.map(x=>[x,JSON.parse(fs.readFileSync('apps/rpg-ui/node_modules/'+x+'/package.json')).version,lock.packages['node_modules/'+x].version]),nodeOptions:process.env.NODE_OPTIONS??null,nodePath:process.env.NODE_PATH??null},null,2));"
+    ],
+    "focused-candidate": [
+      "node",
+      "--import",
+      "./tests/helpers/projection-relative-ts-resolver.mjs",
+      "--test",
+      "tests/unit/app-shell-content-classes.test.mjs",
+      "tests/unit/launcher-auth.test.mjs",
+      "tests/unit/legacy-ledger-presentation.test.mjs",
+      "tests/unit/arcane-compendium-codex.test.mjs",
+      "tests/unit/chronicle-run-end-summary-presentation.test.mjs",
+      "tests/unit/player-activity-selection-characterization.test.mjs",
+      "tests/unit/player-quest-tracking-characterization.test.mjs"
+    ],
+    "fresh-ui-build": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "npm run ui:build"
+    ],
+    "geography-guard": [
+      "node",
+      "scripts/check-no-new-hex-dependencies.mjs",
+      "--check"
+    ],
+    "legacy": [
+      "node",
+      "--import",
+      "./tests/helpers/projection-relative-ts-resolver.mjs",
+      "--test",
+      "tests/unit/legacy-ledger-presentation.test.mjs"
+    ],
+    "lineage": [
+      "C:\\Python314\\python.exe",
+      "C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\tests\\t0c2-lineage-source-browser-qa.py",
+      "http://127.0.0.1:41923",
+      "C:\\Codex\\EoL\\.codex-local\\typecheck-t0c3a-preparation-evidence-2026-12-10\\candidate\\lineage-screenshots"
+    ],
+    "locality-ecology": [
+      "node",
+      "scripts/kaelvar-five-region-candidate-audit.mjs",
+      "--check"
+    ],
+    "npm-version": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "npm --version"
+    ],
+    "pair-bare": [
+      "node",
+      "--test",
+      "tests/unit/arcane-compendium-codex.test.mjs",
+      "tests/unit/legacy-ledger-presentation.test.mjs"
+    ],
+    "pair-candidate": [
+      "node",
+      "--import",
+      "./tests/helpers/projection-relative-ts-resolver.mjs",
+      "--test",
+      "tests/unit/arcane-compendium-codex.test.mjs",
+      "tests/unit/legacy-ledger-presentation.test.mjs"
+    ],
+    "preparation": [
+      "C:\\Python314\\python.exe",
+      "C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\tests\\t0c3-preparation-browser-qa.py",
+      "http://127.0.0.1:41923",
+      "C:\\Codex\\EoL\\.codex-local\\typecheck-t0c3a-preparation-evidence-2026-12-10\\candidate\\preparation-screenshots"
+    ],
+    "root-discovery": [
+      "node",
+      "--expose-internals",
+      "--input-type=commonjs",
+      "-e",
+      "const {kDefaultPattern}=require('internal/test_runner/utils');const {Glob}=require('internal/fs/glob');const files=new Glob([kDefaultPattern],{__proto__:null,cwd:process.cwd(),exclude:name=>name==='node_modules'}).globSync().sort();console.log(JSON.stringify({pattern:kDefaultPattern,files},null,2));"
+    ],
+    "slot": [
+      "C:\\Python314\\python.exe",
+      "C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\tests\\t0c-legacy-slot-browser-qa.py",
+      "http://127.0.0.1:41923",
+      "C:\\Codex\\EoL\\.codex-local\\typecheck-t0c3a-preparation-evidence-2026-12-10\\candidate\\slot-screenshots"
+    ],
+    "v8-worker-pins": [
+      "node",
+      "--input-type=module",
+      "-e",
+      "import { verifyWorldWorkSource } from './apps/rpg-ui/build/first-world-work-source-v8.mjs';const v=verifyWorldWorkSource();console.log(JSON.stringify({count:v.count,sourceFingerprint:v.sourceFingerprint,workerCount:v.workerSource.bytes.size,workerFingerprint:v.workerSource.runtimeFingerprint}));"
+    ]
+  },
+  "raw_evidence": {
+    "directory": ".codex-local/typecheck-t0c3a-preparation-evidence-2026-12-10",
+    "prior_reported_entries_and_readbacks": 1122,
+    "prior_parts": [
+      909,
+      2,
+      94,
+      117
+    ],
+    "prior_overlapping_baseline_subsets": [
+      36,
+      50
+    ],
+    "prior_raw_files_rehashed": true,
+    "final_manifest": {
+      "file": "T0C3A-SHA256.txt",
+      "entries": 169,
+      "sha256": "bf2964c1ff638657b836559c7df8306e3f39ff9e43091ad91ed3124e2bc07577"
+    },
+    "pre_edit_manifest": {
+      "file": "BASELINE-SHA256.txt",
+      "entries": 63,
+      "sha256": "8cb46dc4a72d0bda2b326f30d80cf94c0e78cb686f1ec5911e2eb1d934278ab0",
+      "included_in_final": true
+    },
+    "post_receipt_git_readback": "receipt-remote-readback.txt",
+    "failed_probe": "witness-baseline/preparation.stdout",
+    "passing_baseline": "witness-baseline-retry/preparation-screenshots/results.json",
+    "passing_candidate": "candidate/preparation-screenshots/results.json",
+    "comparison": "candidate/comparison.json",
+    "compiler_records": "candidate/diagnostics.json",
+    "retained_slot_witness": "candidate/slot-screenshots/results.json",
+    "retained_lineage_witness": "candidate/lineage-screenshots/results.json"
+  },
+  "cleanup": {
+    "checkout": "C:/Users/vagab/.codex/worktrees/u2b-character-inventory/EoL",
+    "branch": "codex/u3b1-contextual-interactions-2026-12-07",
+    "head": "2b4e95019d353959a8b66b0c3e1b3ff4f08d161f",
+    "upstream": null,
+    "ignored": [
+      "!! apps/rpg-ui/dist/"
+    ],
+    "worktrees": 55,
+    "primary_grouped_untracked": 54,
+    "primary_untracked_inventory_exact": true,
+    "temporary_junctions_removed": 2,
+    "remaining_listeners": 0,
+    "matching_processes": 0,
+    "disposable_runtime_removed": true
+  },
+  "process_closeout": {
+    "operation": "StopSession",
+    "sessionId": "lineage-typecheck-t0c3a-2026-12-10-01a260",
+    "treeInspectionAvailable": true,
+    "treeInspectionError": null,
+    "results": [
+      {
+        "pid": 25916,
+        "result": "already-exited"
+      },
+      {
+        "pid": 25784,
+        "result": "already-exited"
+      },
+      {
+        "pid": 15152,
+        "result": "already-exited"
+      },
+      {
+        "pid": 21772,
+        "result": "already-exited"
+      },
+      {
+        "pid": 328,
+        "result": "stopped-after-escalation"
+      },
+      {
+        "pid": 20252,
+        "result": "already-exited"
+      }
+    ]
+  },
+  "authority_boundary": "KNOWN_SELECTED_RETIREMENT_BOUNDARY_RECONFIRMED / SUCCESSION_RUNTIME_HELD",
+  "guards": [
+    "FP-001",
+    "FP-002",
+    "FP-005",
+    "FP-007",
+    "FP-008",
+    "FP-009",
+    "FP-010",
+    "FP-017",
+    "FP-022"
+  ]
+}

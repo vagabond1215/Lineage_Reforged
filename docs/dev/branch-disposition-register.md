@@ -1,3 +1,10 @@
+## 2026-12-10 Eastern — T0-C3A isolated owner evidence
+
+- `codex/typecheck-t0c-legacy-slot-behavior-2026-12-09` is `HOLD_NAMED_CONSUMER` for independent GPT Connector review. Published witness-first baseline `b38b78054aaaa863eb80f964dc8c725addb4c64f`, exact tested candidate `4ff39dabff0bc03ef9787fe3c1ed357799df317d`, and the documentation-only receipt at the isolated head. Stage B and master publication remain held. [Receipt](typecheck-t0c3a-preparation-receipt-2026-12-10.md)
+- `gpt/typecheck-t0c3-remaining-assertions-preparation-2026-12-09` at `4c825ebd26656133676e7d27eeac545f916b53e1` reconciled by ordinary fast-forward from `ca72a717af7f9103e4902be1fa5ed842a63708e4`. Retain its ref as `HOLD_NAMED_CONSUMER` until Connector review and separate branch lifecycle authorization.
+- Master retains `a7cb6423e1d83a92404090a8002ae964e1917177`. Retain the protected U3 ref and named checkout at `2b4e95019d353959a8b66b0c3e1b3ff4f08d161f` for the named U3 consumer. No scoped PR overlap was found in the reviewed delta. No PR, branch retirement, deployment, or master action.
+
+
 ## 2026-12-09 Eastern — T0-C2 reviewed; T0-C3 preparation
 
 - `gpt/typecheck-t0c3-remaining-assertions-preparation-2026-12-09` is `CANDIDATE_INTEGRATION` from exact partial ca72a717af7f9103e4902be1fa5ed842a63708e4 for separately authorized ordinary same-topic ff reconciliation to isolated Codex branch, not master. [Work order](typecheck-t0c3-remaining-assertions-work-order-2026-12-09.md); [review](evidence/typecheck-t0c2-connector-review-2026-12-09.md); [inventory](evidence/typecheck-t0c3-remaining-assertion-inventory-2026-12-09.md); [retirement boundary](evidence/typecheck-t0c2-retirement-reachability-reconciliation-2026-12-09.md). Local execution held.
