@@ -1081,7 +1081,10 @@ test("launcher shell owns account meta navigation and exposes compact legacy and
   assert.match(appSource, /resolveEligibleHeirSources/);
   assert.match(appSource, /resolveHeirSourceById/);
   assert.match(appSource, /consumeRetiredRunInheritanceUse/);
-  assert.match(appSource, /Lineage Source Unavailable/);
+  assert.match(
+    readFileSync(new URL("../../apps/rpg-ui/src/game-shell/cleanEpochFirstCampaignAdapter.ts", import.meta.url), "utf8"),
+    /const source = sourceRunId \? resolveHeirSourceById\(account\.profile, sourceRunId\) : null;\s*if \(sourceRunId && !source\)\s*throw new CampaignStoreError\("conflict", "Selected lineage source is no longer available\."\);/
+  );
   assert.match(appSource, /appliedLegacyPreparationIds: preparationSelection\.selectedUnlockIds/);
   assert.match(appSource, /appliedLegacyPreparationChoices: preparationSelection\.selectedChoicePayloads/);
   assert.match(appSource, /sourceRunId: selectedSourceRunId/);
