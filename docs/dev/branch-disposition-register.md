@@ -1,3 +1,8 @@
+## 2026-12-09 Eastern — T0-C independent Connector review; T0-C2 preparation
+
+- `gpt/typecheck-t0c2-lineage-source-preparation-2026-12-09` is `CANDIDATE_INTEGRATION` from exact partial a9bd6549224facb050be579f1b3501ac124aefd5 for separately authorized same-topic ordinary ff reconciliation into isolated T0-C Codex branch, not master. [Review and map](evidence/typecheck-t0c-connector-review-and-t0c2-source-map-2026-12-09.md); [order](typecheck-t0c2-lineage-source-work-order-2026-12-09.md). Local execution held.
+- Retain `codex/typecheck-t0c-legacy-slot-behavior-2026-12-09` exact a9bd6549224facb050be579f1b3501ac124aefd5, baseline 51d7886f46b2dbc3b6c3a23acdefc10891b7941a, tested source e32b2a13b313efcc0df92e63651ed499141e33c8 and original GPT prep 9c6a6236805079828c6c39811cb9ce4557cb70aa as `HOLD_NAMED_CONSUMER` through T0-C2 and separate publication/lifecycle review. Master and T0-B1 exact a7cb6423e1d83a92404090a8002ae964e1917177. U3 named checkout/ref retained. Targeted branch/open-PR search only, local comprehensive overlap and custody recheck required. Other debt/gameplay/hosting routes held. No merge, PR, retirement or deployment action.
+
 ## 2026-12-09 Eastern — T0-C verified baseline and partial candidate
 
 - `codex/typecheck-t0c-legacy-slot-behavior-2026-12-09` is `HOLD_NAMED_CONSUMER` for independent GPT Connector review of the previously published baseline `51d7886f46b2dbc3b6c3a23acdefc10891b7941a`, exact source `e32b2a13b313efcc0df92e63651ed499141e33c8` and inherited line 1084. Retain Connector prep `9c6a6236805079828c6c39811cb9ce4557cb70aa` through review and separate lifecycle authorization. [Receipt](typecheck-t0c-legacy-slot-behavior-receipt-2026-12-09.md).
