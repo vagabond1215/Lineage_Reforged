@@ -925,7 +925,7 @@ test("launcher shell owns account meta navigation and exposes compact legacy and
   assert.match(mainMenuSource, /slot\.kind === 'manual'/);
   assert.doesNotMatch(mainMenuSource, /slot\.kind === 'manual' && slot\.hasSave/);
   assert.doesNotMatch(mainMenuSource, /disabled=\{!hasContinueSave\}/);
-  assert.match(mainMenuSource, />\s*Empty\s*</);
+  assert.match(mainMenuSource, /slot\.status === 'descendant_unsupported'\s*\?\s*'Campaign unavailable'\s*:\s*'Empty'\}/);
   assert.doesNotMatch(mainMenuSource, /\{slot\.label\}/);
   assert.match(mainMenuSource, /accountProfile\.displayName/);
   assert.match(mainMenuSource, /accountMenuOpen/);
