@@ -1,3 +1,8 @@
+## 2026-12-09 Eastern — T0-C2 verified baseline and partial candidate
+
+- `codex/typecheck-t0c-legacy-slot-behavior-2026-12-09` retains the earlier T0-C partial `a9bd6549224facb050be579f1b3501ac124aefd5`, verified pre-edit T0-C2 baseline `40136f5b93228a8ab57c97ed9e8ba1432246bc7e` and exact candidate `aa5c1c244f7aefaa9fc632dfdb3c0c4df8acb0cf` for independent Connector review. Preparation `808c24fc75efa522d4bf326937dfade24e1b24e7` remains provenance for review and separately authorized lifecycle work. [Receipt](typecheck-t0c2-lineage-source-receipt-2026-12-09.md).
+- Master and integrated T0-B1 retain `a7cb6423e1d83a92404090a8002ae964e1917177`. Preserve the U3 technical ref and restored checkout at `2b4e95019d353959a8b66b0c3e1b3ff4f08d161f` for its named consumer. Reviewed 55 worktrees, relevant refs and 79 open PRs with zero T0-C2 overlap. Master, PR, hosting and retirement actions remain held.
+
 ## 2026-12-09 Eastern — T0-C independent Connector review; T0-C2 preparation
 
 - `gpt/typecheck-t0c2-lineage-source-preparation-2026-12-09` is `CANDIDATE_INTEGRATION` from exact partial a9bd6549224facb050be579f1b3501ac124aefd5 for separately authorized same-topic ordinary ff reconciliation into isolated T0-C Codex branch, not master. [Review and map](evidence/typecheck-t0c-connector-review-and-t0c2-source-map-2026-12-09.md); [order](typecheck-t0c2-lineage-source-work-order-2026-12-09.md). Local execution held.
