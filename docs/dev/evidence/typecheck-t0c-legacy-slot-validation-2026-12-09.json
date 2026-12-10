@@ -1,0 +1,1392 @@
+{
+  "status": "T0C_PARTIAL",
+  "accepted_master": "a7cb6423e1d83a92404090a8002ae964e1917177",
+  "preparation": "9c6a6236805079828c6c39811cb9ce4557cb70aa",
+  "published_baseline": "51d7886f46b2dbc3b6c3a23acdefc10891b7941a",
+  "tested_candidate": "e32b2a13b313efcc0df92e63651ed499141e33c8",
+  "accepted_candidate_blobs": {
+    "apps/rpg-ui/tests/fixtures/t0c-legacy-slot-behavior.html": "04e056c1e533deed7b2f4c61973665809cc91a45",
+    "apps/rpg-ui/tests/fixtures/t0c-legacy-slot-behavior.tsx": "7095bd9a2d0f92d4920d74951f0daab0c26c9cfd",
+    "apps/rpg-ui/tests/t0c-legacy-slot-browser-qa.py": "fd253fa131b6af97e7a322bfec0dbbd94a875ae3",
+    "tests/unit/legacy-ledger-presentation.test.mjs": "9c7eb472226235f20369f5fc0eb2104ec29636b1"
+  },
+  "branch": "codex/typecheck-t0c-legacy-slot-behavior-2026-12-09",
+  "compile_environment": {
+    "node": "v24.14.1",
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "platform": "win32",
+    "architecture": "x64",
+    "rootModules": "C:\\Codex\\EoL\\node_modules",
+    "appModules": "C:\\Codex\\EoL\\apps\\rpg-ui\\node_modules",
+    "typescript": "5.9.3",
+    "apiSha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+    "tscShimSha256": "8d5fa5bd883fec0979fc2004f1fe1d99aef40570155d550eadc0b03b55513bf0",
+    "tscJsSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+    "vite": "8.0.0",
+    "locked": [
+      [
+        "react",
+        "18.3.1",
+        "18.3.1"
+      ],
+      [
+        "react-dom",
+        "18.3.1",
+        "18.3.1"
+      ],
+      [
+        "@cloudflare/vite-plugin",
+        "1.37.1",
+        "1.37.1"
+      ],
+      [
+        "@cloudflare/workers-types",
+        "4.20260515.1",
+        "4.20260515.1"
+      ],
+      [
+        "@openai/sites-vite-plugin",
+        "0.2.0",
+        "0.2.0"
+      ],
+      [
+        "@types/node",
+        "22.19.19",
+        "22.19.19"
+      ],
+      [
+        "@types/react",
+        "18.3.28",
+        "18.3.28"
+      ],
+      [
+        "@types/react-dom",
+        "18.3.7",
+        "18.3.7"
+      ],
+      [
+        "@vitejs/plugin-react",
+        "6.1.1",
+        "6.1.1"
+      ],
+      [
+        "autoprefixer",
+        "10.4.27",
+        "10.4.27"
+      ],
+      [
+        "postcss",
+        "8.5.8",
+        "8.5.8"
+      ],
+      [
+        "tailwindcss",
+        "3.4.19",
+        "3.4.19"
+      ],
+      [
+        "typescript",
+        "5.9.3",
+        "5.9.3"
+      ],
+      [
+        "vite",
+        "8.0.0",
+        "8.0.0"
+      ],
+      [
+        "wrangler",
+        "4.92.0",
+        "4.92.0"
+      ]
+    ],
+    "nodeOptions": null,
+    "nodePath": null
+  },
+  "npm_version": "11.11.0",
+  "lock_blob": "62f7641444dc551ab52d4e2d0f8f1b98955a6ed7",
+  "retained_evidence": {
+    "indexed": 909,
+    "separate_post_entries": 2,
+    "manifests": {
+      "u3c-diagnostics-2026-12-07/browser": {
+        "count": 62,
+        "manifest_sha256": "ab0187a839f56a00558a6edb08e6540c5cfeb6d2f6055b6d1aa95f5122ed5807",
+        "manifest": "SHA256.txt"
+      },
+      "u3c-r1-evidence-2026-12-07": {
+        "count": 81,
+        "manifest_sha256": "ea5f6b41a7e28e93a105d8b4ba116ae5e7a4a8b1fdfbe0868e29b4bc188f84f2",
+        "manifest": "SHA256.txt"
+      },
+      "u3d-evidence-2026-12-08": {
+        "count": 111,
+        "manifest_sha256": "54840fbce701927b22d7363bd125e61ca77dcc89a13df8b61ca4960fc34ddef3",
+        "manifest": "SHA256.txt"
+      },
+      "u3e-evidence-2026-12-08": {
+        "count": 61,
+        "manifest_sha256": "233defcf020ded5064540c1dc95dc43d80db669767884f3cfffdd66e3af2200f",
+        "manifest": "SHA256.txt"
+      },
+      "typecheck-d0-d2-evidence-2026-12-09": {
+        "count": 83,
+        "manifest_sha256": "9f9f3d1dcf22e96a809d079e9b7c5f43f5ddcf7b1d7b527af807bca8ae946b66",
+        "manifest": "D2-SHA256.txt"
+      },
+      "typecheck-d2-integration-review-evidence-2026-12-09": {
+        "count": 117,
+        "manifest_sha256": "e1261cd61e1c94d012074ec7a6dd0d5a8faf90897913afe9cb18586ba4e078eb",
+        "manifest": "REVIEW-SHA256.txt"
+      },
+      "typecheck-d2-master-publication-evidence-2026-12-09": {
+        "count": 95,
+        "manifest_sha256": "4f53f15879a750f2f24644a7efea47da02ccc8b8f014c28e81be12070a107b37",
+        "manifest": "PUBLICATION-SHA256.txt"
+      },
+      "typecheck-t0a-baseline-evidence-2026-12-09": {
+        "manifest": "T0A-SHA256.txt",
+        "count": 91,
+        "manifest_sha256": "c7f075c453bdffcf5d25f0c9d6e346f026a977fff6add23e6c9f67c231e1619b"
+      },
+      "typecheck-t0b1-projection-runner-evidence-2026-12-09": {
+        "manifest": "T0B1-SHA256.txt",
+        "manifest_sha256": "48a8f4a66c4d968f2943de619a627d143282e1442521234ed9effa84550af599",
+        "count": 85
+      },
+      "typecheck-t0b1-readiness-evidence-2026-12-09": {
+        "manifest": "READINESS-SHA256.txt",
+        "manifest_sha256": "9e11e24409ee99727648b5dab3aec320494f252c0d476c579bb04d407d3e426c",
+        "count": 77
+      },
+      "typecheck-t0b1-master-publication-evidence-2026-12-09": {
+        "manifest": "PUBLICATION-SHA256.txt",
+        "manifest_sha256": "d5a7bedc43ad5ab94621ddd0667695a7d3d8825e144acfe49febf3909ef0dee1",
+        "count": 46
+      },
+      "typecheck-t0b1-master-post-publication-2026-12-09": {
+        "manifest": "POST-PUBLICATION-SHA256.txt",
+        "manifest_sha256": "ce9c90edfe325d63e56eda9db4f493a5fb62f5a13972470212d77e9929fe7932",
+        "count": 2
+      }
+    }
+  },
+  "command_arrays": {
+    "baseline": {
+      "legacy-baseline": [
+        "node",
+        "--import",
+        "./tests/helpers/projection-relative-ts-resolver.mjs",
+        "--test",
+        "tests/unit/legacy-ledger-presentation.test.mjs"
+      ],
+      "environment": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "import fs from 'node:fs';import {createRequire} from 'node:module';import {createHash} from 'node:crypto';const req=createRequire(import.meta.resolve('./apps/rpg-ui/package.json'));const real=p=>fs.realpathSync(p);const digest=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');const lock=JSON.parse(fs.readFileSync('apps/rpg-ui/package-lock.json'));const pkg=JSON.parse(fs.readFileSync('apps/rpg-ui/package.json'));const deps=Object.keys({...pkg.dependencies,...pkg.devDependencies});console.log(JSON.stringify({node:process.version,executable:real(process.execPath),platform:process.platform,architecture:process.arch,rootModules:real('node_modules'),appModules:real('apps/rpg-ui/node_modules'),typescript:req('typescript/package.json').version,apiSha256:digest(req.resolve('typescript/lib/typescript.js')),tscShimSha256:digest(req.resolve('typescript/bin/tsc')),tscJsSha256:digest(req.resolve('typescript/lib/_tsc.js')),vite:req('vite/package.json').version,locked:deps.map(x=>[x,JSON.parse(fs.readFileSync('apps/rpg-ui/node_modules/'+x+'/package.json')).version,lock.packages['node_modules/'+x].version]),nodeOptions:process.env.NODE_OPTIONS??null,nodePath:process.env.NODE_PATH??null},null,2));"
+      ],
+      "npm-version": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "npm --version"
+      ]
+    },
+    "candidate": {
+      "legacy": [
+        "node",
+        "--import",
+        "./tests/helpers/projection-relative-ts-resolver.mjs",
+        "--test",
+        "tests/unit/legacy-ledger-presentation.test.mjs"
+      ],
+      "arcane": [
+        "node",
+        "--import",
+        "./tests/helpers/projection-relative-ts-resolver.mjs",
+        "--test",
+        "tests/unit/arcane-compendium-codex.test.mjs"
+      ],
+      "pair-candidate": [
+        "node",
+        "--import",
+        "./tests/helpers/projection-relative-ts-resolver.mjs",
+        "--test",
+        "tests/unit/arcane-compendium-codex.test.mjs",
+        "tests/unit/legacy-ledger-presentation.test.mjs"
+      ],
+      "pair-bare": [
+        "node",
+        "--test",
+        "tests/unit/arcane-compendium-codex.test.mjs",
+        "tests/unit/legacy-ledger-presentation.test.mjs"
+      ],
+      "focused-candidate": [
+        "node",
+        "--import",
+        "./tests/helpers/projection-relative-ts-resolver.mjs",
+        "--test",
+        "tests/unit/app-shell-content-classes.test.mjs",
+        "tests/unit/launcher-auth.test.mjs",
+        "tests/unit/legacy-ledger-presentation.test.mjs",
+        "tests/unit/arcane-compendium-codex.test.mjs",
+        "tests/unit/chronicle-run-end-summary-presentation.test.mjs",
+        "tests/unit/player-activity-selection-characterization.test.mjs",
+        "tests/unit/player-quest-tracking-characterization.test.mjs"
+      ],
+      "control-fresh": [
+        "node",
+        "--test",
+        "tests/unit/projection-relative-ts-resolver.test.mjs"
+      ],
+      "fresh-ui-build": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "npm run ui:build"
+      ],
+      "geography-guard": [
+        "node",
+        "scripts/check-no-new-hex-dependencies.mjs",
+        "--check"
+      ],
+      "coordinate-tests": [
+        "node",
+        "--test",
+        "tests/unit/world-coordinate-geometry.test.mjs",
+        "tests/unit/legacy-hex-forward-gate.test.mjs",
+        "tests/unit/kaelvar-five-region-candidate-audit.test.mjs"
+      ],
+      "locality-ecology": [
+        "node",
+        "scripts/kaelvar-five-region-candidate-audit.mjs",
+        "--check"
+      ],
+      "v8-worker-pins": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "import { verifyWorldWorkSource } from './apps/rpg-ui/build/first-world-work-source-v8.mjs';const v=verifyWorldWorkSource();console.log(JSON.stringify({count:v.count,sourceFingerprint:v.sourceFingerprint,workerCount:v.workerSource.bytes.size,workerFingerprint:v.workerSource.runtimeFingerprint}));"
+      ],
+      "root-discovery": [
+        "node",
+        "--expose-internals",
+        "--input-type=commonjs",
+        "-e",
+        "const {kDefaultPattern}=require('internal/test_runner/utils');const {Glob}=require('internal/fs/glob');const files=new Glob([kDefaultPattern],{__proto__:null,cwd:process.cwd(),exclude:name=>name==='node_modules'}).globSync().sort();console.log(JSON.stringify({pattern:kDefaultPattern,files},null,2));"
+      ]
+    },
+    "browsers": {
+      "baseline": [
+        "C:\\Python314\\python.exe",
+        "C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\tests\\t0c-legacy-slot-browser-qa.py",
+        "http://127.0.0.1:41921",
+        "C:\\Codex\\EoL\\.codex-local\\typecheck-t0c-legacy-slot-evidence-2026-12-09\\baseline-screenshots"
+      ],
+      "baseline-retry": [
+        "C:\\Python314\\python.exe",
+        "C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\tests\\t0c-legacy-slot-browser-qa.py",
+        "http://127.0.0.1:41921",
+        "C:\\Codex\\EoL\\.codex-local\\typecheck-t0c-legacy-slot-evidence-2026-12-09\\baseline-retry-screenshots"
+      ],
+      "candidate": [
+        "C:\\Python314\\python.exe",
+        "C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\tests\\t0c-legacy-slot-browser-qa.py",
+        "http://127.0.0.1:41921",
+        "C:\\Codex\\EoL\\.codex-local\\typecheck-t0c-legacy-slot-evidence-2026-12-09\\candidate-screenshots"
+      ]
+    }
+  },
+  "newly_reached_inherited_assertion": {
+    "path": "tests/unit/legacy-ledger-presentation.test.mjs",
+    "line": 1084,
+    "column": 10,
+    "expected_regex": "/Lineage Source Unavailable/",
+    "reads": "apps/rpg-ui/src/App.tsx",
+    "actual_input_blob": "4af30f2d27c153ba1dbf1bbb07e4f53d2bdb6faa",
+    "same_test_line_on_master": true,
+    "same_source_bytes_on_master": true,
+    "expected_literal_absent_in_source": true
+  },
+  "browser": {
+    "initial_probe_exit": 1,
+    "passing_baseline_exit": 0,
+    "candidate_exit": 0,
+    "baseline": {
+      "playwright": "1.65.2",
+      "chromium": "Chrome/158.0.8127.108",
+      "components": {
+        "main_labels": [
+          "Empty",
+          "Fixture Hero",
+          "Resume prepared campaign",
+          "Campaign recovery pending",
+          "Campaign closed",
+          "Incompatible Save \u2014 Play unavailable",
+          "Unsupported Save \u2014 Play unavailable",
+          "Campaign unavailable"
+        ],
+        "load_labels": [
+          "Empty",
+          "Ready To Load",
+          "Prepared Campaign",
+          "Recovery Pending",
+          "Closed Campaign",
+          "Incompatible Save Data",
+          "Unsupported Save Version",
+          "Campaign Unavailable"
+        ],
+        "callbacks": [
+          [
+            "activate",
+            "slot-1"
+          ],
+          [
+            "activate",
+            "slot-1"
+          ],
+          [
+            "activate",
+            "slot-1"
+          ],
+          [
+            "activate",
+            "slot-2"
+          ],
+          [
+            "activate",
+            "slot-2"
+          ],
+          [
+            "activate",
+            "slot-2"
+          ],
+          [
+            "activate",
+            "slot-3"
+          ],
+          [
+            "activate",
+            "slot-3"
+          ],
+          [
+            "activate",
+            "slot-3"
+          ],
+          [
+            "activate",
+            "slot-4"
+          ],
+          [
+            "activate",
+            "slot-4"
+          ],
+          [
+            "activate",
+            "slot-4"
+          ],
+          [
+            "activate",
+            "slot-5"
+          ],
+          [
+            "activate",
+            "slot-5"
+          ],
+          [
+            "activate",
+            "slot-5"
+          ],
+          [
+            "activate",
+            "slot-8"
+          ],
+          [
+            "activate",
+            "slot-8"
+          ],
+          [
+            "activate",
+            "slot-8"
+          ],
+          [
+            "select",
+            "slot-1"
+          ],
+          [
+            "select",
+            "slot-2"
+          ],
+          [
+            "load",
+            "slot-2"
+          ],
+          [
+            "delete",
+            "slot-2"
+          ],
+          [
+            "select",
+            "slot-3"
+          ],
+          [
+            "select",
+            "slot-4"
+          ],
+          [
+            "select",
+            "slot-5"
+          ],
+          [
+            "select",
+            "slot-6"
+          ],
+          [
+            "delete",
+            "slot-6"
+          ],
+          [
+            "select",
+            "slot-7"
+          ],
+          [
+            "select",
+            "slot-8"
+          ]
+        ]
+      },
+      "owner": {
+        "database_version": 9,
+        "families": 17,
+        "founder_status": "descendant_unsupported",
+        "empty_status": "empty",
+        "classic_status": "ready",
+        "blocked_inputs": [
+          "pointer",
+          "enter",
+          "space"
+        ],
+        "selected_unavailable_can_load_or_delete": false,
+        "unchanged_graph_sha256": "8929056a4acd571869131b4394113730c022568afa97d3ab048b4f5ca1dd4174",
+        "unchanged_after": [
+          "owner_reads",
+          "blocked_pointer",
+          "blocked_enter",
+          "blocked_space",
+          "select_unavailable_in_load",
+          "open_empty_creator"
+        ],
+        "continue_selected_ready": true,
+        "world_slot_preserved_after_classic_creation": true
+      }
+    },
+    "candidate": {
+      "playwright": "1.65.2",
+      "chromium": "Chrome/158.0.8127.108",
+      "components": {
+        "main_labels": [
+          "Empty",
+          "Fixture Hero",
+          "Resume prepared campaign",
+          "Campaign recovery pending",
+          "Campaign closed",
+          "Incompatible Save \u2014 Play unavailable",
+          "Unsupported Save \u2014 Play unavailable",
+          "Campaign unavailable"
+        ],
+        "load_labels": [
+          "Empty",
+          "Ready To Load",
+          "Prepared Campaign",
+          "Recovery Pending",
+          "Closed Campaign",
+          "Incompatible Save Data",
+          "Unsupported Save Version",
+          "Campaign Unavailable"
+        ],
+        "callbacks": [
+          [
+            "activate",
+            "slot-1"
+          ],
+          [
+            "activate",
+            "slot-1"
+          ],
+          [
+            "activate",
+            "slot-1"
+          ],
+          [
+            "activate",
+            "slot-2"
+          ],
+          [
+            "activate",
+            "slot-2"
+          ],
+          [
+            "activate",
+            "slot-2"
+          ],
+          [
+            "activate",
+            "slot-3"
+          ],
+          [
+            "activate",
+            "slot-3"
+          ],
+          [
+            "activate",
+            "slot-3"
+          ],
+          [
+            "activate",
+            "slot-4"
+          ],
+          [
+            "activate",
+            "slot-4"
+          ],
+          [
+            "activate",
+            "slot-4"
+          ],
+          [
+            "activate",
+            "slot-5"
+          ],
+          [
+            "activate",
+            "slot-5"
+          ],
+          [
+            "activate",
+            "slot-5"
+          ],
+          [
+            "activate",
+            "slot-8"
+          ],
+          [
+            "activate",
+            "slot-8"
+          ],
+          [
+            "activate",
+            "slot-8"
+          ],
+          [
+            "select",
+            "slot-1"
+          ],
+          [
+            "select",
+            "slot-2"
+          ],
+          [
+            "load",
+            "slot-2"
+          ],
+          [
+            "delete",
+            "slot-2"
+          ],
+          [
+            "select",
+            "slot-3"
+          ],
+          [
+            "select",
+            "slot-4"
+          ],
+          [
+            "select",
+            "slot-5"
+          ],
+          [
+            "select",
+            "slot-6"
+          ],
+          [
+            "delete",
+            "slot-6"
+          ],
+          [
+            "select",
+            "slot-7"
+          ],
+          [
+            "select",
+            "slot-8"
+          ]
+        ]
+      },
+      "owner": {
+        "database_version": 9,
+        "families": 17,
+        "founder_status": "descendant_unsupported",
+        "empty_status": "empty",
+        "classic_status": "ready",
+        "blocked_inputs": [
+          "pointer",
+          "enter",
+          "space"
+        ],
+        "selected_unavailable_can_load_or_delete": false,
+        "unchanged_graph_sha256": "4c8932385c31029e66a915bb92427ae738f5a54d4e69d9b85f08ce7b2f6f7b87",
+        "unchanged_after": [
+          "owner_reads",
+          "blocked_pointer",
+          "blocked_enter",
+          "blocked_space",
+          "select_unavailable_in_load",
+          "open_empty_creator"
+        ],
+        "continue_selected_ready": true,
+        "world_slot_preserved_after_classic_creation": true
+      }
+    },
+    "screenshots_equal_bytes": {
+      "component-load-unavailable.png": true,
+      "component-main.png": false,
+      "owner-blocked-enter.png": true,
+      "owner-blocked-pointer.png": true,
+      "owner-blocked-space.png": true,
+      "owner-continued-ready.png": false,
+      "owner-empty-creator.png": true,
+      "owner-load-unavailable.png": true
+    }
+  },
+  "matrix": {
+    "legacy-baseline": {
+      "exit": 1,
+      "pass": 12,
+      "fail": 1,
+      "stderr_bytes": 0,
+      "stdout_sha256": "abbecf2daa8dd3e4368ae236bcbd87021b85fd2217b099b47525802a71ffdc4c",
+      "named_outcomes": [
+        {
+          "name": "legacy ledger summary keeps full history but shows the five most recent transactions newest first",
+          "pass": true
+        },
+        {
+          "name": "player-facing view models expose Growth Tier and never Legacy Growth",
+          "pass": true
+        },
+        {
+          "name": "codex sections include Deeds and Chronicles",
+          "pass": true
+        },
+        {
+          "name": "chronicles summary exposes total account achievements and empty state before unlocks",
+          "pass": true
+        },
+        {
+          "name": "account meta view model exposes real unlock catalog state and chronicle summary counts",
+          "pass": true
+        },
+        {
+          "name": "account meta labels live start-resource upgrades as new-character permanent upgrades",
+          "pass": true
+        },
+        {
+          "name": "empty account meta chronicles do not fabricate placeholder records",
+          "pass": true
+        },
+        {
+          "name": "chronicle tiles surface compact lineage cues, deed titles, and deleted-record limits",
+          "pass": true
+        },
+        {
+          "name": "account meta estate summary exposes read-only claim previews and location locks",
+          "pass": true
+        },
+        {
+          "name": "account meta view model reflects purchased Legacy unlock state from refreshed profile",
+          "pass": true
+        },
+        {
+          "name": "account meta view model exposes preparation capacity and selection state",
+          "pass": true
+        },
+        {
+          "name": "account meta view model reflects finalized grouped-choice selections",
+          "pass": true
+        },
+        {
+          "name": "launcher shell owns account meta navigation and exposes compact legacy and chronicle copy",
+          "pass": false
+        }
+      ]
+    },
+    "candidate-legacy": {
+      "exit": 1,
+      "pass": 12,
+      "fail": 1,
+      "stderr_bytes": 0,
+      "stdout_sha256": "74e6712aef0eeb75fd25126249b73a762f7569fbe869fd3bbb9df09d60e37fcc",
+      "named_outcomes": [
+        {
+          "name": "legacy ledger summary keeps full history but shows the five most recent transactions newest first",
+          "pass": true
+        },
+        {
+          "name": "player-facing view models expose Growth Tier and never Legacy Growth",
+          "pass": true
+        },
+        {
+          "name": "codex sections include Deeds and Chronicles",
+          "pass": true
+        },
+        {
+          "name": "chronicles summary exposes total account achievements and empty state before unlocks",
+          "pass": true
+        },
+        {
+          "name": "account meta view model exposes real unlock catalog state and chronicle summary counts",
+          "pass": true
+        },
+        {
+          "name": "account meta labels live start-resource upgrades as new-character permanent upgrades",
+          "pass": true
+        },
+        {
+          "name": "empty account meta chronicles do not fabricate placeholder records",
+          "pass": true
+        },
+        {
+          "name": "chronicle tiles surface compact lineage cues, deed titles, and deleted-record limits",
+          "pass": true
+        },
+        {
+          "name": "account meta estate summary exposes read-only claim previews and location locks",
+          "pass": true
+        },
+        {
+          "name": "account meta view model reflects purchased Legacy unlock state from refreshed profile",
+          "pass": true
+        },
+        {
+          "name": "account meta view model exposes preparation capacity and selection state",
+          "pass": true
+        },
+        {
+          "name": "account meta view model reflects finalized grouped-choice selections",
+          "pass": true
+        },
+        {
+          "name": "launcher shell owns account meta navigation and exposes compact legacy and chronicle copy",
+          "pass": false
+        }
+      ]
+    },
+    "candidate-arcane": {
+      "exit": 0,
+      "pass": 3,
+      "fail": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "67e87ee978ad4964ac2c688008079a5eb74b151abbc864a51bcaf108f5eb7d04",
+      "named_outcomes": [
+        {
+          "name": "Codex view model exposes Arcane Compendium with all authored spell references",
+          "pass": true
+        },
+        {
+          "name": "Arcane Compendium entries are independent from player spell state",
+          "pass": true
+        },
+        {
+          "name": "Arcane Compendium entries expose no command, acquisition, or player spell-state fields",
+          "pass": true
+        }
+      ]
+    },
+    "candidate-pair-candidate": {
+      "exit": 1,
+      "pass": 15,
+      "fail": 1,
+      "stderr_bytes": 0,
+      "stdout_sha256": "d528ebd694f3009c7bdb3cfd23ea9d465a2d337e2c185967c384b3bfdb059c78",
+      "named_outcomes": [
+        {
+          "name": "Codex view model exposes Arcane Compendium with all authored spell references",
+          "pass": true
+        },
+        {
+          "name": "Arcane Compendium entries are independent from player spell state",
+          "pass": true
+        },
+        {
+          "name": "Arcane Compendium entries expose no command, acquisition, or player spell-state fields",
+          "pass": true
+        },
+        {
+          "name": "legacy ledger summary keeps full history but shows the five most recent transactions newest first",
+          "pass": true
+        },
+        {
+          "name": "player-facing view models expose Growth Tier and never Legacy Growth",
+          "pass": true
+        },
+        {
+          "name": "codex sections include Deeds and Chronicles",
+          "pass": true
+        },
+        {
+          "name": "chronicles summary exposes total account achievements and empty state before unlocks",
+          "pass": true
+        },
+        {
+          "name": "account meta view model exposes real unlock catalog state and chronicle summary counts",
+          "pass": true
+        },
+        {
+          "name": "account meta labels live start-resource upgrades as new-character permanent upgrades",
+          "pass": true
+        },
+        {
+          "name": "empty account meta chronicles do not fabricate placeholder records",
+          "pass": true
+        },
+        {
+          "name": "chronicle tiles surface compact lineage cues, deed titles, and deleted-record limits",
+          "pass": true
+        },
+        {
+          "name": "account meta estate summary exposes read-only claim previews and location locks",
+          "pass": true
+        },
+        {
+          "name": "account meta view model reflects purchased Legacy unlock state from refreshed profile",
+          "pass": true
+        },
+        {
+          "name": "account meta view model exposes preparation capacity and selection state",
+          "pass": true
+        },
+        {
+          "name": "account meta view model reflects finalized grouped-choice selections",
+          "pass": true
+        },
+        {
+          "name": "launcher shell owns account meta navigation and exposes compact legacy and chronicle copy",
+          "pass": false
+        }
+      ]
+    },
+    "candidate-pair-bare": {
+      "exit": 1,
+      "pass": 0,
+      "fail": 2,
+      "stderr_bytes": 0,
+      "stdout_sha256": "d376a9467b55e8697141d3dc74436997ca345cd77927fbf6096e35a750e65641",
+      "named_outcomes": [
+        {
+          "name": "tests\\unit\\arcane-compendium-codex.test.mjs",
+          "pass": false
+        },
+        {
+          "name": "tests\\unit\\legacy-ledger-presentation.test.mjs",
+          "pass": false
+        }
+      ]
+    },
+    "candidate-focused-candidate": {
+      "exit": 1,
+      "pass": 48,
+      "fail": 3,
+      "stderr_bytes": 0,
+      "stdout_sha256": "bafde4030133740c27af406eff9e4307d778aa4f465b6beb73c2d181c70a5b25",
+      "named_outcomes": [
+        {
+          "name": "AppShell preserves absent content-class semantics",
+          "pass": true
+        },
+        {
+          "name": "AppShell preserves undefined content-class semantics",
+          "pass": true
+        },
+        {
+          "name": "AppShell preserves empty content-class semantics",
+          "pass": true
+        },
+        {
+          "name": "AppShell preserves custom content-class semantics",
+          "pass": true
+        },
+        {
+          "name": "Codex view model exposes Arcane Compendium with all authored spell references",
+          "pass": true
+        },
+        {
+          "name": "Arcane Compendium entries are independent from player spell state",
+          "pass": true
+        },
+        {
+          "name": "Arcane Compendium entries expose no command, acquisition, or player spell-state fields",
+          "pass": true
+        },
+        {
+          "name": "missing runRecord returns safe missing-record summary with warnings and no actions",
+          "pass": true
+        },
+        {
+          "name": "active records render non-terminal context without claiming payout resolution",
+          "pass": true
+        },
+        {
+          "name": "retained retired records render retirement, retained slots, inheritance count, and no estate claim",
+          "pass": true
+        },
+        {
+          "name": "archived death records render death outcome, survival, Echo, deeds, and stored payout rows",
+          "pass": true
+        },
+        {
+          "name": "hardcore death records render a distinct hardcore death label",
+          "pass": true
+        },
+        {
+          "name": "deleted records render non-authoritative warnings and no payout, estate, or action claims",
+          "pass": true
+        },
+        {
+          "name": "stored payout metadata is displayed without importing or calling the payout resolver",
+          "pass": true
+        },
+        {
+          "name": "contradictory payout fixtures display stored values instead of recomputing",
+          "pass": true
+        },
+        {
+          "name": "known achievement ids resolve titles and unknown ids use conservative fallback labels",
+          "pass": true
+        },
+        {
+          "name": "missing optional family, location, and duration fields produce safe labels",
+          "pass": true
+        },
+        {
+          "name": "lineageId is never treated as familyId",
+          "pass": true
+        },
+        {
+          "name": "sourceRunId can display source context without creating parent-child copy",
+          "pass": true
+        },
+        {
+          "name": "estate rows read only stored deposits and assets matching the run source id",
+          "pass": true
+        },
+        {
+          "name": "estate rows never expose claim, transfer, bequest, or heirloom actions",
+          "pass": true
+        },
+        {
+          "name": "lifecycle clearedSlotIds and retainedSlotIds produce read-only slot impact rows only",
+          "pass": true
+        },
+        {
+          "name": "actionIds is always empty",
+          "pass": true
+        },
+        {
+          "name": "projection does not represent deferred Chronicle, Bloodlines, or mutation systems",
+          "pass": true
+        },
+        {
+          "name": "bootstrap shows create-first-account when no local accounts exist",
+          "pass": true
+        },
+        {
+          "name": "create-account stores verifier metadata without plaintext password and can restore a persisted session",
+          "pass": true
+        },
+        {
+          "name": "bootstrap falls back to picker when credential-backed accounts exist without a valid local session",
+          "pass": true
+        },
+        {
+          "name": "authless stored profiles are ignored by the picker and duplicate display names remain allowed",
+          "pass": true
+        },
+        {
+          "name": "sign-in requires the correct password and non-persistent sign-in does not write a stored session",
+          "pass": true
+        },
+        {
+          "name": "stale or malformed auth storage clears only auth records and preserves account data",
+          "pass": true
+        },
+        {
+          "name": "stale persisted session referencing a missing account is cleared and falls back safely",
+          "pass": true
+        },
+        {
+          "name": "logout clears only the launcher session and keeps the account profile intact",
+          "pass": true
+        },
+        {
+          "name": "reset-account requires the password and clears saves, Prestige, achievements, and history",
+          "pass": true
+        },
+        {
+          "name": "delete-account requires the correct password and removes auth, profile, and saves",
+          "pass": true
+        },
+        {
+          "name": "constant-time byte comparison distinguishes equal and non-equal verifiers",
+          "pass": true
+        },
+        {
+          "name": "launcher auth UI surfaces expose account login, create, delete, and logout copy",
+          "pass": true
+        },
+        {
+          "name": "legacy ledger summary keeps full history but shows the five most recent transactions newest first",
+          "pass": true
+        },
+        {
+          "name": "player-facing view models expose Growth Tier and never Legacy Growth",
+          "pass": true
+        },
+        {
+          "name": "codex sections include Deeds and Chronicles",
+          "pass": true
+        },
+        {
+          "name": "chronicles summary exposes total account achievements and empty state before unlocks",
+          "pass": true
+        },
+        {
+          "name": "account meta view model exposes real unlock catalog state and chronicle summary counts",
+          "pass": true
+        },
+        {
+          "name": "account meta labels live start-resource upgrades as new-character permanent upgrades",
+          "pass": true
+        },
+        {
+          "name": "empty account meta chronicles do not fabricate placeholder records",
+          "pass": true
+        },
+        {
+          "name": "chronicle tiles surface compact lineage cues, deed titles, and deleted-record limits",
+          "pass": true
+        },
+        {
+          "name": "account meta estate summary exposes read-only claim previews and location locks",
+          "pass": true
+        },
+        {
+          "name": "account meta view model reflects purchased Legacy unlock state from refreshed profile",
+          "pass": true
+        },
+        {
+          "name": "account meta view model exposes preparation capacity and selection state",
+          "pass": true
+        },
+        {
+          "name": "account meta view model reflects finalized grouped-choice selections",
+          "pass": true
+        },
+        {
+          "name": "launcher shell owns account meta navigation and exposes compact legacy and chronicle copy",
+          "pass": false
+        },
+        {
+          "name": "current activity selection success and missing behavior remain fully characterized",
+          "pass": false
+        },
+        {
+          "name": "current quest track and untrack snapshots and notices remain fully characterized",
+          "pass": false
+        }
+      ]
+    },
+    "candidate-control-fresh": {
+      "exit": 0,
+      "pass": 4,
+      "fail": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "fa9f8d480995851dc9db792a9aa84aa9cda885d8958775021c7a1cd6cc452b51",
+      "named_outcomes": [
+        {
+          "name": "fallback preserves context and existing Node resolutions",
+          "pass": true
+        },
+        {
+          "name": "missing or ineligible modules preserve the original errors",
+          "pass": true
+        },
+        {
+          "name": "bare and unrelated invocations do not receive the fallback",
+          "pass": true
+        },
+        {
+          "name": "projection preload only resolves canonical relative TypeScript siblings for a selected test process",
+          "pass": true
+        }
+      ]
+    },
+    "candidate-coordinate-tests": {
+      "exit": 0,
+      "pass": 22,
+      "fail": 0,
+      "stderr_bytes": 0,
+      "stdout_sha256": "11b7fa14492a1843569e88bc08637371440a711a7432dda5176d174682bf4b0a",
+      "named_outcomes": [
+        {
+          "name": "Two proposed regions exceed existing catalog field completeness without active publication",
+          "pass": true
+        },
+        {
+          "name": "Five candidate populations conserve existing 40 million, with existing child records unchanged",
+          "pass": true
+        },
+        {
+          "name": "Changing the new region parent or adding a fourth wrong region is held",
+          "pass": true
+        },
+        {
+          "name": "Population inflation or invented demographic percentages are rejected",
+          "pass": true
+        },
+        {
+          "name": "Names cannot silently duplicate active world regions or other settlements",
+          "pass": true
+        },
+        {
+          "name": "Eight localities and candidate environment zones retain place identity but have no approved geometry",
+          "pass": true
+        },
+        {
+          "name": "No settlement can acquire coordinates, canonical identity or a different parent",
+          "pass": true
+        },
+        {
+          "name": "All eight ecological habitats and generation dependencies are nonempty",
+          "pass": true
+        },
+        {
+          "name": "Large northeast island, existing Shattercap islands and canonical-publishing guards cannot be relaxed",
+          "pass": true
+        },
+        {
+          "name": "CLI cannot write canonical region, locality, settlement or route content",
+          "pass": true
+        },
+        {
+          "name": "Legacy hex names and reference fields are recognized without matching generic coordinates",
+          "pass": true
+        },
+        {
+          "name": "Original legacy lines are grandfathered but newly authored dependencies are rejected",
+          "pass": true
+        },
+        {
+          "name": "The three approved route index assertions consume existing source references only",
+          "pass": true
+        },
+        {
+          "name": "Unrelated coordinate geometry may change without a hex coupling",
+          "pass": true
+        },
+        {
+          "name": "Live repository source from frozen pretransition commit has no newly introduced dependencies",
+          "pass": true
+        },
+        {
+          "name": "The scanner refuses an invalid baseline rather than implicitly allowing all new files",
+          "pass": true
+        },
+        {
+          "name": "Registered world reference scale preserves original pixel map without a grid",
+          "pass": true
+        },
+        {
+          "name": "Continuous fractional positions are allowed; out-of-frame and NaN are held",
+          "pass": true
+        },
+        {
+          "name": "Irregular polygon supports holes without making a boundary or lake own the hole",
+          "pass": true
+        },
+        {
+          "name": "Disjoint islands can be authored as distinct polygons without forced equal size",
+          "pass": true
+        },
+        {
+          "name": "Broken rings, zero-area, intersecting holes and out-of-bounds vertices fail closed",
+          "pass": true
+        },
+        {
+          "name": "Nearby coordinates are not a substitute for an explicitly approved directed travel connection",
+          "pass": true
+        }
+      ]
+    }
+  },
+  "retained_digest_failures": [
+    {
+      "actual": "69041851185180d8a7e65d4287bc2fb768d94a7e43dbb4741ac9989e89f13374",
+      "expected": "7dfaac848258b810a7ffe4cb5d6df26aea4a84440aef3e92105fb2ca269db55e"
+    },
+    {
+      "actual": "5d018718b149dba5723a9e8d0a8a052f586327704b3337ebcfa600320c7c914e",
+      "expected": "0a60952d4b9c001bc9147ba32dfb48f84f00543ed0d1854fd0c7f03bd8118687"
+    }
+  ],
+  "compiler": {
+    "exit": 2,
+    "stderr_bytes": 0,
+    "count": 107,
+    "signatures": 69,
+    "paths": 19,
+    "stdout_sha256": "f5548a4910e0ce7f38059c92bab9fd6be1bcd4a25cc4ec1730ce3866d275ee05",
+    "ordered_records_equal": true
+  },
+  "geography": {
+    "new_legacy_dependencies": 0,
+    "coordinate_passes": 22,
+    "locality_ecology_exit": 0
+  },
+  "pins": {
+    "count": 43,
+    "sourceFingerprint": "sha256:413d9771fbbfbe92ef2cdb917200bd0e35c923700c1583e4ef96d44e1f7db135",
+    "workerCount": 50,
+    "workerFingerprint": "sha256:63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437"
+  },
+  "default_discovery_bytes_unchanged": true,
+  "baseline_manifest": {
+    "manifest_sha256": "25c352a4492d25d7c8f07dc1f43f9d065b41b1bd44e8c971206d3092c0254be5",
+    "count": 36,
+    "graph_sha256": "8929056a4acd571869131b4394113730c022568afa97d3ab048b4f5ca1dd4174",
+    "tools": [
+      "1.65.2",
+      "Chrome/158.0.8127.108"
+    ],
+    "legacy_stdout": "abbecf2daa8dd3e4368ae236bcbd87021b85fd2217b099b47525802a71ffdc4c"
+  },
+  "fresh_evidence": {
+    "directory": ".codex-local/typecheck-t0c-legacy-slot-evidence-2026-12-09",
+    "name": "T0C-SHA256.txt",
+    "manifest_sha256": "42e5507ad7201267d0553af5698754537c33629ad678917d47fc15ff2cb32dd9",
+    "entries": 94,
+    "files": {
+      "baseline-browser-command.json": "12114f476daa67b1333b0a0591ba350719dc0058d410559d60febbf75d6aac5b",
+      "baseline-browser-launch.json": "570bb4cd636c0c3d24b95fdd1bfc913a3a823b2ca69c7e37e183fda0f85dd05e",
+      "baseline-browser.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "baseline-browser.stderr": "9c1dbd90beee52b6e92602d7bd5a34fa6e321587b0a428c7f7fc2419362c3c66",
+      "baseline-browser.stdout": "dd766251a5d477836037f5ea979aca1b937a02d43467a1933305feb79edca1e2",
+      "baseline-index.json": "89b21831c795536da183ee3aea799741f0303c8cd6809b64de624d85c60f21e0",
+      "baseline-invocations.json": "c9cfb9fddbd3cf43cae1a87ead16feccbd8102e000be80314a129115bccc512d",
+      "baseline-retry-browser-command.json": "a0436f3445dca7ce9995e60e8a5690206044d764842b8fd713faf7ef7dade4e2",
+      "baseline-retry-browser-launch.json": "4da554e082989422b596381b308b328112181b2d3d2be354c8be654616854df8",
+      "baseline-retry-browser.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "baseline-retry-browser.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "baseline-retry-browser.stdout": "5f04b2699d517179805ce8a61be94a8c10d1e86ce2e7cd8479ed0daf77f15190",
+      "baseline-retry-screenshots/component-load-unavailable.png": "197b56e7246a3b9112010714413cba26f8eb6808185f17b4b35dbef191938c32",
+      "baseline-retry-screenshots/component-main.png": "d7e611aa3f30bf5292e68b7421ae4f5b5354a706b8fb5029690b888d0a91682a",
+      "baseline-retry-screenshots/owner-blocked-enter.png": "e79bd0c1d8012ff5d2eb1b474453e9bbb697e5aabb6b6a1843a526070f6c50f2",
+      "baseline-retry-screenshots/owner-blocked-pointer.png": "363faad082a06135ea838d1baff847e0c97de2223f2e08b371a93091f8101d3b",
+      "baseline-retry-screenshots/owner-blocked-space.png": "e79bd0c1d8012ff5d2eb1b474453e9bbb697e5aabb6b6a1843a526070f6c50f2",
+      "baseline-retry-screenshots/owner-continued-ready.png": "dc9145e0a1e711a18d61f691c91c460b2391a89a15ad3a3ab14424a91011069e",
+      "baseline-retry-screenshots/owner-empty-creator.png": "84b9b675ff97f0b2a99cdf7c5d16d184c2fcf49866186b022bc82ca310592476",
+      "baseline-retry-screenshots/owner-load-unavailable.png": "ec9ef46dba29a6b215297026eee18d77d973ef140b05a472341139932c59c012",
+      "baseline-retry-screenshots/results.json": "20f7511e5024c51aeebb19c8206ff5adc9ae2014c5edbff190f0ff0707d95f0e",
+      "baseline-screenshots/component-load-unavailable.png": "197b56e7246a3b9112010714413cba26f8eb6808185f17b4b35dbef191938c32",
+      "baseline-screenshots/component-main.png": "a7796a570f4a855e29b1cb438c2b26789c35f0809eca601d62b9095b1d0a255a",
+      "BASELINE-SHA256.txt": "25c352a4492d25d7c8f07dc1f43f9d065b41b1bd44e8c971206d3092c0254be5",
+      "browser-stage.py": "e25d8556c0069e981e5af716c49c8d023c325379617da2dd1c3fe50bb11f48e1",
+      "candidate-arcane.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "candidate-arcane.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate-arcane.stdout": "67e87ee978ad4964ac2c688008079a5eb74b151abbc864a51bcaf108f5eb7d04",
+      "candidate-browser-command.json": "b73a3b3a547e2764d07c38eda59f1305abe1caec9c9b023335aede86e21097d4",
+      "candidate-browser-launch.json": "525e937c5c9032bad7f2b812a64d0308dc75e5c26fe2efe28f473be5294d1889",
+      "candidate-browser.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "candidate-browser.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate-browser.stdout": "9d110871a98d9b6eab3bd0ec413dc324a7d44c9cc3a2ace8fe4553bda4e547d8",
+      "candidate-comparison.json": "f1af34eb4f3c585c9a68319dbfb8a628925e98daada85047d8b82ce85e960fef",
+      "candidate-control-fresh.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "candidate-control-fresh.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate-control-fresh.stdout": "fa9f8d480995851dc9db792a9aa84aa9cda885d8958775021c7a1cd6cc452b51",
+      "candidate-coordinate-tests.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "candidate-coordinate-tests.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate-coordinate-tests.stdout": "11b7fa14492a1843569e88bc08637371440a711a7432dda5176d174682bf4b0a",
+      "candidate-diagnostics.json": "1115f0b6bf89373728416e2990c5dd10bd085b3617171652815023db750da620",
+      "candidate-focused-candidate.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "candidate-focused-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate-focused-candidate.stdout": "bafde4030133740c27af406eff9e4307d778aa4f465b6beb73c2d181c70a5b25",
+      "candidate-fresh-ui-build.exit": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b",
+      "candidate-fresh-ui-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate-fresh-ui-build.stdout": "f5548a4910e0ce7f38059c92bab9fd6be1bcd4a25cc4ec1730ce3866d275ee05",
+      "candidate-geography-guard.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "candidate-geography-guard.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate-geography-guard.stdout": "2a5b77b6350b3386fc1072899a4830d2c30922259b2e60f7e8d311d62a4c3d0e",
+      "candidate-invocations.json": "affa33953a20472674b674266792c54cd23fd636186a5b5116c97007d98da800",
+      "candidate-legacy.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "candidate-legacy.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate-legacy.stdout": "74e6712aef0eeb75fd25126249b73a762f7569fbe869fd3bbb9df09d60e37fcc",
+      "candidate-locality-ecology.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "candidate-locality-ecology.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate-locality-ecology.stdout": "ba2e9cd0073b60902bac2f565c1b9d0b666b5810640a9b426d27b9b49cda24d6",
+      "candidate-pair-bare.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "candidate-pair-bare.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate-pair-bare.stdout": "d376a9467b55e8697141d3dc74436997ca345cd77927fbf6096e35a750e65641",
+      "candidate-pair-candidate.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "candidate-pair-candidate.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate-pair-candidate.stdout": "d528ebd694f3009c7bdb3cfd23ea9d465a2d337e2c185967c384b3bfdb059c78",
+      "candidate-root-discovery.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "candidate-root-discovery.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate-root-discovery.stdout": "096a137db69f4eaac25d0267f11ac63645c2be63cca72fd949e7f32032b411ac",
+      "candidate-screenshots/component-load-unavailable.png": "197b56e7246a3b9112010714413cba26f8eb6808185f17b4b35dbef191938c32",
+      "candidate-screenshots/component-main.png": "a7796a570f4a855e29b1cb438c2b26789c35f0809eca601d62b9095b1d0a255a",
+      "candidate-screenshots/owner-blocked-enter.png": "e79bd0c1d8012ff5d2eb1b474453e9bbb697e5aabb6b6a1843a526070f6c50f2",
+      "candidate-screenshots/owner-blocked-pointer.png": "363faad082a06135ea838d1baff847e0c97de2223f2e08b371a93091f8101d3b",
+      "candidate-screenshots/owner-blocked-space.png": "e79bd0c1d8012ff5d2eb1b474453e9bbb697e5aabb6b6a1843a526070f6c50f2",
+      "candidate-screenshots/owner-continued-ready.png": "d3ea2b89c2be7c442d6ca5ebb73296446cb11cda78bb2b0470ea8617a369c0e7",
+      "candidate-screenshots/owner-empty-creator.png": "84b9b675ff97f0b2a99cdf7c5d16d184c2fcf49866186b022bc82ca310592476",
+      "candidate-screenshots/owner-load-unavailable.png": "ec9ef46dba29a6b215297026eee18d77d973ef140b05a472341139932c59c012",
+      "candidate-screenshots/results.json": "91e37eaa7dd858121585f0d76f51c3b4e922b87aec5a12def2cfa5c90ef33668",
+      "candidate-v8-worker-pins.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "candidate-v8-worker-pins.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate-v8-worker-pins.stdout": "949462d2d9e9dd96d04b0fb255ccc7d6e8981d9bc8c3be656d87fdf9bae6b130",
+      "cleanup.json": "2b9aef3e6f5e3352a0f2a892e55bd0d58b0f4480a48bf3f04ab32e4f54475ad9",
+      "environment.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "environment.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "environment.stdout": "02c2ea3f04f4968e7f4d0329fdadcfcd3c22860bb167b750cbef1a14bb0852ce",
+      "legacy-baseline.exit": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04",
+      "legacy-baseline.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "legacy-baseline.stdout": "abbecf2daa8dd3e4368ae236bcbd87021b85fd2217b099b47525802a71ffdc4c",
+      "npm-version.exit": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "npm-version.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "npm-version.stdout": "65466efd91a849afafa7c83a3065dce3ab1c73926dde1e0ba21184ba510d25b5",
+      "process-closeout.json": "3c5b5f34feddc49d10906fdca5ae91bf9637dc4b65a83f7b7f093524b6581b78",
+      "retained-custody.json": "a8bc2d82fad9f506e0b519da193886cde8802a0e5e2bcc513be51379610b869b",
+      "serve-t0c.mjs": "33a99a75cb00b81b248dcafd565152e787bbdfc012a0fac3957ddaa5fc1fca1c",
+      "vite-baseline.log": "d3f7eaa0758d92f4142c1ef2322a74d2ef8518a3ed5376184b43fde101bf2fb9",
+      "vite-launch.json": "881533610ff082e0a58583eb58033bba917f2049db424af6a543b5dec3dea41b",
+      "vite.log": "d3f7eaa0758d92f4142c1ef2322a74d2ef8518a3ed5376184b43fde101bf2fb9"
+    }
+  },
+  "checkout_closeout": {
+    "retained_path": "C:/Users/vagab/.codex/worktrees/u2b-character-inventory/EoL",
+    "branch": "codex/u3b1-contextual-interactions-2026-12-07",
+    "HEAD": "2b4e95019d353959a8b66b0c3e1b3ff4f08d161f",
+    "upstream": null,
+    "ignored": [
+      "!! apps/rpg-ui/dist/"
+    ],
+    "worktrees": 55,
+    "primary_grouped_untracked": 50,
+    "removed_junctions": 2,
+    "loopback_listener_remaining": false,
+    "matching_processes": 0,
+    "disposable_runtime_removed": true,
+    "tree_inspection_available": true
+  }
+}
