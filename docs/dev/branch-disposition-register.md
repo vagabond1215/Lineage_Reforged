@@ -1,3 +1,8 @@
+## 2026-12-11 Eastern — notification containment preparation
+
+- `gpt/t0c3b-notification-containment-preparation-2026-12-11` is HOLD_NAMED_CONSUMER for owner authorization and local repair execution from master c1e9b51e0b0b0e0a736464ff2738b3fa253e20d2. [Work order](t0c3b-notification-containment-repair-work-order-2026-12-11.md). Proposed separate Codex repair lineage; no existing branch mutation or PR action. Revisit preparation at repair candidate review and separate lifecycle gate.
+- Preserve blocked T0-C `b204ab7d817f015127e9434e7a1aa85ddedee66d`, original prep `4c825ebd26656133676e7d27eeac545f916b53e1`, protected U3 `2b4e95019d353959a8b66b0c3e1b3ff4f08d161f` for named consumers. Stage B assertion and integration held. Current master and December 11 archive authority supersede old coordination routing. Historical #8/#9/#16 remain unchanged; no direct NotificationBell overlap in their changed paths. No further retirement.
+
 ## 2026-12-11 — Local UI retirement and source custody
 
 Master `a7cb6423e1d83a92404090a8002ae964e1917177` contains the following completed review heads. **MERGED_RETIRE** applies to these exact local and remote refs. PR #104 merged the final New UI and the later World loop supersedes the intermediate review checkouts. The native local entry is already on master. No outstanding head or base PR requires these refs. See the [custody and validation receipt](ui-retirement-2026-12-11.md).

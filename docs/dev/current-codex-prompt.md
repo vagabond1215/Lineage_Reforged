@@ -1,3 +1,7 @@
+## 11 December 2026 — proposed T0-C3B-R1 repair execution boundary
+
+**T0C3B_R1_CONNECTOR_PREPARED / LOCAL_EXECUTION_HELD / MASTER_PUBLICATION_HELD.** No active implementation order until explicit owner authorization. The [bounded repair work order](t0c3b-notification-containment-repair-work-order-2026-12-11.md) is the proposed next Codex instruction on this isolated master-derived preparation. Upon authorization apply that order in full from the exact preparation head supplied by GPT. Recover and publish the red witness before any narrowly scoped notification containment repair; retain the old T0-C branch and Legacy assertion unchanged. Stop at isolated receipt for independent Connector review. No Stage B assertion, integration, deployment, retirement, succession or version action.
+
 # Current execution boundary
 
 11 December 2026 · DEV-0.7.9 · Game 0.1.1-prealpha · INTEGRATED_LOOP

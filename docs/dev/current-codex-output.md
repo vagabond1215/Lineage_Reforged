@@ -1,3 +1,7 @@
+## 11 December 2026 — isolated Connector preparation, notification containment
+
+Unversioned cross-cutting maintenance under DEV-0.7.9 / Game 0.1.1-prealpha / Early Pre-Alpha / First Playable / INTEGRATED_LOOP; development and game-version impacts none. **T0C3B_R1_CONNECTOR_PREPARED / LOCAL_EXECUTION_HELD / MASTER_PUBLICATION_HELD**. [Review, source map and proposed order](t0c3b-notification-containment-repair-work-order-2026-12-11.md) records the verified mounted-v2 caller, indexed -28/-5px clipping, old isolated and current master identities, historical PR overlap, preserved archive blobs, exact local red witness recovery, and separately gated production scope. Connector performed remote tree/source/index/document/PR inspection only; no local execution, production/test edits or raw rehash. This isolated prep changes five documentation paths. FP-001/002/007/008/009/010/012/016/017/022 are scoped in the order. Suggested commit: docs: prepare isolated notification containment repair. Next consumer local Codex after separate authorization; then independent review, not master publication.
+
 # UI retirement and documentation consolidation
 
 11 December 2026 · Unversioned maintenance under DEV-0.7.9 · Game 0.1.1-prealpha · Early Pre-Alpha / First Playable · INTEGRATED_LOOP. Development and game-version impacts `none`. No support parent.
