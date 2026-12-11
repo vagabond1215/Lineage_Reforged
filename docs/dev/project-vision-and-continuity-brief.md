@@ -1,5 +1,8 @@
 # Lineage: Reforged - Strategic Continuity Brief
 
+> **11 December 2026** · Read [current game and design](../design/current-planning-anchor-reconciliation.md) for accepted capabilities and [current instructions](current-codex-prompt.md) for execution. Earlier dates, baselines and route orders below describe their original checkpoints. Focused decisions and deferred conditions still apply unless explicitly superseded.
+
+
 Updated 2026-08-27 by `Integrated Gameplay 0.7 Band-Entry Readiness Decision`.
 
 ## Purpose

@@ -1,3 +1,17 @@
+## 2026-12-11 — Local UI retirement and source custody
+
+Master `a7cb6423e1d83a92404090a8002ae964e1917177` contains the following completed review heads. **MERGED_RETIRE** applies to these exact local and remote refs. PR #104 merged the final New UI and the later World loop supersedes the intermediate review checkouts. The native local entry is already on master. No outstanding head or base PR requires these refs. See the [custody and validation receipt](ui-retirement-2026-12-11.md).
+
+- `codex/selective-ui-consolidation-2026-11-22` at `7d96447ecce76fce6b67a7928f0b9070941d4aee`
+- `codex/functional-world-integration-preview-2026-11-22` at `bae33e656b8c1e472a3d9f7abb050d47829d48e6`
+- `codex/selected-world-character-creator-2026-11-22` at `f415c5c4ab627b524b067189f289c70ee1fdb717`
+- `codex/selected-world-entry-creator-2026-11-23` at `acd4d61d6c8c14252d1d44330aa76a23a723e726`
+- `codex/selected-world-creator-ux-2026-11-23` at `3789c12b99af439ab401f282f8d0302f79f7f210`
+- `codex/new-ui-mainline-final-2026-11-23` at `ae74fea0a17b1ec809ec5c12fc1a22fdeb090656`
+- `codex/native-v3-local-ordinary-entry-2026-11-10` at `2a90123e5d3222c5342d4c80b9f3f43a87ef04ba`
+
+Keep local `codex/new-ui-mainline-acceptance-2026-11-23` at `427deb184a6bd1abb4665e5780f0f6238076c039` for its unique v8 rollback receipt until archival review. Keep draft sources and protected refs. The latest isolated branch `codex/typecheck-t0c-legacy-slot-behavior-2026-12-09` stays at `b204ab7d817f015127e9434e7a1aa85ddedee66d` for review of [the responsive blocker](current-gpt-handoff.md). Retain preparation `4c825ebd` and protected U3 `2b4e9501` through their named reviews. Review other retained refs when their existing consumers close or before the next integration. Older worktree counts and specific holds on the seven merged refs below are historical.
+
 ## 2026-12-09 Eastern — T0-B1 exact-head master integration
 
 - `codex/typecheck-t0b1-projection-runner-2026-12-09` retains the verified initial publication gate `95b20dd5fc479536598eafcd4178313694feeaa4` and final integration receipt on the same lineage for independent GPT Connector review. Master integration uses ordinary fast-forward only. Retain the readiness snapshot `9ae1e87cec3d77ba6c1a4166881557b664cccbeb`, Connector prep `e9d359572d140a6de00dd5e8ebee77e124ab419b` and exact executable `71e4b7a940f9235fe841b3cf38a6e18b89a02ff8` for named review and separately authorized lifecycle inspection. [Integration receipt](typecheck-t0b1-master-integration-2026-12-09.md).

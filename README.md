@@ -11,20 +11,16 @@ TypeScript-first, headless simulation scaffold for a grounded medieval-fantasy, 
 
 Lineage: Reforged is a foundation-stage RPG where characters, families, places, records, and inherited consequences should matter over generic perk-tree progression. Current development favors narrow validated slices, current-data-first rules, owner-aware systems, and readable long-term payoff before broad runtime expansion.
 
-Strategic continuity lives in:
+## Current game and development
 
-- `docs/dev/current-codex-output.md` for the latest exact implementation handoff.
-- `docs/dev/current-gpt-handoff.md` for current prompt guardrails and connector-side risks.
-- `docs/dev/project-roadmap.md` for version order and maturity checkpoints.
-- `docs/dev/codex-sequenced-implementation-plan.md` for the ordered near-term Codex queue.
-- `docs/design/future-system-design-ledger.md` for durable system criteria and vocabulary.
-- `docs/dev/project-vision-and-continuity-brief.md` for the strategic source map.
+**Game 0.1.1-prealpha** · Early Pre-Alpha / First Playable · **DEV-0.7.9** · Contextual Interactions and Commitment Journal
 
-## Current development UI (2026-12-02)
+Run `npm run ui:dev` from the repository root for the New UI on loopback. Create or resume a Starfall founder in a Chronicle World. Inspect Character and Inventory, discover Clear Quay work or follow Soundings of Ashen Reef, and review commitments in the journal. Save to the original slot before leaving. Use `npm run ui:dev:classic` for the Classic fallback.
 
-From the repository root, `npm run ui:dev` starts the **New UI** on loopback. Create a Chronicle World, finalize or recover a Starfall founder, and open that Character from the World roster. The supported gameplay route is Soundings of Ashen Reef. Save each action to the founder’s existing slot. Continue opens the latest accepted Character state and World clock. Use `npm run ui:dev:classic` for the Classic fallback. See the [P5 integrated gameplay acceptance receipt](docs/dev/world-bound-gameplay-acceptance-p5-2026-12-03.md).
-
-The inherited broad TypeScript baseline remains red: the reviewed candidate had 118 existing diagnostics against the former master baseline of 119, with no new normalized entries. `npm run ui:build` **still fails**; direct Vite builds were previously tested separately. See [mainline cutover and cleanup register](docs/dev/development-mainline-cutover-and-cleanup-2026-11-28.md). Existing experimental local accounts/Saves are disposable; versioned historical source manifests are preserved for reproducibility.
+- [Current game, design intent and UI ownership](docs/design/current-planning-anchor-reconciliation.md) explains what works, where it lives and what remains planned.
+- [Current instructions](docs/dev/current-codex-prompt.md) and [handoff](docs/dev/current-gpt-handoff.md) distinguish published work from the isolated mobile notification blocker.
+- [Latest verification](docs/dev/current-codex-output.md) covers local cleanup and validation. The [strict UI baseline](docs/dev/typecheck-d2-master-integration-2026-12-09.md) still has 107 diagnostics, so `npm run ui:build` remains blocked.
+- [Project roadmap](docs/dev/project-roadmap.md) and [design ledger](docs/design/future-system-design-ledger.md) explain longer-term goals. Dated queue entries are historical unless the current instructions activate them.
 
 ## Historical standalone UI preview (reference only)
 

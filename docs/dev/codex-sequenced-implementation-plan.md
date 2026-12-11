@@ -1,5 +1,8 @@
 # Codex Sequenced Implementation Plan
 
+> **11 December 2026** · Read [current game and design](../design/current-planning-anchor-reconciliation.md) for accepted capabilities and [current instructions](current-codex-prompt.md) for execution. Earlier dates, baselines and route orders below describe their original checkpoints. Focused decisions and deferred conditions still apply unless explicitly superseded.
+
+
 Date: 2026-08-27
 Route: `Soundings Return, Submission, Payment, And Durable Completion Implementation`
 Status: locally aligned sequencing plan for future Codex runs

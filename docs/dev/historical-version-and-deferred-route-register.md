@@ -1,3 +1,6 @@
+
+> **11 December 2026** · Read [current game and design](../design/current-planning-anchor-reconciliation.md) for accepted capabilities and [current instructions](current-codex-prompt.md) for execution. Earlier dates, baselines and route orders below describe their original checkpoints. Focused decisions and deferred conditions still apply unless explicitly superseded.
+
 ## 2026-12-09 Eastern — T0-B1 exact-head master integration
 
 `T0B1_MASTER_INTEGRATED_LOCAL_ACCEPTED` upon verified final receipt. First master publication `95b20dd5fc479536598eafcd4178313694feeaa4` contains accepted projection-only test runner and focused control `71e4b7a940f9235fe841b3cf38a6e18b89a02ff8`. This unversioned maintenance step retains the accepted 107-diagnostic compiler baseline, historical 118 comparison, and inherited test failures. DEV-0.7.9, Game 0.1.1-prealpha and INTEGRATED_LOOP continue. Independent review is next. T0-C/T0-A/T0-B2/T0-D, L0-1, D1/D4, later development, deployment and retirement remain separately held. [Receipt](typecheck-t0b1-master-integration-2026-12-09.md).

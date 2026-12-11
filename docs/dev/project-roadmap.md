@@ -1,5 +1,8 @@
 # Lineage: Reforged - Long-Term Project Roadmap
 
+> **11 December 2026** · Read [current game and design](../design/current-planning-anchor-reconciliation.md) for accepted capabilities and [current instructions](current-codex-prompt.md) for execution. Earlier dates, baselines and route orders below describe their original checkpoints. Focused decisions and deferred conditions still apply unless explicitly superseded.
+
+
 **2026-12-09 test infrastructure checkpoint.** `T0B1_MASTER_INTEGRATED_LOCAL_ACCEPTED` upon final receipt verification. The projection-only Node test invocation is published. The accepted 107-diagnostic UI build baseline and inherited test assertion failures are preserved. DEV-0.7.9, Game 0.1.1-prealpha and INTEGRATED_LOOP continue. Independent Connector review precedes separate follow-up decisions. [T0-B1 integration receipt](typecheck-t0b1-master-integration-2026-12-09.md).
 
 **2026-12-09 technical checkpoint.** `D2_MASTER_INTEGRATED_LOCAL_ACCEPTED` upon verified receipt publication. The accepted master UI baseline is **107 diagnostics, 69 signatures, 19 paths**, with full `npm run ui:build` exit 2. D2 closed eleven optional-property diagnostics. The historical D0 baseline of 118 remains the comparison record. DEV-0.7.9, Game `0.1.1-prealpha`, Early Pre-Alpha / First Playable and `INTEGRATED_LOOP` continue. Development and Game-version impacts are `none`. Further debt and gameplay prioritization await a separate owner decision. T0, the L0-1 launcher overlap, D4, other debt repairs, deployment and branch retirement remain held. [Integration receipt](typecheck-d2-master-integration-2026-12-09.md).
