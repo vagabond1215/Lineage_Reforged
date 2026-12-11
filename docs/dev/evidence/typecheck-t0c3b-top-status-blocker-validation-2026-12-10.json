@@ -1,0 +1,1042 @@
+{
+  "status": "T0C3B_BEHAVIORAL_BLOCKED / T0C3A_PREPARATION_OWNER_CONTRACT_ACCEPTED / MASTER_PUBLICATION_HELD",
+  "date_eastern": "2026-12-10",
+  "run_class": "unversioned",
+  "milestone": "DEV-0.7.9 - Contextual Interactions and Commitment Journal",
+  "game_version": "0.1.1-prealpha",
+  "playability": "Early Pre-Alpha / First Playable / INTEGRATED_LOOP",
+  "development_milestone_impact": "none",
+  "game_version_impact": "none",
+  "branch": "codex/typecheck-t0c-legacy-slot-behavior-2026-12-09",
+  "master": "a7cb6423e1d83a92404090a8002ae964e1917177",
+  "stage_a_start": "1cf367c5d3f04919612fd0fa1fa6038606e43271",
+  "preparation": "4c825ebd26656133676e7d27eeac545f916b53e1",
+  "stage_a_baseline": "b38b78054aaaa863eb80f964dc8c725addb4c64f",
+  "stage_a_tested": "4ff39dabff0bc03ef9787fe3c1ed357799df317d",
+  "stage_b_passing_baseline": null,
+  "stage_b_candidate": null,
+  "legacy_blob": "be6e1bfca004ede99ebf3a519c16c4bb3f3cf115",
+  "legacy_failure": {
+    "line": 1130,
+    "column": 10,
+    "original_candidate_line": 1125,
+    "expected": "/overflow-x-auto pb-1/",
+    "passed": 12,
+    "failed": 1,
+    "exit": 1
+  },
+  "dedicated_render": {
+    "command": [
+      "node",
+      "--test",
+      "tests/top-status-bar-render.test.mjs"
+    ],
+    "cwd_relation": "apps/rpg-ui",
+    "test": "top bar presents owner resources and only meaningful condition alerts",
+    "passed": 1,
+    "failed": 0,
+    "exit": 0
+  },
+  "retained_compiler": {
+    "source": "Stage A receipt, carried forward",
+    "exit": 2,
+    "diagnostics": 107,
+    "signatures": 69,
+    "paths": 19,
+    "stdout_sha256": "f5548a4910e0ce7f38059c92bab9fd6be1bcd4a25cc4ec1730ce3866d275ee05"
+  },
+  "final_candidate_matrix": "Held at pre-edit browser behavior gate",
+  "environment": {
+    "node": "v24.14.1",
+    "npm": "11.11.0",
+    "typescript": "5.9.3",
+    "vite": "8.0.0",
+    "playwright": "1.65.2",
+    "chromium": "158.0.8127.108",
+    "direct_dependencies": 15,
+    "closure_and_discovery_exact": true
+  },
+  "routes": {
+    "native_v3": {
+      "format": "lineage.save_snapshot.v3",
+      "path": "/?classicUi=1",
+      "database_families": 17,
+      "top_status_bar_mounted": false
+    },
+    "condition_fixture": "injected warning and critical props on actual component",
+    "ordinary_top_bar": {
+      "format": "lineage.save_snapshot.v2",
+      "database_families": 17,
+      "path": "/t0c3b-top-status?classicUi=1",
+      "top_status_bar_mounted": true
+    }
+  },
+  "geometry": [
+    {
+      "width": 320,
+      "scope": "ordinary",
+      "grid": "\"calendar controls\" \"resources resources\" \"body body\" \"alerts alerts\"",
+      "document_scroll_width": 320,
+      "header_width": 320,
+      "resources_width": 272,
+      "values": {
+        "owner_meters": {
+          "HP": {
+            "current": 150,
+            "max": 150,
+            "text": "150 of 150"
+          },
+          "MP": {
+            "current": 62,
+            "max": 62,
+            "text": "62 of 62"
+          },
+          "Stamina": {
+            "current": 115,
+            "max": 115,
+            "text": "115 of 115"
+          }
+        },
+        "energy": 70,
+        "water": 80,
+        "normal_conditions_empty": true
+      },
+      "panels": {
+        "calendar": {
+          "left": 12,
+          "right": 300,
+          "top": 59,
+          "bottom": 931,
+          "document_scroll_width": 320,
+          "scroll_x": 0,
+          "covered_at_visible_center": false,
+          "interactions": [
+            "pointer open",
+            "Tab to region",
+            "Escape returned focus",
+            "Enter reopened",
+            "Escape closed from trigger"
+          ]
+        },
+        "notifications": {
+          "left": -28,
+          "right": 260,
+          "top": 62,
+          "bottom": 257,
+          "document_scroll_width": 320,
+          "scroll_x": 0,
+          "covered_at_visible_center": false,
+          "interactions": [
+            "Space opened",
+            "Tab to Close",
+            "pointer Close",
+            "pointer reopened",
+            "Enter toggled closed"
+          ]
+        },
+        "settings": {
+          "left": 20,
+          "right": 308,
+          "top": 60,
+          "bottom": 563.5,
+          "document_scroll_width": 320,
+          "scroll_x": 0,
+          "covered_at_visible_center": false,
+          "interactions": [
+            "pointer opened",
+            "Tab reached Save without activation",
+            "Space toggled closed"
+          ]
+        }
+      },
+      "failures": [
+        {
+          "case": "notifications",
+          "error": "Open panel exceeds or is clipped by the viewport: {'x': -28, 'y': 62, 'width': 288, 'height': 195, 'top': 62, 'right': 260, 'bottom': 257, 'left': -28, 'viewportWidth': 320, 'viewportHeight': 1000, 'documentScrollWidth': 320, 'scrollX': 0, 'coveredAtVisibleCenter': False}"
+        }
+      ]
+    },
+    {
+      "width": 375,
+      "scope": "ordinary",
+      "grid": "\"calendar controls\" \"resources resources\" \"body body\" \"alerts alerts\"",
+      "document_scroll_width": 375,
+      "header_width": 375,
+      "resources_width": 272,
+      "values": {
+        "owner_meters": {
+          "HP": {
+            "current": 150,
+            "max": 150,
+            "text": "150 of 150"
+          },
+          "MP": {
+            "current": 62,
+            "max": 62,
+            "text": "62 of 62"
+          },
+          "Stamina": {
+            "current": 115,
+            "max": 115,
+            "text": "115 of 115"
+          }
+        },
+        "energy": 70,
+        "water": 80,
+        "normal_conditions_empty": true
+      },
+      "panels": {
+        "calendar": {
+          "left": 12,
+          "right": 355,
+          "top": 59,
+          "bottom": 931,
+          "document_scroll_width": 375,
+          "scroll_x": 0,
+          "covered_at_visible_center": false,
+          "interactions": [
+            "pointer open",
+            "Tab to region",
+            "Escape returned focus",
+            "Enter reopened",
+            "Escape closed from trigger"
+          ]
+        },
+        "notifications": {
+          "left": -5,
+          "right": 315,
+          "top": 62,
+          "bottom": 240.5,
+          "document_scroll_width": 375,
+          "scroll_x": 0,
+          "covered_at_visible_center": false,
+          "interactions": [
+            "Space opened",
+            "Tab to Close",
+            "pointer Close",
+            "pointer reopened",
+            "Enter toggled closed"
+          ]
+        },
+        "settings": {
+          "left": 20,
+          "right": 363,
+          "top": 60,
+          "bottom": 547.5,
+          "document_scroll_width": 375,
+          "scroll_x": 0,
+          "covered_at_visible_center": false,
+          "interactions": [
+            "pointer opened",
+            "Tab reached Save without activation",
+            "Space toggled closed"
+          ]
+        }
+      },
+      "failures": [
+        {
+          "case": "notifications",
+          "error": "Open panel exceeds or is clipped by the viewport: {'x': -5, 'y': 62, 'width': 320, 'height': 178.5, 'top': 62, 'right': 315, 'bottom': 240.5, 'left': -5, 'viewportWidth': 375, 'viewportHeight': 1000, 'documentScrollWidth': 375, 'scrollX': 0, 'coveredAtVisibleCenter': False}"
+        }
+      ]
+    },
+    {
+      "width": 639,
+      "scope": "ordinary",
+      "grid": "\"calendar controls\" \"resources resources\" \"body body\" \"alerts alerts\"",
+      "document_scroll_width": 639,
+      "header_width": 639,
+      "resources_width": 272,
+      "values": {
+        "owner_meters": {
+          "HP": {
+            "current": 150,
+            "max": 150,
+            "text": "150 of 150"
+          },
+          "MP": {
+            "current": 62,
+            "max": 62,
+            "text": "62 of 62"
+          },
+          "Stamina": {
+            "current": 115,
+            "max": 115,
+            "text": "115 of 115"
+          }
+        },
+        "energy": 70,
+        "water": 80,
+        "normal_conditions_empty": true
+      },
+      "panels": {},
+      "failures": []
+    },
+    {
+      "width": 640,
+      "scope": "ordinary",
+      "grid": "\"calendar calendar alerts controls\" \"resources resources body body\"",
+      "document_scroll_width": 640,
+      "header_width": 640,
+      "resources_width": 272,
+      "values": {
+        "owner_meters": {
+          "HP": {
+            "current": 150,
+            "max": 150,
+            "text": "150 of 150"
+          },
+          "MP": {
+            "current": 62,
+            "max": 62,
+            "text": "62 of 62"
+          },
+          "Stamina": {
+            "current": 115,
+            "max": 115,
+            "text": "115 of 115"
+          }
+        },
+        "energy": 70,
+        "water": 80,
+        "normal_conditions_empty": true
+      },
+      "panels": {
+        "calendar": {
+          "left": 12,
+          "right": 556,
+          "top": 59,
+          "bottom": 784.5,
+          "document_scroll_width": 640,
+          "scroll_x": 0,
+          "covered_at_visible_center": false,
+          "interactions": [
+            "pointer open",
+            "Tab to region",
+            "Escape returned focus",
+            "Enter reopened",
+            "Escape closed from trigger"
+          ]
+        },
+        "notifications": {
+          "left": 260,
+          "right": 580,
+          "top": 62,
+          "bottom": 240.5,
+          "document_scroll_width": 640,
+          "scroll_x": 0,
+          "covered_at_visible_center": false,
+          "interactions": [
+            "Space opened",
+            "Tab to Close",
+            "pointer Close",
+            "pointer reopened",
+            "Enter toggled closed"
+          ]
+        },
+        "settings": {
+          "left": 52,
+          "right": 628,
+          "top": 60,
+          "bottom": 333,
+          "document_scroll_width": 640,
+          "scroll_x": 0,
+          "covered_at_visible_center": false,
+          "interactions": [
+            "pointer opened",
+            "Tab reached Save without activation",
+            "Space toggled closed"
+          ]
+        }
+      },
+      "failures": []
+    },
+    {
+      "width": 641,
+      "scope": "ordinary",
+      "grid": "\"calendar calendar alerts controls\" \"resources resources body body\"",
+      "document_scroll_width": 641,
+      "header_width": 641,
+      "resources_width": 272,
+      "values": {
+        "owner_meters": {
+          "HP": {
+            "current": 150,
+            "max": 150,
+            "text": "150 of 150"
+          },
+          "MP": {
+            "current": 62,
+            "max": 62,
+            "text": "62 of 62"
+          },
+          "Stamina": {
+            "current": 115,
+            "max": 115,
+            "text": "115 of 115"
+          }
+        },
+        "energy": 70,
+        "water": 80,
+        "normal_conditions_empty": true
+      },
+      "panels": {},
+      "failures": []
+    },
+    {
+      "width": 1099,
+      "scope": "ordinary",
+      "grid": "\"calendar calendar alerts controls\" \"resources resources body body\"",
+      "document_scroll_width": 1099,
+      "header_width": 1099,
+      "resources_width": 272,
+      "values": {
+        "owner_meters": {
+          "HP": {
+            "current": 150,
+            "max": 150,
+            "text": "150 of 150"
+          },
+          "MP": {
+            "current": 62,
+            "max": 62,
+            "text": "62 of 62"
+          },
+          "Stamina": {
+            "current": 115,
+            "max": 115,
+            "text": "115 of 115"
+          }
+        },
+        "energy": 70,
+        "water": 80,
+        "normal_conditions_empty": true
+      },
+      "panels": {},
+      "failures": []
+    },
+    {
+      "width": 1100,
+      "scope": "ordinary",
+      "grid": "\"calendar resources body alerts controls\"",
+      "document_scroll_width": 1100,
+      "header_width": 1100,
+      "resources_width": 272,
+      "values": {
+        "owner_meters": {
+          "HP": {
+            "current": 150,
+            "max": 150,
+            "text": "150 of 150"
+          },
+          "MP": {
+            "current": 62,
+            "max": 62,
+            "text": "62 of 62"
+          },
+          "Stamina": {
+            "current": 115,
+            "max": 115,
+            "text": "115 of 115"
+          }
+        },
+        "energy": 70,
+        "water": 80,
+        "normal_conditions_empty": true
+      },
+      "panels": {
+        "calendar": {
+          "left": 12,
+          "right": 556,
+          "top": 59,
+          "bottom": 784.5,
+          "document_scroll_width": 1100,
+          "scroll_x": 0,
+          "covered_at_visible_center": false,
+          "interactions": [
+            "pointer open",
+            "Tab to region",
+            "Escape returned focus",
+            "Enter reopened",
+            "Escape closed from trigger"
+          ]
+        },
+        "notifications": {
+          "left": 720,
+          "right": 1040,
+          "top": 62,
+          "bottom": 240.5,
+          "document_scroll_width": 1100,
+          "scroll_x": 0,
+          "covered_at_visible_center": false,
+          "interactions": [
+            "Space opened",
+            "Tab to Close",
+            "pointer Close",
+            "pointer reopened",
+            "Enter toggled closed"
+          ]
+        },
+        "settings": {
+          "left": 512,
+          "right": 1088,
+          "top": 60,
+          "bottom": 333,
+          "document_scroll_width": 1100,
+          "scroll_x": 0,
+          "covered_at_visible_center": false,
+          "interactions": [
+            "pointer opened",
+            "Tab reached Save without activation",
+            "Space toggled closed"
+          ]
+        }
+      },
+      "failures": []
+    },
+    {
+      "width": 1101,
+      "scope": "ordinary",
+      "grid": "\"calendar resources body alerts controls\"",
+      "document_scroll_width": 1101,
+      "header_width": 1101,
+      "resources_width": 272,
+      "values": {
+        "owner_meters": {
+          "HP": {
+            "current": 150,
+            "max": 150,
+            "text": "150 of 150"
+          },
+          "MP": {
+            "current": 62,
+            "max": 62,
+            "text": "62 of 62"
+          },
+          "Stamina": {
+            "current": 115,
+            "max": 115,
+            "text": "115 of 115"
+          }
+        },
+        "energy": 70,
+        "water": 80,
+        "normal_conditions_empty": true
+      },
+      "panels": {},
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "scope": "ordinary",
+      "grid": "\"calendar resources body alerts controls\"",
+      "document_scroll_width": 1440,
+      "header_width": 1440,
+      "resources_width": 272,
+      "values": {
+        "owner_meters": {
+          "HP": {
+            "current": 150,
+            "max": 150,
+            "text": "150 of 150"
+          },
+          "MP": {
+            "current": 62,
+            "max": 62,
+            "text": "62 of 62"
+          },
+          "Stamina": {
+            "current": 115,
+            "max": 115,
+            "text": "115 of 115"
+          }
+        },
+        "energy": 70,
+        "water": 80,
+        "normal_conditions_empty": true
+      },
+      "panels": {
+        "calendar": {
+          "left": 12,
+          "right": 556,
+          "top": 59,
+          "bottom": 784.5,
+          "document_scroll_width": 1440,
+          "scroll_x": 0,
+          "covered_at_visible_center": false,
+          "interactions": [
+            "pointer open",
+            "Tab to region",
+            "Escape returned focus",
+            "Enter reopened",
+            "Escape closed from trigger"
+          ]
+        },
+        "notifications": {
+          "left": 1060,
+          "right": 1380,
+          "top": 62,
+          "bottom": 240.5,
+          "document_scroll_width": 1440,
+          "scroll_x": 0,
+          "covered_at_visible_center": false,
+          "interactions": [
+            "Space opened",
+            "Tab to Close",
+            "pointer Close",
+            "pointer reopened",
+            "Enter toggled closed"
+          ]
+        },
+        "settings": {
+          "left": 852,
+          "right": 1428,
+          "top": 60,
+          "bottom": 333,
+          "document_scroll_width": 1440,
+          "scroll_x": 0,
+          "covered_at_visible_center": false,
+          "interactions": [
+            "pointer opened",
+            "Tab reached Save without activation",
+            "Space toggled closed"
+          ]
+        }
+      },
+      "failures": []
+    },
+    {
+      "width": 320,
+      "scope": "injected",
+      "grid": "\"calendar controls\" \"resources resources\" \"body body\" \"alerts alerts\"",
+      "document_scroll_width": 320,
+      "header_width": 320,
+      "resources_width": 272,
+      "values": null,
+      "panels": {
+        "conditions": {
+          "left": 20,
+          "right": 308,
+          "top": 168.796875,
+          "bottom": 374.796875,
+          "document_scroll_width": 320,
+          "scroll_x": 0,
+          "covered_at_visible_center": false,
+          "interactions": [
+            "warning pointer opened",
+            "Tab to details",
+            "Escape returned focus to warning",
+            "critical Space opened",
+            "Close returned focus to critical"
+          ]
+        }
+      },
+      "failures": []
+    },
+    {
+      "width": 375,
+      "scope": "injected",
+      "grid": "\"calendar controls\" \"resources resources\" \"body body\" \"alerts alerts\"",
+      "document_scroll_width": 375,
+      "header_width": 375,
+      "resources_width": 272,
+      "values": null,
+      "panels": {
+        "conditions": {
+          "left": 20,
+          "right": 363,
+          "top": 168.796875,
+          "bottom": 374.796875,
+          "document_scroll_width": 375,
+          "scroll_x": 0,
+          "covered_at_visible_center": false,
+          "interactions": [
+            "warning pointer opened",
+            "Tab to details",
+            "Escape returned focus to warning",
+            "critical Space opened",
+            "Close returned focus to critical"
+          ]
+        }
+      },
+      "failures": []
+    },
+    {
+      "width": 639,
+      "scope": "injected",
+      "grid": "\"calendar controls\" \"resources resources\" \"body body\" \"alerts alerts\"",
+      "document_scroll_width": 639,
+      "header_width": 639,
+      "resources_width": 272,
+      "values": null,
+      "panels": {},
+      "failures": []
+    },
+    {
+      "width": 640,
+      "scope": "injected",
+      "grid": "\"calendar calendar alerts controls\" \"resources resources body body\"",
+      "document_scroll_width": 640,
+      "header_width": 640,
+      "resources_width": 272,
+      "values": null,
+      "panels": {
+        "conditions": {
+          "left": 141.984375,
+          "right": 525.984375,
+          "top": 58.796875,
+          "bottom": 264.796875,
+          "document_scroll_width": 640,
+          "scroll_x": 0,
+          "covered_at_visible_center": false,
+          "interactions": [
+            "warning pointer opened",
+            "Tab to details",
+            "Escape returned focus to warning",
+            "critical Space opened",
+            "Close returned focus to critical"
+          ]
+        }
+      },
+      "failures": []
+    },
+    {
+      "width": 641,
+      "scope": "injected",
+      "grid": "\"calendar calendar alerts controls\" \"resources resources body body\"",
+      "document_scroll_width": 641,
+      "header_width": 641,
+      "resources_width": 272,
+      "values": null,
+      "panels": {},
+      "failures": []
+    },
+    {
+      "width": 1099,
+      "scope": "injected",
+      "grid": "\"calendar calendar alerts controls\" \"resources resources body body\"",
+      "document_scroll_width": 1099,
+      "header_width": 1099,
+      "resources_width": 272,
+      "values": null,
+      "panels": {},
+      "failures": []
+    },
+    {
+      "width": 1100,
+      "scope": "injected",
+      "grid": "\"calendar resources body alerts controls\"",
+      "document_scroll_width": 1100,
+      "header_width": 1100,
+      "resources_width": 272,
+      "values": null,
+      "panels": {
+        "conditions": {
+          "left": 590.5,
+          "right": 974.5,
+          "top": 58.796875,
+          "bottom": 264.796875,
+          "document_scroll_width": 1100,
+          "scroll_x": 0,
+          "covered_at_visible_center": false,
+          "interactions": [
+            "warning pointer opened",
+            "Tab to details",
+            "Escape returned focus to warning",
+            "critical Space opened",
+            "Close returned focus to critical"
+          ]
+        }
+      },
+      "failures": []
+    },
+    {
+      "width": 1101,
+      "scope": "injected",
+      "grid": "\"calendar resources body alerts controls\"",
+      "document_scroll_width": 1101,
+      "header_width": 1101,
+      "resources_width": 272,
+      "values": null,
+      "panels": {},
+      "failures": []
+    },
+    {
+      "width": 1440,
+      "scope": "injected",
+      "grid": "\"calendar resources body alerts controls\"",
+      "document_scroll_width": 1440,
+      "header_width": 1440,
+      "resources_width": 272,
+      "values": null,
+      "panels": {
+        "conditions": {
+          "left": 845.5,
+          "right": 1229.5,
+          "top": 58.796875,
+          "bottom": 264.796875,
+          "document_scroll_width": 1440,
+          "scroll_x": 0,
+          "covered_at_visible_center": false,
+          "interactions": [
+            "warning pointer opened",
+            "Tab to details",
+            "Escape returned focus to warning",
+            "critical Space opened",
+            "Close returned focus to critical"
+          ]
+        }
+      },
+      "failures": []
+    }
+  ],
+  "executions": {
+    "pre-edit": {
+      "environment": {
+        "exit": 0,
+        "argv": [
+          "node",
+          "--input-type=module",
+          "-e",
+          "import fs from 'node:fs';import {createRequire} from 'node:module';import {createHash} from 'node:crypto';const req=createRequire(import.meta.resolve('./apps/rpg-ui/package.json'));const real=p=>fs.realpathSync(p);const digest=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');const lock=JSON.parse(fs.readFileSync('apps/rpg-ui/package-lock.json'));const pkg=JSON.parse(fs.readFileSync('apps/rpg-ui/package.json'));const deps=Object.keys({...pkg.dependencies,...pkg.devDependencies});console.log(JSON.stringify({node:process.version,executable:real(process.execPath),platform:process.platform,architecture:process.arch,rootModules:real('node_modules'),appModules:real('apps/rpg-ui/node_modules'),typescript:req('typescript/package.json').version,apiSha256:digest(req.resolve('typescript/lib/typescript.js')),tscShimSha256:digest(req.resolve('typescript/bin/tsc')),tscJsSha256:digest(req.resolve('typescript/lib/_tsc.js')),vite:req('vite/package.json').version,locked:deps.map(x=>[x,JSON.parse(fs.readFileSync('apps/rpg-ui/node_modules/'+x+'/package.json')).version,lock.packages['node_modules/'+x].version]),nodeOptions:process.env.NODE_OPTIONS??null,nodePath:process.env.NODE_PATH??null},null,2));"
+        ],
+        "stdout": "pre-edit/environment.stdout",
+        "stderr": "pre-edit/environment.stderr"
+      },
+      "legacy": {
+        "exit": 1,
+        "argv": [
+          "node",
+          "--import",
+          "./tests/helpers/projection-relative-ts-resolver.mjs",
+          "--test",
+          "tests/unit/legacy-ledger-presentation.test.mjs"
+        ],
+        "stdout": "pre-edit/legacy.stdout",
+        "stderr": "pre-edit/legacy.stderr"
+      },
+      "lineage": {
+        "exit": 0,
+        "argv": [
+          "C:\\Python314\\python.exe",
+          "C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\tests\\t0c2-lineage-source-browser-qa.py",
+          "http://127.0.0.1:41924",
+          "C:\\Codex\\EoL\\.codex-local\\typecheck-t0c3b-top-status-evidence-2026-12-10\\pre-edit\\lineage-screenshots"
+        ],
+        "stdout": "pre-edit/lineage.stdout",
+        "stderr": "pre-edit/lineage.stderr"
+      },
+      "npm-version": {
+        "exit": 0,
+        "argv": [
+          "cmd.exe",
+          "/d",
+          "/c",
+          "npm --version"
+        ],
+        "stdout": "pre-edit/npm-version.stdout",
+        "stderr": "pre-edit/npm-version.stderr"
+      },
+      "preparation": {
+        "exit": 0,
+        "argv": [
+          "C:\\Python314\\python.exe",
+          "C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\tests\\t0c3-preparation-browser-qa.py",
+          "http://127.0.0.1:41924",
+          "C:\\Codex\\EoL\\.codex-local\\typecheck-t0c3b-top-status-evidence-2026-12-10\\pre-edit\\preparation-screenshots"
+        ],
+        "stdout": "pre-edit/preparation.stdout",
+        "stderr": "pre-edit/preparation.stderr"
+      },
+      "root-discovery": {
+        "exit": 0,
+        "argv": [
+          "node",
+          "--expose-internals",
+          "--input-type=commonjs",
+          "-e",
+          "const {kDefaultPattern}=require('internal/test_runner/utils');const {Glob}=require('internal/fs/glob');const files=new Glob([kDefaultPattern],{__proto__:null,cwd:process.cwd(),exclude:name=>name==='node_modules'}).globSync().sort();console.log(JSON.stringify({pattern:kDefaultPattern,files},null,2));"
+        ],
+        "stdout": "pre-edit/root-discovery.stdout",
+        "stderr": "pre-edit/root-discovery.stderr"
+      },
+      "slot": {
+        "exit": 0,
+        "argv": [
+          "C:\\Python314\\python.exe",
+          "C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\tests\\t0c-legacy-slot-browser-qa.py",
+          "http://127.0.0.1:41924",
+          "C:\\Codex\\EoL\\.codex-local\\typecheck-t0c3b-top-status-evidence-2026-12-10\\pre-edit\\slot-screenshots"
+        ],
+        "stdout": "pre-edit/slot.stdout",
+        "stderr": "pre-edit/slot.stderr"
+      },
+      "top-status-render": {
+        "exit": 0,
+        "argv": [
+          "node",
+          "--test",
+          "tests/top-status-bar-render.test.mjs"
+        ],
+        "stdout": "pre-edit/top-status-render.stdout",
+        "stderr": "pre-edit/top-status-render.stderr"
+      }
+    },
+    "witness-baseline": {
+      "top-status": {
+        "exit": 1,
+        "argv": [
+          "C:\\Python314\\python.exe",
+          "C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\tests\\t0c3-top-status-browser-qa.py",
+          "http://127.0.0.1:41924",
+          "C:\\Codex\\EoL\\.codex-local\\typecheck-t0c3b-top-status-evidence-2026-12-10\\witness-baseline\\top-status-screenshots"
+        ],
+        "stdout": "witness-baseline/top-status.stdout",
+        "stderr": "witness-baseline/top-status.stderr"
+      }
+    },
+    "witness-layout": {
+      "top-status": {
+        "exit": 1,
+        "argv": [
+          "C:\\Python314\\python.exe",
+          "C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\tests\\t0c3-top-status-browser-qa.py",
+          "http://127.0.0.1:41924",
+          "C:\\Codex\\EoL\\.codex-local\\typecheck-t0c3b-top-status-evidence-2026-12-10\\witness-layout\\top-status-screenshots"
+        ],
+        "stdout": "witness-layout/top-status.stdout",
+        "stderr": "witness-layout/top-status.stderr"
+      }
+    },
+    "witness-confirmed": {
+      "top-status": {
+        "exit": 1,
+        "argv": [
+          "C:\\Python314\\python.exe",
+          "C:\\Users\\vagab\\.codex\\worktrees\\u2b-character-inventory\\EoL\\apps\\rpg-ui\\tests\\t0c3-top-status-browser-qa.py",
+          "http://127.0.0.1:41924",
+          "C:\\Codex\\EoL\\.codex-local\\typecheck-t0c3b-top-status-evidence-2026-12-10\\witness-confirmed\\top-status-screenshots"
+        ],
+        "stdout": "witness-confirmed/top-status.stdout",
+        "stderr": "witness-confirmed/top-status.stderr"
+      }
+    }
+  },
+  "sources": {
+    "apps/rpg-ui/tests/fixtures/t0c-legacy-slot-behavior.html": "04e056c1e533deed7b2f4c61973665809cc91a45",
+    "apps/rpg-ui/tests/fixtures/t0c-legacy-slot-behavior.tsx": "7095bd9a2d0f92d4920d74951f0daab0c26c9cfd",
+    "apps/rpg-ui/tests/fixtures/t0c2-lineage-source-authority.html": "746822b13021158c10b48298200d472252ef9761",
+    "apps/rpg-ui/tests/fixtures/t0c2-lineage-source-authority.tsx": "8457a40f5e720b4b934675b9456335a352574d99",
+    "apps/rpg-ui/tests/fixtures/t0c3-preparation-authority.html": "2e2af87f4a2bc92aff3c322d3eb70e6dbef70d1a",
+    "apps/rpg-ui/tests/fixtures/t0c3-preparation-authority.tsx": "fdc4f723db7a6e8aadcff0ad5cdb9d9fd2b55c56",
+    "apps/rpg-ui/tests/t0c-legacy-slot-browser-qa.py": "fd253fa131b6af97e7a322bfec0dbbd94a875ae3",
+    "apps/rpg-ui/tests/t0c2-lineage-source-browser-qa.py": "359b5fe69ad80c27b538ed660bfafa494e9ea8a0",
+    "apps/rpg-ui/tests/t0c3-preparation-browser-qa.py": "99e6d5f852e5aac8519c31916614545d626d83bf",
+    "apps/rpg-ui/src/components/NotificationBell.tsx": "6f05ac548a8b1a7b6c3a9dc27d811454ccbedb5b",
+    "apps/rpg-ui/src/components/TopStatusBar.tsx": "01822d772184184ab48bb56dfb639f2bd10cb714",
+    "apps/rpg-ui/src/components/top-status-layout.css": "6b55a19a8526c3c5111c91f8d4a3049db2e53aaf",
+    "apps/rpg-ui/tests/top-status-bar-render.test.mjs": "42ed9958613d7f08ef2def3a2b03ccd1017fd901",
+    "apps/rpg-ui/src/game-shell/InGameShell.tsx": "18daf36752f3e200520f2946ccf9227f3b97dca1"
+  },
+  "blocked_witness_files": {
+    "apps/rpg-ui/tests/fixtures/t0c3-top-status-layout.html": {
+      "sha256": "b9cba2ca5babe9a652cddc422192a08461c674a113ca1e620dc35841a0aab7b8",
+      "git_blob": "897a050644cfd5bede3e865374f3125d86ffb13f",
+      "retained": "witness-source/t0c3-top-status-layout.html"
+    },
+    "apps/rpg-ui/tests/fixtures/t0c3-top-status-layout.tsx": {
+      "sha256": "9ed230ca0eed08d0c4520f7cdc4f9cbe996dd6cbfea47a41c819a3b3177c2369",
+      "git_blob": "c3280e163c7f488fbe78620dfdb23be6992baf15",
+      "retained": "witness-source/t0c3-top-status-layout.tsx"
+    },
+    "apps/rpg-ui/tests/t0c3-top-status-browser-qa.py": {
+      "sha256": "27c8c6138a9b304fbf1ca769b6f8b1c3bdc2c7a5f398d99093b1ac78e61f5578",
+      "git_blob": "66194f520d2539bd35896a9e1432e8dd177701ec",
+      "retained": "witness-source/t0c3-top-status-browser-qa.py"
+    }
+  },
+  "blocker_screenshots": {
+    "narrow_320": "witness-confirmed/top-status-screenshots/ordinary-320-notifications.png",
+    "narrow_375": "witness-confirmed/top-status-screenshots/ordinary-375-notifications.png",
+    "wide": "witness-confirmed/top-status-screenshots/ordinary-1440-notifications.png",
+    "native_other_header": "witness-confirmed/top-status-screenshots/native-v3-different-header.png"
+  },
+  "custody": {
+    "raw_directory": ".codex-local/typecheck-t0c3b-top-status-evidence-2026-12-10",
+    "manifest_file": "T0C3B-SHA256.txt",
+    "manifest_entries": 166,
+    "manifest_sha256": "4403dc352c0592b9c5509344fd1007d84ad6127625fab9cfbef5254738596cfc",
+    "screenshots": 93,
+    "full_measurements": "witness-confirmed/top-status-screenshots/results.json",
+    "before_receipt_remote": "behavioral-stop-remote-readback.txt",
+    "prior_indexed_parts": [
+      909,
+      2,
+      94,
+      117,
+      169
+    ],
+    "prior_indexed_total": 1291,
+    "prior_overlapping_baselines": [
+      36,
+      50,
+      63
+    ],
+    "additional_prior_publication_records": 5,
+    "prior_raw_rehashed_total": 1296,
+    "stage_a_manifest_sha256": "bf2964c1ff638657b836559c7df8306e3f39ff9e43091ad91ed3124e2bc07577",
+    "stage_a_baseline_sha256": "8cb46dc4a72d0bda2b326f30d80cf94c0e78cb686f1ec5911e2eb1d934278ab0",
+    "stage_a_separate_publication_manifest_sha256": "85e4d3c36e6bb7950cee48c474da65b2cd379489f42848b910b6c5f9088446e6"
+  },
+  "cleanup": {
+    "checkout": "C:/Users/vagab/.codex/worktrees/u2b-character-inventory/EoL",
+    "branch": "codex/u3b1-contextual-interactions-2026-12-07",
+    "head": "2b4e95019d353959a8b66b0c3e1b3ff4f08d161f",
+    "upstream": null,
+    "ignored": [
+      "!! apps/rpg-ui/dist/"
+    ],
+    "worktrees": 55,
+    "primary_grouped_untracked": 54,
+    "primary_untracked_inventory_exact": true,
+    "witness_copies_preserved": 3,
+    "temporary_junctions_removed": 2,
+    "remaining_listeners": 0,
+    "matching_processes": 0,
+    "disposable_runtime_removed": true
+  },
+  "process_closeout": {
+    "operation": "StopSession",
+    "sessionId": "lineage-typecheck-t0c3b-2026-12-10-01a260",
+    "treeInspectionAvailable": true,
+    "treeInspectionError": null,
+    "results": [
+      {
+        "pid": 13484,
+        "result": "already-exited"
+      },
+      {
+        "pid": 14096,
+        "result": "already-exited"
+      },
+      {
+        "pid": 25536,
+        "result": "already-exited"
+      },
+      {
+        "pid": 26904,
+        "result": "already-exited"
+      },
+      {
+        "pid": 9804,
+        "result": "stopped-after-escalation"
+      },
+      {
+        "pid": 12108,
+        "result": "already-exited"
+      }
+    ]
+  },
+  "protected_u3": "2b4e95019d353959a8b66b0c3e1b3ff4f08d161f",
+  "retirement": "KNOWN_SELECTED_RETIREMENT_BOUNDARY_RECONFIRMED / SUCCESSION_RUNTIME_HELD"
+}

@@ -1,3 +1,9 @@
+## 2026-12-10 Eastern — T0-C3B browser gate blocked
+
+- `codex/typecheck-t0c-legacy-slot-behavior-2026-12-09` remains `HOLD_NAMED_CONSUMER` for independent GPT Connector review. Accepted Stage A remains at `1cf367c5d3f04919612fd0fa1fa6038606e43271`, with the subsequent documentation-only Stage B blocker receipt. Stage B baseline and candidate are held on the measured narrow notification clipping. [Blocker receipt](typecheck-t0c3b-top-status-blocker-receipt-2026-12-10.md)
+- Keep preparation `4c825ebd26656133676e7d27eeac545f916b53e1` as reconciliation provenance through Connector review and a separate lifecycle decision. Master stays at `a7cb6423e1d83a92404090a8002ae964e1917177`. Retain the protected U3 ref and named checkout at `2b4e95019d353959a8b66b0c3e1b3ff4f08d161f` for the named U3 consumer.
+- Historical UI #16's retained draft head `c6d52a7a14f5f70cddcb7299e63e2a0f3ddb13f6` remains historical overlap. No new scoped overlap was found in the reviewed PR delta. No PR, retirement, deployment, or master action.
+
 ## 2026-12-10 Eastern — T0-C3A isolated owner evidence
 
 - `codex/typecheck-t0c-legacy-slot-behavior-2026-12-09` is `HOLD_NAMED_CONSUMER` for independent GPT Connector review. Published witness-first baseline `b38b78054aaaa863eb80f964dc8c725addb4c64f`, exact tested candidate `4ff39dabff0bc03ef9787fe3c1ed357799df317d`, and the documentation-only receipt at the isolated head. Stage B and master publication remain held. [Receipt](typecheck-t0c3a-preparation-receipt-2026-12-10.md)

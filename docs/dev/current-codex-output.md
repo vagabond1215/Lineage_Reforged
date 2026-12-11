@@ -1,3 +1,11 @@
+## 2026-12-10 Eastern — T0-C3B responsive top bar blocker
+
+**`T0C3B_BEHAVIORAL_BLOCKED / T0C3A_PREPARATION_OWNER_CONTRACT_ACCEPTED / MASTER_PUBLICATION_HELD`**. Unversioned maintenance under DEV-0.7.9, Game `0.1.1-prealpha`, Early Pre-Alpha / First Playable and `INTEGRATED_LOOP`. Development milestone impact `none`. Game-version impact `none`. Exact tested Stage A tree `1cf367c5d3f04919612fd0fa1fa6038606e43271`. Master `a7cb6423e1d83a92404090a8002ae964e1917177`.
+
+On actual mounted `TopStatusBar`, the notifications popup crossed the left viewport edge by 28 px at 320 px and 5 px at 375 px. Pre-edit dedicated render 1/1, three retained browser witnesses passed, Legacy 12/1 at held line 1130. Stage B witness source and screenshot evidence are sealed locally. This is a documentation-only stop before the passing baseline and assertion edits. [Blocker receipt](typecheck-t0c3b-top-status-blocker-receipt-2026-12-10.md) · [Validation index](evidence/typecheck-t0c3b-top-status-blocker-validation-2026-12-10.json)
+
+The receipt captures FP-001/002/007/008/009/010/017/022, precise viewport measurements, branch disposition, and cleanup. Suggested commit `docs: record T0-C3B notification clipping blocker`. Independent Connector review is next. Production scope and master publication remain held.
+
 ## 2026-12-10 Eastern — T0-C3A persisted Legacy preparation authority
 
 **`T0C3A_CANDIDATE_READY_FOR_CONNECTOR_REVIEW / T0C3B_HELD / MASTER_PUBLICATION_HELD`**. Unversioned Stage A-only maintenance under DEV-0.7.9, Game `0.1.1-prealpha`, Early Pre-Alpha / First Playable and `INTEGRATED_LOOP`. Development milestone impact `none`. Game-version impact `none`. Master `a7cb6423e1d83a92404090a8002ae964e1917177`. On the isolated implementation branch, exact preparation `4c825ebd26656133676e7d27eeac545f916b53e1`, published and independently read-back baseline `b38b78054aaaa863eb80f964dc8c725addb4c64f`, and tested source `4ff39dabff0bc03ef9787fe3c1ed357799df317d`.

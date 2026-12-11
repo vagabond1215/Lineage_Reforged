@@ -1,3 +1,7 @@
+## 2026-12-10 Eastern — T0-C3B behavioral stop
+
+The separately authorized Stage B witness stopped before the baseline publication gate. The notification panel clips at 320 px and 375 px on the actual mounted top bar. Stage A remains accepted at `1cf367c5d3f04919612fd0fa1fa6038606e43271`. [Blocker receipt](typecheck-t0c3b-top-status-blocker-receipt-2026-12-10.md) is the current execution checkpoint for independent Connector review. Any production repair, resumed Stage B execution, and master publication require separate authorization.
+
 ## 2026-12-10 Eastern — T0-C3A execution stop and review gate
 
 The separately authorized Stage A execution is complete on the isolated branch at tested source `4ff39dabff0bc03ef9787fe3c1ed357799df317d`. [Stage A receipt](typecheck-t0c3a-preparation-receipt-2026-12-10.md) is the current execution checkpoint. Independent GPT Connector review is next. The prior two-stage work order remains authority for the held Stage B, which requires separate owner authorization. Master publication, succession, and all other routes remain held.
