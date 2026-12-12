@@ -925,7 +925,7 @@ test("launcher shell owns account meta navigation and exposes compact legacy and
   assert.match(mainMenuSource, /slot\.kind === 'manual'/);
   assert.doesNotMatch(mainMenuSource, /slot\.kind === 'manual' && slot\.hasSave/);
   assert.doesNotMatch(mainMenuSource, /disabled=\{!hasContinueSave\}/);
-  assert.match(mainMenuSource, />\s*Empty\s*</);
+  assert.match(mainMenuSource, /slot\.status === 'descendant_unsupported'\s*\?\s*'Campaign unavailable'\s*:\s*'Empty'\}/);
   assert.doesNotMatch(mainMenuSource, /\{slot\.label\}/);
   assert.match(mainMenuSource, /accountProfile\.displayName/);
   assert.match(mainMenuSource, /accountMenuOpen/);
@@ -1081,9 +1081,17 @@ test("launcher shell owns account meta navigation and exposes compact legacy and
   assert.match(appSource, /resolveEligibleHeirSources/);
   assert.match(appSource, /resolveHeirSourceById/);
   assert.match(appSource, /consumeRetiredRunInheritanceUse/);
-  assert.match(appSource, /Lineage Source Unavailable/);
-  assert.match(appSource, /appliedLegacyPreparationIds: preparationSelection\.selectedUnlockIds/);
-  assert.match(appSource, /appliedLegacyPreparationChoices: preparationSelection\.selectedChoicePayloads/);
+  assert.match(
+    readFileSync(new URL("../../apps/rpg-ui/src/game-shell/cleanEpochFirstCampaignAdapter.ts", import.meta.url), "utf8"),
+    /const source = sourceRunId \? resolveHeirSourceById\(account\.profile, sourceRunId\) : null;\s*if \(sourceRunId && !source\)\s*throw new CampaignStoreError\("conflict", "Selected lineage source is no longer available\."\);/
+  );
+  const preparationCreatorOptions = readFileSync(
+    new URL("../../apps/rpg-ui/src/game-shell/cleanEpochFirstCampaignAdapter.ts", import.meta.url), "utf8"
+  ).match(
+    /const selection = resolveLegacyPreparationSelection\(account\.profile\);[\s\S]*?const creator = this\.format === 'native_v3' \? createNativeNewGameSnapshot : createNewGameSnapshot;\s*const snapshot = creator\(form, accountId, \{([^}]*?)\s*accountProfile: account\.profile,/
+  )?.[1] ?? "";
+  assert.match(preparationCreatorOptions, /^\s*appliedLegacyPreparationIds: selection\.selectedUnlockIds,$/m);
+  assert.match(preparationCreatorOptions, /^\s*appliedLegacyPreparationChoices: selection\.selectedChoicePayloads,$/m);
   assert.match(appSource, /sourceRunId: selectedSourceRunId/);
   assert.match(appSource, /selectedHeirSource\.lineageId !== state\.form\.lineageId/);
   assert.match(appSource, /crossLineageStart: true/);
