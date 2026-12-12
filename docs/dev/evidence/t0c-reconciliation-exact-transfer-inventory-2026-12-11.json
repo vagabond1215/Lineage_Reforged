@@ -1,0 +1,404 @@
+{
+  "status": "CONNECTOR_STATIC_RECONCILIATION_MAP_COMPLETE_LOCAL_EXECUTION_HELD",
+  "date_eastern": "2026-12-11",
+  "common_master": "a7cb6423e1d83a92404090a8002ae964e1917177",
+  "current_master": "c1e9b51e0b0b0e0a736464ff2738b3fa253e20d2",
+  "old_t0c": "b204ab7d817f015127e9434e7a1aa85ddedee66d",
+  "accepted_r1": "b7ff282ecd9286b34607dbee8b13f97f0463027a",
+  "preparation_branch": "gpt/typecheck-t0c-reconciliation-preparation-2026-12-11",
+  "method": "new isolated local branch from exact preparation, non-fast-forward two-parent merge of old T0-C, resolve only four coordination paths to exact preparation versions, verify complete tree before commit; no existing ref moves",
+  "expected_merge_delta_from_preparation": [
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c-legacy-slot-behavior.html",
+      "blob": "04e056c1e533deed7b2f4c61973665809cc91a45",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c-legacy-slot-behavior.tsx",
+      "blob": "7095bd9a2d0f92d4920d74951f0daab0c26c9cfd",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c2-lineage-source-authority.html",
+      "blob": "746822b13021158c10b48298200d472252ef9761",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c2-lineage-source-authority.tsx",
+      "blob": "8457a40f5e720b4b934675b9456335a352574d99",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c3-preparation-authority.html",
+      "blob": "2e2af87f4a2bc92aff3c322d3eb70e6dbef70d1a",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c3-preparation-authority.tsx",
+      "blob": "fdc4f723db7a6e8aadcff0ad5cdb9d9fd2b55c56",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "apps/rpg-ui/tests/t0c-legacy-slot-browser-qa.py",
+      "blob": "fd253fa131b6af97e7a322bfec0dbbd94a875ae3",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "apps/rpg-ui/tests/t0c2-lineage-source-browser-qa.py",
+      "blob": "359b5fe69ad80c27b538ed660bfafa494e9ea8a0",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "apps/rpg-ui/tests/t0c3-preparation-browser-qa.py",
+      "blob": "99e6d5f852e5aac8519c31916614545d626d83bf",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "docs/dev/evidence/hosted-consolidation-t0b1-publication-readback-2026-12-09.md",
+      "blob": "c5983cfaada5f461ad0ee9beb593b235af1e11f5",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "docs/dev/evidence/typecheck-t0b1-master-connector-review-2026-12-09.md",
+      "blob": "f866ff9e1a41e2bb4462e4ffdef62322200a967f",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "docs/dev/evidence/typecheck-t0c-connector-review-and-t0c2-source-map-2026-12-09.md",
+      "blob": "99f367a14c547e3ee6c9eb594312a4356b6eddc5",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "docs/dev/evidence/typecheck-t0c-legacy-slot-validation-2026-12-09.json",
+      "blob": "97a28bc859741b50b821b356f54159c802a31497",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "docs/dev/evidence/typecheck-t0c2-connector-review-2026-12-09.md",
+      "blob": "a3ee6db21e133a7d25241f849ccc93acbb03a1e6",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "docs/dev/evidence/typecheck-t0c2-lineage-source-validation-2026-12-09.json",
+      "blob": "f5b7bd5bcd6df29132c023e1029973298f7c76d3",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "docs/dev/evidence/typecheck-t0c2-retirement-reachability-reconciliation-2026-12-09.md",
+      "blob": "9f4a3d764b5202b562e743e29ff9d6c00eb8eb7d",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "docs/dev/evidence/typecheck-t0c3-remaining-assertion-inventory-2026-12-09.md",
+      "blob": "dbd1c6e19b217a5c35e849ca0c62cc81eb796b7d",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "docs/dev/evidence/typecheck-t0c3a-preparation-validation-2026-12-10.json",
+      "blob": "261187c6e9df031a3e9409d6062a45d9468ee882",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "docs/dev/evidence/typecheck-t0c3b-top-status-blocker-validation-2026-12-10.json",
+      "blob": "36d717e9ed70c6e517865f10a3402309ed4b9d44",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "docs/dev/typecheck-t0c-legacy-slot-baseline-2026-12-09.md",
+      "blob": "fcf199bec88ce64b5bf53fc5c83fbb8d1a2f8694",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "docs/dev/typecheck-t0c-legacy-slot-behavior-receipt-2026-12-09.md",
+      "blob": "41ddd5a289c8d4ee00232532c7b3ac3715f8f41e",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "docs/dev/typecheck-t0c-legacy-slot-behavior-work-order-2026-12-09.md",
+      "blob": "53ae64f17781dfdd5794ebe67a627e76cad48f5b",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "docs/dev/typecheck-t0c2-lineage-source-baseline-2026-12-09.md",
+      "blob": "4a88f2a98d091f309b49eff1cae6a329e293ab71",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "docs/dev/typecheck-t0c2-lineage-source-receipt-2026-12-09.md",
+      "blob": "646b0ac7a1c01f2594894dedf901ff6cbb0a65bd",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "docs/dev/typecheck-t0c2-lineage-source-work-order-2026-12-09.md",
+      "blob": "f573e57f201bb75aeb6b7f274732a185d4f2d654",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "docs/dev/typecheck-t0c3-remaining-assertions-work-order-2026-12-09.md",
+      "blob": "a53d0044f5ec9746d924037dcda791992a2a563f",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "docs/dev/typecheck-t0c3a-preparation-baseline-2026-12-10.md",
+      "blob": "e3556f002980b1baa9ead60cf68c409092034b62",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "docs/dev/typecheck-t0c3a-preparation-receipt-2026-12-10.md",
+      "blob": "3f89fa67f1b299e46ed12b57820fff3fe4afc6fe",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "docs/dev/typecheck-t0c3b-top-status-blocker-receipt-2026-12-10.md",
+      "blob": "67f34d0608650deb4fd64f9e5066fdc81044bc8b",
+      "prior_blob": null,
+      "action": "add_exact"
+    },
+    {
+      "path": "tests/unit/legacy-ledger-presentation.test.mjs",
+      "blob": "be6e1bfca004ede99ebf3a519c16c4bb3f3cf115",
+      "prior_blob": "1a9e2a9b25e13dc6aa3738eedd9a1178163e3eec",
+      "action": "replace_exact"
+    }
+  ],
+  "coordination_conflicts": [
+    {
+      "path": "docs/dev/branch-disposition-register.md",
+      "common_blob": "44c6ff90f699ac839d98dfaa8716bc64b422e958",
+      "old_blob": "315df6951f69404474339a4c2ab45c7d6ca6d43f",
+      "r1_blob": "85bda85b68ccfcc68e0a2db8e2c0ca63fe2bc83d",
+      "resolution": "retain exact new preparation version; old full blob and ancestry retained via second parent"
+    },
+    {
+      "path": "docs/dev/current-codex-output.md",
+      "common_blob": "d801759e1b510e6fa85004fd2520d6ac2e0a685b",
+      "old_blob": "69ff89cf2c6bee3f2dd91e019b4dfd08ac900133",
+      "r1_blob": "78db9fd5d297429d4f4d805893b4fbc17114ae2a",
+      "resolution": "retain exact new preparation version; old full blob and ancestry retained via second parent"
+    },
+    {
+      "path": "docs/dev/current-codex-prompt.md",
+      "common_blob": "f14bef09d869c6f56b3a995b9b1f1e3200abddbc",
+      "old_blob": "e63a274a21970fa0c1943a44587884117dfb0994",
+      "r1_blob": "99afb15cb344c5609a3f7c2239ada5570eaa7360",
+      "resolution": "retain exact new preparation version; old full blob and ancestry retained via second parent"
+    },
+    {
+      "path": "docs/dev/current-gpt-handoff.md",
+      "common_blob": "3b72d4e22e0b6f5aaf18dc3bd74cd1e88fed0827",
+      "old_blob": "db5e6559d1196f64aa7f7596adab9276a4f80eab",
+      "r1_blob": "35f72ff96febff489608b5dcce1f1af30fb5b920",
+      "resolution": "retain exact new preparation version; old full blob and ancestry retained via second parent"
+    }
+  ],
+  "preserve_current_master_and_r1_only_paths": [
+    {
+      "path": "README.md",
+      "blob": "a26d966d11773b29fc9a61c05f63b427c305ab85"
+    },
+    {
+      "path": "apps/rpg-ui/src/components/NotificationBell.tsx",
+      "blob": "fa06ec0ad22a16b020b77e45db259305d05c5ee0"
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c3-top-status-layout.html",
+      "blob": "897a050644cfd5bede3e865374f3125d86ffb13f"
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c3-top-status-layout.tsx",
+      "blob": "c36cf205bd2774be1a5f7f0ae054aaf0fdbd5ffa"
+    },
+    {
+      "path": "apps/rpg-ui/tests/t0c3-top-status-browser-qa.py",
+      "blob": "abcb7b0fd781f1815d3a908b4ee015424494b751"
+    },
+    {
+      "path": "docs/design/current-planning-anchor-reconciliation.md",
+      "blob": "70fd7ec5385b62a13b9e209929a9e3e23fe7fbfa"
+    },
+    {
+      "path": "docs/design/planning-history-through-2026-12-09.md",
+      "blob": "d75c79ebca096f015eb95edb2f9652ba422f92b7"
+    },
+    {
+      "path": "docs/dev/codex-output-history-through-2026-12-09.md",
+      "blob": "d801759e1b510e6fa85004fd2520d6ac2e0a685b"
+    },
+    {
+      "path": "docs/dev/codex-prompt-history-through-2026-12-09.md",
+      "blob": "f14bef09d869c6f56b3a995b9b1f1e3200abddbc"
+    },
+    {
+      "path": "docs/dev/codex-sequenced-implementation-plan.md",
+      "blob": "5f1146781c988abc2f19fe22f7a6d66fc9e2a81f"
+    },
+    {
+      "path": "docs/dev/evidence/t0c3b-r1-green-2026-12-11.json",
+      "blob": "93e492a83d0d535eb6d7a5e5b0864afa6c4cfbb2"
+    },
+    {
+      "path": "docs/dev/evidence/t0c3b-r1-red-2026-12-11.json",
+      "blob": "ce2ca75da9f9326b4cc0f21c2eb190aac47eb26b"
+    },
+    {
+      "path": "docs/dev/gpt-handoff-history-through-2026-12-09.md",
+      "blob": "3b72d4e22e0b6f5aaf18dc3bd74cd1e88fed0827"
+    },
+    {
+      "path": "docs/dev/historical-version-and-deferred-route-register.md",
+      "blob": "6b87dae8b6a9448ad189d91ec0411e28451905a9"
+    },
+    {
+      "path": "docs/dev/project-roadmap.md",
+      "blob": "26802efceca996ed185a0e1c251c05f0144a2162"
+    },
+    {
+      "path": "docs/dev/project-vision-and-continuity-brief.md",
+      "blob": "6c09e5aba18862031f58cf2cd263f10e20e6a798"
+    },
+    {
+      "path": "docs/dev/t0c3b-notification-containment-repair-work-order-2026-12-11.md",
+      "blob": "e61e8b797b238afccffebf1623222e7677fbc4b8"
+    },
+    {
+      "path": "docs/dev/t0c3b-r1-notification-containment-2026-12-11.md",
+      "blob": "3135c2e0c4344be0e0b464762dc30924458c41ff"
+    },
+    {
+      "path": "docs/dev/ui-retirement-2026-12-11.md",
+      "blob": "0933fbee77d4357428cf2447b62ef392e022c9ae"
+    }
+  ],
+  "expected_executable_changes_from_current_master": [
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c-legacy-slot-behavior.html",
+      "blob": "04e056c1e533deed7b2f4c61973665809cc91a45"
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c-legacy-slot-behavior.tsx",
+      "blob": "7095bd9a2d0f92d4920d74951f0daab0c26c9cfd"
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c2-lineage-source-authority.html",
+      "blob": "746822b13021158c10b48298200d472252ef9761"
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c2-lineage-source-authority.tsx",
+      "blob": "8457a40f5e720b4b934675b9456335a352574d99"
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c3-preparation-authority.html",
+      "blob": "2e2af87f4a2bc92aff3c322d3eb70e6dbef70d1a"
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c3-preparation-authority.tsx",
+      "blob": "fdc4f723db7a6e8aadcff0ad5cdb9d9fd2b55c56"
+    },
+    {
+      "path": "apps/rpg-ui/tests/t0c-legacy-slot-browser-qa.py",
+      "blob": "fd253fa131b6af97e7a322bfec0dbbd94a875ae3"
+    },
+    {
+      "path": "apps/rpg-ui/tests/t0c2-lineage-source-browser-qa.py",
+      "blob": "359b5fe69ad80c27b538ed660bfafa494e9ea8a0"
+    },
+    {
+      "path": "apps/rpg-ui/tests/t0c3-preparation-browser-qa.py",
+      "blob": "99e6d5f852e5aac8519c31916614545d626d83bf"
+    },
+    {
+      "path": "tests/unit/legacy-ledger-presentation.test.mjs",
+      "blob": "be6e1bfca004ede99ebf3a519c16c4bb3f3cf115"
+    },
+    {
+      "path": "apps/rpg-ui/src/components/NotificationBell.tsx",
+      "blob": "fa06ec0ad22a16b020b77e45db259305d05c5ee0"
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c3-top-status-layout.html",
+      "blob": "897a050644cfd5bede3e865374f3125d86ffb13f"
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c3-top-status-layout.tsx",
+      "blob": "c36cf205bd2774be1a5f7f0ae054aaf0fdbd5ffa"
+    },
+    {
+      "path": "apps/rpg-ui/tests/t0c3-top-status-browser-qa.py",
+      "blob": "abcb7b0fd781f1815d3a908b4ee015424494b751"
+    }
+  ],
+  "static_tail": {
+    "test_blob": "be6e1bfca004ede99ebf3a519c16c4bb3f3cf115",
+    "parsed": 66,
+    "matching": 65,
+    "mismatch": {
+      "line": 1130,
+      "pattern": "overflow-x-auto pb-1"
+    },
+    "proposed_checks": [
+      "stylesheet import",
+      "grid markup",
+      "absence of overflow-x-auto",
+      "base grid areas",
+      "640px grid areas",
+      "1100px grid areas"
+    ],
+    "all_proposed_source_checks_match": true
+  },
+  "custody": {
+    "prior_reported_entries_and_readbacks": 1921,
+    "additional_r1_receipt_records": "verify exact count/hash/nonoverlap locally",
+    "overlapping_baseline_subsets": "36/50/63, R1 red108/green144 within final454; not additive"
+  },
+  "pr_scope": {
+    "open_count": 79,
+    "reviewed_changed_filenames": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "related_layout": [
+      8,
+      9,
+      15,
+      16
+    ],
+    "no_scoped_head_pr": true,
+    "limitation": "not exhaustive changed-file inspection of unrelated PRs"
+  },
+  "validation": "Git trees, source predicates and published index comparisons only; no executable local validation performed"
+}

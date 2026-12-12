@@ -1,3 +1,7 @@
+## 11 December 2026 — Connector reconciliation handoff
+
+T0C3B_R1_CONNECTOR_SCOPED_REVIEW_PASS / T0C3B_R1_NOTIFICATION_CONTAINMENT_ACCEPTED / T0C_RECONCILIATION_CONNECTOR_PREPARED. Current master c1e9b51e0b0b0e0a736464ff2738b3fa253e20d2; R1 b7ff282ecd9286b34607dbee8b13f97f0463027a; old T0-C b204ab7d817f015127e9434e7a1aa85ddedee66d. Four genuine coordination conflicts only; exact 30-path transfer, no executable conflicts. [Inventory](evidence/t0c-reconciliation-exact-transfer-inventory-2026-12-11.json) and [order](typecheck-t0c-reconciliation-and-final-assertion-work-order-2026-12-11.md) preserve both histories and current December 11 authority. Static 65/66, one remaining line1130; fresh combined passing witness baseline required. Next local Codex after owner authorization; master held. 1921 reported prior records plus subsequent R1 publication records to verify locally.
+
 ## 11 December 2026 — T0-C3B-R1 isolated stop
 
 [Receipt and checks](t0c3b-r1-notification-containment-2026-12-11.md) · `codex/t0c3b-notification-containment-repair-2026-12-11` · tested and fetched `62a2f19e0d6b5cfb565ae50024be461e6fac9481`. **T0C3B_R1_CANDIDATE_READY_FOR_CONNECTOR_REVIEW / T0C3B_ASSERTION_HELD / MASTER_PUBLICATION_HELD**. Keep repair and preparation for independent Connector review. No active execution order. Preserve T0-C and original prep pending separate reconciliation authority, U3 pending its protected consumer and historical PRs pending individual review. No integration or retirement.

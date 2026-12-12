@@ -1,3 +1,8 @@
+## 2026-12-11 Eastern — T0-C exact reconciliation preparation
+
+- `gpt/typecheck-t0c-reconciliation-preparation-2026-12-11` is HOLD_NAMED_CONSUMER for local reconciliation authorization and execution, rooted at R1 b7ff282ecd9286b34607dbee8b13f97f0463027a. [Order](typecheck-t0c-reconciliation-and-final-assertion-work-order-2026-12-11.md). Proposed new Codex isolated two-parent lineage; no existing branch mutation. Review preparation at candidate receipt, then separate lifecycle gate.
+- R1 b7ff282ecd9286b34607dbee8b13f97f0463027a scoped Connector accepted; original T0-C b204ab7d817f015127e9434e7a1aa85ddedee66d and both preparation refs retained as named provenance/consumers until reconciliation and later integration review. Protected U3 unchanged. Current master c1e9b51e0b0b0e0a736464ff2738b3fa253e20d2 and December 11 archives retained; no branch retirement, PR or deployment action. Historical #8–16 retain individual review boundaries.
+
 ## 11 December 2026 — T0-C3B-R1 isolated stop
 
 [Receipt and checks](t0c3b-r1-notification-containment-2026-12-11.md) · `codex/t0c3b-notification-containment-repair-2026-12-11` · tested and fetched `62a2f19e0d6b5cfb565ae50024be461e6fac9481`. **T0C3B_R1_CANDIDATE_READY_FOR_CONNECTOR_REVIEW / T0C3B_ASSERTION_HELD / MASTER_PUBLICATION_HELD**. Keep repair and preparation for independent Connector review. No active execution order. Preserve T0-C and original prep pending separate reconciliation authority, U3 pending its protected consumer and historical PRs pending individual review. No integration or retirement.
