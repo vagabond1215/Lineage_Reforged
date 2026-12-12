@@ -1,3 +1,7 @@
+## 12 December 2026 — T0-C reconciliation stop
+
+**T0C3_BEHAVIOR_TEST_CANDIDATE_READY_FOR_CONNECTOR_REVIEW / T0C_RECONCILED / MASTER_PUBLICATION_HELD**. [Receipt and validation](t0c-reconciled-receipt-2026-12-12.md) · `codex/typecheck-t0c-reconciliation-2026-12-11` · tested and fetched `aed2493e34c1d78befc6cfa62f35e021de9e15a3`. Independent Connector review next. No active execution order. Preserve both historical lineages and preparations pending separate integration review, U3 pending its named consumer and historical PRs pending individual review. No master publication or retirement.
+
 ## 2026-12-11 Eastern — T0-C exact reconciliation preparation
 
 - `gpt/typecheck-t0c-reconciliation-preparation-2026-12-11` is HOLD_NAMED_CONSUMER for local reconciliation authorization and execution, rooted at R1 b7ff282ecd9286b34607dbee8b13f97f0463027a. [Order](typecheck-t0c-reconciliation-and-final-assertion-work-order-2026-12-11.md). Proposed new Codex isolated two-parent lineage; no existing branch mutation. Review preparation at candidate receipt, then separate lifecycle gate.

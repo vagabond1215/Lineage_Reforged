@@ -1,3 +1,7 @@
+## 12 December 2026 — T0-C reconciliation stop
+
+**T0C3_BEHAVIOR_TEST_CANDIDATE_READY_FOR_CONNECTOR_REVIEW / T0C_RECONCILED / MASTER_PUBLICATION_HELD**. [Receipt and validation](t0c-reconciled-receipt-2026-12-12.md) · `codex/typecheck-t0c-reconciliation-2026-12-11` · tested and fetched `aed2493e34c1d78befc6cfa62f35e021de9e15a3`. Independent Connector review next. No active execution order. Preserve both historical lineages and preparations pending separate integration review, U3 pending its named consumer and historical PRs pending individual review. No master publication or retirement.
+
 ## 11 December 2026 — proposed reconciled T0-C completion
 
 **T0C_RECONCILIATION_CONNECTOR_PREPARED / LOCAL_EXECUTION_HELD / MASTER_PUBLICATION_HELD.** No active implementation order. Upon separate owner authorization execute [reconciliation and final assertion](typecheck-t0c-reconciliation-and-final-assertion-work-order-2026-12-11.md) from exact new preparation head. Verify two-parent isolated merge, exact 30-path transfer, passing combined behavioral baseline and remote readback before the one remaining assertion edit. Preserve R1, original T0-C, master and protected U3. Stop at isolated candidate/receipt for independent review; no integration to master.
