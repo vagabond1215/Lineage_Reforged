@@ -1,0 +1,965 @@
+{
+  "stage": "green",
+  "preparation": "b69b3f2cbf631bac4ca39bb33e6f69bc786c53a2",
+  "master": "c1e9b51e0b0b0e0a736464ff2738b3fa253e20d2",
+  "priorStageB": "b204ab7d817f015127e9434e7a1aa85ddedee66d",
+  "original": {
+    "apps/rpg-ui/tests/fixtures/t0c3-top-status-layout.html": {
+      "sha256": "b9cba2ca5babe9a652cddc422192a08461c674a113ca1e620dc35841a0aab7b8",
+      "git_blob": "897a050644cfd5bede3e865374f3125d86ffb13f",
+      "retained": "witness-source/t0c3-top-status-layout.html"
+    },
+    "apps/rpg-ui/tests/fixtures/t0c3-top-status-layout.tsx": {
+      "sha256": "9ed230ca0eed08d0c4520f7cdc4f9cbe996dd6cbfea47a41c819a3b3177c2369",
+      "git_blob": "c3280e163c7f488fbe78620dfdb23be6992baf15",
+      "retained": "witness-source/t0c3-top-status-layout.tsx"
+    },
+    "apps/rpg-ui/tests/t0c3-top-status-browser-qa.py": {
+      "sha256": "27c8c6138a9b304fbf1ca769b6f8b1c3bdc2c7a5f398d99093b1ac78e61f5578",
+      "git_blob": "66194f520d2539bd35896a9e1432e8dd177701ec",
+      "retained": "witness-source/t0c3-top-status-browser-qa.py"
+    }
+  },
+  "originalDriverSetup": "Byte-exact driver in ignored runtime with two current shared helpers and isolated creator dependency 359b5fe69ad80c27b538ed660bfafa494e9ea8a0. No T0-C2 files added to branch.",
+  "cwd": "C:\\Codex\\EoL",
+  "appCwd": [
+    "navigation",
+    "top-status-render"
+  ],
+  "commands": {
+    "arcane": {
+      "argv": [
+        "node",
+        "--import",
+        "./tests/helpers/projection-relative-ts-resolver.mjs",
+        "--test",
+        "tests/unit/arcane-compendium-codex.test.mjs"
+      ],
+      "exit": 0,
+      "stdout_sha256": "5ce69177f9bcd337bf2bc606a16e8147e43eea02cbb6c8f5d4d0506c16fa29b6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "control-fresh": {
+      "argv": [
+        "node",
+        "--test",
+        "tests/unit/projection-relative-ts-resolver.test.mjs"
+      ],
+      "exit": 0,
+      "stdout_sha256": "962646d7b9d299adf6ec12e72b557c986cee5270143dda85f5ae4b2e6eedd17f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "coordinate-tests": {
+      "argv": [
+        "node",
+        "--test",
+        "tests/unit/world-coordinate-geometry.test.mjs",
+        "tests/unit/legacy-hex-forward-gate.test.mjs",
+        "tests/unit/kaelvar-five-region-candidate-audit.test.mjs"
+      ],
+      "exit": 0,
+      "stdout_sha256": "8e30b0c1da8be58b229144e88a21adc61dc10143549014f5cbec6880f344855d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "environment": {
+      "argv": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "import fs from 'node:fs';import {createRequire} from 'node:module';import {createHash} from 'node:crypto';const req=createRequire(import.meta.resolve('./apps/rpg-ui/package.json'));const real=p=>fs.realpathSync(p);const digest=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');const lock=JSON.parse(fs.readFileSync('apps/rpg-ui/package-lock.json'));const pkg=JSON.parse(fs.readFileSync('apps/rpg-ui/package.json'));const deps=Object.keys({...pkg.dependencies,...pkg.devDependencies});console.log(JSON.stringify({node:process.version,executable:real(process.execPath),platform:process.platform,architecture:process.arch,rootModules:real('node_modules'),appModules:real('apps/rpg-ui/node_modules'),typescript:req('typescript/package.json').version,apiSha256:digest(req.resolve('typescript/lib/typescript.js')),tscShimSha256:digest(req.resolve('typescript/bin/tsc')),tscJsSha256:digest(req.resolve('typescript/lib/_tsc.js')),vite:req('vite/package.json').version,locked:deps.map(x=>[x,JSON.parse(fs.readFileSync('apps/rpg-ui/node_modules/'+x+'/package.json')).version,lock.packages['node_modules/'+x].version]),nodeOptions:process.env.NODE_OPTIONS??null,nodePath:process.env.NODE_PATH??null},null,2));"
+      ],
+      "exit": 0,
+      "stdout_sha256": "02c2ea3f04f4968e7f4d0329fdadcfcd3c22860bb167b750cbef1a14bb0852ce",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "focused-candidate": {
+      "argv": [
+        "node",
+        "--import",
+        "./tests/helpers/projection-relative-ts-resolver.mjs",
+        "--test",
+        "tests/unit/app-shell-content-classes.test.mjs",
+        "tests/unit/launcher-auth.test.mjs",
+        "tests/unit/legacy-ledger-presentation.test.mjs",
+        "tests/unit/arcane-compendium-codex.test.mjs",
+        "tests/unit/chronicle-run-end-summary-presentation.test.mjs",
+        "tests/unit/player-activity-selection-characterization.test.mjs",
+        "tests/unit/player-quest-tracking-characterization.test.mjs"
+      ],
+      "exit": 1,
+      "stdout_sha256": "a0ffa84053deca412343a9605b5b1aed59ee7f112fef53ad2f376e3bacc5587b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fresh-ui-build": {
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "npm run ui:build"
+      ],
+      "exit": 2,
+      "stdout_sha256": "f5548a4910e0ce7f38059c92bab9fd6be1bcd4a25cc4ec1730ce3866d275ee05",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "geography-guard": {
+      "argv": [
+        "node",
+        "scripts/check-no-new-hex-dependencies.mjs",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout_sha256": "2a5b77b6350b3386fc1072899a4830d2c30922259b2e60f7e8d311d62a4c3d0e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "legacy": {
+      "argv": [
+        "node",
+        "--import",
+        "./tests/helpers/projection-relative-ts-resolver.mjs",
+        "--test",
+        "tests/unit/legacy-ledger-presentation.test.mjs"
+      ],
+      "exit": 1,
+      "stdout_sha256": "d394235fc281e08369c5ff83305be16e19767af1b0a60cfadc85b07fa05465a7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "locality-ecology": {
+      "argv": [
+        "node",
+        "scripts/kaelvar-five-region-candidate-audit.mjs",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout_sha256": "ba2e9cd0073b60902bac2f565c1b9d0b666b5810640a9b426d27b9b49cda24d6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "navigation": {
+      "argv": [
+        "node",
+        "--test",
+        "tests/mobile-shell-navigation.test.mjs"
+      ],
+      "exit": 0,
+      "stdout_sha256": "75735dd64897a56dbef27c3b32e93f57710cfc7f68fa693312c8846e2835c2fe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "npm-version": {
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "npm --version"
+      ],
+      "exit": 0,
+      "stdout_sha256": "65466efd91a849afafa7c83a3065dce3ab1c73926dde1e0ba21184ba510d25b5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pair-bare": {
+      "argv": [
+        "node",
+        "--test",
+        "tests/unit/arcane-compendium-codex.test.mjs",
+        "tests/unit/legacy-ledger-presentation.test.mjs"
+      ],
+      "exit": 1,
+      "stdout_sha256": "3f0c2370cb31465f530bea525301728a8077f230f12e75db7a198ef93c679ee0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pair-candidate": {
+      "argv": [
+        "node",
+        "--import",
+        "./tests/helpers/projection-relative-ts-resolver.mjs",
+        "--test",
+        "tests/unit/arcane-compendium-codex.test.mjs",
+        "tests/unit/legacy-ledger-presentation.test.mjs"
+      ],
+      "exit": 1,
+      "stdout_sha256": "f4c08ac8263922e9838124f3f76e54e0787aa6e8643da4fbe7dfad43e646079b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "root-discovery": {
+      "argv": [
+        "node",
+        "--expose-internals",
+        "--input-type=commonjs",
+        "-e",
+        "const {kDefaultPattern}=require('internal/test_runner/utils');const {Glob}=require('internal/fs/glob');const files=new Glob([kDefaultPattern],{__proto__:null,cwd:process.cwd(),exclude:name=>name==='node_modules'}).globSync().sort();console.log(JSON.stringify({pattern:kDefaultPattern,files},null,2));"
+      ],
+      "exit": 0,
+      "stdout_sha256": "096a137db69f4eaac25d0267f11ac63645c2be63cca72fd949e7f32032b411ac",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "top-status-render": {
+      "argv": [
+        "node",
+        "--test",
+        "tests/top-status-bar-render.test.mjs"
+      ],
+      "exit": 0,
+      "stdout_sha256": "68ab91147a4ed6c3f4d6bfd31841e3cba17195ff3aa66c7deef9b92d4c21e02d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "top-status": {
+      "argv": [
+        "C:\\Python314\\python.exe",
+        "C:\\Codex\\EoL\\apps\\rpg-ui\\tests\\t0c3-top-status-browser-qa.py",
+        "http://127.0.0.1:41936",
+        "C:\\Codex\\EoL\\.codex-local\\t0c3b-r1-01a26826\\green\\top-status-screenshots"
+      ],
+      "exit": 0,
+      "stdout_sha256": "012a5eca043bdb2ddd9f5335d7ef48ea00f32a3cab63605e53569717465956fc",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "v8-worker-pins": {
+      "argv": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "import { verifyWorldWorkSource } from './apps/rpg-ui/build/first-world-work-source-v8.mjs';const v=verifyWorldWorkSource();console.log(JSON.stringify({count:v.count,sourceFingerprint:v.sourceFingerprint,workerCount:v.workerSource.bytes.size,workerFingerprint:v.workerSource.runtimeFingerprint}));"
+      ],
+      "exit": 0,
+      "stdout_sha256": "949462d2d9e9dd96d04b0fb255ccc7d6e8981d9bc8c3be656d87fdf9bae6b130",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "counts_pass_fail_exit": {
+    "legacy": [
+      12,
+      1,
+      1
+    ],
+    "arcane": [
+      3,
+      0,
+      0
+    ],
+    "pair-candidate": [
+      15,
+      1,
+      1
+    ],
+    "pair-bare": [
+      0,
+      2,
+      1
+    ],
+    "focused-candidate": [
+      48,
+      3,
+      1
+    ],
+    "control-fresh": [
+      4,
+      0,
+      0
+    ],
+    "coordinate-tests": [
+      22,
+      0,
+      0
+    ],
+    "navigation": [
+      2,
+      0,
+      0
+    ],
+    "top-status-render": [
+      1,
+      0,
+      0
+    ]
+  },
+  "legacyFailure": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression />\\s*Empty\\s*</. Input: legacy-ledger-presentation.test.mjs:928:10",
+  "bare": [
+    "Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Codex\\EoL\\apps\\rpg-ui\\src\\game-shell\\nativeSelectedCharacter.js' imported from C:\\Codex\\EoL\\apps\\rpg-ui\\src\\runtime\\uiViewModel.ts",
+    "Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Codex\\EoL\\apps\\rpg-ui\\src\\game-shell\\nativeSelectedCharacter.js' imported from C:\\Codex\\EoL\\apps\\rpg-ui\\src\\runtime\\uiViewModel.ts"
+  ],
+  "digests": [
+    {
+      "actual": "69041851185180d8a7e65d4287bc2fb768d94a7e43dbb4741ac9989e89f13374",
+      "expected": "7dfaac848258b810a7ffe4cb5d6df26aea4a84440aef3e92105fb2ca269db55e"
+    },
+    {
+      "actual": "5d018718b149dba5723a9e8d0a8a052f586327704b3337ebcfa600320c7c914e",
+      "expected": "0a60952d4b9c001bc9147ba32dfb48f84f00543ed0d1854fd0c7f03bd8118687"
+    }
+  ],
+  "compiler": {
+    "exit": 2,
+    "diagnostics": 107,
+    "signatures": 69,
+    "paths": 19,
+    "ordered_records_equal": true,
+    "stdout_sha256": "f5548a4910e0ce7f38059c92bab9fd6be1bcd4a25cc4ec1730ce3866d275ee05"
+  },
+  "environment": {
+    "node": "v24.14.1",
+    "executable": "C:\\Program Files\\nodejs\\node.exe",
+    "platform": "win32",
+    "architecture": "x64",
+    "rootModules": "C:\\Codex\\EoL\\node_modules",
+    "appModules": "C:\\Codex\\EoL\\apps\\rpg-ui\\node_modules",
+    "typescript": "5.9.3",
+    "apiSha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+    "tscShimSha256": "8d5fa5bd883fec0979fc2004f1fe1d99aef40570155d550eadc0b03b55513bf0",
+    "tscJsSha256": "e8f349eabd48486bdb2bf9dc1a00c89d58297270c54b745838879e2859194419",
+    "vite": "8.0.0",
+    "locked": [
+      [
+        "react",
+        "18.3.1",
+        "18.3.1"
+      ],
+      [
+        "react-dom",
+        "18.3.1",
+        "18.3.1"
+      ],
+      [
+        "@cloudflare/vite-plugin",
+        "1.37.1",
+        "1.37.1"
+      ],
+      [
+        "@cloudflare/workers-types",
+        "4.20260515.1",
+        "4.20260515.1"
+      ],
+      [
+        "@openai/sites-vite-plugin",
+        "0.2.0",
+        "0.2.0"
+      ],
+      [
+        "@types/node",
+        "22.19.19",
+        "22.19.19"
+      ],
+      [
+        "@types/react",
+        "18.3.28",
+        "18.3.28"
+      ],
+      [
+        "@types/react-dom",
+        "18.3.7",
+        "18.3.7"
+      ],
+      [
+        "@vitejs/plugin-react",
+        "6.1.1",
+        "6.1.1"
+      ],
+      [
+        "autoprefixer",
+        "10.4.27",
+        "10.4.27"
+      ],
+      [
+        "postcss",
+        "8.5.8",
+        "8.5.8"
+      ],
+      [
+        "tailwindcss",
+        "3.4.19",
+        "3.4.19"
+      ],
+      [
+        "typescript",
+        "5.9.3",
+        "5.9.3"
+      ],
+      [
+        "vite",
+        "8.0.0",
+        "8.0.0"
+      ],
+      [
+        "wrangler",
+        "4.92.0",
+        "4.92.0"
+      ]
+    ],
+    "nodeOptions": null,
+    "nodePath": null
+  },
+  "pins": {
+    "count": 43,
+    "sourceFingerprint": "sha256:413d9771fbbfbe92ef2cdb917200bd0e35c923700c1583e4ef96d44e1f7db135",
+    "workerCount": 50,
+    "workerFingerprint": "sha256:63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437"
+  },
+  "geometry_left_right_top_bottom": {
+    "ordinary320": [
+      12,
+      300,
+      62,
+      240.5
+    ],
+    "ordinary375": [
+      35,
+      355,
+      62,
+      240.5
+    ],
+    "ordinary639": [
+      259,
+      579,
+      62,
+      240.5
+    ],
+    "ordinary640": [
+      260,
+      580,
+      62,
+      240.5
+    ],
+    "ordinary641": [
+      261,
+      581,
+      62,
+      240.5
+    ],
+    "ordinary1099": [
+      719,
+      1039,
+      62,
+      240.5
+    ],
+    "ordinary1100": [
+      720,
+      1040,
+      62,
+      240.5
+    ],
+    "ordinary1101": [
+      721,
+      1041,
+      62,
+      240.5
+    ],
+    "ordinary1440": [
+      1060,
+      1380,
+      62,
+      240.5
+    ],
+    "injected320": [
+      12,
+      300,
+      62,
+      132
+    ],
+    "injected375": [
+      35,
+      355,
+      62,
+      132
+    ],
+    "injected639": [
+      259,
+      579,
+      62,
+      132
+    ],
+    "injected640": [
+      260,
+      580,
+      62,
+      132
+    ],
+    "injected641": [
+      261,
+      581,
+      62,
+      132
+    ],
+    "injected1099": [
+      719,
+      1039,
+      62,
+      132
+    ],
+    "injected1100": [
+      720,
+      1040,
+      62,
+      132
+    ],
+    "injected1101": [
+      721,
+      1041,
+      62,
+      132
+    ],
+    "injected1440": [
+      1060,
+      1380,
+      62,
+      132
+    ]
+  },
+  "browser": {
+    "observations": 18,
+    "failures": []
+  },
+  "manifest": "C:\\Codex\\EoL\\.codex-local\\t0c3b-r1-01a26826\\green-SHA256.txt",
+  "entries": 144,
+  "sha256": "e5ba2cf46ca96cbb98bb92b2504bd6d9163be2e745e7f3d3e90030e4356ae51d",
+  "ordinary_resize": [
+    {
+      "x": 1060,
+      "y": 62,
+      "width": 320,
+      "height": 178.5,
+      "top": 62,
+      "right": 1380,
+      "bottom": 240.5,
+      "left": 1060,
+      "viewportWidth": 1440,
+      "viewportHeight": 1000,
+      "documentScrollWidth": 1440,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    },
+    {
+      "x": 719,
+      "y": 62,
+      "width": 320,
+      "height": 178.5,
+      "top": 62,
+      "right": 1039,
+      "bottom": 240.5,
+      "left": 719,
+      "viewportWidth": 1099,
+      "viewportHeight": 800,
+      "documentScrollWidth": 1099,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    },
+    {
+      "x": 260,
+      "y": 62,
+      "width": 320,
+      "height": 178.5,
+      "top": 62,
+      "right": 580,
+      "bottom": 240.5,
+      "left": 260,
+      "viewportWidth": 640,
+      "viewportHeight": 360,
+      "documentScrollWidth": 640,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    },
+    {
+      "x": 259,
+      "y": 62,
+      "width": 320,
+      "height": 178.5,
+      "top": 62,
+      "right": 579,
+      "bottom": 240.5,
+      "left": 259,
+      "viewportWidth": 639,
+      "viewportHeight": 360,
+      "documentScrollWidth": 639,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    },
+    {
+      "x": 5,
+      "y": 62,
+      "width": 320,
+      "height": 178.5,
+      "top": 62,
+      "right": 325,
+      "bottom": 240.5,
+      "left": 5,
+      "viewportWidth": 385,
+      "viewportHeight": 667,
+      "documentScrollWidth": 385,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    },
+    {
+      "x": 44,
+      "y": 62,
+      "width": 320,
+      "height": 178.5,
+      "top": 62,
+      "right": 364,
+      "bottom": 240.5,
+      "left": 44,
+      "viewportWidth": 384,
+      "viewportHeight": 667,
+      "documentScrollWidth": 384,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    },
+    {
+      "x": 43,
+      "y": 62,
+      "width": 320,
+      "height": 178.5,
+      "top": 62,
+      "right": 363,
+      "bottom": 240.5,
+      "left": 43,
+      "viewportWidth": 383,
+      "viewportHeight": 667,
+      "documentScrollWidth": 383,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    },
+    {
+      "x": 12,
+      "y": 62,
+      "width": 288,
+      "height": 178.5,
+      "top": 62,
+      "right": 300,
+      "bottom": 240.5,
+      "left": 12,
+      "viewportWidth": 320,
+      "viewportHeight": 667,
+      "documentScrollWidth": 320,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    },
+    {
+      "x": 35,
+      "y": 62,
+      "width": 320,
+      "height": 178.5,
+      "top": 62,
+      "right": 355,
+      "bottom": 240.5,
+      "left": 35,
+      "viewportWidth": 375,
+      "viewportHeight": 667,
+      "documentScrollWidth": 375,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    },
+    {
+      "x": 261,
+      "y": 62,
+      "width": 320,
+      "height": 178.5,
+      "top": 62,
+      "right": 581,
+      "bottom": 240.5,
+      "left": 261,
+      "viewportWidth": 641,
+      "viewportHeight": 667,
+      "documentScrollWidth": 641,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    },
+    {
+      "x": 721,
+      "y": 62,
+      "width": 320,
+      "height": 178.5,
+      "top": 62,
+      "right": 1041,
+      "bottom": 240.5,
+      "left": 721,
+      "viewportWidth": 1101,
+      "viewportHeight": 800,
+      "documentScrollWidth": 1101,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    }
+  ],
+  "injected_long_resize": [
+    {
+      "x": 1060,
+      "y": 62,
+      "width": 320,
+      "height": 720,
+      "top": 62,
+      "right": 1380,
+      "bottom": 782,
+      "left": 1060,
+      "viewportWidth": 1440,
+      "viewportHeight": 1000,
+      "documentScrollWidth": 1440,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    },
+    {
+      "x": 719,
+      "y": 62,
+      "width": 320,
+      "height": 590,
+      "top": 62,
+      "right": 1039,
+      "bottom": 652,
+      "left": 719,
+      "viewportWidth": 1099,
+      "viewportHeight": 800,
+      "documentScrollWidth": 1099,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    },
+    {
+      "x": 260,
+      "y": 62,
+      "width": 320,
+      "height": 286,
+      "top": 62,
+      "right": 580,
+      "bottom": 348,
+      "left": 260,
+      "viewportWidth": 640,
+      "viewportHeight": 360,
+      "documentScrollWidth": 640,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    },
+    {
+      "x": 259,
+      "y": 62,
+      "width": 320,
+      "height": 286,
+      "top": 62,
+      "right": 579,
+      "bottom": 348,
+      "left": 259,
+      "viewportWidth": 639,
+      "viewportHeight": 360,
+      "documentScrollWidth": 639,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    },
+    {
+      "x": 5,
+      "y": 62,
+      "width": 320,
+      "height": 503.546875,
+      "top": 62,
+      "right": 325,
+      "bottom": 565.546875,
+      "left": 5,
+      "viewportWidth": 385,
+      "viewportHeight": 667,
+      "documentScrollWidth": 385,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    },
+    {
+      "x": 44,
+      "y": 62,
+      "width": 320,
+      "height": 503.546875,
+      "top": 62,
+      "right": 364,
+      "bottom": 565.546875,
+      "left": 44,
+      "viewportWidth": 384,
+      "viewportHeight": 667,
+      "documentScrollWidth": 384,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    },
+    {
+      "x": 43,
+      "y": 62,
+      "width": 320,
+      "height": 503.546875,
+      "top": 62,
+      "right": 363,
+      "bottom": 565.546875,
+      "left": 43,
+      "viewportWidth": 383,
+      "viewportHeight": 667,
+      "documentScrollWidth": 383,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    },
+    {
+      "x": 12,
+      "y": 62,
+      "width": 288,
+      "height": 503.546875,
+      "top": 62,
+      "right": 300,
+      "bottom": 565.546875,
+      "left": 12,
+      "viewportWidth": 320,
+      "viewportHeight": 667,
+      "documentScrollWidth": 320,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    },
+    {
+      "x": 35,
+      "y": 62,
+      "width": 320,
+      "height": 503.546875,
+      "top": 62,
+      "right": 355,
+      "bottom": 565.546875,
+      "left": 35,
+      "viewportWidth": 375,
+      "viewportHeight": 667,
+      "documentScrollWidth": 375,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    },
+    {
+      "x": 261,
+      "y": 62,
+      "width": 320,
+      "height": 503.546875,
+      "top": 62,
+      "right": 581,
+      "bottom": 565.546875,
+      "left": 261,
+      "viewportWidth": 641,
+      "viewportHeight": 667,
+      "documentScrollWidth": 641,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    },
+    {
+      "x": 721,
+      "y": 62,
+      "width": 320,
+      "height": 590,
+      "top": 62,
+      "right": 1041,
+      "bottom": 652,
+      "left": 721,
+      "viewportWidth": 1101,
+      "viewportHeight": 800,
+      "documentScrollWidth": 1101,
+      "scrollX": 0,
+      "coveredAtVisibleCenter": false
+    }
+  ],
+  "candidate": "62a2f19e0d6b5cfb565ae50024be461e6fac9481",
+  "red": "761a4af2cae90424da31a60c0dfb4de90e5d7bcd",
+  "replay": {
+    "observations": 18,
+    "failures": []
+  },
+  "replay_argv": [
+    "C:\\Python314\\python.exe",
+    "C:\\Codex\\EoL\\.codex-local\\t0c3b-r1-01a26826\\runtime\\t0c3-top-status-browser-qa.py",
+    "http://127.0.0.1:41936",
+    "C:\\Codex\\EoL\\.codex-local\\t0c3b-r1-01a26826\\replay\\top-status-screenshots"
+  ],
+  "replay_exit": 0,
+  "closed_geometry_equal": true,
+  "ordinary": {
+    "format": "lineage.save_snapshot.v2",
+    "database_families": 17,
+    "path": "/t0c3b-top-status?classicUi=1",
+    "top_status_bar_mounted": true
+  },
+  "native": {
+    "format": "lineage.save_snapshot.v3",
+    "path": "/?classicUi=1",
+    "database_families": 17,
+    "top_status_bar_mounted": false
+  },
+  "custody": [
+    "62 SHA256.txt ab0187a839f56a00558a6edb08e6540c5cfeb6d2f6055b6d1aa95f5122ed5807",
+    "81 SHA256.txt ea5f6b41a7e28e93a105d8b4ba116ae5e7a4a8b1fdfbe0868e29b4bc188f84f2",
+    "111 SHA256.txt 54840fbce701927b22d7363bd125e61ca77dcc89a13df8b61ca4960fc34ddef3",
+    "61 SHA256.txt 233defcf020ded5064540c1dc95dc43d80db669767884f3cfffdd66e3af2200f",
+    "83 D2-SHA256.txt 9f9f3d1dcf22e96a809d079e9b7c5f43f5ddcf7b1d7b527af807bca8ae946b66",
+    "117 REVIEW-SHA256.txt e1261cd61e1c94d012074ec7a6dd0d5a8faf90897913afe9cb18586ba4e078eb",
+    "95 PUBLICATION-SHA256.txt 4f53f15879a750f2f24644a7efea47da02ccc8b8f014c28e81be12070a107b37",
+    "91 T0A-SHA256.txt c7f075c453bdffcf5d25f0c9d6e346f026a977fff6add23e6c9f67c231e1619b",
+    "85 T0B1-SHA256.txt 48a8f4a66c4d968f2943de619a627d143282e1442521234ed9effa84550af599",
+    "77 READINESS-SHA256.txt 9e11e24409ee99727648b5dab3aec320494f252c0d476c579bb04d407d3e426c",
+    "46 PUBLICATION-SHA256.txt d5a7bedc43ad5ab94621ddd0667695a7d3d8825e144acfe49febf3909ef0dee1",
+    "2 POST-PUBLICATION-SHA256.txt ce9c90edfe325d63e56eda9db4f493a5fb62f5a13972470212d77e9929fe7932",
+    "94 T0C-SHA256.txt 42e5507ad7201267d0553af5698754537c33629ad678917d47fc15ff2cb32dd9",
+    "117 T0C2-SHA256.txt caf4079301fc6e0c238e69f9fd85ba33aa6d2cfff7f020f5ea304ca3fc61fe22",
+    "169 T0C3A-SHA256.txt bf2964c1ff638657b836559c7df8306e3f39ff9e43091ad91ed3124e2bc07577",
+    "5 RECEIPT-PUBLICATION-SHA256.txt 85e4d3c36e6bb7950cee48c474da65b2cd379489f42848b910b6c5f9088446e6",
+    "36 BASELINE-SHA256.txt 25c352a4492d25d7c8f07dc1f43f9d065b41b1bd44e8c971206d3092c0254be5",
+    "50 BASELINE-SHA256.txt dc86b815bd44b79c22835bd173871e0033cd2dffa740804cd4e3519958bc9773",
+    "63 BASELINE-SHA256.txt 8cb46dc4a72d0bda2b326f30d80cf94c0e78cb686f1ec5911e2eb1d934278ab0",
+    "166 T0C3B-SHA256.txt 4403dc352c0592b9c5509344fd1007d84ad6127625fab9cfbef5254738596cfc",
+    "5 RECEIPT-PUBLICATION-SHA256.txt 42e79ef103f2018ed065662e5c4280a7cf24fa022f3fb1af52855a4450eb151f",
+    "apps/rpg-ui/tests/fixtures/t0c3-top-status-layout.html 897a050644cfd5bede3e865374f3125d86ffb13f",
+    "apps/rpg-ui/tests/fixtures/t0c3-top-status-layout.tsx c3280e163c7f488fbe78620dfdb23be6992baf15",
+    "apps/rpg-ui/tests/t0c3-top-status-browser-qa.py 66194f520d2539bd35896a9e1432e8dd177701ec"
+  ],
+  "candidate_blobs": [
+    "100644 blob fa06ec0ad22a16b020b77e45db259305d05c5ee0\tapps/rpg-ui/src/components/NotificationBell.tsx",
+    "100644 blob 897a050644cfd5bede3e865374f3125d86ffb13f\tapps/rpg-ui/tests/fixtures/t0c3-top-status-layout.html",
+    "100644 blob c36cf205bd2774be1a5f7f0ae054aaf0fdbd5ffa\tapps/rpg-ui/tests/fixtures/t0c3-top-status-layout.tsx",
+    "100644 blob abcb7b0fd781f1815d3a908b4ee015424494b751\tapps/rpg-ui/tests/t0c3-top-status-browser-qa.py",
+    "100644 blob 1a9e2a9b25e13dc6aa3738eedd9a1178163e3eec\ttests/unit/legacy-ledger-presentation.test.mjs"
+  ],
+  "baseline_blobs": [
+    "100644 blob 6f05ac548a8b1a7b6c3a9dc27d811454ccbedb5b\tapps/rpg-ui/src/components/NotificationBell.tsx",
+    "100644 blob 897a050644cfd5bede3e865374f3125d86ffb13f\tapps/rpg-ui/tests/fixtures/t0c3-top-status-layout.html",
+    "100644 blob c3280e163c7f488fbe78620dfdb23be6992baf15\tapps/rpg-ui/tests/fixtures/t0c3-top-status-layout.tsx",
+    "100644 blob 66194f520d2539bd35896a9e1432e8dd177701ec\tapps/rpg-ui/tests/t0c3-top-status-browser-qa.py",
+    "100644 blob ce2ca75da9f9326b4cc0f21c2eb190aac47eb26b\tdocs/dev/evidence/t0c3b-r1-red-2026-12-11.json",
+    "100644 blob 1a9e2a9b25e13dc6aa3738eedd9a1178163e3eec\ttests/unit/legacy-ledger-presentation.test.mjs"
+  ],
+  "cleanup": {
+    "tree": true,
+    "live": 0,
+    "listeners": 0,
+    "chrome": 0
+  },
+  "all_local_records": {
+    "entries": 454,
+    "sha256": "dedae0a06e4cd3cdb90dc1dc33d0b1ae20045d090da69556f2c44c905791cab7",
+    "path": "C:\\Codex\\EoL\\.codex-local\\t0c3b-r1-01a26826\\R1-SHA256.txt",
+    "screenshots": 265
+  },
+  "probes": {
+    "original": {
+      "argv": [
+        "C:\\Python314\\python.exe",
+        "C:\\Codex\\EoL\\.codex-local\\t0c3b-r1-01a26826\\runtime\\t0c3-top-status-browser-qa.py",
+        "http://127.0.0.1:41936",
+        "C:\\Codex\\EoL\\.codex-local\\t0c3b-r1-01a26826\\original\\top-status-screenshots"
+      ],
+      "exit": 1,
+      "result": {
+        "observations": 18,
+        "failures": [
+          {
+            "scope": "ordinary",
+            "width": 320,
+            "case": "notifications",
+            "error": "Open panel exceeds or is clipped by the viewport: {'x': -28, 'y': 62, 'width': 288, 'height': 178.5, 'top': 62, 'right': 260, 'bottom': 240.5, 'left': -28, 'viewportWidth': 320, 'viewportHeight': 1000, 'documentScrollWidth': 320, 'scrollX': 0, 'coveredAtVisibleCenter': False}"
+          },
+          {
+            "scope": "ordinary",
+            "width": 375,
+            "case": "notifications",
+            "error": "Open panel exceeds or is clipped by the viewport: {'x': -5, 'y': 62, 'width': 320, 'height': 178.5, 'top': 62, 'right': 315, 'bottom': 240.5, 'left': -5, 'viewportWidth': 375, 'viewportHeight': 1000, 'documentScrollWidth': 375, 'scrollX': 0, 'coveredAtVisibleCenter': False}"
+          }
+        ]
+      }
+    },
+    "trial": {
+      "argv": [
+        "C:\\Python314\\python.exe",
+        "C:\\Codex\\EoL\\apps\\rpg-ui\\tests\\t0c3-top-status-browser-qa.py",
+        "http://127.0.0.1:41936",
+        "C:\\Codex\\EoL\\.codex-local\\t0c3b-r1-01a26826\\trial\\top-status-screenshots"
+      ],
+      "exit": 0,
+      "result": {
+        "observations": 18,
+        "failures": []
+      }
+    }
+  }
+}

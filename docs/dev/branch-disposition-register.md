@@ -1,3 +1,7 @@
+## 11 December 2026 — T0-C3B-R1 isolated stop
+
+[Receipt and checks](t0c3b-r1-notification-containment-2026-12-11.md) · `codex/t0c3b-notification-containment-repair-2026-12-11` · tested and fetched `62a2f19e0d6b5cfb565ae50024be461e6fac9481`. **T0C3B_R1_CANDIDATE_READY_FOR_CONNECTOR_REVIEW / T0C3B_ASSERTION_HELD / MASTER_PUBLICATION_HELD**. Keep repair and preparation for independent Connector review. No active execution order. Preserve T0-C and original prep pending separate reconciliation authority, U3 pending its protected consumer and historical PRs pending individual review. No integration or retirement.
+
 ## 2026-12-11 Eastern — notification containment preparation
 
 - `gpt/t0c3b-notification-containment-preparation-2026-12-11` is HOLD_NAMED_CONSUMER for owner authorization and local repair execution from master c1e9b51e0b0b0e0a736464ff2738b3fa253e20d2. [Work order](t0c3b-notification-containment-repair-work-order-2026-12-11.md). Proposed separate Codex repair lineage; no existing branch mutation or PR action. Revisit preparation at repair candidate review and separate lifecycle gate.

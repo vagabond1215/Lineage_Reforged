@@ -1,3 +1,7 @@
+## 11 December 2026 — T0-C3B-R1 isolated stop
+
+[Receipt and checks](t0c3b-r1-notification-containment-2026-12-11.md) · `codex/t0c3b-notification-containment-repair-2026-12-11` · tested and fetched `62a2f19e0d6b5cfb565ae50024be461e6fac9481`. **T0C3B_R1_CANDIDATE_READY_FOR_CONNECTOR_REVIEW / T0C3B_ASSERTION_HELD / MASTER_PUBLICATION_HELD**. Keep repair and preparation for independent Connector review. No active execution order. Preserve T0-C and original prep pending separate reconciliation authority, U3 pending its protected consumer and historical PRs pending individual review. No integration or retirement.
+
 ## 11 December 2026 — proposed T0-C3B-R1 repair execution boundary
 
 **T0C3B_R1_CONNECTOR_PREPARED / LOCAL_EXECUTION_HELD / MASTER_PUBLICATION_HELD.** No active implementation order until explicit owner authorization. The [bounded repair work order](t0c3b-notification-containment-repair-work-order-2026-12-11.md) is the proposed next Codex instruction on this isolated master-derived preparation. Upon authorization apply that order in full from the exact preparation head supplied by GPT. Recover and publish the red witness before any narrowly scoped notification containment repair; retain the old T0-C branch and Legacy assertion unchanged. Stop at isolated receipt for independent Connector review. No Stage B assertion, integration, deployment, retirement, succession or version action.

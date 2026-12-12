@@ -1,3 +1,7 @@
+## 11 December 2026 — T0-C3B-R1 isolated stop
+
+[Receipt and checks](t0c3b-r1-notification-containment-2026-12-11.md) · `codex/t0c3b-notification-containment-repair-2026-12-11` · tested and fetched `62a2f19e0d6b5cfb565ae50024be461e6fac9481`. **T0C3B_R1_CANDIDATE_READY_FOR_CONNECTOR_REVIEW / T0C3B_ASSERTION_HELD / MASTER_PUBLICATION_HELD**. Keep repair and preparation for independent Connector review. No active execution order. Preserve T0-C and original prep pending separate reconciliation authority, U3 pending its protected consumer and historical PRs pending individual review. No integration or retirement.
+
 ## 11 December 2026 — Connector blocker review and proposed repair
 
 T0C3B_CONNECTOR_BLOCKER_REVIEW_PASS / T0C3B_RESPONSIVE_DEFECT_CONFIRMED / T0C3A_ACCEPTANCE_PRESERVED / MASTER_RECONCILIATION_REQUIRED. [Exact source review and repair order](t0c3b-notification-containment-repair-work-order-2026-12-11.md) separates production containment from test-only T0-C. New master c1e9b51e0b0b0e0a736464ff2738b3fa253e20d2 preserves production; four archive blobs match. Existing T0-C b204ab7d817f015127e9434e7a1aa85ddedee66d remains held, 25 ahead/1 behind. Next consumer local execution only after owner authorization, then independent review. Local raw custody and actual workspace state remain local gates; 1462 reported entries/readbacks plus later receipt records, not unique files.
