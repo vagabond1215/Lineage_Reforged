@@ -16,6 +16,14 @@ const injected: ConditionStripViewModel = {
   expandedByDefault: false,
 };
 
+const notifications = location.search === '?long' ? Array.from({ length: 20 }, (_, i) => ({
+  id: String(i),
+  title: `Fixture notice ${i + 1}`,
+  detail: 'A long notification for checking the scrollable list. '.repeat(4),
+  time: 'Today',
+  type: 'neutral' as const,
+})) : [];
+
 function Fixture() {
   const viewModel = useUiViewModel();
   return (
@@ -24,7 +32,7 @@ function Fixture() {
       conditionStrip={injected}
       meters={viewModel.topBarMeters}
       bodyState={createBodyStatePresentationSnapshot(demoSnapshot)}
-      notifications={[]}
+      notifications={notifications}
       settingsOpen={false}
       onToggleSettings={() => {}}
       settingsContent={null}

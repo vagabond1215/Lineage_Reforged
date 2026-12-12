@@ -167,12 +167,37 @@ def calendar_interaction(page, bar, row, output):
     evidence["interactions"] = ["pointer open", "Tab to region", "Escape returned focus", "Enter reopened", "Escape closed from trigger"]
 
 
+def check_notifications(panel):
+    expect(panel).to_be_visible()
+    heading = panel.get_by_role("heading", name="Notifications", exact=True)
+    for element in (panel, heading, button(panel, "Close")):
+        box = element.evaluate(PANEL)
+        must(0 <= box["left"] and box["right"] <= box["viewportWidth"]
+             and 0 <= box["top"] and box["bottom"] <= box["viewportHeight"]
+             and not box["coveredAtVisibleCenter"] and box["scrollX"] == 0
+             and box["documentScrollWidth"] <= box["viewportWidth"], "Clipped or covered", box=box)
+    edges = panel.evaluate("""el => {
+      const {left, right, top, bottom, width, height} = el.getBoundingClientRect();
+      return [[left+2, top+height/2], [right-2, top+height/2],
+              [left+width/2, top+2], [left+width/2, bottom-2]].map(
+        ([x,y]) => el.contains(document.elementFromPoint(x,y)));
+    }""")
+    must(all(edges), "Popup edge covered", hits=edges)
+    return panel.evaluate(PANEL)
+
+
 def notification_interaction(page, bar, row, output):
     control = button(bar, "Open notifications")
     panel = bar.locator(".forged-overlay").filter(has=page.get_by_role("heading", name="Notifications", exact=True))
     close = button(panel, "Close")
     control.press("Space")
     evidence = panel_measurement(row, "notifications", panel, output, page, close)
+    check_notifications(panel)
+    expect(control).to_have_text(str(panel.get_by_role("article").count()))
+    if row["scope"] == "ordinary":
+        article = panel.get_by_role("article").first
+        expect(article).to_be_in_viewport()
+        assert not article.evaluate(PANEL)["coveredAtVisibleCenter"]
     control.press("Tab")
     expect(close).to_be_focused()
     close.click()
@@ -182,6 +207,39 @@ def notification_interaction(page, bar, row, output):
     control.press("Enter")
     expect(panel).to_have_count(0)
     evidence["interactions"] = ["Space opened", "Tab to Close", "pointer Close", "pointer reopened", "Enter toggled closed"]
+
+
+def resize_open_panel(page, output, scope, long_list=False):
+    bar = header(page)
+    control = button(bar, "Open notifications")
+    control.press("Enter")
+    panel = bar.locator(".forged-overlay").filter(has=page.get_by_role("heading", name="Notifications"))
+    results = []
+    for width, height in [(1440, 1000), (1099, 800), (640, 360), (639, 360), (385, 667), (384, 667),
+                          (383, 667), (320, 667), (375, 667), (641, 667), (1101, 800)]:
+        page.set_viewport_size({"width": width, "height": height})
+        box = check_notifications(panel)
+        if width > 384:
+            assert box["right"] == control.evaluate(PANEL)["right"]
+        results.append(box)
+        page.screenshot(path=output / f"{scope}-resize-{width}.png", animations="disabled")
+        if long_list and width == 320:
+            articles = panel.get_by_role("article")
+            expect(articles).to_have_count(20)
+            expect(articles.first).to_be_in_viewport()
+            expect(articles.last).not_to_be_in_viewport()
+            articles.last.scroll_into_view_if_needed()
+            expect(articles.last).to_be_in_viewport()
+            expect(articles.last.get_by_role("heading")).to_have_text("Fixture notice 20")
+            assert articles.last.evaluate("el => el.parentElement.scrollTop > 0")
+            assert not articles.last.evaluate(PANEL)["coveredAtVisibleCenter"]
+            check_notifications(panel)
+            page.screenshot(path=output / "long-bottom.png", animations="disabled")
+    control.press("Tab")
+    expect(button(panel, "Close")).to_be_focused()
+    page.keyboard.press("Enter")
+    expect(panel).to_have_count(0)
+    return results
 
 
 def settings_interaction(page, bar, row, output):
@@ -248,17 +306,19 @@ def run_width(page, width, scope, output, saved=None):
         record_failure(row, "closed layout and controls", error)
     page.screenshot(path=output / f"{scope}-{width}-closed.png", animations="disabled")
     if width in INTERACTION_WIDTHS:
-        actions = (calendar_interaction, notification_interaction, settings_interaction) if saved else (condition_interaction,)
+        actions = (calendar_interaction, notification_interaction, settings_interaction) if saved else (condition_interaction, notification_interaction)
         for action in actions:
             try:
                 action(page, bar, row, output)
             except (AssertionError, PlaywrightTimeoutError) as error:
                 record_failure(row, action.__name__, error)
                 page.screenshot(path=output / f"{scope}-{width}-{action.__name__}-failed.png", animations="disabled")
+    else:
+        notification_interaction(page, bar, row, output)
     return row
 
 
-def fresh_campaign(page, origin, route, base, classic, creator):
+def fresh_campaign(page, origin, route, base, classic):
     page.goto(origin, wait_until="domcontentloaded")
     base["register"](page, ACCOUNT)
     page.goto(origin + route, wait_until="domcontentloaded")
@@ -266,7 +326,17 @@ def fresh_campaign(page, origin, route, base, classic, creator):
     classic["assert_version"](page, 9)
     assert page.evaluate("typeof window.worldOwnerReview === 'undefined'")
     assert not base["snapshot"](page)["slots"]
-    creator["empty_creator"](page)
+    # Follow the empty-slot UI without requiring the isolated T0-C2 driver.
+    page.get_by_role("region", name="Characters", exact=True).get_by_role(
+        "button", name=re.compile(r"^1\s+Empty$", re.I)).press("Enter")
+    stages = page.get_by_role("navigation", name="Character creation steps")
+    finalize = stages.get_by_role("button", name=re.compile("Finalize$"))
+    for _ in range(24):
+        if finalize.is_enabled():
+            break
+        button(page, "Randomize Character").click()
+    finalize.click()
+    expect(button(page, "Begin Journey")).to_be_enabled()
     button(page, "Begin Journey").click()
     expect(button(page, "Inventory")).to_be_visible(timeout=45000)
     graph = base["snapshot"](page)
@@ -289,7 +359,6 @@ def main():
     root = Path(__file__).parent
     base = runpy.run_path(str(root / "first-world-a3b-ui-browser-qa.py"))
     classic = runpy.run_path(str(root / "new-ui-mainline-browser-qa.py"))
-    creator = runpy.run_path(str(root / "t0c2-lineage-source-browser-qa.py"))
     evidence = {"widths": WIDTHS, "interaction_widths": INTERACTION_WIDTHS,
                 "condition_authority": "injected warning and critical props on actual component", "observations": []}
     with sync_playwright() as play:
@@ -298,7 +367,7 @@ def main():
                     profile, executable_path=os.environ["CHROMIUM_EXECUTABLE"],
                     viewport={"width": 1440, "height": 1000}) as context:
                 page = context.pages[0]
-                graph, envelope = fresh_campaign(page, args.origin, route, base, classic, creator)
+                graph, envelope = fresh_campaign(page, args.origin, route, base, classic)
                 assert envelope["snapshotFormatId"] == f"lineage.save_snapshot.{version}"
                 if version == "v3":
                     notice = page.get_by_text("Native v3 candidate under review. Default gameplay activation remains held.",
@@ -315,11 +384,15 @@ def main():
                 saved = json.loads(envelope["snapshot"])["playerState"]
                 for width in WIDTHS:
                     evidence["observations"].append(run_width(page, width, "ordinary", args.evidence, saved))
+                evidence["ordinary_resize"] = resize_open_panel(page, args.evidence, "ordinary")
                 assert base["snapshot"](page) == graph, "Disclosure actions changed persisted state"
                 fixture = context.new_page()
                 fixture.goto(args.origin + TARGET, wait_until="domcontentloaded")
                 for width in WIDTHS:
                     evidence["observations"].append(run_width(fixture, width, "injected", args.evidence))
+                fixture.goto(args.origin + TARGET + "?long", wait_until="domcontentloaded")
+                evidence["injected_long_resize"] = resize_open_panel(fixture, args.evidence, "long", True)
+                assert base["snapshot"](page) == graph
     (args.evidence / "results.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
     failures = [{"scope": row["scope"], "width": row["width"], **failure}
                 for row in evidence["observations"] for failure in row.get("failures", [])]
