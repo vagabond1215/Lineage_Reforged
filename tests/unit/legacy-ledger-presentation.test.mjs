@@ -1127,7 +1127,15 @@ test("launcher shell owns account meta navigation and exposes compact legacy and
   assert.match(topStatusBarSource, /var\(--color-shell-bar-bg\)/);
   assert.match(topStatusBarSource, /var\(--color-surface-overlay\)/);
   assert.match(topStatusBarSource, /var\(--color-action-danger\)/);
-  assert.match(topStatusBarSource, /overflow-x-auto pb-1/);
+  const topStatusLayoutSource = readFileSync(
+    new URL("../../apps/rpg-ui/src/components/top-status-layout.css", import.meta.url), "utf8"
+  );
+  assert.match(topStatusBarSource, /import\s+['"]\.\/top-status-layout\.css['"];/);
+  assert.match(topStatusBarSource, /<div className="top-status-layout">/);
+  assert.doesNotMatch(topStatusBarSource, /\boverflow-x-auto\b/);
+  assert.match(topStatusLayoutSource, /\.top-status-layout\s*\{[^}]*display:\s*grid;[^}]*grid-template-areas:\s*"calendar controls"\s*"resources resources"\s*"body body"\s*"alerts alerts";/);
+  assert.match(topStatusLayoutSource, /@media\s*\(min-width:\s*640px\)\s*\{\s*\.top-status-layout\s*\{[^}]*grid-template-areas:\s*"calendar calendar alerts controls"\s*"resources resources body body";/);
+  assert.match(topStatusLayoutSource, /@media\s*\(min-width:\s*1100px\)\s*\{\s*\.top-status-layout\s*\{[^}]*grid-template-areas:\s*"calendar resources body alerts controls";/);
   assert.doesNotMatch(topStatusBarSource, /trackedQuestDetail/);
   assert.doesNotMatch(topStatusBarSource, /Icon name="coin"/);
   assert.doesNotMatch(topStatusBarSource, /activeQuestLabel/);
