@@ -1,0 +1,1074 @@
+{
+  "status": "T0C_CONNECTOR_INTEGRATION_READINESS_PASS_PUBLICATION_PREFLIGHT_HELD",
+  "date_eastern": "2026-12-12",
+  "master": "c1e9b51e0b0b0e0a736464ff2738b3fa253e20d2",
+  "accepted_receipt": "39ca68397f0b6b8c20c1c6e19c3c1cc6b1a6eb54",
+  "tested_candidate": "aed2493e34c1d78befc6cfa62f35e021de9e15a3",
+  "master_tree": "c1e9b51e0b0b0e0a736464ff2738b3fa253e20d2",
+  "accepted_tree": "39ca68397f0b6b8c20c1c6e19c3c1cc6b1a6eb54",
+  "master_entries": 2373,
+  "candidate_entries": 2414,
+  "master_compare": {
+    "ahead": 34,
+    "behind": 0,
+    "paths": 47,
+    "executable_paths": 14,
+    "documentation_paths": 33
+  },
+  "exact_delta": [
+    {
+      "path": "apps/rpg-ui/src/components/NotificationBell.tsx",
+      "master": {
+        "sha": "6f05ac548a8b1a7b6c3a9dc27d811454ccbedb5b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "candidate": {
+        "sha": "fa06ec0ad22a16b020b77e45db259305d05c5ee0",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c-legacy-slot-behavior.html",
+      "master": null,
+      "candidate": {
+        "sha": "04e056c1e533deed7b2f4c61973665809cc91a45",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c-legacy-slot-behavior.tsx",
+      "master": null,
+      "candidate": {
+        "sha": "7095bd9a2d0f92d4920d74951f0daab0c26c9cfd",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c2-lineage-source-authority.html",
+      "master": null,
+      "candidate": {
+        "sha": "746822b13021158c10b48298200d472252ef9761",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c2-lineage-source-authority.tsx",
+      "master": null,
+      "candidate": {
+        "sha": "8457a40f5e720b4b934675b9456335a352574d99",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c3-preparation-authority.html",
+      "master": null,
+      "candidate": {
+        "sha": "2e2af87f4a2bc92aff3c322d3eb70e6dbef70d1a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c3-preparation-authority.tsx",
+      "master": null,
+      "candidate": {
+        "sha": "fdc4f723db7a6e8aadcff0ad5cdb9d9fd2b55c56",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c3-top-status-layout.html",
+      "master": null,
+      "candidate": {
+        "sha": "897a050644cfd5bede3e865374f3125d86ffb13f",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "apps/rpg-ui/tests/fixtures/t0c3-top-status-layout.tsx",
+      "master": null,
+      "candidate": {
+        "sha": "c36cf205bd2774be1a5f7f0ae054aaf0fdbd5ffa",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "apps/rpg-ui/tests/t0c-legacy-slot-browser-qa.py",
+      "master": null,
+      "candidate": {
+        "sha": "fd253fa131b6af97e7a322bfec0dbbd94a875ae3",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "apps/rpg-ui/tests/t0c2-lineage-source-browser-qa.py",
+      "master": null,
+      "candidate": {
+        "sha": "359b5fe69ad80c27b538ed660bfafa494e9ea8a0",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "apps/rpg-ui/tests/t0c3-preparation-browser-qa.py",
+      "master": null,
+      "candidate": {
+        "sha": "99e6d5f852e5aac8519c31916614545d626d83bf",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "apps/rpg-ui/tests/t0c3-top-status-browser-qa.py",
+      "master": null,
+      "candidate": {
+        "sha": "abcb7b0fd781f1815d3a908b4ee015424494b751",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/branch-disposition-register.md",
+      "master": {
+        "sha": "b6b338aea8a40f045b670b5b96e70e3405adc422",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "candidate": {
+        "sha": "36c581d98a20f83d3635e31c911382ff0d0da83a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/current-codex-output.md",
+      "master": {
+        "sha": "f9882b44ceb1e5af404e69f6f2f27e8063bea6d5",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "candidate": {
+        "sha": "5fbfc6190c9b49b571ab1a3047d5d9b247e18fdd",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/current-codex-prompt.md",
+      "master": {
+        "sha": "c631801dec5536811a110b9812bbf5043585b069",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "candidate": {
+        "sha": "ed35ac4535a48a1a8a5257c2d910eeb4f9f49c2e",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/current-gpt-handoff.md",
+      "master": {
+        "sha": "59305915c92b0c2bed1c9b7619763ca6af33884e",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "candidate": {
+        "sha": "d82d3ec1d68eeb97fbeb08b7ffc904305a26bc96",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/evidence/hosted-consolidation-t0b1-publication-readback-2026-12-09.md",
+      "master": null,
+      "candidate": {
+        "sha": "c5983cfaada5f461ad0ee9beb593b235af1e11f5",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/evidence/t0c-reconciled-b0-2026-12-12.json",
+      "master": null,
+      "candidate": {
+        "sha": "6eb12b2940b4123e6e5a0b0f5f519c897ede8a76",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/evidence/t0c-reconciled-b1-2026-12-12.json",
+      "master": null,
+      "candidate": {
+        "sha": "9737e6225b9b7f0c57b07d7a1d5b273de3027d73",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/evidence/t0c-reconciliation-exact-transfer-inventory-2026-12-11.json",
+      "master": null,
+      "candidate": {
+        "sha": "e5609977c9c545b0456c6ffc33ed1c055f7e3eb5",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/evidence/t0c3b-r1-green-2026-12-11.json",
+      "master": null,
+      "candidate": {
+        "sha": "93e492a83d0d535eb6d7a5e5b0864afa6c4cfbb2",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/evidence/t0c3b-r1-red-2026-12-11.json",
+      "master": null,
+      "candidate": {
+        "sha": "ce2ca75da9f9326b4cc0f21c2eb190aac47eb26b",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/evidence/typecheck-t0b1-master-connector-review-2026-12-09.md",
+      "master": null,
+      "candidate": {
+        "sha": "f866ff9e1a41e2bb4462e4ffdef62322200a967f",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/evidence/typecheck-t0c-connector-review-and-t0c2-source-map-2026-12-09.md",
+      "master": null,
+      "candidate": {
+        "sha": "99f367a14c547e3ee6c9eb594312a4356b6eddc5",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/evidence/typecheck-t0c-legacy-slot-validation-2026-12-09.json",
+      "master": null,
+      "candidate": {
+        "sha": "97a28bc859741b50b821b356f54159c802a31497",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/evidence/typecheck-t0c2-connector-review-2026-12-09.md",
+      "master": null,
+      "candidate": {
+        "sha": "a3ee6db21e133a7d25241f849ccc93acbb03a1e6",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/evidence/typecheck-t0c2-lineage-source-validation-2026-12-09.json",
+      "master": null,
+      "candidate": {
+        "sha": "f5b7bd5bcd6df29132c023e1029973298f7c76d3",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/evidence/typecheck-t0c2-retirement-reachability-reconciliation-2026-12-09.md",
+      "master": null,
+      "candidate": {
+        "sha": "9f4a3d764b5202b562e743e29ff9d6c00eb8eb7d",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/evidence/typecheck-t0c3-remaining-assertion-inventory-2026-12-09.md",
+      "master": null,
+      "candidate": {
+        "sha": "dbd1c6e19b217a5c35e849ca0c62cc81eb796b7d",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/evidence/typecheck-t0c3a-preparation-validation-2026-12-10.json",
+      "master": null,
+      "candidate": {
+        "sha": "261187c6e9df031a3e9409d6062a45d9468ee882",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/evidence/typecheck-t0c3b-top-status-blocker-validation-2026-12-10.json",
+      "master": null,
+      "candidate": {
+        "sha": "36d717e9ed70c6e517865f10a3402309ed4b9d44",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/t0c-reconciled-receipt-2026-12-12.md",
+      "master": null,
+      "candidate": {
+        "sha": "f3773b86f453901ae80f6edc12e6bf5017454940",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/t0c3b-notification-containment-repair-work-order-2026-12-11.md",
+      "master": null,
+      "candidate": {
+        "sha": "e61e8b797b238afccffebf1623222e7677fbc4b8",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/t0c3b-r1-notification-containment-2026-12-11.md",
+      "master": null,
+      "candidate": {
+        "sha": "3135c2e0c4344be0e0b464762dc30924458c41ff",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/typecheck-t0c-legacy-slot-baseline-2026-12-09.md",
+      "master": null,
+      "candidate": {
+        "sha": "fcf199bec88ce64b5bf53fc5c83fbb8d1a2f8694",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/typecheck-t0c-legacy-slot-behavior-receipt-2026-12-09.md",
+      "master": null,
+      "candidate": {
+        "sha": "41ddd5a289c8d4ee00232532c7b3ac3715f8f41e",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/typecheck-t0c-legacy-slot-behavior-work-order-2026-12-09.md",
+      "master": null,
+      "candidate": {
+        "sha": "53ae64f17781dfdd5794ebe67a627e76cad48f5b",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/typecheck-t0c-reconciliation-and-final-assertion-work-order-2026-12-11.md",
+      "master": null,
+      "candidate": {
+        "sha": "c2577c9c294566ede5f49fc8119798de35b5888a",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/typecheck-t0c2-lineage-source-baseline-2026-12-09.md",
+      "master": null,
+      "candidate": {
+        "sha": "4a88f2a98d091f309b49eff1cae6a329e293ab71",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/typecheck-t0c2-lineage-source-receipt-2026-12-09.md",
+      "master": null,
+      "candidate": {
+        "sha": "646b0ac7a1c01f2594894dedf901ff6cbb0a65bd",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/typecheck-t0c2-lineage-source-work-order-2026-12-09.md",
+      "master": null,
+      "candidate": {
+        "sha": "f573e57f201bb75aeb6b7f274732a185d4f2d654",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/typecheck-t0c3-remaining-assertions-work-order-2026-12-09.md",
+      "master": null,
+      "candidate": {
+        "sha": "a53d0044f5ec9746d924037dcda791992a2a563f",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/typecheck-t0c3a-preparation-baseline-2026-12-10.md",
+      "master": null,
+      "candidate": {
+        "sha": "e3556f002980b1baa9ead60cf68c409092034b62",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/typecheck-t0c3a-preparation-receipt-2026-12-10.md",
+      "master": null,
+      "candidate": {
+        "sha": "3f89fa67f1b299e46ed12b57820fff3fe4afc6fe",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "docs/dev/typecheck-t0c3b-top-status-blocker-receipt-2026-12-10.md",
+      "master": null,
+      "candidate": {
+        "sha": "67f34d0608650deb4fd64f9e5066fdc81044bc8b",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    {
+      "path": "tests/unit/legacy-ledger-presentation.test.mjs",
+      "master": {
+        "sha": "1a9e2a9b25e13dc6aa3738eedd9a1178163e3eec",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "candidate": {
+        "sha": "ad56371c24e36e80094bd3cf6b8d0267a199c5e1",
+        "mode": "100644",
+        "type": "blob"
+      }
+    }
+  ],
+  "protected_unchanged": {
+    "GAME_VERSION": {
+      "sha": "629025b4680970a7ca677cbf41f682765d45435d",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "archives": {
+      "docs/design/planning-history-through-2026-12-09.md": {
+        "sha": "d75c79ebca096f015eb95edb2f9652ba422f92b7",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "docs/dev/codex-output-history-through-2026-12-09.md": {
+        "sha": "d801759e1b510e6fa85004fd2520d6ac2e0a685b",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "docs/dev/codex-prompt-history-through-2026-12-09.md": {
+        "sha": "f14bef09d869c6f56b3a995b9b1f1e3200abddbc",
+        "mode": "100644",
+        "type": "blob"
+      },
+      "docs/dev/gpt-handoff-history-through-2026-12-09.md": {
+        "sha": "3b72d4e22e0b6f5aaf18dc3bd74cd1e88fed0827",
+        "mode": "100644",
+        "type": "blob"
+      }
+    },
+    "workflows": {
+      ".github/workflows/coordinate-first-geography-guard.yml": {
+        "sha": "414a6bdd6d696e2a8f0cd0eba1fe624a5aced879",
+        "mode": "100644",
+        "type": "blob"
+      },
+      ".github/workflows/first-world-chronicle-genesis-l2.yml": {
+        "sha": "391115b1b559209b79892e97f3915ee3c709f1ab",
+        "mode": "100644",
+        "type": "blob"
+      },
+      ".github/workflows/first-world-option2-fixed-window-audit.yml": {
+        "sha": "e573146d92ed48635f3d04eb675836187e3547c4",
+        "mode": "100644",
+        "type": "blob"
+      },
+      ".github/workflows/first-world-option2-g2-native-component-review.yml": {
+        "sha": "ad42a507f514e695093995fe8390e5e58611d692",
+        "mode": "100644",
+        "type": "blob"
+      },
+      ".github/workflows/first-world-option2-g2c-crosswalk.yml": {
+        "sha": "998d5aef9c84bb2fa2b197288a166d5c91a3032a",
+        "mode": "100644",
+        "type": "blob"
+      },
+      ".github/workflows/first-world-option2-g2d-provenance-gate.yml": {
+        "sha": "0b02c8c94fb111644f0338644d345643c7255986",
+        "mode": "100644",
+        "type": "blob"
+      },
+      ".github/workflows/first-world-option2-g2e1-owner-review.yml": {
+        "sha": "d53cf4963092036af16abb337f3f1cb052bc525d",
+        "mode": "100644",
+        "type": "blob"
+      },
+      ".github/workflows/first-world-option2-g2e2-source-review.yml": {
+        "sha": "850dab696de975ac7d35347c92ae9d29cc22748c",
+        "mode": "100644",
+        "type": "blob"
+      },
+      ".github/workflows/first-world-option2-g2e4a-full-atlas.yml": {
+        "sha": "6988339bacf8bbe8f3af116a67ab065984b89b29",
+        "mode": "100644",
+        "type": "blob"
+      }
+    }
+  },
+  "open_pr_inventory": [
+    {
+      "number": 87,
+      "head": "connector/c1j-kaelvar-vector-coastline-intake-2026-11-13",
+      "head_sha": "9ece169f29c4560603060607aeb3d66abf09e08d",
+      "base": "connector/c1i-kaelvar-ink-water-separation-2026-11-13"
+    },
+    {
+      "number": 86,
+      "head": "connector/c1i-kaelvar-ink-water-separation-2026-11-13",
+      "head_sha": "78dca6f777fbec1423ffdd0229b8c432cb30a388",
+      "base": "connector/c1h-kaelvar-source-landform-diagnostics-2026-11-13"
+    },
+    {
+      "number": 85,
+      "head": "connector/c1h-kaelvar-source-landform-diagnostics-2026-11-13",
+      "head_sha": "4295621d7ead2d4b0659604268b7ac16af6feb39",
+      "base": "connector/c1g-kaelvar-coastal-salt-basin-evidence-2026-11-13"
+    },
+    {
+      "number": 84,
+      "head": "connector/c1g-kaelvar-coastal-salt-basin-evidence-2026-11-13",
+      "head_sha": "ccbdcd41a48e48ffdd558a027bc55e808813e18f",
+      "base": "connector/c1f-kaelvar-placement-revision-2026-11-13"
+    },
+    {
+      "number": 83,
+      "head": "connector/c1f-kaelvar-placement-revision-2026-11-13",
+      "head_sha": "f646a504e34d63fa6bbe44def222a9dffdeeac30",
+      "base": "connector/c1-coordinate-geography-registry-2026-11-13"
+    },
+    {
+      "number": 82,
+      "head": "connector/c1-coordinate-geography-registry-2026-11-13",
+      "head_sha": "6efb4a81583911c13657eb87d2c0ab009048c909",
+      "base": "master"
+    },
+    {
+      "number": 80,
+      "head": "connector/first-world-landmass-first-kaelvar-r0-r3-plan-2026-11-13",
+      "head_sha": "8731864d809bb8a18d6d74f4003b9cc941eb0e00",
+      "base": "connector/first-world-raster-macro-evidence-pilot-2026-11-12"
+    },
+    {
+      "number": 79,
+      "head": "connector/first-world-raster-macro-evidence-pilot-2026-11-12",
+      "head_sha": "da45c0d21c15f403bcd173016ed2e88149e98f30",
+      "base": "connector/first-world-mixed-landmass-review-queue-2026-11-12"
+    },
+    {
+      "number": 78,
+      "head": "connector/first-world-mixed-landmass-review-queue-2026-11-12",
+      "head_sha": "41a8ab1dd8c35cae12c8b392fa12da55c74401db",
+      "base": "connector/first-world-map-review-vite-2026-11-12"
+    },
+    {
+      "number": 77,
+      "head": "connector/first-world-map-review-vite-2026-11-12",
+      "head_sha": "735020177638b1f5b69ac8327e06b5210e83f4c5",
+      "base": "master"
+    },
+    {
+      "number": 76,
+      "head": "connector/first-world-settlement-distribution-policy-pilots-2026-11-12",
+      "head_sha": "ae4067b48125b64d0f253a2c0432010cec6bb7ef",
+      "base": "master"
+    },
+    {
+      "number": 73,
+      "head": "codex/native-v3-food-selected-acceptance",
+      "head_sha": "72df5d6fb01c12447a0a131dfae6975b20dd2a53",
+      "base": "codex/native-v3-food-combat-legality"
+    },
+    {
+      "number": 72,
+      "head": "codex/native-v3-food-combat-legality",
+      "head_sha": "cc7ad40f6669b7063521e1170214fe5aa0f0e95c",
+      "base": "codex/native-v3-soundings-turn-in"
+    },
+    {
+      "number": 71,
+      "head": "codex/native-v3-contextual-consumption-prework",
+      "head_sha": "6878141f7d27727a0b443cdbf08abe1a2d51b2d9",
+      "base": "codex/native-v3-soundings-turn-in"
+    },
+    {
+      "number": 70,
+      "head": "codex/native-v3-soundings-turn-in",
+      "head_sha": "fad907301d85786feaeed9cf8fecf64bc9d37949",
+      "base": "codex/native-v3-reef-return-repair"
+    },
+    {
+      "number": 69,
+      "head": "codex/native-v3-reef-return-repair",
+      "head_sha": "2b8214476bf0b11433c624fecf4207618b49fe9d",
+      "base": "codex/native-v3-pr68-hosted-evidence"
+    },
+    {
+      "number": 68,
+      "head": "codex/native-v3-passenger-sustenance",
+      "head_sha": "658111eff37a21fb02cee8831251a4f28b36ef3c",
+      "base": "codex/native-v3-harbormast-passage"
+    },
+    {
+      "number": 67,
+      "head": "codex/native-v3-harbormast-passage",
+      "head_sha": "747bd6cba50370c7891a72d6f2b958d1df1d8e2d",
+      "base": "codex/native-v3-staging-publication-evidence"
+    },
+    {
+      "number": 66,
+      "head": "codex/native-v3-staging-publication-evidence",
+      "head_sha": "05d1c8533afe2295d29808a8cd7868a3db263738",
+      "base": "codex/native-v3-staging-packaging"
+    },
+    {
+      "number": 65,
+      "head": "codex/native-v3-staging-packaging",
+      "head_sha": "e4e4e641e763cd1b7c2046a0d8775c06ab9837cd",
+      "base": "codex/native-v3-staging-candidate"
+    },
+    {
+      "number": 64,
+      "head": "codex/native-v3-staging-candidate",
+      "head_sha": "8932e7422e4aeb406c2c5fbeecacf4e59c834fb6",
+      "base": "codex/native-v3-integration-audit"
+    },
+    {
+      "number": 63,
+      "head": "codex/native-v3-selected-fault-recovery",
+      "head_sha": "2558c57da07a37fa2e0aebed77ffbfba37351e08",
+      "base": "codex/native-v3-selected-ration-ack-gate"
+    },
+    {
+      "number": 62,
+      "head": "codex/native-v3-selected-ration-ack-gate",
+      "head_sha": "9a878fe0a501d36510735f52e4852b460726bb1f",
+      "base": "codex/native-v3-selected-use-fault-gate"
+    },
+    {
+      "number": 61,
+      "head": "codex/native-v3-selected-use-fault-gate",
+      "head_sha": "adc6fed796339b87fde47edeb105024c255772ad",
+      "base": "codex/native-v3-selected-use-defeat-failure"
+    },
+    {
+      "number": 60,
+      "head": "codex/native-v3-selected-use-defeat-failure",
+      "head_sha": "9f713750a35fec35a0d0e797d16ed3c3869e061a",
+      "base": "codex/native-v3-selected-lifecycle-gate"
+    },
+    {
+      "number": 59,
+      "head": "codex/native-v3-selected-lifecycle-gate",
+      "head_sha": "760e78d9f649a6c74e5aca677e50c8b2ae9abd0b",
+      "base": "codex/native-v3-selected-route-candidate"
+    },
+    {
+      "number": 58,
+      "head": "codex/native-v3-selected-route-candidate",
+      "head_sha": "519389a8e1683f62f2fba007bc6075091222b9c1",
+      "base": "codex/native-v3-selected-epochapp"
+    },
+    {
+      "number": 57,
+      "head": "codex/native-v3-selected-epochapp",
+      "head_sha": "636ffa5cef6f971ea8b6f02be5b4dd2a2305a848",
+      "base": "codex/native-v3-selected-atomic-gate"
+    },
+    {
+      "number": 56,
+      "head": "codex/native-v3-selected-atomic-gate",
+      "head_sha": "49bdc371ab7878eeb939c8726742cba88de188e8",
+      "base": "codex/native-v3-selected-pending-host"
+    },
+    {
+      "number": 55,
+      "head": "codex/native-v3-selected-pending-host",
+      "head_sha": "9e7ae00f308851e18477e871648aae2e951bf487",
+      "base": "codex/native-v3-selected-terminal-host"
+    },
+    {
+      "number": 54,
+      "head": "codex/native-v3-selected-terminal-host",
+      "head_sha": "a1780cac75b15535842ee24c666cb97e9b88ee05",
+      "base": "codex/native-v3-selected-combat-host"
+    },
+    {
+      "number": 53,
+      "head": "codex/native-v3-selected-combat-host",
+      "head_sha": "c421db115b4e5ba5afcd69ce4e1fda9969be3a56",
+      "base": "codex/native-v3-selected-gameplay-host"
+    },
+    {
+      "number": 52,
+      "head": "codex/native-v3-selected-gameplay-host",
+      "head_sha": "5b8a36e76e0f4cf55fe420e520dc6a0f9cc0f318",
+      "base": "codex/native-v3-selected-session"
+    },
+    {
+      "number": 51,
+      "head": "codex/native-v3-selected-session",
+      "head_sha": "586b0c67d0edf0bd1a67f20efaacd11bc7fdf3bb",
+      "base": "codex/native-v3-character-panel"
+    },
+    {
+      "number": 50,
+      "head": "codex/native-v3-character-panel",
+      "head_sha": "5fc741aa958528fe93c4b2032ce4d47e6a65d5b6",
+      "base": "codex/native-v3-selected-render"
+    },
+    {
+      "number": 49,
+      "head": "codex/native-v3-selected-render",
+      "head_sha": "a625cea2ac0ff5bfbba111cea724e6ae31aee56f",
+      "base": "codex/native-v3-selected-caller-gate"
+    },
+    {
+      "number": 48,
+      "head": "codex/native-v3-selected-caller-gate",
+      "head_sha": "108224908073662eff97a782454d1315ec8d8377",
+      "base": "codex/native-v3-selected-activation"
+    },
+    {
+      "number": 47,
+      "head": "codex/native-v3-selected-activation",
+      "head_sha": "3201c1c715aae7c96357426691504fb5d394dba3",
+      "base": "codex/native-v3-pending-defeat"
+    },
+    {
+      "number": 46,
+      "head": "connector/religion-elemental-cultural-faith-direction-2026-10-28",
+      "head_sha": "4208a485e00edfcc345cf81e260992267f9e4baa",
+      "base": "master"
+    },
+    {
+      "number": 45,
+      "head": "connector/area-atlas-gameplay-surface-preflight-2026-10-28",
+      "head_sha": "620c0e630dabd3d8d85966e253e715383135db1d",
+      "base": "master"
+    },
+    {
+      "number": 44,
+      "head": "codex/native-v3-pending-defeat",
+      "head_sha": "022fe22def299cf9fc357058a0214e83875af24b",
+      "base": "codex/native-v3-normal-defeat"
+    },
+    {
+      "number": 43,
+      "head": "codex/native-v3-normal-defeat",
+      "head_sha": "8a03c461ad8f06e7ea70389a7c3d6304b2368473",
+      "base": "codex/native-v3-lifecycle-gate"
+    },
+    {
+      "number": 42,
+      "head": "codex/native-v3-lifecycle-gate",
+      "head_sha": "4b68c864f8f8a58dffef6dededcdc75de429a43d",
+      "base": "codex/native-v3-account-descendant"
+    },
+    {
+      "number": 41,
+      "head": "codex/native-v3-account-descendant",
+      "head_sha": "a3f24c9177034adf4f4068f356d4b0c39337b207",
+      "base": "codex/native-v3-survey-four-stage"
+    },
+    {
+      "number": 40,
+      "head": "connector/tool-held-station-access-expansion-plan-2026-10-28",
+      "head_sha": "5e4196b5ed62f168cd1089cd240adea7127e1db7",
+      "base": "master"
+    },
+    {
+      "number": 39,
+      "head": "codex/native-v3-survey-four-stage",
+      "head_sha": "ed351578f57a6f44a257c79715b55b46c3c9617b",
+      "base": "codex/native-v3-survey-ledger"
+    },
+    {
+      "number": 38,
+      "head": "codex/native-v3-survey-ledger",
+      "head_sha": "f8efcff7510c2deebfa71d6948b32c8c4f054414",
+      "base": "codex/native-v3-survey-mutation"
+    },
+    {
+      "number": 37,
+      "head": "codex/native-v3-survey-mutation",
+      "head_sha": "d5983b481761f07ec7d74dc343a1ef5c145cf182",
+      "base": "codex/native-v3-survey-retained"
+    },
+    {
+      "number": 36,
+      "head": "codex/native-v3-survey-retained",
+      "head_sha": "93a1b06c9fc1b83b14df264fb26ba96b9574e390",
+      "base": "codex/native-v3-survey-command"
+    },
+    {
+      "number": 35,
+      "head": "codex/native-v3-survey-command",
+      "head_sha": "db1d9441c247494b92ed0258bbcb00370a366317",
+      "base": "codex/native-v3-survey-witness"
+    },
+    {
+      "number": 34,
+      "head": "codex/native-v3-survey-witness",
+      "head_sha": "83f4fc8f288a00899fa8ed0e6fb92f08ff887ad7",
+      "base": "codex/native-gear-survey-readers"
+    },
+    {
+      "number": 33,
+      "head": "codex/native-gear-survey-readers",
+      "head_sha": "017080ff0556a7471950b5c9c51b349e8645a161",
+      "base": "codex/native-gear-fungible-use"
+    },
+    {
+      "number": 32,
+      "head": "codex/native-gear-fungible-use",
+      "head_sha": "c1cc26289a5a77528decb62b732206af2015bdc6",
+      "base": "codex/native-gear-owner-action"
+    },
+    {
+      "number": 31,
+      "head": "codex/native-gear-owner-action",
+      "head_sha": "f1fbe5f86efda7e4eefd483b4858ca634cf941a9",
+      "base": "codex/native-gear-v3-publication"
+    },
+    {
+      "number": 30,
+      "head": "codex/native-gear-v3-publication",
+      "head_sha": "2d7f809e34e5c90ff2a9c6c63a1bc735e9d1a1e4",
+      "base": "codex/native-gear-positive-v3"
+    },
+    {
+      "number": 29,
+      "head": "codex/native-gear-positive-v3",
+      "head_sha": "1e93174129f0bc0f2ebb82b34c4db43c4bc4085c",
+      "base": "codex/native-gear-contract-cutover"
+    },
+    {
+      "number": 28,
+      "head": "codex/native-gear-contract-cutover",
+      "head_sha": "bcdedd4dd448158a326c0299c6ab19551ca53d59",
+      "base": "codex/native-gear-fresh-cutover"
+    },
+    {
+      "number": 27,
+      "head": "codex/native-gear-fresh-cutover",
+      "head_sha": "b1bb93c82b45dee9a6f64a496c0dd3b67ae1375e",
+      "base": "codex/gear-instance-fresh-epoch"
+    },
+    {
+      "number": 26,
+      "head": "connector/area-integration-source-evidence-2026-10-26",
+      "head_sha": "3c5dca8f0950b3ffed3ab8a98f2ea7c21b93b6b1",
+      "base": "master"
+    },
+    {
+      "number": 25,
+      "head": "codex/echo-dev-hardening",
+      "head_sha": "4ce26ee1b4c3bbb5e2bbd4d77289aca3a79aa2f0",
+      "base": "codex/echo-dev-console"
+    },
+    {
+      "number": 24,
+      "head": "connector/barebones-playable-ui-planning-2026-10-26",
+      "head_sha": "efc233f67c131073e39dc15f878e1486b80b6474",
+      "base": "master"
+    },
+    {
+      "number": 23,
+      "head": "connector/echo-dev-acceptance-preflight-2026-10-26",
+      "head_sha": "222db93b649913ca3802a95b4a0395e7f2b5641d",
+      "base": "master"
+    },
+    {
+      "number": 22,
+      "head": "codex/echo-dev-console",
+      "head_sha": "8ea456e03f12bb059ab5c12a63101749638786a9",
+      "base": "master"
+    },
+    {
+      "number": 21,
+      "head": "connector/founder-backstory-dev-spawner-2026-10-26",
+      "head_sha": "ecc688fd923a65228d868767a58e7b02f1d41bdd",
+      "base": "master"
+    },
+    {
+      "number": 20,
+      "head": "codex/gear-instance-fresh-epoch",
+      "head_sha": "0d6debe5c381db3835ff8062d88568fda11dee33",
+      "base": "master"
+    },
+    {
+      "number": 19,
+      "head": "connector/clean-equipment-save-epoch-2026-10-26",
+      "head_sha": "62d6cc7b00fdd9f17a4424aafd6527a754b1906c",
+      "base": "master"
+    },
+    {
+      "number": 18,
+      "head": "connector/gear-cutover-evidence-2026-10-26",
+      "head_sha": "38385da0f643cbaa6f0811d70fbc34c0e89d4639",
+      "base": "master"
+    },
+    {
+      "number": 17,
+      "head": "connector/design-attribute-quality-equipment-2026-10-25",
+      "head_sha": "9f427961ebcc2945522aa09e6a4b8985dfd01e65",
+      "base": "master"
+    },
+    {
+      "number": 16,
+      "head": "codex/stacked-top-resource-meters",
+      "head_sha": "c6d52a7a14f5f70cddcb7299e63e2a0f3ddb13f6",
+      "base": "codex/persistent-top-bar-ui"
+    },
+    {
+      "number": 15,
+      "head": "codex/compact-landscape-domain-rail",
+      "head_sha": "7cb72c3d05667ca92821246d0455c0e6c00eb43c",
+      "base": "codex/mobile-shell-usable-height"
+    },
+    {
+      "number": 14,
+      "head": "codex/inventory-ui-selection-safety",
+      "head_sha": "ce2fc143e7e5672c986d162d6ed714bad243ac46",
+      "base": "codex/equipment-inventory-ux-stacked"
+    },
+    {
+      "number": 13,
+      "head": "codex/inventory-bag-exact-target-repair",
+      "head_sha": "c9581eb9834d9c1374560b3a4b26bbdf1dae210d",
+      "base": "codex/inventory-consume-stale-guard"
+    },
+    {
+      "number": 12,
+      "head": "codex/inventory-consume-stale-guard",
+      "head_sha": "7b6dccf592adbbef05361bb501fceb461dd1f5e5",
+      "base": "codex/equipment-slot-reequip-repair"
+    },
+    {
+      "number": 11,
+      "head": "codex/equipment-inventory-ux-stacked",
+      "head_sha": "2d140c4a2693345fa4f8188bb9e2e625b186538f",
+      "base": "codex/character-first-ui"
+    },
+    {
+      "number": 10,
+      "head": "codex/equipment-slot-reequip-repair",
+      "head_sha": "9f390e03a26011213dee53929da309f470adba62",
+      "base": "master"
+    },
+    {
+      "number": 9,
+      "head": "codex/mobile-shell-usable-height",
+      "head_sha": "69215b6fa6b4bcc805363171541120645f365d8c",
+      "base": "master"
+    },
+    {
+      "number": 8,
+      "head": "codex/persistent-top-bar-ui",
+      "head_sha": "20825cce24703e5066fb827075d5f310e847fb34",
+      "base": "master"
+    },
+    {
+      "number": 7,
+      "head": "codex/character-first-ui",
+      "head_sha": "8610260fd40a7b371a4789e954f53fc884ad71df",
+      "base": "master"
+    },
+    {
+      "number": 6,
+      "head": "parallel/metabolic-reserve-nourishment-ux-decision-2026-10-21",
+      "head_sha": "8c7f471f3e2da3e0d940c7e23e11f40527000042",
+      "base": "master"
+    }
+  ],
+  "pr_review": {
+    "changed_filename_lists_inspected": 79,
+    "direct_executable_overlap": [
+      {
+        "number": 25,
+        "path": "apps/rpg-ui/src/components/NotificationBell.tsx",
+        "base": "8ea456e03f12bb059ab5c12a63101749638786a9",
+        "head": "4ce26ee1b4c3bbb5e2bbd4d77289aca3a79aa2f0",
+        "base_blob": "6f05ac548a8b1a7b6c3a9dc27d811454ccbedb5b",
+        "head_blob": "8e788948a35bb99bd83ad08718d57c35ab29c9d9",
+        "accepted_blob": "fa06ec0ad22a16b020b77e45db259305d05c5ee0",
+        "disposition": "HOLD existing PR for separate semantic review; controlled open state, outside click, ARIA, Escape/focus return and older overflow cap are not R1 scope; preserve accepted containment, do not merge/import/retire"
+      }
+    ],
+    "adjacent_layout_or_caller_overlap": [
+      8,
+      9,
+      15,
+      16,
+      22,
+      25,
+      50,
+      58,
+      60
+    ],
+    "coordination_paths_overlap": "multiple historical PRs; preserve current coordination, no imports",
+    "limitation": "Changed-filename scan all 79, exact source/diff review of direct overlap #25, not full semantic acceptance of every PR."
+  },
+  "ci": {
+    "tracked_workflows": 9,
+    "expected_master_push": "Coordinate-first geography guard",
+    "expected_job": "forbid-new-hex-coupling",
+    "current_master_run": 48895062911,
+    "current_master_job": 150371295483,
+    "conclusion": "success",
+    "candidate_push_runs": 0,
+    "master_protected": false,
+    "visible_rulesets": 0,
+    "pages": false,
+    "connector_permissions_push": true,
+    "unavailable": [
+      "effective branch rules",
+      "deployments",
+      "environments",
+      "hooks",
+      "registered workflows listing",
+      "provider hosting and local transport"
+    ]
+  },
+  "custody": {
+    "prior_reported_entries": 2323,
+    "latest_reconciliation_seal": "7fc803045422ddf7241735e405e3b44e514f3c4780c8325ff17a74af8c092276",
+    "additional_reconciliation_publication_and_restore_records": "rehash and count separately before publication; no double counting"
+  },
+  "publication": "No master update. Exact docs-only preparation may be fast-forwarded onto maintained Codex lane after separate authorization, local gate then ordinary non-force master fast-forward, CI and hosting readback before final receipt and independent review."
+}

@@ -1,3 +1,7 @@
+## 12 December 2026 — Connector master integration readiness
+
+T0C_CONNECTOR_SCOPED_REVIEW_PASS / T0C_INTEGRATION_READINESS_REVIEW_PASS / PUBLICATION_PREFLIGHT_HELD / MASTER_PUBLICATION_HELD. Master c1e9b51e0b0b0e0a736464ff2738b3fa253e20d2; accepted receipt 39ca68397f0b6b8c20c1c6e19c3c1cc6b1a6eb54; 34 ahead/0 behind, 47 paths (14 executable,33 docs), exact C/B0/B1 scope, all 12 witnesses and R1 preserved. [Exact inventory](evidence/t0c-master-publication-exact-inventory-2026-12-12.json) and [order](typecheck-t0c-master-publication-work-order-2026-12-12.md). All 79 PR filename lists checked; direct #25 notification overlap requires separate semantic review, not import. Current master geography CI passed; no candidate push CI; local hosting and effective publication preflight mandatory. Next owner-authorized local publication, then independent master review. 2323 reported evidence entries/readbacks plus separate reconciliation receipt records to verify locally.
+
 ## 12 December 2026 — T0-C reconciliation stop
 
 **T0C3_BEHAVIOR_TEST_CANDIDATE_READY_FOR_CONNECTOR_REVIEW / T0C_RECONCILED / MASTER_PUBLICATION_HELD**. [Receipt and validation](t0c-reconciled-receipt-2026-12-12.md) · `codex/typecheck-t0c-reconciliation-2026-12-11` · tested and fetched `aed2493e34c1d78befc6cfa62f35e021de9e15a3`. Independent Connector review next. No active execution order. Preserve both historical lineages and preparations pending separate integration review, U3 pending its named consumer and historical PRs pending individual review. No master publication or retirement.

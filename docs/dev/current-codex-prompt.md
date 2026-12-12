@@ -1,3 +1,7 @@
+## 12 December 2026 — proposed T0-C master publication
+
+**T0C_INTEGRATION_READINESS_REVIEW_PASS / PUBLICATION_PREFLIGHT_HELD / MASTER_PUBLICATION_HELD.** No active implementation or publication order. Upon separate owner authorization apply [exact-head master publication order](typecheck-t0c-master-publication-work-order-2026-12-12.md) from exact preparation SHA supplied by GPT. Fresh local validation, evidence custody and authenticated hosting/trigger preflight precede ordinary non-force publication on the maintained Codex reconciliation lane. Stop on any drift or unverified named hosting boundary. Exact CI and hosting readbacks after both authorized master pushes; independent final review. No deployment, retirement, PR or deferred route action.
+
 ## 12 December 2026 — T0-C reconciliation stop
 
 **T0C3_BEHAVIOR_TEST_CANDIDATE_READY_FOR_CONNECTOR_REVIEW / T0C_RECONCILED / MASTER_PUBLICATION_HELD**. [Receipt and validation](t0c-reconciled-receipt-2026-12-12.md) · `codex/typecheck-t0c-reconciliation-2026-12-11` · tested and fetched `aed2493e34c1d78befc6cfa62f35e021de9e15a3`. Independent Connector review next. No active execution order. Preserve both historical lineages and preparations pending separate integration review, U3 pending its named consumer and historical PRs pending individual review. No master publication or retirement.

@@ -1,3 +1,8 @@
+## 2026-12-12 Eastern — T0-C master integration readiness
+
+- `gpt/typecheck-t0c-master-publication-preparation-2026-12-12` is HOLD_NAMED_CONSUMER for separately authorized local publication from accepted receipt 39ca68397f0b6b8c20c1c6e19c3c1cc6b1a6eb54. [Order](typecheck-t0c-master-publication-work-order-2026-12-12.md). Maintain existing Codex reconciliation lane as CANDIDATE_INTEGRATION pending fresh local gate, master/CI/hosting readback and independent review. Preserve all earlier refs and exact preparation identities until separately authorized lifecycle review; no retirement.
+- PR #25 (4ce26ee1b4c3bbb5e2bbd4d77289aca3a79aa2f0) directly overlaps NotificationBell; retain existing hold. Its controlled disclosure, ARIA, Escape/focus and outside-click contract is not accepted by R1. Separate semantic review must preserve accepted R1 containment; no import/merge/closure. Other adjacent historical layout/caller and coordination overlaps retain individual review boundaries. Master c1e9b51e0b0b0e0a736464ff2738b3fa253e20d2 unchanged; protected U3 unchanged.
+
 ## 12 December 2026 — T0-C reconciliation stop
 
 **T0C3_BEHAVIOR_TEST_CANDIDATE_READY_FOR_CONNECTOR_REVIEW / T0C_RECONCILED / MASTER_PUBLICATION_HELD**. [Receipt and validation](t0c-reconciled-receipt-2026-12-12.md) · `codex/typecheck-t0c-reconciliation-2026-12-11` · tested and fetched `aed2493e34c1d78befc6cfa62f35e021de9e15a3`. Independent Connector review next. No active execution order. Preserve both historical lineages and preparations pending separate integration review, U3 pending its named consumer and historical PRs pending individual review. No master publication or retirement.
