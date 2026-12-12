@@ -1,3 +1,9 @@
+## 12 December 2026 — T0-C master integration
+
+Master advanced to [verified gate a3a6263a](docs/dev/typecheck-t0c-master-integration-2026-12-12.md) after the isolated readback. This documentation receipt requires its own final master CI and hosting confirmation. Independent Connector master review follows. No active implementation, route selection, retirement or deployment order. Earlier publication instructions are historical.
+
+Unversioned maintenance under DEV-0.7.9 · Game 0.1.1-prealpha · Early Pre-Alpha / First Playable · INTEGRATED_LOOP. Both impacts none. No support parent. Maintained reconciliation lane, two gate documents and seven receipt paths, unchanged accepted executable tree. Four witnesses passed, Legacy 13/0, pair 16/0, focused 49/2, compiler 107/69/19. Linked receipt covers changed paths, CI, hosting, retained branches, limits and FP-001/002/007/008/009/010/012/016/017/022. Suggested commit `docs: record verified T0-C master integration`.
+
 ## 12 December 2026 — isolated Connector publication preparation
 
 Unversioned maintenance DEV-0.7.9 / Game 0.1.1-prealpha / Early Pre-Alpha / First Playable / INTEGRATED_LOOP; both impacts none. **T0C_INTEGRATION_READINESS_REVIEW_PASS / PUBLICATION_PREFLIGHT_HELD / MASTER_PUBLICATION_HELD**. [Order](typecheck-t0c-master-publication-work-order-2026-12-12.md) records exact 47-path master delta, immutable reviewed source/evidence, full 79-PR changed-filename scan, direct #25 source comparison, nine workflow definitions and current master CI success. Candidate has no push CI. Six docs-only preparation paths; no local execution/raw rehash, no source/test/master/PR/deployment/retirement action. Connector cannot inspect several authenticated publication endpoints; Codex preflight remains mandatory. FP-001/002/007/008/009/010/012/016/017/022. Suggested commit docs: prepare T0-C exact-head master publication. Next separate owner-authorized Codex publication, independent final review.

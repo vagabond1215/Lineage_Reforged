@@ -1,3 +1,7 @@
+## 12 December 2026 — T0-C master integration
+
+Master advanced to [verified gate a3a6263a](docs/dev/typecheck-t0c-master-integration-2026-12-12.md) after the isolated readback. This documentation receipt requires its own final master CI and hosting confirmation. Independent Connector master review follows. No active implementation, route selection, retirement or deployment order. Earlier publication instructions are historical.
+
 ## 12 December 2026 — Connector master integration readiness
 
 T0C_CONNECTOR_SCOPED_REVIEW_PASS / T0C_INTEGRATION_READINESS_REVIEW_PASS / PUBLICATION_PREFLIGHT_HELD / MASTER_PUBLICATION_HELD. Master c1e9b51e0b0b0e0a736464ff2738b3fa253e20d2; accepted receipt 39ca68397f0b6b8c20c1c6e19c3c1cc6b1a6eb54; 34 ahead/0 behind, 47 paths (14 executable,33 docs), exact C/B0/B1 scope, all 12 witnesses and R1 preserved. [Exact inventory](evidence/t0c-master-publication-exact-inventory-2026-12-12.json) and [order](typecheck-t0c-master-publication-work-order-2026-12-12.md). All 79 PR filename lists checked; direct #25 notification overlap requires separate semantic review, not import. Current master geography CI passed; no candidate push CI; local hosting and effective publication preflight mandatory. Next owner-authorized local publication, then independent master review. 2323 reported evidence entries/readbacks plus separate reconciliation receipt records to verify locally.

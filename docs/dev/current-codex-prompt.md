@@ -1,3 +1,7 @@
+## 12 December 2026 — T0-C master integration
+
+Master advanced to [verified gate a3a6263a](docs/dev/typecheck-t0c-master-integration-2026-12-12.md) after the isolated readback. This documentation receipt requires its own final master CI and hosting confirmation. Independent Connector master review follows. No active implementation, route selection, retirement or deployment order. Earlier publication instructions are historical.
+
 ## 12 December 2026 — proposed T0-C master publication
 
 **T0C_INTEGRATION_READINESS_REVIEW_PASS / PUBLICATION_PREFLIGHT_HELD / MASTER_PUBLICATION_HELD.** No active implementation or publication order. Upon separate owner authorization apply [exact-head master publication order](typecheck-t0c-master-publication-work-order-2026-12-12.md) from exact preparation SHA supplied by GPT. Fresh local validation, evidence custody and authenticated hosting/trigger preflight precede ordinary non-force publication on the maintained Codex reconciliation lane. Stop on any drift or unverified named hosting boundary. Exact CI and hosting readbacks after both authorized master pushes; independent final review. No deployment, retirement, PR or deferred route action.

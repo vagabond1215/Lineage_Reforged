@@ -1,3 +1,9 @@
+## 12 December 2026 — T0-C master integration
+
+Master advanced to [verified gate a3a6263a](docs/dev/typecheck-t0c-master-integration-2026-12-12.md) after the isolated readback. This documentation receipt requires its own final master CI and hosting confirmation. Independent Connector master review follows. No active implementation, route selection, retirement or deployment order. Earlier publication instructions are historical.
+
+Retain `codex/typecheck-t0c-reconciliation-2026-12-11`, publication preparation, historical T0-C and R1 branches and their preparation refs until independent review and separate retirement authority. Protected U3 awaits its named consumer. All 79 PRs unchanged. #25 stays held for individual disclosure and focus review preserving R1 containment. Adjacent drafts await their own semantic reviews. No other dispositions changed.
+
 ## 2026-12-12 Eastern — T0-C master integration readiness
 
 - `gpt/typecheck-t0c-master-publication-preparation-2026-12-12` is HOLD_NAMED_CONSUMER for separately authorized local publication from accepted receipt 39ca68397f0b6b8c20c1c6e19c3c1cc6b1a6eb54. [Order](typecheck-t0c-master-publication-work-order-2026-12-12.md). Maintain existing Codex reconciliation lane as CANDIDATE_INTEGRATION pending fresh local gate, master/CI/hosting readback and independent review. Preserve all earlier refs and exact preparation identities until separately authorized lifecycle review; no retirement.
