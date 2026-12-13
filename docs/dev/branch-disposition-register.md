@@ -1,3 +1,9 @@
+## 13 December 2026 — H1-B-R isolated package ready for review
+
+**H1BR_HOSTED_PACKAGE_READY_FOR_REVIEW**. [Validation](evidence/h1br-2026-12-13/validation.json) for isolated candidate `5f8d987efb02c0e4355aee454a9b7778def43a84` on `codex/h1a-primary-hosted-world-entry-2026-12-13`. Independent Connector review next. No active implementation, integration or publication order.
+
+Retain for independent review. No merge or retirement. Preserve U3 and all 79 drafts including PR #25 under existing holds.
+
 ## 13 December 2026 — H1-B hosted package validation held
 
 `codex/h1a-primary-hosted-world-entry-2026-12-13` remains HOLD_NAMED_CONSUMER for independent review of the [H1-B validation record](evidence/h1b-2026-12-13/validation.json). Retain the hosted preparation branch. Inventory before publication counted 78 local branches, 170 remote heads, 23 worktrees and 79 draft PRs. No candidate PR head or base. Protected U3, PR #25 and all other holds and review triggers continue unchanged.

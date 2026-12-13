@@ -1,0 +1,722 @@
+{
+  "/character-creator/continents/continent-dawnreach-isles-selected.png": [
+    200,
+    3447850,
+    "7dbf9ae962f28867662f87c8dc321e883515075bd0959c2e4dbde64f6cf63761",
+    true
+  ],
+  "/character-creator/continents/continent-dawnreach-isles.png": [
+    200,
+    3447850,
+    "7dbf9ae962f28867662f87c8dc321e883515075bd0959c2e4dbde64f6cf63761",
+    true
+  ],
+  "/character-creator/continents/continent-draemor-selected.png": [
+    200,
+    4020839,
+    "0c30abcb1bc419743fd5356db400945f719b5a837670bacf5b731c026ca0ea10",
+    true
+  ],
+  "/character-creator/continents/continent-draemor.png": [
+    200,
+    4020839,
+    "0c30abcb1bc419743fd5356db400945f719b5a837670bacf5b731c026ca0ea10",
+    true
+  ],
+  "/character-creator/continents/continent-kaelvar-selected.png": [
+    200,
+    3702529,
+    "0405821210ee5e6db7b6bb6f7a1a5ef41cbe1e21f3e56ceed83881f6ac51aa1e",
+    true
+  ],
+  "/character-creator/continents/continent-kaelvar.png": [
+    200,
+    3702529,
+    "0405821210ee5e6db7b6bb6f7a1a5ef41cbe1e21f3e56ceed83881f6ac51aa1e",
+    true
+  ],
+  "/character-creator/continents/continent-lantern-isles-selected.png": [
+    200,
+    3134923,
+    "2199f2cafd80ee2110dcb428babe3949838967da6610a5b497ece430fd499ee0",
+    true
+  ],
+  "/character-creator/continents/continent-lantern-isles.png": [
+    200,
+    3134923,
+    "2199f2cafd80ee2110dcb428babe3949838967da6610a5b497ece430fd499ee0",
+    true
+  ],
+  "/character-creator/continents/continent-myridian-chain-selected.png": [
+    200,
+    4134968,
+    "f451b11b639fa2161ed8026043e22a6d558dc0f76c41cb05f985c2b5e2876f2e",
+    true
+  ],
+  "/character-creator/continents/continent-myridian-chain.png": [
+    200,
+    4134968,
+    "f451b11b639fa2161ed8026043e22a6d558dc0f76c41cb05f985c2b5e2876f2e",
+    true
+  ],
+  "/character-creator/continents/continent-serathyl-selected.png": [
+    200,
+    3886699,
+    "9cb9e3b7e45b9b4e202e50f9ea376690ddd7a4bc60550ecfacec437b3a8c812a",
+    true
+  ],
+  "/character-creator/continents/continent-serathyl.png": [
+    200,
+    3886699,
+    "9cb9e3b7e45b9b4e202e50f9ea376690ddd7a4bc60550ecfacec437b3a8c812a",
+    true
+  ],
+  "/character-creator/continents/continent-serpents-wake-selected.png": [
+    200,
+    3649255,
+    "709825fd1b5d4bb3324effbecfc66479f193a7373d8ccc9e509ace3c63420e02",
+    true
+  ],
+  "/character-creator/continents/continent-serpents-wake.png": [
+    200,
+    3649255,
+    "709825fd1b5d4bb3324effbecfc66479f193a7373d8ccc9e509ace3c63420e02",
+    true
+  ],
+  "/character-creator/continents/continent-talmyra-selected.png": [
+    200,
+    3764727,
+    "9a7b05c43a610e61525ee311cbe1dc0fc29b25d6ab709750bc6ef3afc89301eb",
+    true
+  ],
+  "/character-creator/continents/continent-talmyra.png": [
+    200,
+    3764727,
+    "9a7b05c43a610e61525ee311cbe1dc0fc29b25d6ab709750bc6ef3afc89301eb",
+    true
+  ],
+  "/character-creator/continents/continent-valtherion-selected.png": [
+    200,
+    3630571,
+    "78d9e93cc233b0cb81587324c57c7a4efe16831ae9aa413ddac8d17cce33dac3",
+    true
+  ],
+  "/character-creator/continents/continent-valtherion.png": [
+    200,
+    3630571,
+    "78d9e93cc233b0cb81587324c57c7a4efe16831ae9aa413ddac8d17cce33dac3",
+    true
+  ],
+  "/character-creator/lineages/lineage-dark-elf-selected.png": [
+    200,
+    2519015,
+    "6cc841818ea03a8bcf7cbda4954abdcba7be99e08c4ee4c25c3bbe83ac72cb23",
+    true
+  ],
+  "/character-creator/lineages/lineage-dark-elf.png": [
+    200,
+    2692431,
+    "be248ba92cd256ed6ad255399b89ebe8cae0be20246e8a2e0566eb4ca0f955d9",
+    true
+  ],
+  "/character-creator/lineages/lineage-dwarf-selected.png": [
+    200,
+    2569269,
+    "d6b3cc15fcc9d97feb709d84f7ffa50b21e536b7e7d3c3a531eeda3a1079e334",
+    true
+  ],
+  "/character-creator/lineages/lineage-dwarf.png": [
+    200,
+    2985874,
+    "395e049e3eb991c7ffe95a905448860f2a61c2ff23aa1b14e146beeabf631eb9",
+    true
+  ],
+  "/character-creator/lineages/lineage-elf-selected.png": [
+    200,
+    3252720,
+    "fa3569f5ad498a40e232332015016f161d5a933a6202a8dd998427f998661f35",
+    true
+  ],
+  "/character-creator/lineages/lineage-elf.png": [
+    200,
+    3114558,
+    "30fc1a9d3318dc417f89b18663fe2557229188471bdbf10e8afed3553ed7ac71",
+    true
+  ],
+  "/character-creator/lineages/lineage-gnome-selected.png": [
+    200,
+    2599063,
+    "ca6e95b8dde8d358650c32bc3a1c0f725e97d97716c887a545d30a34153b5258",
+    true
+  ],
+  "/character-creator/lineages/lineage-gnome.png": [
+    200,
+    2966327,
+    "680bf9931b6a425564c0144893b12cc545db350367920952a1627d705b880bdb",
+    true
+  ],
+  "/character-creator/lineages/lineage-half-goblin-selected.png": [
+    200,
+    2515729,
+    "eb727ec2229dabfa4e943fade6e7f2248a9cdd7e511f4adb07a63675c395d1ae",
+    true
+  ],
+  "/character-creator/lineages/lineage-half-goblin.png": [
+    200,
+    2326190,
+    "cfbc803fb8692129a69309e85f53920d1dae0601b287538c1dafe4961f378803",
+    true
+  ],
+  "/character-creator/lineages/lineage-half-merfolk-selected.png": [
+    200,
+    2936849,
+    "2be3c6d2b88a47f7b685996ea68c7f60fdfe31ae62f1a9abb1dbc36a3ad39bdb",
+    true
+  ],
+  "/character-creator/lineages/lineage-half-merfolk.png": [
+    200,
+    2698168,
+    "6da8c8e2e187aeb37ef42811cfbe77285bca2fff9079a8993e98765ca051f251",
+    true
+  ],
+  "/character-creator/lineages/lineage-half-orc-selected.png": [
+    200,
+    3152098,
+    "6ebf81f48de957b9409353f0ad01448fb339822c6a2f2ab8641a8d774fff67d1",
+    true
+  ],
+  "/character-creator/lineages/lineage-half-orc.png": [
+    200,
+    3514072,
+    "05d7ca5c8d939c2af26e946751b5b9b2064239f3a746df5f55e04d3dd216673d",
+    true
+  ],
+  "/character-creator/lineages/lineage-half-troll-selected.png": [
+    200,
+    2957638,
+    "f4f32ea2a7febe8c878ba7c6097884befb48130bb43ac5540c900de637aba1e1",
+    true
+  ],
+  "/character-creator/lineages/lineage-half-troll.png": [
+    200,
+    2924656,
+    "7dc29229d9098b672c9613d30c0a6d24e4669abdb9c07124b1421e2781113492",
+    true
+  ],
+  "/character-creator/lineages/lineage-halfling-selected.png": [
+    200,
+    2941874,
+    "99ce87d5b32d241b5241bb38a81e89bc0df207c3c1ec449ad612c711a842e29f",
+    true
+  ],
+  "/character-creator/lineages/lineage-halfling.png": [
+    200,
+    3087595,
+    "94ac323680b0dab6b323d11f23ac4d2e1669a7b70b27ebf73c79359f3d3b9353",
+    true
+  ],
+  "/character-creator/lineages/lineage-human-selected.png": [
+    200,
+    2788864,
+    "b302a470704406201bf6983f0a44191f3ddd8ca333cdc782fcdf26df3102244d",
+    true
+  ],
+  "/character-creator/lineages/lineage-human.png": [
+    200,
+    2888472,
+    "da93652b519f39c32d2073e7c7b208a637fedaf1f1f44489f42518cc05cd79ad",
+    true
+  ],
+  "/character-creator/regions/region-auric-marches.png": [
+    200,
+    3503495,
+    "3168e20108c4bd215486d39b773cfea3840d49c76a7254b682fa765b34040785",
+    true
+  ],
+  "/character-creator/regions/region-crownlands.png": [
+    200,
+    3648107,
+    "4d6f3cc762fe212db2b437cb5294631320dc0ba1ee5303fbc11f48274ca80c04",
+    true
+  ],
+  "/character-creator/regions/region-embersteppe.png": [
+    200,
+    3166600,
+    "92d361ec622187574baa5d1b03ef23e7f4ca87296c6ae4f132b7b704118acdfe",
+    true
+  ],
+  "/character-creator/regions/region-emerald-mantle.png": [
+    200,
+    3498852,
+    "a2f63081f7345b43f31ac914e03828e572f19c9916507d0a8447517058bb3976",
+    true
+  ],
+  "/character-creator/regions/region-green-reach.png": [
+    200,
+    3721632,
+    "54d1c864621b15c5a0697003e1001d3d746565b7045f2c10d8e1483b0a52757e",
+    true
+  ],
+  "/character-creator/regions/region-heart-basin.png": [
+    200,
+    3847580,
+    "1e4ce5ba99c6099070aae0ac7540b6b4d1b20e3034c8640c29ef13e1baedfbf2",
+    true
+  ],
+  "/character-creator/regions/region-jade-expanse.png": [
+    200,
+    3529921,
+    "06e0454db4a193b6a536e1c4b8afbb095d638b8399ae6af90f03a23513a9ab2f",
+    true
+  ],
+  "/character-creator/regions/region-sailors-verge.png": [
+    200,
+    3598109,
+    "cf448aead8932a6eccdbb133a0d5b26abcd0c5cae7086b8b9ce493aab0187b0d",
+    true
+  ],
+  "/character-creator/regions/region-sapphire-rivers.png": [
+    200,
+    3597670,
+    "ea29c60d7c020b9bcc282eb583df375be3bcd27ab04aecceeb008e0cdc81fb25",
+    true
+  ],
+  "/character-creator/regions/region-shattercap-isles.png": [
+    200,
+    3137615,
+    "a6751f91d03bfbcf87886e4d1c9cf951311871a51bf16adf086b970f6f7bd5d1",
+    true
+  ],
+  "/character-creator/regions/region-stormcap-coast.png": [
+    200,
+    3357356,
+    "585ba7c0ff77753ba2f54ac2a0ee82f711d981e9e804973b48deb7cb08eefbf1",
+    true
+  ],
+  "/character-creator/regions/region-verdant-thalos.png": [
+    200,
+    3673055,
+    "5d042a150e1b284af141bf977f8a0331f62e0b2132c279c7ca06f256b8c5635f",
+    true
+  ],
+  "/character-creator/regions/region-windward-spine.png": [
+    200,
+    3475893,
+    "d83cc861ddea76124aeb14bddb15fe7aa6a14e4659da84081a22bf7e35adb83e",
+    true
+  ],
+  "/character-creator/settlements/settlement-applemarsh.png": [
+    200,
+    3744805,
+    "caf2c37db6dbde474229e8fb60a140d02f49a186be5311f33cd7e4c9fe711bdc",
+    true
+  ],
+  "/character-creator/settlements/settlement-ashsaddle.png": [
+    200,
+    4039229,
+    "9c1fc9a2a30185e576cd5edd1efd97a82dd0c7e1e5ecf18d8c90f6658607392b",
+    true
+  ],
+  "/character-creator/settlements/settlement-aurelis.png": [
+    200,
+    3523179,
+    "5beea21c60770a4b0a77c1e0b2322118ce97f06346281ce77a6192e7387d0fa6",
+    true
+  ],
+  "/character-creator/settlements/settlement-barkmill-hamlet.png": [
+    200,
+    4370645,
+    "5cfdda93c51c3bb3a9698c32d849ac8ca458f10ab98d6340accf168adab13e82",
+    true
+  ],
+  "/character-creator/settlements/settlement-barleyhearth-estate.png": [
+    200,
+    3907596,
+    "8323ad17857930bea95d469f5ef9f03959f5328c90c59772768d04b128ad3d1e",
+    true
+  ],
+  "/character-creator/settlements/settlement-basinford.png": [
+    200,
+    4112785,
+    "190035ce8cfb56169530755eb3132846bbce86135fdf3ec271d42da741a743c4",
+    true
+  ],
+  "/character-creator/settlements/settlement-blackglass-camp.png": [
+    200,
+    3700766,
+    "9a0e534bf6bcca6fd68916c305ad2f7ca9491dbeb6f6758111e485d12044be93",
+    true
+  ],
+  "/character-creator/settlements/settlement-blueflow.png": [
+    200,
+    3636242,
+    "8f08c677669fa5356685a4382b18fb22dd871495a6c5c6e49977c36c456f9a7d",
+    true
+  ],
+  "/character-creator/settlements/settlement-breaksail.png": [
+    200,
+    3682596,
+    "152a57d8d9e99477b987b7a485f555ba523addb8f52f0d23e432177d351063f9",
+    true
+  ],
+  "/character-creator/settlements/settlement-bridgewatch-ferry.png": [
+    200,
+    3679279,
+    "c9acd934b76e0ed5834132527cbf4042535bc36b399662d73cd0c6bd59f74561",
+    true
+  ],
+  "/character-creator/settlements/settlement-brineharbor.png": [
+    200,
+    3428802,
+    "cb5b4ffdc1071b31d266aa929f92502e3c238f8f0ae21e83d1cfed6256702b25",
+    true
+  ],
+  "/character-creator/settlements/settlement-caskbank-estate.png": [
+    200,
+    3748905,
+    "7af718a337ea2e77a0ed831f61a0a538fd583228401b88344d1239dcf7684235",
+    true
+  ],
+  "/character-creator/settlements/settlement-cliffsalt-priory.png": [
+    200,
+    3730132,
+    "f01bc83ad1e30cf1c59d471c919ff6df82130c2901ca3842c5af79b30297fef0",
+    true
+  ],
+  "/character-creator/settlements/settlement-coalspur.png": [
+    200,
+    4022215,
+    "12727bfab1881bb34eb2413a630108bc68a8e24ab0dd153ce7689692df335202",
+    true
+  ],
+  "/character-creator/settlements/settlement-confederate-ford.png": [
+    200,
+    4429345,
+    "3d036ad6b061438587dacae286216da13418ebdec30db6965de0f94c99e9cf11",
+    true
+  ],
+  "/character-creator/settlements/settlement-coppergate.png": [
+    200,
+    3714518,
+    "6df388038b5788e4cf53a5963b1d8ad361efee674a0e4682e9c2322e94f3b318",
+    true
+  ],
+  "/character-creator/settlements/settlement-deepecho-camp.png": [
+    200,
+    3777020,
+    "425bf197d1ca14007f1e4fed38ce8070208b9a9d6e4975d70770012589a02259",
+    true
+  ],
+  "/character-creator/settlements/settlement-dockreed-estate.png": [
+    200,
+    4001070,
+    "22dd027b5e84da8a18545031d4fdee8266ac344f53f23f166010ad79b6866823",
+    true
+  ],
+  "/character-creator/settlements/settlement-golden-barrow.png": [
+    200,
+    3904293,
+    "0ce829713dc67aa2c45b5b645c18466d88c8ae290218f382c5c09306e73e22b3",
+    true
+  ],
+  "/character-creator/settlements/settlement-granary-crown.png": [
+    200,
+    4025128,
+    "2e7556bf598014c6901b637bddd9785711539691bb6cf40e62dc7d5f60eba955",
+    true
+  ],
+  "/character-creator/settlements/settlement-greenharrow.png": [
+    200,
+    3727898,
+    "9d48f3b01c2f6e1ef64014369469c416fdbb913413e3c598f5c921b81ae3ab1f",
+    true
+  ],
+  "/character-creator/settlements/settlement-gullsreach.png": [
+    200,
+    3695501,
+    "798d8f3a4ea80e46d0ea2ef6a399214a21085c95e935f376c260017ef98a022f",
+    true
+  ],
+  "/character-creator/settlements/settlement-harvestrest.png": [
+    200,
+    3870161,
+    "178d98b3bbf06573fb843bd0cbd6e1748c9a282e180635b6ccfc2568b85cbc67",
+    true
+  ],
+  "/character-creator/settlements/settlement-haywarden-estate.png": [
+    200,
+    4047364,
+    "aad6c8c2d010e2de712cff4174735d827e6797c24274f466bf2bfba307e9335f",
+    true
+  ],
+  "/character-creator/settlements/settlement-headwater-bastion.png": [
+    200,
+    3555195,
+    "e95485a6d83a6e6079176cf00a3026effa9797b2e4b68ab23363be61ea5ce228",
+    true
+  ],
+  "/character-creator/settlements/settlement-highcrown.png": [
+    200,
+    3704046,
+    "b403ca4f0488a73118825d7eaf4880832a2785b56b992d0be0bd35231349bd74",
+    true
+  ],
+  "/character-creator/settlements/settlement-islemarket.png": [
+    200,
+    3915060,
+    "54655f0f73604b858355cff4d57824955f04e9068858c378387a092a77baf03a",
+    true
+  ],
+  "/character-creator/settlements/settlement-kelpnet-hamlet.png": [
+    200,
+    3527456,
+    "88c996ab55f67917c6d47e6f641d886c0eb18fcd2471e4eec8e780f74439b6af",
+    true
+  ],
+  "/character-creator/settlements/settlement-kingsbridge.png": [
+    200,
+    3459260,
+    "472ec314a34859ec73bb37c702fd8bcec198037b277c410195ba49749dc40198",
+    true
+  ],
+  "/character-creator/settlements/settlement-ledgerford.png": [
+    200,
+    3926588,
+    "20758a6f2f8b0ebbd6260b875331e7a5fdad2fe469d0d628dd64232ab13fbe73",
+    true
+  ],
+  "/character-creator/settlements/settlement-longmeadow.png": [
+    200,
+    4159513,
+    "363c49fa3d188463879d6157b4bcadbe22808d6b7f90168a4413fd19f15a9823",
+    true
+  ],
+  "/character-creator/settlements/settlement-mastfield.png": [
+    200,
+    3879620,
+    "af5b7e9900d5a23cc6545c701675d2665ace7d963e80a2ca62108b652e927016",
+    true
+  ],
+  "/character-creator/settlements/settlement-millrun.png": [
+    200,
+    3821480,
+    "64c822452f735953c978c997772d1ad4cfb5d6d75ef1cb78132942e1ddea4f35",
+    true
+  ],
+  "/character-creator/settlements/settlement-mistfen-landing.png": [
+    200,
+    3357629,
+    "0bdd733338a2aad87ff2828accf276e8408ac42ea74f69acc434d7fb8279c0b8",
+    true
+  ],
+  "/character-creator/settlements/settlement-moonwell-grove.png": [
+    200,
+    3782526,
+    "f1dc6d8e738c12ba01f4b910ef33c3c6b427cfe8a8f6ab6d056983abf18081e7",
+    true
+  ],
+  "/character-creator/settlements/settlement-northhook-keep.png": [
+    200,
+    3249520,
+    "43e0141fbded8db5217964f6fa7bf0834be653161a908d2990acbbd6423f9c69",
+    true
+  ],
+  "/character-creator/settlements/settlement-northpass-redoubt.png": [
+    200,
+    3644332,
+    "ecd2445204f77859011d2a915da6467be971a4d2d19cfaa00cf88bd1b9acf954",
+    true
+  ],
+  "/character-creator/settlements/settlement-obsidian-stair.png": [
+    200,
+    3838801,
+    "90b14dbf0adec3007b856237bda8c77b8e1590706ea833f3aa22bf80f479aa7f",
+    true
+  ],
+  "/character-creator/settlements/settlement-oliveford.png": [
+    200,
+    3574047,
+    "c2064dd6b1dccf92c4e42a856df8dc7d226d0953934ec4bf274a64b36c03856f",
+    true
+  ],
+  "/character-creator/settlements/settlement-orchardhome.png": [
+    200,
+    4113908,
+    "2a8ac7a31e55826dd0de05fe40b19654d0550b7a490031978d334a7d777eac01",
+    true
+  ],
+  "/character-creator/settlements/settlement-passglass-hold.png": [
+    200,
+    3904275,
+    "23c91ebdbc320b1fe9fe9317cd1cfb16f76dc69a69aef6751fc83ec7ef8e86dc",
+    true
+  ],
+  "/character-creator/settlements/settlement-pasturemeet.png": [
+    200,
+    4069763,
+    "018182c2993a288c64b7317a9d1c683c5c55a51ce643de59b1a7a63bf2af988a",
+    true
+  ],
+  "/character-creator/settlements/settlement-quarrymule-camp.png": [
+    200,
+    3783245,
+    "7cd4a716aff19918a49b74096b2a6b4a27599ab26a2d8d9e48838beb554c2466",
+    true
+  ],
+  "/character-creator/settlements/settlement-redcliff-quay.png": [
+    200,
+    3675119,
+    "56432da46aaecd2fcc2292be598339ec584b9a2efaa95546d3e268c6a1eed06f",
+    true
+  ],
+  "/character-creator/settlements/settlement-redreed-ford.png": [
+    200,
+    3670733,
+    "3a94767e69c014816846491404b0cb9e0d609a7df9859adcacec55ee63076547",
+    true
+  ],
+  "/character-creator/settlements/settlement-redroot-warrens.png": [
+    200,
+    4474675,
+    "8507598b734d3e93a94b0d5c8714e35305753064e746f71f8ef6cc89b2c47804",
+    true
+  ],
+  "/character-creator/settlements/settlement-riverthrone.png": [
+    200,
+    3976435,
+    "fde8d3b44492f0db9b8c0b20f040f6c91336400f81a3a5ab423aac4becb72f76",
+    true
+  ],
+  "/character-creator/settlements/settlement-saltfang-anchorage.png": [
+    200,
+    3746839,
+    "dc66ff5abb5ebe75eb6f200b46f795ab9f21b95e9cc2a15eeb86252b6758888f",
+    true
+  ],
+  "/character-creator/settlements/settlement-seabanner.png": [
+    200,
+    3905743,
+    "97cd41720ef8a72ad6a9251b4b10a70b2f32242d49c832c27d33f945f350fa40",
+    true
+  ],
+  "/character-creator/settlements/settlement-silvergrove.png": [
+    200,
+    3483335,
+    "810a21789787cea99cb3e3ff7731c535f2ac547b0aaee557644ab8539f3bd4d2",
+    true
+  ],
+  "/character-creator/settlements/settlement-silvermere.png": [
+    200,
+    3852119,
+    "c276b4f17987aa354d34251810d52c9f0e7c4e8e0de5d95e44b2bd39d8d79c6c",
+    true
+  ],
+  "/character-creator/settlements/settlement-slatewake.png": [
+    200,
+    4165671,
+    "5c1132a5b8d5f4f4eb72c4c3cb0d7c54affbd87e2b98c68516a0fc56c2c8d7ee",
+    true
+  ],
+  "/character-creator/settlements/settlement-southlight.png": [
+    200,
+    3583662,
+    "6701ef3131ce96cd4f66775823d6e8d32f4dc075a1ddf9467550a22497dc0222",
+    true
+  ],
+  "/character-creator/settlements/settlement-southlock-ferry.png": [
+    200,
+    3893963,
+    "8dc1842b9c8763d82a770591e8d70573eb9b0e3a36b5678dd2b411eafa536352",
+    true
+  ],
+  "/character-creator/settlements/settlement-spicehook.png": [
+    200,
+    3945470,
+    "7d8d39c9726420c87464a381780bd5aed2279e7eb725775d24d77ea2b32fc7f2",
+    true
+  ],
+  "/character-creator/settlements/settlement-stepwell-redoubt.png": [
+    200,
+    3978515,
+    "69254bb1a97543a8690661f062322a3633f8e01b15338d3b18299c290c4564f8",
+    true
+  ],
+  "/character-creator/settlements/settlement-stonevein.png": [
+    200,
+    3714999,
+    "30a11e70025db58c64d6e41c4f75c6b16ff6b6216406fc4e3c2e064d6729c7b0",
+    true
+  ],
+  "/character-creator/settlements/settlement-stormwatch-citadel.png": [
+    200,
+    3493232,
+    "dda4c996f67d1dc5ab4d8ac20a0853b5a590af1ba321b64fcf83a0d06436aae4",
+    true
+  ],
+  "/character-creator/settlements/settlement-sunmeadow.png": [
+    200,
+    3655789,
+    "2a25572217c6c37d4220c5e5e7733b20f9bedd61c0348980a666f6c4242bd98f",
+    true
+  ],
+  "/character-creator/settlements/settlement-sunpasture-estate.png": [
+    200,
+    4122262,
+    "16d13f219f1f2ef4338be287e9891c8e316856f9a38e6d6ec27e6506db530235",
+    true
+  ],
+  "/character-creator/settlements/settlement-sunscar-watch.png": [
+    200,
+    3318067,
+    "57af870b8e24e1b1c1fd475c1e18119627848ebd5db472ab6f614a6729b00ae0",
+    true
+  ],
+  "/character-creator/settlements/settlement-sunspire-reach.png": [
+    200,
+    4086109,
+    "b7d7ff52a1776d8619bc242a79616edf58e75f19616ea06a5a307caa48d66b91",
+    true
+  ],
+  "/character-creator/settlements/settlement-thornwatch.png": [
+    200,
+    4101797,
+    "208a076487eeb0d800a63b4fa90cd201ab2e1dffcad1b26a64dabf6fdc1fedd7",
+    true
+  ],
+  "/character-creator/settlements/settlement-tidecrown.png": [
+    200,
+    3923356,
+    "df43069259a050d323f694c881366d92fa1b931b995f5143d1bb4363e45f3e99",
+    true
+  ],
+  "/character-creator/settlements/settlement-timbercross.png": [
+    200,
+    4324670,
+    "d252f024e2fc25cc19262314b0d2507e8e801578531673b774c9a7d8fbd86955",
+    true
+  ],
+  "/character-creator/settlements/settlement-verdeward.png": [
+    200,
+    4068002,
+    "47126041660759b70b351b67c7ab69500c0cc8ff78d967b82b1b484d5153a533",
+    true
+  ],
+  "/character-creator/settlements/settlement-vinecross.png": [
+    200,
+    3596185,
+    "32bb9c84e0eedb1521c535e6b2f2d83f39cc60055a596b4947bbf12c42a41ec5",
+    true
+  ],
+  "/character-creator/settlements/settlement-watchers-gate.png": [
+    200,
+    3833860,
+    "7b4d57743253b0119f23e2dc7de41caebddc135b28001c981953af0b4724b1dd",
+    true
+  ],
+  "/character-creator/settlements/settlement-whitebark-gate.png": [
+    200,
+    3777857,
+    "4e331d1bd11a87ac5228e9f1fc5063b424a9b4a948c9e19ba745e2a7a1b53323",
+    true
+  ]
+}

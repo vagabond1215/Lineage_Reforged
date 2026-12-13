@@ -1,3 +1,17 @@
+## 13 December 2026 — H1-B-R isolated package ready for review
+
+**H1BR_HOSTED_PACKAGE_READY_FOR_REVIEW**. [Validation](evidence/h1br-2026-12-13/validation.json) for isolated candidate `5f8d987efb02c0e4355aee454a9b7778def43a84` on `codex/h1a-primary-hosted-world-entry-2026-12-13`. Independent Connector review next. No active implementation, integration or publication order.
+
+Unversioned infrastructure maintenance. DEV-0.7.9 — Contextual Interactions and Commitment Journal. Game 0.1.1-prealpha, Early Pre-Alpha / First Playable, INTEGRATED_LOOP. Both impacts none. Master remains `db4329faa13678ae4ae4d6f867cd1544cb87ec7c`.
+
+FP-001, FP-009, FP-010 and FP-016. The candidate was pushed and read back before this receipt. SelectedWorldCreator now resolves normal, selected and avatar paths through the existing immutable resolver. All 20 formerly missing images decoded on the mounted route. Starfall Region and Settlement have no card art mappings. Their existing initials remain. Separate real component renders covered 182 catalog states, including 13 mapped regions and 69 settlements in both states. All 120 [anonymous artwork checks](evidence/h1br-2026-12-13/external-all.json) matched pinned bytes. Chrome used local interception.
+
+Only the exact primary production tag on root or index is stripped before mount. The strict gate and session owner are unchanged. V10 extends V9 with exact historical main and Vite bytes. All 50 distinct tests passed. Compiler exit 2 remains byte-identical at 107/69/19. The [68-file manifest](evidence/h1br-2026-12-13/package.json) covers the local tar with SHA-256 `7972b05a344cf6608fd383ce32a63b48b47aed3daa60e375cc8e1f671623f1ea`. Wrangler resolved the relocated output without its recorded build path. Miniflare preserved the tag on index redirects. The local Vite worker served the pinned fingerprint.
+
+FP-002 and FP-017. Eight entry and reload observations passed. Nineteen denied addresses opened no database. Ordinary registration, World, Starfall founder, Save and cold Continue passed. H1-B export bytes were unavailable. A fresh archive restored all 17 families with the identical graph. Prior gameplay evidence retained. Task processes stopped and junction removed. Disposable browser data retained privately.
+
+Review trigger for the isolated line is independent candidate and receipt review. No changes to the 79 draft PRs, PR #25 hold, protected U3, other branch dispositions or 23 worktrees. H2 requires separate authority, fresh binding, access and origin custody checks, compatible fallback and recovery evidence, provider packaging and actual hosted entry and artwork verification. Primary v16 remains unsafe for v9 rollback. Staging and wrapper retirement remain held. Suggested commit message is “Record H1-B-R isolated package validation”.
+
 ## 13 December 2026 — H1-B hosted package validation held
 
 **H1B_BLOCKED_CREATOR_ARTWORK_AND_TAGGED_ENTRY**. Local gameplay and recovery passed. Hosted package readiness remains held for independent review. Unversioned infrastructure maintenance under DEV-0.7.9 — Contextual Interactions and Commitment Journal. Game 0.1.1-prealpha · Early Pre-Alpha / First Playable · INTEGRATED_LOOP. No support parent. Development and Game impacts none.

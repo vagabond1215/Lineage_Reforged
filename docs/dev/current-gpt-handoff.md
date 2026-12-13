@@ -1,3 +1,9 @@
+## 13 December 2026 — H1-B-R isolated package ready for review
+
+**H1BR_HOSTED_PACKAGE_READY_FOR_REVIEW**. [Validation](evidence/h1br-2026-12-13/validation.json) for isolated candidate `5f8d987efb02c0e4355aee454a9b7778def43a84` on `codex/h1a-primary-hosted-world-entry-2026-12-13`. Independent Connector review next. No active implementation, integration or publication order.
+
+Review V10 succession, actual versus supplemental artwork, generated configuration relocation, entry rejection and disposable recovery. H2, staging and wrapper actions remain held.
+
 ## 13 December 2026 — H1-B hosted package validation held
 
 Review the [H1-B validation record](evidence/h1b-2026-12-13/validation.json) and [H1-B receipt](current-codex-output.md). Ordinary gameplay, cold Continue and all 17 restored families passed locally. Review the missing same-origin creator images and exact tracked launch rejection before proposing separately authorized changes. Historical H1-A1 readiness was scoped to admission. No live acceptance or H2 authorization.

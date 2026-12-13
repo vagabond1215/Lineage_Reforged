@@ -1,3 +1,9 @@
+## 13 December 2026 — H1-B-R isolated package ready for review
+
+**H1BR_HOSTED_PACKAGE_READY_FOR_REVIEW**. [Validation](evidence/h1br-2026-12-13/validation.json) for isolated candidate `5f8d987efb02c0e4355aee454a9b7778def43a84` on `codex/h1a-primary-hosted-world-entry-2026-12-13`. Independent Connector review next. No active implementation, integration or publication order.
+
+Stop pending independent review. Earlier routing below is historical.
+
 ## 13 December 2026 — H1-B hosted package validation held
 
 No active execution order. Independent Connector review of the [H1-B validation record](evidence/h1b-2026-12-13/validation.json) is pending. No artwork repair, URL canonicalization, source succession, H2 work, integration or retirement is authorized.
