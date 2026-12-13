@@ -23,6 +23,8 @@ export default defineConfig(async ({ command, mode }) => {
   return {
     plugins,
     define: {
+      __LINEAGE_PRIMARY_HOSTED_BUILD__: JSON.stringify(command === 'build' && mode === 'primary-hosted-world' &&
+        process.env.NODE_ENV === 'production'),
       __LINEAGE_VERIFIED_WORLD_SOURCE_BUILD__: JSON.stringify(command === 'build' || worldLocalDev),
       __LINEAGE_WORLD_OWNER_REVIEW_BUILD__: JSON.stringify(command === 'build' && mode === 'world-owner-review'),
       __LINEAGE_WORLD_OWNER_LOCAL_DEV__: JSON.stringify(worldLocalDev),

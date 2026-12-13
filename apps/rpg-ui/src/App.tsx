@@ -1,5 +1,6 @@
 import { useEffect, useReducer, useState } from 'react';
 import { EpochApp } from './EpochApp';
+import { primaryHostedEntry } from './game-shell/accountPresentationGate.js';
 import {
   hasPendingMandatoryCampaignConsumers,
   recordCampaignPublicationConsumer,
@@ -2720,5 +2721,6 @@ function LegacyApp() {
 // The legacy caller is retained only as a reference until the G10 storage audit.
 // The selected application path is the awaited clean-epoch caller.
 export default function App() {
+  if (primaryHostedEntry() === 'blocked') return <main>Unsupported hosted World address.</main>;
   return <EpochApp developmentNativeV3 />;
 }

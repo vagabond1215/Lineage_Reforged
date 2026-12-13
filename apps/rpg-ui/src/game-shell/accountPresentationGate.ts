@@ -1,3 +1,17 @@
+declare const __LINEAGE_PRIMARY_HOSTED_BUILD__: boolean;
+
+const primaryOrigin = 'https://lineage-reforged-preview.vagabond1215.chatgpt.site';
+
+/** Route selection only. The provider and credential-verified World session remain independent gates. */
+export function primaryHostedEntry(): 'ordinary' | 'blocked' | 'hosted' {
+  const selected = import.meta.env?.MODE === 'primary-hosted-world';
+  const built = typeof __LINEAGE_PRIMARY_HOSTED_BUILD__ !== 'undefined' && __LINEAGE_PRIMARY_HOSTED_BUILD__;
+  if (!selected && !built) return 'ordinary';
+  if (!selected || !built || typeof location === 'undefined') return 'blocked';
+  return location.href === primaryOrigin + '/' || location.href === primaryOrigin + '/index.html'
+    ? 'hosted' : 'blocked';
+}
+
 /** Ephemeral presentation opt-in; never a stored account or Save preference. */
 export function isAccountPresentationEnabled(
   development: boolean, welcomeEnabled: boolean, hostname: string, search: string

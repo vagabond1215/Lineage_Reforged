@@ -24,7 +24,7 @@ import { CharacterCreationScreen } from './game-shell/components/CharacterCreati
 import { LoadGameScreen } from './game-shell/components/LoadGameScreen.js';
 import { LocalAccountAccessScreen } from './game-shell/components/LocalAccountAccessScreen.js';
 import { canSelectSplashUiVersion, hasWorldReviewOptIn, isAccountPresentationEnabled, isCompiledWorldReviewEntry,
-  isWorldPresentationEnabled, splashUiVersionUrl, type SplashUiVersion } from './game-shell/accountPresentationGate.js';
+  isWorldPresentationEnabled, primaryHostedEntry, splashUiVersionUrl, type SplashUiVersion } from './game-shell/accountPresentationGate.js';
 import { WelcomeWorldPresentation } from './game-shell/components/WelcomeWorldPresentation.js';
 import { WorldCharactersScreen } from './game-shell/components/WorldCharactersScreen.js';
 import { confirmWorldCreation, projectWorldCard, projectWorldFounder, selectVerifiedWorld, worldFounderScope,
@@ -195,7 +195,9 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
   const { hostname, pathname, search } = window.location;
   const nativeDevelopmentEntry = shouldSelectNativeDevelopmentEntry(
     developmentNativeV3, import.meta.env.DEV, hostname, pathname);
-  const nativeCandidate = stagingNativeV3 || nativeDevelopmentEntry ||
+  const hostedWorld = developmentNativeV3 && !stagingNativeV3 && !candidateNativeV3 &&
+    primaryHostedEntry() === 'hosted';
+  const nativeCandidate = hostedWorld || stagingNativeV3 || nativeDevelopmentEntry ||
     (candidateNativeV3 && import.meta.env.DEV &&
     window.location.pathname.endsWith('/native-selected-session-qa.html'));
   const compiledWorldEntry = developmentNativeV3 && !stagingNativeV3 && !candidateNativeV3 &&
@@ -207,8 +209,8 @@ export function EpochApp({ candidateNativeV3 = false, stagingNativeV3 = false,
     import.meta.env.MODE === 'new-ui-development';
   const presentationSearch = newUiDevelopmentDefault && !search
     ? '?welcomeL1=1&accountPresentation=1&worldPresentation=1' : search;
-  const worldOwnerEnabled = (compiledWorldEntry || newUiDevelopmentDefault) && hasWorldReviewOptIn(presentationSearch) &&
-    new URLSearchParams(search).get('classicUi') !== '1';
+  const worldOwnerEnabled = hostedWorld || ((compiledWorldEntry || newUiDevelopmentDefault) &&
+    hasWorldReviewOptIn(presentationSearch) && new URLSearchParams(search).get('classicUi') !== '1');
   // Ephemeral, loopback-only QA opt-in. No account or Save preference is persisted.
   const welcomeEnabled = worldOwnerEnabled || (nativeCandidate && import.meta.env.DEV &&
     (hostname === '127.0.0.1' || hostname === 'localhost') &&

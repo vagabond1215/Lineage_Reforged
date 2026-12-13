@@ -2,6 +2,7 @@ import type { AccountProfileState, CampaignPublicationConsumerKind, SaveSnapshot
 import { createCampaignSessionControl } from "../../../../packages/engines/game-engine/src/campaign-session.js";
 import { isSoundingsAdmissionWitness, verifySoundingsAdmissionProvenance } from "../../../../packages/engines/game-engine/src/soundings-admission-witness.js";
 import { verifyPassword, type LauncherRuntimeSession, type LocalAuthCredentialRecord } from "./launcherAuthManager.js";
+import { primaryHostedEntry } from "./accountPresentationGate.js";
 import { CleanEpochAccountAdapter } from "./cleanEpochAccountAdapter.js";
 import { isAccountProfileState } from "./accountProfileManager.js";
 import { evaluateAchievementProgress, markRunDeleted } from "../../../../packages/engines/game-engine/src/achievements.js";
@@ -1622,12 +1623,16 @@ export class CleanEpochAccountStore {
     return { ...pair, projectionFingerprint };
   }
 
-  private async validateWorldAuthorization({ adapter, session }: WorldAuthorization) {
+  private async validateWorldAuthorization(authorization: WorldAuthorization) {
     const review = typeof __LINEAGE_WORLD_OWNER_REVIEW_BUILD__ !== 'undefined' && __LINEAGE_WORLD_OWNER_REVIEW_BUILD__;
     const localDev = typeof __LINEAGE_WORLD_OWNER_LOCAL_DEV__ !== 'undefined' && __LINEAGE_WORLD_OWNER_LOCAL_DEV__;
-    if ((!review && !localDev) ||
-        typeof location === 'undefined' || (location.hostname !== '127.0.0.1' && location.hostname !== 'localhost'))
-      fail("unavailable", "The World owner requires a supported loopback entry.");
+    const entry = primaryHostedEntry();
+    const loopback = entry === 'ordinary' && (review || localDev) && typeof location !== 'undefined' &&
+      (location.hostname === '127.0.0.1' || location.hostname === 'localhost');
+    if (entry !== 'hosted' && !loopback)
+      fail("unavailable", "The World owner requires a supported entry.");
+    if (!authorization?.adapter || !authorization.session) fail("invalid_record", "A credential-verified World session is required.");
+    const { adapter, session } = authorization;
     return CleanEpochAccountAdapter.prototype.validateWorldSession.call(adapter, session, this);
   }
 

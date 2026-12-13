@@ -8,19 +8,19 @@
     },
     {
       "path": "apps/rpg-ui/src/App.tsx",
-      "gitBlobSha1": "4af30f2d27c153ba1dbf1bbb07e4f53d2bdb6faa"
+      "gitBlobSha1": "263beaeb8b091127708f7f28c708205da7301c2e"
     },
     {
       "path": "apps/rpg-ui/src/EpochApp.tsx",
-      "gitBlobSha1": "c4d38e43a21e4a04238166c63b5f311232a06937"
+      "gitBlobSha1": "913ff5a48f7003df9034780ea026962538156f7a"
     },
     {
       "path": "apps/rpg-ui/src/game-shell/accountPresentationGate.ts",
-      "gitBlobSha1": "b09915a07221f0adceeff6a561ddc75c1e7de1b3"
+      "gitBlobSha1": "8d1648c271a8f85a1b9e9e4de29614f25fbe7c9f"
     },
     {
       "path": "apps/rpg-ui/src/game-shell/cleanEpochAccountStore.ts",
-      "gitBlobSha1": "2959b80d9e671fb5183327a626410a9c1ff9035f"
+      "gitBlobSha1": "3d177d3c5de34b91b6a4eba0a0d038cbb448f11f"
     },
     {
       "path": "apps/rpg-ui/src/main.tsx",
@@ -28,8 +28,8 @@
     },
     {
       "path": "apps/rpg-ui/vite.config.ts",
-      "gitBlobSha1": "d589de634729411512acbbfd40d056ea901ee1b3"
+      "gitBlobSha1": "c419656a8e5e0a056f3e7f7304cdcc18d82bbf67"
     }
   ],
-  "sourceFingerprint": "sha256:9e1ca7e5d8f3d25dda1b863fb247968adf36336f36275f2325d962402910a9f0"
+  "sourceFingerprint": "sha256:bfac7f16f990b0546222f3a7e672aaab829cec348d60eac98ac76178fc34358b"
 }
