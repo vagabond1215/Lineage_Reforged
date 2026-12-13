@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createServer } from 'vite';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+import { createServer, transformWithEsbuild } from 'vite';
 
 const origin = 'https://lineage-reforged-preview.vagabond1215.chatgpt.site';
 const mode = 'primary-hosted-world';
@@ -80,7 +82,7 @@ test('wrong hosted addresses cannot mount EpochApp or read protected records', a
   for (const url of [origin.replace('https:', 'http:'), origin + ':444/', origin + '.example.org/',
     origin.replace('preview', 'native-v3-stage'), origin.replace('preview', 'previewx'),
     'https://localhost/', 'http://127.0.0.1/', origin + '/native-selected-session-qa.html',
-    origin + '/nested/index.html', origin + '/index.html/', origin + '/?classicUi=1', origin + '/#qa',
+    origin + '/nested/index.html', origin + '/index.html/', origin + '/?utm_source=chatgpt.com', origin + '/?classicUi=1', origin + '/#qa',
     origin + '/?welcomeL1=1&accountPresentation=1&worldPresentation=1', origin + '/?welcomeL1=1&welcomeL1=1']) {
     globalThis.location = new URL(url);
     assert.notEqual(App().type, EpochApp, url);
@@ -129,5 +131,39 @@ for (const [selected, hosted, review, local] of [
     globalThis.location = new URL('http://localhost/');
     await assert.rejects(operations[1]({ adapter, session }), /Clean-epoch account transaction failed/);
     assert.deepEqual(reads, ['account', 'readonly']);
+  }
+});
+
+// Exercise the real bootstrap, substituting only the imported modules and browser surface.
+test('only the exact primary production launch tag is removed before mounting', async () => {
+  const source = readFileSync(new URL('../src/main.tsx', import.meta.url), 'utf8');
+  const tag = '?utm_source=chatgpt.com';
+  for (const [selected, production, hosted] of [
+    [mode, true, true], [mode, false, true], [mode, true, false], ['production', true, true],
+    ['native-v3-staging', true, false],
+  ]) {
+    const { code } = await transformWithEsbuild(source, 'main.tsx', {
+      format: 'cjs', define: {
+        'import.meta.env.PROD': JSON.stringify(production),
+        'import.meta.env.MODE': JSON.stringify(selected),
+        __LINEAGE_PRIMARY_HOSTED_BUILD__: JSON.stringify(hosted),
+      },
+    });
+    const allowed = selected === mode && production && hosted;
+    for (const path of ['/', '/index.html']) {
+      const clean = origin + path;
+      for (const href of [clean, clean + tag, clean + tag + '#', clean + tag + '&utm_source=chatgpt.com',
+        clean + tag + '&qa=1', clean + '?utm_source=chatgpt%2Ecom', origin + ':444/' + tag,
+        origin.replace('preview', 'native-v3-stage') + path + tag, origin + '/nested/' + tag]) {
+        const calls = [];
+        const state = {};
+        runInNewContext(code, {
+          location: new URL(href), document: { getElementById() {} },
+          history: { state, replaceState(value, _, target) { assert.equal(value, state); calls.push(target); } },
+          require: () => ({ createElement() {}, createRoot() { calls.push('mount'); return { render() {} }; } }),
+        });
+        assert.deepEqual(calls, allowed && href === clean + tag ? [path, 'mount'] : ['mount'], href);
+      }
+    }
   }
 });

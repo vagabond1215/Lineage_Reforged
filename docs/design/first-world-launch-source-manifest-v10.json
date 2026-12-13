@@ -1,0 +1,27 @@
+{
+  "format": "lineage.first-world-launch-source.v10",
+  "parentFingerprint": "sha256:bfac7f16f990b0546222f3a7e672aaab829cec348d60eac98ac76178fc34358b",
+  "pins": [
+    {
+      "path": "apps/rpg-ui/build/first-world-launch-source-v10.mjs",
+      "gitBlobSha1": "e124893018dd1024edc1cc1c0186d7639346e6e6"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/characterCreatorAssetUrl.ts",
+      "gitBlobSha1": "f6c751b703ae3e0709a0e2b9d55fe2039e64f3ff"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/components/SelectedWorldCreator.tsx",
+      "gitBlobSha1": "a3edaecb2d4310a0976bdb14c072eaf0651aaa34"
+    },
+    {
+      "path": "apps/rpg-ui/src/main.tsx",
+      "gitBlobSha1": "750bbf31d451ce8e751629dade638cc118f65483"
+    },
+    {
+      "path": "apps/rpg-ui/vite.config.ts",
+      "gitBlobSha1": "0725654b432bd9c422c22b2cb6333ef6e379cbbb"
+    }
+  ],
+  "sourceFingerprint": "sha256:f8c6964e731f174ef99f6b31aa3ea1fdb921ecd0065f9b27d01ae98a4764caf3"
+}
