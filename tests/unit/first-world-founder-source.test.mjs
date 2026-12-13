@@ -8,8 +8,11 @@ import { verifyWorldSourceV4 } from '../../apps/rpg-ui/build/first-world-source-
 import { verifyWorldFounderSource } from '../../apps/rpg-ui/build/first-world-founder-source-v5.mjs';
 import { historicalFounderSourceReader, verifyWorldEntrySource } from '../../apps/rpg-ui/build/first-world-entry-source-v6.mjs';
 import { historicalEntrySourceReader, verifyWorldProgressSource } from '../../apps/rpg-ui/build/first-world-progress-source-v7.mjs';
-import { historicalProgressSourceReader, verifyWorldWorkSource, worldWorkSourcePaths } from '../../apps/rpg-ui/build/first-world-work-source-v8.mjs';
+import { historicalProgressSourceReader, verifyWorldWorkSource as verifyV8, worldWorkSourcePaths } from '../../apps/rpg-ui/build/first-world-work-source-v8.mjs';
 
+import { historicalWorkSourceReader, hostedSourcePaths, verifyHostedSource } from '../../apps/rpg-ui/build/first-world-hosted-source-v9.mjs';
+
+const verifyWorldWorkSource = reader => verifyV8(historicalWorkSourceReader(reader));
 const read = path => readFileSync(resolve(repository, path));
 const readV7 = historicalProgressSourceReader;
 const readV6 = reader => historicalEntrySourceReader(readV7(reader));
@@ -80,7 +83,12 @@ test('V8 rejects each changed source pin and each changed or misrouted predecess
     'worldGameplayProgress.v7.ts.source',
     'vite.config.v7.ts.source',
   ].map(path => `docs/design/first-world-source-history/${path}`);
-  for (const path of [...worldWorkSourcePaths, ...archives]) {
+  const retained = worldWorkSourcePaths.map(path => {
+    if (path.endsWith('/cleanEpochAccountStore.ts')) return 'docs/design/first-world-source-history/cleanEpochAccountStore.v8.ts.source';
+    if (path.endsWith('/vite.config.ts')) return 'docs/design/first-world-source-history/vite.config.v8.ts.source';
+    return path;
+  });
+  for (const path of [...retained, ...archives]) {
     assert.throws(() => verifyWorldWorkSource(replace(path, changed)), /does not match its pin/, path);
   }
   assert.throws(() => verifyWorldWorkSource(replace(archives[1], () =>
@@ -125,4 +133,22 @@ test('V8 refuses a self-consistent replacement for the accepted V7 predecessor',
     : path === archivePath ? archive : read(path);
   assert.equal(verifyWorldProgressSource(readV7(modified)).sourceFingerprint, manifest.sourceFingerprint);
   assert.throws(() => verifyWorldWorkSource(modified), /does not extend the accepted V7 owner/);
+});
+
+test('hosted successor preserves V8 and rejects drift in every live admission pin', () => {
+  const parent = verifyWorldWorkSource();
+  assert.equal(parent.sourceFingerprint, 'sha256:413d9771fbbfbe92ef2cdb917200bd0e35c923700c1583e4ef96d44e1f7db135');
+  const current = verifyHostedSource();
+  assert.equal(current.count, 7);
+  assert.deepEqual(current.workerSource, parent.workerSource);
+  for (const path of hostedSourcePaths)
+    assert.throws(() => verifyHostedSource(replace(path, changed)), /does not match its pin/, path);
+  const file = 'docs/design/first-world-hosted-source-manifest-v9.json';
+  for (const mutate of [m => m.pins.reverse(), m => m.pins.pop(), m => m.pins.push(m.pins[0]),
+    m => { m.parentFingerprint = ''; }, m => { m.sourceFingerprint = ''; }]) {
+    const manifest = JSON.parse(read(file));
+    mutate(manifest);
+    assert.throws(() => verifyHostedSource(replace(file, () => Buffer.from(JSON.stringify(manifest)))),
+      /Invalid First World hosted|fingerprint mismatch/);
+  }
 });

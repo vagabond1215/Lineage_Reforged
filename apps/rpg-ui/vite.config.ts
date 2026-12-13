@@ -2,16 +2,16 @@ import { sites } from '@openai/sites-vite-plugin';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { firstWorldSourceWorker } from './build/first-world-source-worker.mjs';
-import { verifyWorldWorkSource } from './build/first-world-work-source-v8.mjs';
+import { verifyHostedSource } from './build/first-world-hosted-source-v9.mjs';
 import { firstWorldLocalSource } from './build/first-world-local-source.mjs';
 
 export default defineConfig(async ({ command, mode }) => {
   const plugins = [react(), sites()];
   const worldLocalDev = command === 'serve' && mode === 'new-ui-development';
-  if (worldLocalDev) plugins.push(firstWorldLocalSource(() => verifyWorldWorkSource().workerSource));
+  if (worldLocalDev) plugins.push(firstWorldLocalSource(() => verifyHostedSource().workerSource));
 
   if (command === 'build') {
-    verifyWorldWorkSource();
+    verifyHostedSource();
     process.env.WRANGLER_WRITE_LOGS ??= 'false';
     process.env.WRANGLER_LOG_PATH ??= '.wrangler/logs';
     process.env.MINIFLARE_REGISTRY_PATH ??= '.wrangler/registry';
@@ -27,6 +27,6 @@ export default defineConfig(async ({ command, mode }) => {
       __LINEAGE_WORLD_OWNER_REVIEW_BUILD__: JSON.stringify(command === 'build' && mode === 'world-owner-review'),
       __LINEAGE_WORLD_OWNER_LOCAL_DEV__: JSON.stringify(worldLocalDev),
     },
-    worker: { format: 'es' as const, plugins: () => [firstWorldSourceWorker(() => verifyWorldWorkSource().workerSource)] },
+    worker: { format: 'es' as const, plugins: () => [firstWorldSourceWorker(() => verifyHostedSource().workerSource)] },
   };
 });

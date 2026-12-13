@@ -1,0 +1,35 @@
+{
+  "format": "lineage.first-world-hosted-source.v9",
+  "parentFingerprint": "sha256:413d9771fbbfbe92ef2cdb917200bd0e35c923700c1583e4ef96d44e1f7db135",
+  "pins": [
+    {
+      "path": "apps/rpg-ui/build/first-world-hosted-source-v9.mjs",
+      "gitBlobSha1": "d74272bb1f96ff00e544311e3abec2090f429aa0"
+    },
+    {
+      "path": "apps/rpg-ui/src/App.tsx",
+      "gitBlobSha1": "4af30f2d27c153ba1dbf1bbb07e4f53d2bdb6faa"
+    },
+    {
+      "path": "apps/rpg-ui/src/EpochApp.tsx",
+      "gitBlobSha1": "c4d38e43a21e4a04238166c63b5f311232a06937"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/accountPresentationGate.ts",
+      "gitBlobSha1": "b09915a07221f0adceeff6a561ddc75c1e7de1b3"
+    },
+    {
+      "path": "apps/rpg-ui/src/game-shell/cleanEpochAccountStore.ts",
+      "gitBlobSha1": "2959b80d9e671fb5183327a626410a9c1ff9035f"
+    },
+    {
+      "path": "apps/rpg-ui/src/main.tsx",
+      "gitBlobSha1": "c4d1914036007010e1dfc9e43bd6a77bb1059174"
+    },
+    {
+      "path": "apps/rpg-ui/vite.config.ts",
+      "gitBlobSha1": "d589de634729411512acbbfd40d056ea901ee1b3"
+    }
+  ],
+  "sourceFingerprint": "sha256:9e1ca7e5d8f3d25dda1b863fb247968adf36336f36275f2325d962402910a9f0"
+}
