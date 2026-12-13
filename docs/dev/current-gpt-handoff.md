@@ -1,3 +1,7 @@
+## 13 December 2026 — H1-B hosted package validation held
+
+Review the [H1-B validation record](evidence/h1b-2026-12-13/validation.json) and [H1-B receipt](current-codex-output.md). Ordinary gameplay, cold Continue and all 17 restored families passed locally. Review the missing same-origin creator images and exact tracked launch rejection before proposing separately authorized changes. Historical H1-A1 readiness was scoped to admission. No live acceptance or H2 authorization.
+
 ## 13 December 2026 — H1-A1 hosted World authority candidate
 
 Review isolated candidate `57354bb6172e8cd0bdca91b6a5507963db914f67` and the [H1-A1 evidence](evidence/h1a1-hosted-authority-2026-12-13.json). Confirm the V8 historical reader, active source pins, production mode and exact URL gate, credential and transaction boundaries, Worker transport and inherited diagnostics. Actual hosted access, complete gameplay and compatible recovery remain unverified. Preserve the existing holds. No H1-B execution or publication is authorized here.

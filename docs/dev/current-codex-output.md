@@ -1,3 +1,30 @@
+## 13 December 2026 — H1-B hosted package validation held
+
+**H1B_BLOCKED_CREATOR_ARTWORK_AND_TAGGED_ENTRY**. Local gameplay and recovery passed. Hosted package readiness remains held for independent review. Unversioned infrastructure maintenance under DEV-0.7.9 — Contextual Interactions and Commitment Journal. Game 0.1.1-prealpha · Early Pre-Alpha / First Playable · INTEGRATED_LOOP. No support parent. Development and Game impacts none.
+
+### Tested inputs
+
+On `codex/h1a-primary-hosted-world-entry-2026-12-13` at `30bb355274b4c2e751e85a6c1498233a340a8d6d`, implementation `57354bb6172e8cd0bdca91b6a5507963db914f67`, master `db4329faa13678ae4ae4d6f867cd1544cb87ec7c`. Verified all 68 files, 46,192,640 bytes, SHA-256 `854d976da2176a46fc305a22a0723c6591be3eafa9403b5c6740f7888f09e1eb`. The [H1-B validation record](evidence/h1b-2026-12-13/validation.json) lists V9 and Worker fingerprints, per-revision identities, recovery readbacks, local MIME responses, the 35-entry evidence manifest and cleanup. V9 verification passed with seven active pins and 50 Worker inputs. Inherited compiler baseline 107 diagnostics, 69 signatures and 19 paths, unchanged source, no compiler rerun.
+
+### A — Earned progression
+
+FP-001, FP-005 and FP-017. Disposable Chrome used the exact primary HTTPS address. DNS was disabled, service workers blocked and requests intercepted locally. No review hooks, seeded accounts, fault injection or direct database writes. Used normal registration, Chronicle creation, Open World, Starfall founder controls and Continue. Inspected the scene, contextual actions, Character sections and Inventory. The first preview was discarded and retried. Accepted, withdrew and reaccepted the same Clear Quay occurrence. Revision 5 paid nine copper and advanced the clock by 3,600 seconds. A competing tab's stale Save was refused with no graph change. Accepted Soundings, travelled, confirmed four shifts, returned and submitted once for five gold at revision 13. Every Save retained slot-1. [Committed journal](evidence/h1b-2026-12-13/07-committed.png).
+
+### B — Recovery
+
+Closed the browser, restarted with the same isolated profile, signed in and continued. Exported via Open existing launcher → Settings → Download epoch backup. Restored through account access into a different empty profile. Each of 17 families matched the committed graph before and after restored sign-in and Continue, including 13 artifacts, original slot generation, previous head, account revision 14, World revision 13, 61,200 seconds and 21g 8s 9c. [Restored journal](evidence/h1b-2026-12-13/11-restored-journal.png) showed both receipts exactly once. The disposable archive contained verifier material. Only its hashes and metadata were retained. No historical campaign migration. The package demonstrates local v9/archive v3 compatibility. Require an exact saved compatible version and rehearsed rollback and republication before new hosted writes. Never rely on primary v16 for v9.
+
+### Reproduced blockers
+
+- FP-016. [Broken lineage cards](evidence/h1b-2026-12-13/lineage-missing.png). The mounted SelectedWorldCreator.tsx uses raw image paths at lines 111 and 472. Across two independent journeys 20 distinct same-origin paths were missing. Ten lineage images and nine continent images completed with zero natural width. The H1-A1 duplicate-art assumption does not hold for this caller. All 128 local PNGs match the external pinned commit but their 453,757,399 bytes are absent from the TAR. No external resolver request occurred on the failing path. Propose routing card, selected image and avatar paths through the existing production artwork resolver, retaining local development paths. Verify actual availability, MIME, decoding and selected states on all steps before acceptance. If external delivery cannot be established, use a reviewed compact local artwork subset.
+- [Tagged launch refusal](evidence/h1b-2026-12-13/utm-rejected.png). The exact `/?utm_source=chatgpt.com` address was rejected before any database appeared. Clean root worked. Unknown parameters, duplicate flags, QA flags, fragments and nested paths remained rejected. Clean links suffice only if the launch surface guarantees them. For the observed tagged launch, prefer a provider-controlled clean link if supported. Otherwise propose an explicitly authorized successor preserving V9 bytes. Canonicalize only the literal single suffix on the exact approved origin and entry paths before App startup, with a clean reload and unchanged strict owner gate. Keep negative controls. No repin here.
+
+### H2 holds and custody
+
+FP-002 and FP-009. All HTML references and CSS image references resolved in the TAR. The Worker referenced all 22 fingerprint-addressed JSONs and those matched their Git blob identities. The packaged server forwarded six test requests unchanged to a stub ASSETS binding. SPA fallback and MIME were supplied locally. Actual provider responses, privacy, source bindings, authenticated access, external assets and deployment recovery remain unverified. Regenerate or verify the Wrangler configPath and userConfigPath fields pointing to the old isolated build machine. Require approved package and source identities, compatible fallback and separate H2 authority before operational work.
+
+Receipt changes only the four coordination files, validation JSON and four witness PNGs. Both registered sessions stopped. Four task-owned disposable profiles removed, 19 screenshots retained locally. No personal data, Site, PR or master mutation. Existing holds continue. Next consumer is independent Connector review. No execution order or game-version proposal. Suggested commit message — Record isolated H1-B gameplay and recovery evidence and package holds.
+
 ## 13 December 2026 — H1-A1 hosted World authority candidate
 
 Unversioned infrastructure maintenance under DEV-0.7.9 — Contextual Interactions and Commitment Journal. Game 0.1.1-prealpha · Early Pre-Alpha / First Playable · INTEGRATED_LOOP. Development and Game impacts none. No support parent.

@@ -1,3 +1,7 @@
+## 13 December 2026 — H1-B hosted package validation held
+
+`codex/h1a-primary-hosted-world-entry-2026-12-13` remains HOLD_NAMED_CONSUMER for independent review of the [H1-B validation record](evidence/h1b-2026-12-13/validation.json). Retain the hosted preparation branch. Inventory before publication counted 78 local branches, 170 remote heads, 23 worktrees and 79 draft PRs. No candidate PR head or base. Protected U3, PR #25 and all other holds and review triggers continue unchanged.
+
 ## 13 December 2026 — H1-A1 hosted World authority candidate
 
 `codex/h1a-primary-hosted-world-entry-2026-12-13` — HOLD_NAMED_CONSUMER for independent Connector review of candidate `57354bb6172e8cd0bdca91b6a5507963db914f67` and its [H1-A1 evidence](evidence/h1a1-hosted-authority-2026-12-13.json). Prepublication inventory covered 78 local and 169 remote heads, 23 worktrees and 79 open drafts with no head or base on this candidate branch. The isolated push added one remote branch. Retain the December 9 hosted preparation for later consolidation review. No change to any other hold or retirement authority.

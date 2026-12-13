@@ -1,3 +1,7 @@
+## 13 December 2026 — H1-B hosted package validation held
+
+No active execution order. Independent Connector review of the [H1-B validation record](evidence/h1b-2026-12-13/validation.json) is pending. No artwork repair, URL canonicalization, source succession, H2 work, integration or retirement is authorized.
+
 ## 13 December 2026 — H1-A1 hosted World authority candidate
 
 No active execution order. Independent Connector review of the [H1-A1 evidence](evidence/h1a1-hosted-authority-2026-12-13.json) is pending. Stop before H1-B, master integration, deployment, retirement or data changes. Historical orders below remain closed.

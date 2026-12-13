@@ -1,0 +1,742 @@
+{
+  "disposition": "H1B_BLOCKED_CREATOR_ARTWORK_AND_TAGGED_ENTRY",
+  "sourceAndPackage": {
+    "candidate": "57354bb6172e8cd0bdca91b6a5507963db914f67",
+    "master": "db4329faa13678ae4ae4d6f867cd1544cb87ec7c",
+    "head": "30bb355274b4c2e751e85a6c1498233a340a8d6d",
+    "package": "854d976da2176a46fc305a22a0723c6591be3eafa9403b5c6740f7888f09e1eb",
+    "fileCount": 68,
+    "size": 46192640,
+    "worker": "sha256:63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437",
+    "source": "sha256:bfac7f16f990b0546222f3a7e672aaab829cec348d60eac98ac76178fc34358b",
+    "workerJSON": 22,
+    "art": "712982fbf72b158280df0ac89dc903d3b1832ab4",
+    "historicalImages": 128,
+    "sameImages": true,
+    "assets": {
+      "binding": "ASSETS",
+      "not_found_handling": "single-page-application",
+      "directory": "../client"
+    },
+    "configPaths": [
+      "C:\\Codex\\EoL\\.codex-local\\h1a1-1213\\isolated\\apps\\rpg-ui\\wrangler.jsonc",
+      "C:\\Codex\\EoL\\.codex-local\\h1a1-1213\\isolated\\apps\\rpg-ui\\wrangler.jsonc"
+    ],
+    "htmlReferences": [
+      "/assets/index-C6BQ8NSr.js",
+      "/assets/src-CeOY2qQA.js",
+      "/assets/index-D_UltlmR.css"
+    ],
+    "artBytes": 453757399,
+    "checkedPNGBlobs": 128,
+    "clientScripts": [
+      "dist/client/assets/client-Dx0jQ0fD.js",
+      "dist/client/assets/index-C6BQ8NSr.js",
+      "dist/client/assets/src-CeOY2qQA.js",
+      "dist/client/assets/starfall-base-economy-C3pRNReM.js",
+      "dist/client/assets/starfall-base-economy-TogYVhdJ.js",
+      "dist/client/assets/worker-CYutLI6E.js"
+    ],
+    "styles": [
+      "dist/client/assets/index-D_UltlmR.css"
+    ],
+    "workerReferencedJSON": 22,
+    "workerForwardingCases": 6,
+    "missingArtPackaged": 0
+  },
+  "isolation": "Offline Chrome persistent test profiles, service workers blocked, DNS forced to fail, GETs fulfilled from the verified TAR. No live requests. Pinned external art responder unused.",
+  "milestones": [
+    {
+      "action": "Continue Starfall founder",
+      "revision": 1,
+      "accountRevision": 2,
+      "account": "account.local.9ee923a7-ff10-4e2a-94b6-19fa66ccf7f9",
+      "world": "world.instance.ac76be90-eb64-4d24-9457-0382907031c6",
+      "character": "character.5e3e3785-9aaf-4311-9d04-f0110ec52a74",
+      "campaign": "campaign.c5f06585-3e63-4c7d-b6a6-3757f78b3308",
+      "slot": "slot-1",
+      "generation": "slot.d5a60471-23c6-4fe3-ad21-447a6a81886a",
+      "publication": "publication.073ddb1a-3170-470d-854c-4070e7b091b3",
+      "artifact": "artifact.bd9edba6-864f-4fb3-99bb-59ebcc75de98",
+      "previous": null,
+      "seconds": 0,
+      "wallet": {
+        "gold": 16,
+        "silver": 8,
+        "copper": 0
+      },
+      "work": null,
+      "occurrence": null,
+      "shifts": 0,
+      "graph": "19b89f52a7dd67dcc5fd7e6f243263e0bca0bb0833e6d59972791f1997f5ec3b"
+    },
+    {
+      "action": "Accept assignment",
+      "revision": 2,
+      "accountRevision": 3,
+      "account": "account.local.9ee923a7-ff10-4e2a-94b6-19fa66ccf7f9",
+      "world": "world.instance.ac76be90-eb64-4d24-9457-0382907031c6",
+      "character": "character.5e3e3785-9aaf-4311-9d04-f0110ec52a74",
+      "campaign": "campaign.c5f06585-3e63-4c7d-b6a6-3757f78b3308",
+      "slot": "slot-1",
+      "generation": "slot.d5a60471-23c6-4fe3-ad21-447a6a81886a",
+      "publication": "world.save.75b20225-eacb-46a1-b5f5-fed4b69c56a3",
+      "artifact": "artifact.7f5d1179-f1a0-491d-b2e4-7b05088098d7",
+      "previous": "artifact.bd9edba6-864f-4fb3-99bb-59ebcc75de98",
+      "seconds": 0,
+      "wallet": {
+        "gold": 16,
+        "silver": 8,
+        "copper": 0
+      },
+      "work": "accepted",
+      "occurrence": "quest.starfall_clear_quay.f831bab0084925af5f020f45c270c128eaa908be8357f062d8f2941fcdf18065",
+      "shifts": 0,
+      "graph": "102ab8b8feb436c345a1ef77b9fe247c1b1442149b7e21d7c776ec45055436fc"
+    },
+    {
+      "action": "Withdraw before work",
+      "revision": 3,
+      "accountRevision": 4,
+      "account": "account.local.9ee923a7-ff10-4e2a-94b6-19fa66ccf7f9",
+      "world": "world.instance.ac76be90-eb64-4d24-9457-0382907031c6",
+      "character": "character.5e3e3785-9aaf-4311-9d04-f0110ec52a74",
+      "campaign": "campaign.c5f06585-3e63-4c7d-b6a6-3757f78b3308",
+      "slot": "slot-1",
+      "generation": "slot.d5a60471-23c6-4fe3-ad21-447a6a81886a",
+      "publication": "world.save.2f7bea85-5e76-4ce6-92d4-de5f0bbbdcc5",
+      "artifact": "artifact.43cfaf11-159e-4ea9-b3e7-6f7e671640b4",
+      "previous": "artifact.7f5d1179-f1a0-491d-b2e4-7b05088098d7",
+      "seconds": 0,
+      "wallet": {
+        "gold": 16,
+        "silver": 8,
+        "copper": 0
+      },
+      "work": "withdrawn",
+      "occurrence": "quest.starfall_clear_quay.f831bab0084925af5f020f45c270c128eaa908be8357f062d8f2941fcdf18065",
+      "shifts": 0,
+      "graph": "9f0d8868c7c95cd9275c57480edde01ca1b31369a969eb7f6a689838ef704c77"
+    },
+    {
+      "action": "Accept assignment",
+      "revision": 4,
+      "accountRevision": 5,
+      "account": "account.local.9ee923a7-ff10-4e2a-94b6-19fa66ccf7f9",
+      "world": "world.instance.ac76be90-eb64-4d24-9457-0382907031c6",
+      "character": "character.5e3e3785-9aaf-4311-9d04-f0110ec52a74",
+      "campaign": "campaign.c5f06585-3e63-4c7d-b6a6-3757f78b3308",
+      "slot": "slot-1",
+      "generation": "slot.d5a60471-23c6-4fe3-ad21-447a6a81886a",
+      "publication": "world.save.14b841ca-bae6-497d-aa85-911efba7612b",
+      "artifact": "artifact.c680d858-1014-49f7-924c-e192b8a7bdfa",
+      "previous": "artifact.43cfaf11-159e-4ea9-b3e7-6f7e671640b4",
+      "seconds": 0,
+      "wallet": {
+        "gold": 16,
+        "silver": 8,
+        "copper": 0
+      },
+      "work": "accepted",
+      "occurrence": "quest.starfall_clear_quay.f831bab0084925af5f020f45c270c128eaa908be8357f062d8f2941fcdf18065",
+      "shifts": 0,
+      "graph": "3262a08bc7824a85c18bc450172f9307744939a72b982834358004e74f61b11e"
+    },
+    {
+      "action": "Complete assigned work and report",
+      "revision": 5,
+      "accountRevision": 6,
+      "account": "account.local.9ee923a7-ff10-4e2a-94b6-19fa66ccf7f9",
+      "world": "world.instance.ac76be90-eb64-4d24-9457-0382907031c6",
+      "character": "character.5e3e3785-9aaf-4311-9d04-f0110ec52a74",
+      "campaign": "campaign.c5f06585-3e63-4c7d-b6a6-3757f78b3308",
+      "slot": "slot-1",
+      "generation": "slot.d5a60471-23c6-4fe3-ad21-447a6a81886a",
+      "publication": "world.save.a68926ef-5dea-4deb-8b33-45b9395c76ab",
+      "artifact": "artifact.5dedf876-3407-42bd-a832-df772ae19d94",
+      "previous": "artifact.c680d858-1014-49f7-924c-e192b8a7bdfa",
+      "seconds": 3600,
+      "wallet": {
+        "gold": 16,
+        "silver": 8,
+        "copper": 9
+      },
+      "work": "paid",
+      "occurrence": "quest.starfall_clear_quay.f831bab0084925af5f020f45c270c128eaa908be8357f062d8f2941fcdf18065",
+      "shifts": 0,
+      "graph": "fcd8f1486dd1f7aa648e8b3f45eed14e0e17fee7ffc56329c6a65b1f8f3e3a87"
+    },
+    {
+      "action": "Accept quest",
+      "revision": 6,
+      "accountRevision": 7,
+      "account": "account.local.9ee923a7-ff10-4e2a-94b6-19fa66ccf7f9",
+      "world": "world.instance.ac76be90-eb64-4d24-9457-0382907031c6",
+      "character": "character.5e3e3785-9aaf-4311-9d04-f0110ec52a74",
+      "campaign": "campaign.c5f06585-3e63-4c7d-b6a6-3757f78b3308",
+      "slot": "slot-1",
+      "generation": "slot.d5a60471-23c6-4fe3-ad21-447a6a81886a",
+      "publication": "world.save.eb2c9b92-8867-4e25-913c-19f9e591463d",
+      "artifact": "artifact.ecc67d10-254c-4c10-b76e-0c22aea8a4b0",
+      "previous": "artifact.5dedf876-3407-42bd-a832-df772ae19d94",
+      "seconds": 3600,
+      "wallet": {
+        "gold": 16,
+        "silver": 8,
+        "copper": 9
+      },
+      "work": "paid",
+      "occurrence": "quest.starfall_clear_quay.f831bab0084925af5f020f45c270c128eaa908be8357f062d8f2941fcdf18065",
+      "shifts": 0,
+      "graph": "caab415b1fcac1fd532b521bb262eca2777417f3316b3f03a989b098e04f9be2"
+    },
+    {
+      "action": "Travel to Ashen Reef",
+      "revision": 7,
+      "accountRevision": 8,
+      "account": "account.local.9ee923a7-ff10-4e2a-94b6-19fa66ccf7f9",
+      "world": "world.instance.ac76be90-eb64-4d24-9457-0382907031c6",
+      "character": "character.5e3e3785-9aaf-4311-9d04-f0110ec52a74",
+      "campaign": "campaign.c5f06585-3e63-4c7d-b6a6-3757f78b3308",
+      "slot": "slot-1",
+      "generation": "slot.d5a60471-23c6-4fe3-ad21-447a6a81886a",
+      "publication": "world.save.5c3349c9-1c25-47a3-b941-a91e75fc96d1",
+      "artifact": "artifact.7334b0ea-4637-47f6-b8cd-3c1b25d9f2ca",
+      "previous": "artifact.ecc67d10-254c-4c10-b76e-0c22aea8a4b0",
+      "seconds": 18000,
+      "wallet": {
+        "gold": 16,
+        "silver": 8,
+        "copper": 9
+      },
+      "work": "paid",
+      "occurrence": "quest.starfall_clear_quay.f831bab0084925af5f020f45c270c128eaa908be8357f062d8f2941fcdf18065",
+      "shifts": 0,
+      "graph": "eb500a5893687acaa03689052e6ecadae86a8401d2f7a80eb2f695211f19c9a0"
+    },
+    {
+      "action": "Advance Ashen Reef survey shift",
+      "revision": 8,
+      "accountRevision": 9,
+      "account": "account.local.9ee923a7-ff10-4e2a-94b6-19fa66ccf7f9",
+      "world": "world.instance.ac76be90-eb64-4d24-9457-0382907031c6",
+      "character": "character.5e3e3785-9aaf-4311-9d04-f0110ec52a74",
+      "campaign": "campaign.c5f06585-3e63-4c7d-b6a6-3757f78b3308",
+      "slot": "slot-1",
+      "generation": "slot.d5a60471-23c6-4fe3-ad21-447a6a81886a",
+      "publication": "world.save.bc2cbae4-0a6a-4da4-a92a-faea4e35a9b7",
+      "artifact": "artifact.257758be-6d49-45a9-a4e4-ccf73b277a45",
+      "previous": "artifact.7334b0ea-4637-47f6-b8cd-3c1b25d9f2ca",
+      "seconds": 25200,
+      "wallet": {
+        "gold": 16,
+        "silver": 8,
+        "copper": 9
+      },
+      "work": "paid",
+      "occurrence": "quest.starfall_clear_quay.f831bab0084925af5f020f45c270c128eaa908be8357f062d8f2941fcdf18065",
+      "shifts": 1,
+      "graph": "3ebad66a2548491b1badc28aeb01b4349e6f373384a4a5c9b380ea2066669ae8"
+    },
+    {
+      "action": "Advance Ashen Reef survey shift",
+      "revision": 9,
+      "accountRevision": 10,
+      "account": "account.local.9ee923a7-ff10-4e2a-94b6-19fa66ccf7f9",
+      "world": "world.instance.ac76be90-eb64-4d24-9457-0382907031c6",
+      "character": "character.5e3e3785-9aaf-4311-9d04-f0110ec52a74",
+      "campaign": "campaign.c5f06585-3e63-4c7d-b6a6-3757f78b3308",
+      "slot": "slot-1",
+      "generation": "slot.d5a60471-23c6-4fe3-ad21-447a6a81886a",
+      "publication": "world.save.587a6b3e-697d-45b1-8486-b79f7b1ea244",
+      "artifact": "artifact.9f5a9fd0-b0a9-4243-8c32-13627dc5ad38",
+      "previous": "artifact.257758be-6d49-45a9-a4e4-ccf73b277a45",
+      "seconds": 32400,
+      "wallet": {
+        "gold": 16,
+        "silver": 8,
+        "copper": 9
+      },
+      "work": "paid",
+      "occurrence": "quest.starfall_clear_quay.f831bab0084925af5f020f45c270c128eaa908be8357f062d8f2941fcdf18065",
+      "shifts": 2,
+      "graph": "018de7efab4d59c66a678e4aea70e6b8dae9cdb953f34f0587c68c4950e0d5a3"
+    },
+    {
+      "action": "Advance Ashen Reef survey shift",
+      "revision": 10,
+      "accountRevision": 11,
+      "account": "account.local.9ee923a7-ff10-4e2a-94b6-19fa66ccf7f9",
+      "world": "world.instance.ac76be90-eb64-4d24-9457-0382907031c6",
+      "character": "character.5e3e3785-9aaf-4311-9d04-f0110ec52a74",
+      "campaign": "campaign.c5f06585-3e63-4c7d-b6a6-3757f78b3308",
+      "slot": "slot-1",
+      "generation": "slot.d5a60471-23c6-4fe3-ad21-447a6a81886a",
+      "publication": "world.save.3f80315e-61b0-47a5-abe0-4ae12c4e27d0",
+      "artifact": "artifact.03ce8dd0-f1c2-47b0-b22b-34335f416729",
+      "previous": "artifact.9f5a9fd0-b0a9-4243-8c32-13627dc5ad38",
+      "seconds": 39600,
+      "wallet": {
+        "gold": 16,
+        "silver": 8,
+        "copper": 9
+      },
+      "work": "paid",
+      "occurrence": "quest.starfall_clear_quay.f831bab0084925af5f020f45c270c128eaa908be8357f062d8f2941fcdf18065",
+      "shifts": 3,
+      "graph": "6c93e58b108e61ef119955249b006fa540661b464b9f5de96dc3bda345090a52"
+    },
+    {
+      "action": "Advance Ashen Reef survey shift",
+      "revision": 11,
+      "accountRevision": 12,
+      "account": "account.local.9ee923a7-ff10-4e2a-94b6-19fa66ccf7f9",
+      "world": "world.instance.ac76be90-eb64-4d24-9457-0382907031c6",
+      "character": "character.5e3e3785-9aaf-4311-9d04-f0110ec52a74",
+      "campaign": "campaign.c5f06585-3e63-4c7d-b6a6-3757f78b3308",
+      "slot": "slot-1",
+      "generation": "slot.d5a60471-23c6-4fe3-ad21-447a6a81886a",
+      "publication": "world.save.777c7376-35c9-4b82-acae-be01286637c2",
+      "artifact": "artifact.f68f0f75-5830-45da-93f4-4d893d2647b8",
+      "previous": "artifact.03ce8dd0-f1c2-47b0-b22b-34335f416729",
+      "seconds": 46800,
+      "wallet": {
+        "gold": 16,
+        "silver": 8,
+        "copper": 9
+      },
+      "work": "paid",
+      "occurrence": "quest.starfall_clear_quay.f831bab0084925af5f020f45c270c128eaa908be8357f062d8f2941fcdf18065",
+      "shifts": 4,
+      "graph": "a7f108cb6a0d4a0773975037253ed9c41e826ecbbdd85108218a3433c1b93189"
+    },
+    {
+      "action": "Travel to Starfall Port",
+      "revision": 12,
+      "accountRevision": 13,
+      "account": "account.local.9ee923a7-ff10-4e2a-94b6-19fa66ccf7f9",
+      "world": "world.instance.ac76be90-eb64-4d24-9457-0382907031c6",
+      "character": "character.5e3e3785-9aaf-4311-9d04-f0110ec52a74",
+      "campaign": "campaign.c5f06585-3e63-4c7d-b6a6-3757f78b3308",
+      "slot": "slot-1",
+      "generation": "slot.d5a60471-23c6-4fe3-ad21-447a6a81886a",
+      "publication": "world.save.bbe1e9bb-e9ec-409a-a1ea-64fb73a1d3c2",
+      "artifact": "artifact.75c8a93a-e794-49c2-bf72-87a3de04588c",
+      "previous": "artifact.f68f0f75-5830-45da-93f4-4d893d2647b8",
+      "seconds": 61200,
+      "wallet": {
+        "gold": 16,
+        "silver": 8,
+        "copper": 9
+      },
+      "work": "paid",
+      "occurrence": "quest.starfall_clear_quay.f831bab0084925af5f020f45c270c128eaa908be8357f062d8f2941fcdf18065",
+      "shifts": 4,
+      "graph": "da5d23542896c7b2a4b7befb8e28047eb8c500906535960b2a5d182b0d86ce22"
+    },
+    {
+      "action": "Submit Soundings — 5 gold",
+      "revision": 13,
+      "accountRevision": 14,
+      "account": "account.local.9ee923a7-ff10-4e2a-94b6-19fa66ccf7f9",
+      "world": "world.instance.ac76be90-eb64-4d24-9457-0382907031c6",
+      "character": "character.5e3e3785-9aaf-4311-9d04-f0110ec52a74",
+      "campaign": "campaign.c5f06585-3e63-4c7d-b6a6-3757f78b3308",
+      "slot": "slot-1",
+      "generation": "slot.d5a60471-23c6-4fe3-ad21-447a6a81886a",
+      "publication": "world.save.556cf900-32b6-4067-a664-ad399a45adba",
+      "artifact": "artifact.c85a6a57-7913-4a12-92ff-6b9b2ad49e8c",
+      "previous": "artifact.75c8a93a-e794-49c2-bf72-87a3de04588c",
+      "seconds": 61200,
+      "wallet": {
+        "gold": 21,
+        "silver": 8,
+        "copper": 9
+      },
+      "work": "paid",
+      "occurrence": "quest.starfall_clear_quay.f831bab0084925af5f020f45c270c128eaa908be8357f062d8f2941fcdf18065",
+      "shifts": 4,
+      "graph": "007f3984144809991b0ec6c3f9058049657b77ac7e202edfea8ea17c71722b52"
+    }
+  ],
+  "discardAndRetry": true,
+  "staleSaveRejected": true,
+  "families": {
+    "accountLifecycle": 0,
+    "accounts": 1,
+    "addressDeletionReceipts": 0,
+    "artifacts": 13,
+    "campaignAttemptsV6": 1,
+    "controls": 1,
+    "currentSlotGenerations": 1,
+    "descendantPublicationRecoveries": 12,
+    "firstPublicationRecoveriesV6": 1,
+    "newCampaignAttempts": 0,
+    "pendingPublicationRecoveries": 0,
+    "slots": 1,
+    "terminalLifecycleRecoveries": 0,
+    "witnesses": 0,
+    "worldCreationReceiptsV8": 1,
+    "worldPlayableHeadsV9": 1,
+    "worldsV8": 1
+  },
+  "cold": {
+    "revision": 13,
+    "accountRevision": 14,
+    "account": "account.local.9ee923a7-ff10-4e2a-94b6-19fa66ccf7f9",
+    "world": "world.instance.ac76be90-eb64-4d24-9457-0382907031c6",
+    "character": "character.5e3e3785-9aaf-4311-9d04-f0110ec52a74",
+    "campaign": "campaign.c5f06585-3e63-4c7d-b6a6-3757f78b3308",
+    "slot": "slot-1",
+    "generation": "slot.d5a60471-23c6-4fe3-ad21-447a6a81886a",
+    "publication": "world.save.556cf900-32b6-4067-a664-ad399a45adba",
+    "artifact": "artifact.c85a6a57-7913-4a12-92ff-6b9b2ad49e8c",
+    "previous": "artifact.75c8a93a-e794-49c2-bf72-87a3de04588c",
+    "seconds": 61200,
+    "wallet": {
+      "gold": 21,
+      "silver": 8,
+      "copper": 9
+    },
+    "work": "paid",
+    "occurrence": "quest.starfall_clear_quay.f831bab0084925af5f020f45c270c128eaa908be8357f062d8f2941fcdf18065",
+    "shifts": 4,
+    "graph": "007f3984144809991b0ec6c3f9058049657b77ac7e202edfea8ea17c71722b52"
+  },
+  "archive": {
+    "size": 2365386,
+    "sha256": "b110a3b9573314d382f74c595dc27e0e0ad4ee7c8709c9c2520ca872f6542f85",
+    "payload": "9e212e47e75df70eac453b2ae7cd48e15900377d4d96b2c388b81de38c45daf2",
+    "families": {
+      "accounts": "f4c807c8ae58beb682fb09c17c9c907db39b24e529cf8f08cdade9abd9c2a212",
+      "accountLifecycle": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "newCampaignAttempts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "pendingPublicationRecoveries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "campaignAttemptsV6": "a21672dc503e067ef723d7c6ec4d44ba06bbb8dda6d306adf3c9644ca11892f6",
+      "firstPublicationRecoveriesV6": "3cea2dd0922afc80ed4c52cd53e723b868494009272bdd6f4b25ef364dee72ed",
+      "descendantPublicationRecoveries": "14fe6b3b90e9b535ffffe521af04388283b731a4865c3ddfb5ce5bc293b9e98d",
+      "terminalLifecycleRecoveries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "currentSlotGenerations": "678edd4e78bf29983c6d0743ea294054cd3ef2fdcd71f2c02d14c008f26c20d0",
+      "addressDeletionReceipts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "artifacts": "5710c1d9605a1004f8d39ca42d71d401f59f97366afa1d7a12092ef24e6ee52a",
+      "controls": "32204a20ff3f5ba07e780f955bb6f7b9dea6c4c072d4b432e771a37e08261028",
+      "slots": "8823d1469cac337547c9fb48cf678bd699d71e479f53c60a17b26affa7d10ce9",
+      "witnesses": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "worldsV8": "4a8d678290250c9b12f212d2db178f947b16c9c86e25f8d966468ddf60552f64",
+      "worldCreationReceiptsV8": "28e22108672cbe010d97e42120e435185704e82f6a7c9737cce17e823d35c4b3",
+      "worldPlayableHeadsV9": "abe6f0cd4048c7f68079c27b09da7ea48fa49eff424de604a991f2eec8febb70"
+    }
+  },
+  "emptyTargetRestore": {
+    "revision": 13,
+    "accountRevision": 14,
+    "account": "account.local.9ee923a7-ff10-4e2a-94b6-19fa66ccf7f9",
+    "world": "world.instance.ac76be90-eb64-4d24-9457-0382907031c6",
+    "character": "character.5e3e3785-9aaf-4311-9d04-f0110ec52a74",
+    "campaign": "campaign.c5f06585-3e63-4c7d-b6a6-3757f78b3308",
+    "slot": "slot-1",
+    "generation": "slot.d5a60471-23c6-4fe3-ad21-447a6a81886a",
+    "publication": "world.save.556cf900-32b6-4067-a664-ad399a45adba",
+    "artifact": "artifact.c85a6a57-7913-4a12-92ff-6b9b2ad49e8c",
+    "previous": "artifact.75c8a93a-e794-49c2-bf72-87a3de04588c",
+    "seconds": 61200,
+    "wallet": {
+      "gold": 21,
+      "silver": 8,
+      "copper": 9
+    },
+    "work": "paid",
+    "occurrence": "quest.starfall_clear_quay.f831bab0084925af5f020f45c270c128eaa908be8357f062d8f2941fcdf18065",
+    "shifts": 4,
+    "graph": "007f3984144809991b0ec6c3f9058049657b77ac7e202edfea8ea17c71722b52"
+  },
+  "restoredContinue": {
+    "revision": 13,
+    "accountRevision": 14,
+    "account": "account.local.9ee923a7-ff10-4e2a-94b6-19fa66ccf7f9",
+    "world": "world.instance.ac76be90-eb64-4d24-9457-0382907031c6",
+    "character": "character.5e3e3785-9aaf-4311-9d04-f0110ec52a74",
+    "campaign": "campaign.c5f06585-3e63-4c7d-b6a6-3757f78b3308",
+    "slot": "slot-1",
+    "generation": "slot.d5a60471-23c6-4fe3-ad21-447a6a81886a",
+    "publication": "world.save.556cf900-32b6-4067-a664-ad399a45adba",
+    "artifact": "artifact.c85a6a57-7913-4a12-92ff-6b9b2ad49e8c",
+    "previous": "artifact.75c8a93a-e794-49c2-bf72-87a3de04588c",
+    "seconds": 61200,
+    "wallet": {
+      "gold": 21,
+      "silver": 8,
+      "copper": 9
+    },
+    "work": "paid",
+    "occurrence": "quest.starfall_clear_quay.f831bab0084925af5f020f45c270c128eaa908be8357f062d8f2941fcdf18065",
+    "shifts": 4,
+    "graph": "007f3984144809991b0ec6c3f9058049657b77ac7e202edfea8ea17c71722b52"
+  },
+  "graphDigest": "SHA-256 over all 17 store arrays in IndexedDB key order, serialized as sorted-key compact UTF-8 JSON without ASCII escaping.",
+  "duplicates": "Each successful Save advanced one revision. Previews and discarded retry left the graph unchanged. Stale concurrent completion was refused. Exactly one payment of each kind was visible before and after restart and restore.",
+  "routeRejectionsBeforeDatabase": [
+    "?utm_source=chatgpt.com",
+    "?foo=1",
+    "?welcomeL1=1&welcomeL1=1",
+    "?accountPresentation=1&worldPresentation=1",
+    "#fragment",
+    "nested/path"
+  ],
+  "cleanCanonicalDisplayName": true,
+  "servedLocally": {
+    "/index.html": "text/html",
+    "/assets/index-C6BQ8NSr.js": "application/javascript",
+    "/assets/src-CeOY2qQA.js": "application/javascript",
+    "/assets/index-D_UltlmR.css": "text/css",
+    "/branding/lineage-reforged-logo-dark-no-icon-framed.png": "image/png",
+    "/assets/client-Dx0jQ0fD.js": "application/javascript",
+    "/assets/worker-CYutLI6E.js": "application/javascript",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/e6d90c1e47756b364d2af8b50bfcd0b34981cb79.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/139ed99bd858535bb6a072eee58b697bfcdaa9bd.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/7e00f4243e96909e161ec09a2e8a4c3395f89216.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/41530d41d0e5c6d92900099bd27fc58bca73c9e8.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/04516952ad97d830d2f49d915137197947e22b3a.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/99189f9d18e4b0bd08d1264c8a0d2a9a7e058f76.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/c12bf6f372216e3fc1c8a0bee45bceea7a4f7914.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/3ebc6aef15878e0c9dca1d53627b2ed7d4ede281.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/4879a5e6a0c54dcd22ed50f64a6c0dcefaea6637.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/a4182827ee6c18e00a7b963656f416c8967584cb.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/d473f29132bb7f92aaf2752f10a017d2a567a666.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/70f179eaa9926aa5d72451215ba33afd4acc10a4.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/3919ee03aa0438210e4e15ed576cc7b637b3f36b.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/53241f0a09e064ec69e076878d5617c2eae97256.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/75dd6f54855fadcff46758cd8847a458c672e0f5.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/d844906fcd7265281af2317a8c7f60025177a8be.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/8a6fbf39292b83280307d7a73f2aa6207bffa0cc.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/f71907f3214c402f57a62b9e30909fd87693634b.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/4455f891f85282fc7620c4d8f00e10af4fca5016.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/535c165f08802560c655df8ebcafb739a314defa.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/cbdcd27ee6aafd1862906636e71a4ea28e3e758e.json": "application/json",
+    "/world-source/63ba33dc9873ce49e2a2d98ba9744e9e0c45a2ac88ef244212968bb371752437/2e6a59fdce687932f4923e7bb43b4110a3ef9fca.json": "application/json",
+    "/assets/starfall-base-economy-TogYVhdJ.js": "application/javascript",
+    "/launcher/character-inactive-soft.png": "image/png",
+    "/launcher/character-active-soft.png": "image/png",
+    "/launcher/legacy-inactive-soft.png": "image/png",
+    "/launcher/legacy-active-soft.png": "image/png",
+    "/launcher/chronicles-inactive-soft.png": "image/png",
+    "/launcher/chronicles-active-soft.png": "image/png",
+    "/launcher/bloodlines-inactive-soft.png": "image/png",
+    "/launcher/bloodlines-active-soft.png": "image/png",
+    "/launcher/settings-inactive-soft.png": "image/png",
+    "/launcher/settings-active-soft.png": "image/png",
+    "/clock/number-tile-dark-glyphs.png": "image/png"
+  },
+  "pageExceptions": [],
+  "missingArtwork": {
+    "paths": [
+      "lineage-reforged-preview.vagabond1215.chatgpt.site/character-creator/continents/continent-dawnreach-isles.png",
+      "lineage-reforged-preview.vagabond1215.chatgpt.site/character-creator/continents/continent-draemor.png",
+      "lineage-reforged-preview.vagabond1215.chatgpt.site/character-creator/continents/continent-kaelvar.png",
+      "lineage-reforged-preview.vagabond1215.chatgpt.site/character-creator/continents/continent-lantern-isles.png",
+      "lineage-reforged-preview.vagabond1215.chatgpt.site/character-creator/continents/continent-myridian-chain-selected.png",
+      "lineage-reforged-preview.vagabond1215.chatgpt.site/character-creator/continents/continent-myridian-chain.png",
+      "lineage-reforged-preview.vagabond1215.chatgpt.site/character-creator/continents/continent-serathyl.png",
+      "lineage-reforged-preview.vagabond1215.chatgpt.site/character-creator/continents/continent-serpents-wake.png",
+      "lineage-reforged-preview.vagabond1215.chatgpt.site/character-creator/continents/continent-talmyra.png",
+      "lineage-reforged-preview.vagabond1215.chatgpt.site/character-creator/continents/continent-valtherion.png",
+      "lineage-reforged-preview.vagabond1215.chatgpt.site/character-creator/lineages/lineage-dark-elf.png",
+      "lineage-reforged-preview.vagabond1215.chatgpt.site/character-creator/lineages/lineage-dwarf.png",
+      "lineage-reforged-preview.vagabond1215.chatgpt.site/character-creator/lineages/lineage-elf.png",
+      "lineage-reforged-preview.vagabond1215.chatgpt.site/character-creator/lineages/lineage-gnome.png",
+      "lineage-reforged-preview.vagabond1215.chatgpt.site/character-creator/lineages/lineage-half-goblin.png",
+      "lineage-reforged-preview.vagabond1215.chatgpt.site/character-creator/lineages/lineage-half-merfolk.png",
+      "lineage-reforged-preview.vagabond1215.chatgpt.site/character-creator/lineages/lineage-half-orc.png",
+      "lineage-reforged-preview.vagabond1215.chatgpt.site/character-creator/lineages/lineage-half-troll.png",
+      "lineage-reforged-preview.vagabond1215.chatgpt.site/character-creator/lineages/lineage-halfling.png",
+      "lineage-reforged-preview.vagabond1215.chatgpt.site/character-creator/lineages/lineage-human.png"
+    ],
+    "lineage": [
+      {
+        "url": "/character-creator/lineages/lineage-human.png",
+        "complete": true,
+        "width": 0
+      },
+      {
+        "url": "/character-creator/lineages/lineage-dwarf.png",
+        "complete": true,
+        "width": 0
+      },
+      {
+        "url": "/character-creator/lineages/lineage-gnome.png",
+        "complete": true,
+        "width": 0
+      },
+      {
+        "url": "/character-creator/lineages/lineage-halfling.png",
+        "complete": true,
+        "width": 0
+      },
+      {
+        "url": "/character-creator/lineages/lineage-elf.png",
+        "complete": true,
+        "width": 0
+      },
+      {
+        "url": "/character-creator/lineages/lineage-dark-elf.png",
+        "complete": true,
+        "width": 0
+      },
+      {
+        "url": "/character-creator/lineages/lineage-half-troll.png",
+        "complete": true,
+        "width": 0
+      },
+      {
+        "url": "/character-creator/lineages/lineage-half-orc.png",
+        "complete": true,
+        "width": 0
+      },
+      {
+        "url": "/character-creator/lineages/lineage-half-goblin.png",
+        "complete": true,
+        "width": 0
+      },
+      {
+        "url": "/character-creator/lineages/lineage-half-merfolk.png",
+        "complete": true,
+        "width": 0
+      }
+    ],
+    "continent": [
+      {
+        "url": "/character-creator/continents/continent-kaelvar.png",
+        "complete": true,
+        "width": 0
+      },
+      {
+        "url": "/character-creator/continents/continent-valtherion.png",
+        "complete": true,
+        "width": 0
+      },
+      {
+        "url": "/character-creator/continents/continent-serathyl.png",
+        "complete": true,
+        "width": 0
+      },
+      {
+        "url": "/character-creator/continents/continent-draemor.png",
+        "complete": true,
+        "width": 0
+      },
+      {
+        "url": "/character-creator/continents/continent-talmyra.png",
+        "complete": true,
+        "width": 0
+      },
+      {
+        "url": "/character-creator/continents/continent-myridian-chain-selected.png",
+        "complete": true,
+        "width": 0
+      },
+      {
+        "url": "/character-creator/continents/continent-lantern-isles.png",
+        "complete": true,
+        "width": 0
+      },
+      {
+        "url": "/character-creator/continents/continent-serpents-wake.png",
+        "complete": true,
+        "width": 0
+      },
+      {
+        "url": "/character-creator/continents/continent-dawnreach-isles.png",
+        "complete": true,
+        "width": 0
+      }
+    ],
+    "externalRequests": 0
+  },
+  "evidence": {
+    "localRoot": ".codex-local/h1b-1213",
+    "manifestSha256": "5c4a2bad4a354063630731309513279024b79f34edc21791e5a42e32cdd23fa8",
+    "files": {
+      "art/Continent.png": "e8df74f95e1f845354105052df901ab6d7500bc8588399e5f2b9e3405442a693",
+      "art/lineage-missing.png": "f2d0e85cb9a742847712129c3b59490d2064e4ff2b62eab8d4322985072d18d1",
+      "art/Region.png": "f8f8f3210234e9e3f18548070330e734c6117225e1fbdbb35f2d0cd01a61780f",
+      "art/result.json": "d74fc0ae8183f33a617c88325883ec5f7282b08df0c0371cbc2cdaeb3d54aee3",
+      "art/Settlement.png": "ad71873b2858f21387308056c743c916ba8a2748645b4372b2d5b26fd3d81568",
+      "art/steps.txt": "b9a75f9f1f0a6a1fda61c94d99c695e43397426480f8f02abebc5969e75a4d42",
+      "art.py": "e8a5e12865a934b82b1306d29a3809ca45979ade04b92f8c92b7e7a244e42942",
+      "cleanup.json": "6f0a7dedad640efe89cf603d1cfbbdae3dc1122e39364865fec18c4fd6eb4a27",
+      "custody.json": "3c1a12564843dfb76bf3cdb88a03a7044208f80746091e451ffd06b6cac09657",
+      "h1b-art-cleanup.json": "28208eef607d816d50bb678759055cfd063f1c5ea6b7025738ef13abb6966136",
+      "h1b-run1-cleanup.json": "25304af40d364cc1d6c4cab5647a34178c4e1998f73f8000b21c5adc0a64350e",
+      "infrastructure.json": "14e84b3baa60dc9ab6382acb5d87624559330d913cd14797215140ed2bf283f5",
+      "run1/01-scene.png": "38a0f3400a10077457a80699896bdce632f71fd4a22371c34da3e1243bb9293e",
+      "run1/02-character.png": "d33a9711d8f7297f6cf5ce95e14577ef53ab16438c061910b79be3e76c0d3b78",
+      "run1/03-inventory.png": "1d782b0453ef49b8f72316ca404f8eb60c9ac96cf3e4abc41c51a4d6079774f5",
+      "run1/04-active.png": "7140a530e7bbd664b77bd2e6f27e7c60edd152ab4d98800f1a719f99c3df62f3",
+      "run1/05-stale-rejected.png": "1c66d2908011ce352a152d1ebdab4744598017a7db0c43e87009b16d844311c6",
+      "run1/06-survey.png": "b3edff4f90e19cd1438848106d11850e96fb6e4d147629eff98288eeaca58ee7",
+      "run1/07-committed.png": "51e9046cd611748c73ef0d2d91e1552bd9bc9ca8805f64c48a562d5eb7f3540a",
+      "run1/08-cold.png": "26d68e23df54d7f376e6bc11573780f956d8864fd623589dc9843d19845f30c7",
+      "run1/09-cold-journal.png": "b846b9a89517ff1cb361013dafe91e47c15a7494fece1a9415060dbf4f19ec7f",
+      "run1/10-restored.png": "26d68e23df54d7f376e6bc11573780f956d8864fd623589dc9843d19845f30c7",
+      "run1/11-restored-journal.png": "846b25a811f3e375a0b0e5385b6f62e62b151bebe0af4dd3bed0aa0c35e416da",
+      "run1/canonical.png": "de45bedd89cf5bbbbf166ae525b7e5725707e3e503e96480d9baef99e4e3d9c2",
+      "run1/checkpoint-A.json": "51d6ec2a6495ef079bb46b28e04a2f6a67024d5481c818368ac07f31f9f5afd5",
+      "run1/cold.json": "feed65d0ed0fa6473b00b812034092940d4c7558a7f4e7c828e097b81a1718ad",
+      "run1/export.json": "0ee13fda725d33d5d7dfa9fa17851a5e6791217b4dc950fd77b86fd8d09d5a68",
+      "run1/launch-result.json": "ccf3c2ee5db1a1b94af0608c45e2b9e81d6c181c7e83a4060843d7df846f5f67",
+      "run1/pending-12.png": "adba32f1ce163f36874fe706338446d8b0d08fe2fc0f1898d2ccabf08b22848e",
+      "run1/pending-4.png": "d74e84f2381a7e0f3c9fbae896367e0ae303f6dd36db55d05050e9006be34784",
+      "run1/progress.json": "92a4b7e93ddbdea5606c3173a0dac32d5d40a2e6a69174e30e6ec8fefc7d49aa",
+      "run1/result.json": "dbcd0ccd1d920c382b231c5f93362bb3b52af3e4d41ac0498e35a6bf12e2d733",
+      "run1/steps.txt": "f22d4eb611e8fb434c72ad77b0c994bf5b5abf48cce2ddc80c7b418b45c790ef",
+      "run1/utm-rejected.png": "47955a802e7a5ce1599d1b3f535e122b7c385086e683d08769376eb794f94d83",
+      "run1.py": "096fcfcd8379cf908b67fabbd9f71ae0e4422b1e81a85aec2580e28e793202f1"
+    },
+    "publishedScreenshots": [
+      "art/lineage-missing.png",
+      "run1/utm-rejected.png",
+      "run1/07-committed.png",
+      "run1/11-restored-journal.png"
+    ]
+  },
+  "cleanup": {
+    "owned_processes": 0,
+    "disposable_profiles": [
+      "run1\\original",
+      "run1\\restore",
+      "run1\\launch",
+      "art\\creator"
+    ],
+    "remaining": 0,
+    "registered": [
+      {
+        "operation": "StopSession",
+        "sessionId": "h1b-run1",
+        "treeInspectionAvailable": true,
+        "treeInspectionError": null,
+        "results": [
+          {
+            "pid": 2124,
+            "result": "already-exited"
+          },
+          {
+            "pid": 20248,
+            "result": "already-exited"
+          }
+        ]
+      },
+      {
+        "operation": "StopSession",
+        "sessionId": "h1b-art",
+        "treeInspectionAvailable": true,
+        "treeInspectionError": null,
+        "results": [
+          {
+            "pid": 6256,
+            "result": "already-exited"
+          }
+        ]
+      }
+    ]
+  }
+}
