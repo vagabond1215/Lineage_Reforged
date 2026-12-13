@@ -1,3 +1,13 @@
+## 12 December 2026 — T0-C closeout published and branches retired
+
+Unversioned repository maintenance under DEV-0.7.9 — Contextual Interactions and Commitment Journal. Game 0.1.1-prealpha · Early Pre-Alpha / First Playable · INTEGRATED_LOOP. No support parent. Development and game-version impacts none.
+
+The [closeout review](typecheck-t0c-independent-master-closeout-2026-12-12.md) was published at `f84b8d097ab87909c48957c21980a80167ad7a7d`. The candidate wording below is historical. The owner authorized retirement of ten merged origin heads and three corresponding local branches. [Retirement record](branch-disposition-register.md) lists the exact tips, consumers and continuing holds. All 23 worktrees stayed in place. No PR action, gameplay change, regression run or deployment.
+
+Rechecked exact refs and ancestry, PR dependencies, worktree ownership, locks, process references and custody. Rehashed 238 disjoint publication records and 1,417 earlier T0-C and R1 records, plus both retirement ZIPs and qa.csv. Before and after retirement, the existing untracked and ignored path inventories matched. The separate local audit directory is `.codex-local/t0c-retirement-01a26826/`.
+
+This update adds dated entries to the branch register, current output, prompt, handoff, historical/deferred register and independent closeout. FP-007 preserves original text. FP-008/009 distinguish merged tips, the published closeout and this maintenance commit. FP-012 keeps manifest subsets separate. The remaining publication risk is a change to the expected master or named hosting state. Verify CI and hosting against the maintenance commit separately. Suggested commit `docs: record T0-C closeout publication and branch retirement`. No next route or version decision authorized.
+
 ## 12 December 2026 — T0-C independent master closeout candidate
 
 Independent Connector review and the supplied read-only local reconciliation satisfy the scoped T0-C publication evidence boundary. See [closeout review](typecheck-t0c-independent-master-closeout-2026-12-12.md). Exact tested master `30d394658563bdc0b049a2539986ae690b1059a0`, final CI run 49028931678/job 150808012412 passed. Local Codex reports 238/238 disjoint publication evidence entries verified, final hosting unchanged, restoration complete. No new runtime validation or version impact. Closeout documentation is a candidate pending separately authorized integration.

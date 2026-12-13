@@ -1,3 +1,9 @@
+## 12 December 2026 — T0-C closeout published and branches retired
+
+The [closeout review](typecheck-t0c-independent-master-closeout-2026-12-12.md) reached master at `f84b8d097ab87909c48957c21980a80167ad7a7d`. The owner-authorized [Retirement record](branch-disposition-register.md) closes the ten T0-C branch holds. Earlier candidate and pending-integration wording is historical. Use retained commit IDs for historical evidence.
+
+No active execution order. Preserve U3, all 79 drafts, PR #25’s separate semantic review, the local evidence chain and both Sites. Further lifecycle, hosting or development work requires separate direction.
+
 ## 12 December 2026 — T0-C independent master closeout candidate
 
 Scoped T0-C master review passed; [closeout review](typecheck-t0c-independent-master-closeout-2026-12-12.md) reconciles final local evidence with live GitHub. Formal closeout documentation candidate only, pending separately authorized integration. Next independent decision may review branch lifecycle and H0 hosting consolidation; neither is an execution order. DEV-0.7.9, Game 0.1.1-prealpha and all other holds unchanged.

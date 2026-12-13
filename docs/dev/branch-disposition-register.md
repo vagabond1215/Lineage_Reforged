@@ -1,3 +1,26 @@
+## 12 December 2026 — T0-C closeout published and branches retired
+
+The owner authorized retirement after [closeout review](typecheck-t0c-independent-master-closeout-2026-12-12.md) reached master at `f84b8d097ab87909c48957c21980a80167ad7a7d`. This entry supersedes the candidate and retention instructions below for these ten refs only. All were **MERGED_RETIRE**. Each exact tip was its own merge base with master, with zero unique commits or paths. No candidate was checked out, protected, used as an unrelated branch’s upstream or referenced as head or base by any of the 79 open drafts.
+
+| Retired branch | Last commit | Removed from |
+|---|---|---|
+| `codex/t0c3b-notification-containment-repair-2026-12-11` | `b7ff282ecd9286b34607dbee8b13f97f0463027a` | Local and origin |
+| `codex/typecheck-t0c-legacy-slot-behavior-2026-12-09` | `b204ab7d817f015127e9434e7a1aa85ddedee66d` | Local and origin |
+| `codex/typecheck-t0c-reconciliation-2026-12-11` | `30d394658563bdc0b049a2539986ae690b1059a0` | Local and origin |
+| `gpt/t0c3b-notification-containment-preparation-2026-12-11` | `b69b3f2cbf631bac4ca39bb33e6f69bc786c53a2` | Origin only |
+| `gpt/typecheck-t0c2-lineage-source-preparation-2026-12-09` | `808c24fc75efa522d4bf326937dfade24e1b24e7` | Origin only |
+| `gpt/typecheck-t0c3-remaining-assertions-preparation-2026-12-09` | `4c825ebd26656133676e7d27eeac545f916b53e1` | Origin only |
+| `gpt/typecheck-t0c-closeout-2026-12-12` | `f84b8d097ab87909c48957c21980a80167ad7a7d` | Origin only |
+| `gpt/typecheck-t0c-master-publication-preparation-2026-12-12` | `cc2a1d5f9b3e7903d2e7933908c036576eb92e81` | Origin only |
+| `gpt/typecheck-t0c-preparation-2026-12-09` | `9c6a6236805079828c6c39811cb9ce4557cb70aa` | Origin only |
+| `gpt/typecheck-t0c-reconciliation-preparation-2026-12-11` | `5fecdef34c0b80f25e86d59a30a69f0da3def8b5` | Origin only |
+
+The initial preparation, lineage and Stage A orders were consumed by the isolated Legacy work. R1 resolved the responsive blocker. Reconciliation retained both histories and the final assertion. Master publication, local evidence reconciliation, independent review and closeout publication completed their remaining named uses. All commits remain reachable through master.
+
+An atomic remote deletion checked the ten advertised SHAs. Three merged local branches were then deleted without force. Fetch and prune confirmed absence. Local branches fell from 80 to 77 and origin heads from 179 to 169, excluding the symbolic HEAD. All 23 physical checkouts stayed in place. Evidence stays in the primary checkout. No other branch disposition changed.
+
+Keep U3 at `2b4e95019d353959a8b66b0c3e1b3ff4f08d161f` until its protected consumer closes. Retain the 79 drafts for their individual reviews. PR #25 at `4ce26ee1b4c3bbb5e2bbd4d77289aca3a79aa2f0` requires a separate disclosure, focus, caller and scrolling review preserving R1 containment.
+
 ## 12 December 2026 — T0-C independent master closeout candidate
 
 Retain all existing T0-C/R1 and preparation refs pending a separately authorized lifecycle review; the scoped independent master review has passed, not a retirement decision. `gpt/typecheck-t0c-closeout-2026-12-12` is CANDIDATE_INTEGRATION for this [documentation closeout](typecheck-t0c-independent-master-closeout-2026-12-12.md), based on `30d39465`, no PR. Protected U3 and all 79 open draft PR identities remain unchanged. PR #25 remains held for its distinct disclosure/focus/caller/containment review. No ref retirement or deployment.

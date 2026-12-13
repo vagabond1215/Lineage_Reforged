@@ -1,3 +1,7 @@
+## 12 December 2026 — T0-C closeout published and branches retired
+
+The [closeout review](typecheck-t0c-independent-master-closeout-2026-12-12.md) reached master at `f84b8d097ab87909c48957c21980a80167ad7a7d`. The separately authorized [branch retirement](branch-disposition-register.md) is complete. This supersedes the pending closeout language below. DEV-0.7.9 and Game 0.1.1-prealpha remain unchanged. T0-A/B2/D, D1/D4, L0-1, hosting H0–H3, gameplay expansion and succession remain held.
+
 ## 12 December 2026 — T0-C independent master closeout candidate
 
 Scoped T0-C integration acceptance is established by the [independent closeout review](typecheck-t0c-independent-master-closeout-2026-12-12.md). Closeout documentation awaits separate integration. All broader typecheck, gameplay, hosting H0–H3, succession, version and branch lifecycle decisions remain held; no automatic route promotion.
