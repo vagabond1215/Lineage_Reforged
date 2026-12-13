@@ -1,4 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { resolveCharacterCreatorAssetUrl } from '../characterCreatorAssetUrl.js';
 import { CHARACTER_ATTRIBUTE_PRESENTATIONS } from '../characterAttributes.js';
 import {
   createDefaultStartingBundleChoiceSelections, generateRandomCharacterName, getLineageCardArt, getLineageIdentityCatalog,
@@ -108,7 +109,7 @@ function ArtCard({ label, description, meta, art, selected, landscape, showDetai
       onClick={event => { if (event.detail < 2) onPick(); }} />
     <div className="swc-card-art">
       <span aria-hidden="true">{label.slice(0, 1)}</span>
-      {art && <img src={(selected && art.selectedImageUrl) || art.imageUrl} alt="" loading="lazy"
+      {art && <img src={resolveCharacterCreatorAssetUrl((selected && art.selectedImageUrl) || art.imageUrl)} alt="" loading="lazy"
         style={{ objectPosition: (selected && art.selectedBackgroundPosition) || art.backgroundPosition }} />}
       {selected && (onClear
         ? <button type="button" className="swc-card-check swc-card-clear"
@@ -469,7 +470,7 @@ export function SelectedWorldCreator({ world, busy, notice, themeMode, onToggleT
       <h1 className="sr-only">Character Creator</h1>
       <div className="swc-header-profile">
         <div className="swc-avatar" aria-hidden="true" style={{
-          '--swc-avatar': `url("${getLineageCardArt(identity.lineageId)?.imageUrl ?? ''}")`
+          '--swc-avatar': `url("${resolveCharacterCreatorAssetUrl(getLineageCardArt(identity.lineageId)?.imageUrl ?? '')}")`
         } as CSSProperties} />
         <div className="swc-profile-copy"><strong title={name}>{name}</strong><p>{catalog.lineageLabel} · Fresh Start</p></div>
       </div>
