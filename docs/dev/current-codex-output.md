@@ -1,3 +1,25 @@
+## 13 December 2026 — H1-A1 hosted World authority candidate
+
+Unversioned infrastructure maintenance under DEV-0.7.9 — Contextual Interactions and Commitment Journal. Game 0.1.1-prealpha · Early Pre-Alpha / First Playable · INTEGRATED_LOOP. Development and Game impacts none. No support parent.
+
+`H1A1_HOSTED_AUTHORITY_CANDIDATE_READY` for independent Connector review only. Branch `codex/h1a-primary-hosted-world-entry-2026-12-13` starts at `db4329faa13678ae4ae4d6f867cd1544cb87ec7c`. Checkpoint A `8e0898af0e36f728b7efd1c81e5f9b44cc636e01` archives the V8 owner and Vite blobs and verifies their successor. Candidate `57354bb6172e8cd0bdca91b6a5507963db914f67` was pushed and read back at that isolated ref. The separate documentation receipt adds this output, prompt, handoff, register and [H1-A1 evidence](evidence/h1a1-hosted-authority-2026-12-13.json). The evidence lists all eleven candidate paths, archive identities, fingerprints, diagnostics and package files.
+
+### Admission and evidence
+
+Build from the exact candidate using `node node_modules/vite/bin/vite.js build --mode primary-hosted-world` in an isolated apps/rpg-ui checkout. Both the application and persistence owner require the selected production build and the exact browser address `https://lineage-reforged-preview.vagabond1215.chatgpt.site/` or its `/index.html` path. Queries and fragments are excluded. Provider authentication remains separate. Source V9 extends V8 without changing database v9, archive v3, the Worker fingerprint or any historical verifier or manifest.
+
+- FP-001 and FP-017. Actual App and EpochApp selection, real credential issuance and five owner methods through the first read-only World transaction boundary. Test storage doubles stop there. Missing, copied, stale and revoked sessions and changed credentials were rejected. The browser used fresh disposable contexts, intercepted requests and the local TAR. Root and index survived reloads. Seven negative cases rejected. No review globals appeared in the hosted client. The real Worker consumed 22 verified JSON assets and produced an uncommitted candidate. Local New UI → Classic → New UI and local Worker delivery passed. Compiled review appeared only on loopback. Ordinary production stayed outside review.
+- FP-009 and FP-015. Verified all seven current pins and nested historical sources including 43 V8 pins and 50 Worker inputs. The source tests passed 16/16 at A. Final source and presentation tests passed 25/25, UI and admission 11/11. Bare Node lacked JS-to-TS resolution. The expanded suite also required JSON import typing and TypeScript transformation. The evidence includes the test-only resolver and command. From apps/rpg-ui run `node --test --test-concurrency=1 tests/primary-hosted-world.test.mjs tests/native-ordinary-development-entry.test.mjs tests/native-staging-origin.test.mjs`. The serial rerun avoided the earlier concurrent HMR port warning.
+- FP-002. Direct Vite builds passed for all three modes. Strict TypeScript still exits 2 with 107 diagnostics, 69 signatures and 19 paths. Only App.tsx line numbers moved by one. Full strict build acceptance remains held.
+
+The local review TAR at `.codex-local/h1a1-1213/primary-hosted-world.tar` has 68 files, 46,192,640 bytes and SHA-256 `854d976da2176a46fc305a22a0723c6591be3eafa9403b5c6740f7888f09e1eb`. Sorted dist files retain the asset server and SPA handling. The TAR omits duplicate client/character-creator artwork served through the existing commit-pinned external resolver. Live artwork availability, provider packaging and generated Wrangler build-machine paths require verification before cutover. No live Site, profile, account or Save was touched. Temporary sessions stopped and dependency junctions were removed.
+
+### Holds
+
+Preserve all 79 draft PRs, PR #25's separate review, U3, the historical preparation and all unrelated branch triggers. No PR action, integration, branch retirement or provider changes. The owner waived historical hosted development-data recovery only. No deletion or future disposal is authorized. After independent review and separate authorization, H1-B should exercise fresh sign-in, World creation and reopening, founder gameplay, original-slot Save, cold Continue, current archive restore and compatible fallback. No Game-version change proposed.
+
+Suggested commit message — Record H1-A1 isolated hosted World verification and review boundary.
+
 ## 12 December 2026 — T0-C closeout published and branches retired
 
 Unversioned repository maintenance under DEV-0.7.9 — Contextual Interactions and Commitment Journal. Game 0.1.1-prealpha · Early Pre-Alpha / First Playable · INTEGRATED_LOOP. No support parent. Development and game-version impacts none.

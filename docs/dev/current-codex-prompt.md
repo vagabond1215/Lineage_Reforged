@@ -1,3 +1,7 @@
+## 13 December 2026 — H1-A1 hosted World authority candidate
+
+No active execution order. Independent Connector review of the [H1-A1 evidence](evidence/h1a1-hosted-authority-2026-12-13.json) is pending. Stop before H1-B, master integration, deployment, retirement or data changes. Historical orders below remain closed.
+
 ## 12 December 2026 — T0-C closeout published and branches retired
 
 No active execution order. The [closeout review](typecheck-t0c-independent-master-closeout-2026-12-12.md) was published at `f84b8d097ab87909c48957c21980a80167ad7a7d` and the [retirement record](branch-disposition-register.md) confirms completion. Earlier candidate, publication and branch-retention instructions below are historical. No development route, deployment or additional retirement is authorized.

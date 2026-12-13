@@ -1,3 +1,7 @@
+## 13 December 2026 — H1-A1 hosted World authority candidate
+
+Review isolated candidate `57354bb6172e8cd0bdca91b6a5507963db914f67` and the [H1-A1 evidence](evidence/h1a1-hosted-authority-2026-12-13.json). Confirm the V8 historical reader, active source pins, production mode and exact URL gate, credential and transaction boundaries, Worker transport and inherited diagnostics. Actual hosted access, complete gameplay and compatible recovery remain unverified. Preserve the existing holds. No H1-B execution or publication is authorized here.
+
 ## 12 December 2026 — T0-C closeout published and branches retired
 
 The [closeout review](typecheck-t0c-independent-master-closeout-2026-12-12.md) reached master at `f84b8d097ab87909c48957c21980a80167ad7a7d`. The owner-authorized [Retirement record](branch-disposition-register.md) closes the ten T0-C branch holds. Earlier candidate and pending-integration wording is historical. Use retained commit IDs for historical evidence.
