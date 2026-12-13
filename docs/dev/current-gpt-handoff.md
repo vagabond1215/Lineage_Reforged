@@ -1,6 +1,10 @@
+## 12 December 2026 — T0-C independent master closeout candidate
+
+Scoped T0-C master review passed; [closeout review](typecheck-t0c-independent-master-closeout-2026-12-12.md) reconciles final local evidence with live GitHub. Formal closeout documentation candidate only, pending separately authorized integration. Next independent decision may review branch lifecycle and H0 hosting consolidation; neither is an execution order. DEV-0.7.9, Game 0.1.1-prealpha and all other holds unchanged.
+
 ## 12 December 2026 — T0-C master integration
 
-Master advanced to [verified gate a3a6263a](docs/dev/typecheck-t0c-master-integration-2026-12-12.md) after the isolated readback. This documentation receipt requires its own final master CI and hosting confirmation. Independent Connector master review follows. No active implementation, route selection, retirement or deployment order. Earlier publication instructions are historical.
+Master advanced to [verified gate a3a6263a](typecheck-t0c-master-integration-2026-12-12.md) after the isolated readback. This documentation receipt requires its own final master CI and hosting confirmation. Independent Connector master review follows. No active implementation, route selection, retirement or deployment order. Earlier publication instructions are historical.
 
 ## 12 December 2026 — Connector master integration readiness
 

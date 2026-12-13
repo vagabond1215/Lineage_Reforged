@@ -1,6 +1,10 @@
+## 12 December 2026 — T0-C independent master closeout candidate
+
+Retain all existing T0-C/R1 and preparation refs pending a separately authorized lifecycle review; the scoped independent master review has passed, not a retirement decision. `gpt/typecheck-t0c-closeout-2026-12-12` is CANDIDATE_INTEGRATION for this [documentation closeout](typecheck-t0c-independent-master-closeout-2026-12-12.md), based on `30d39465`, no PR. Protected U3 and all 79 open draft PR identities remain unchanged. PR #25 remains held for its distinct disclosure/focus/caller/containment review. No ref retirement or deployment.
+
 ## 12 December 2026 — T0-C master integration
 
-Master advanced to [verified gate a3a6263a](docs/dev/typecheck-t0c-master-integration-2026-12-12.md) after the isolated readback. This documentation receipt requires its own final master CI and hosting confirmation. Independent Connector master review follows. No active implementation, route selection, retirement or deployment order. Earlier publication instructions are historical.
+Master advanced to [verified gate a3a6263a](typecheck-t0c-master-integration-2026-12-12.md) after the isolated readback. This documentation receipt requires its own final master CI and hosting confirmation. Independent Connector master review follows. No active implementation, route selection, retirement or deployment order. Earlier publication instructions are historical.
 
 Retain `codex/typecheck-t0c-reconciliation-2026-12-11`, publication preparation, historical T0-C and R1 branches and their preparation refs until independent review and separate retirement authority. Protected U3 awaits its named consumer. All 79 PRs unchanged. #25 stays held for individual disclosure and focus review preserving R1 containment. Adjacent drafts await their own semantic reviews. No other dispositions changed.
 

@@ -1,6 +1,10 @@
+## 12 December 2026 — T0-C independent master closeout candidate
+
+No active execution order. [Independent T0-C master closeout review](typecheck-t0c-independent-master-closeout-2026-12-12.md) records scoped acceptance of the existing published T0-C integration; formal documentation integration remains separately authorized. Do not rerun T0-C, retire refs, deploy, select a deferred route or mutate Sites. Earlier orders are historical.
+
 ## 12 December 2026 — T0-C master integration
 
-Master advanced to [verified gate a3a6263a](docs/dev/typecheck-t0c-master-integration-2026-12-12.md) after the isolated readback. This documentation receipt requires its own final master CI and hosting confirmation. Independent Connector master review follows. No active implementation, route selection, retirement or deployment order. Earlier publication instructions are historical.
+Master advanced to [verified gate a3a6263a](typecheck-t0c-master-integration-2026-12-12.md) after the isolated readback. This documentation receipt requires its own final master CI and hosting confirmation. Independent Connector master review follows. No active implementation, route selection, retirement or deployment order. Earlier publication instructions are historical.
 
 ## 12 December 2026 — proposed T0-C master publication
 

@@ -1,6 +1,10 @@
+## 12 December 2026 — T0-C independent master closeout candidate
+
+Independent Connector review and the supplied read-only local reconciliation satisfy the scoped T0-C publication evidence boundary. See [closeout review](typecheck-t0c-independent-master-closeout-2026-12-12.md). Exact tested master `30d394658563bdc0b049a2539986ae690b1059a0`, final CI run 49028931678/job 150808012412 passed. Local Codex reports 238/238 disjoint publication evidence entries verified, final hosting unchanged, restoration complete. No new runtime validation or version impact. Closeout documentation is a candidate pending separately authorized integration.
+
 ## 12 December 2026 — T0-C master integration
 
-Master advanced to [verified gate a3a6263a](docs/dev/typecheck-t0c-master-integration-2026-12-12.md) after the isolated readback. This documentation receipt requires its own final master CI and hosting confirmation. Independent Connector master review follows. No active implementation, route selection, retirement or deployment order. Earlier publication instructions are historical.
+Master advanced to [verified gate a3a6263a](typecheck-t0c-master-integration-2026-12-12.md) after the isolated readback. This documentation receipt requires its own final master CI and hosting confirmation. Independent Connector master review follows. No active implementation, route selection, retirement or deployment order. Earlier publication instructions are historical.
 
 Unversioned maintenance under DEV-0.7.9 · Game 0.1.1-prealpha · Early Pre-Alpha / First Playable · INTEGRATED_LOOP. Both impacts none. No support parent. Maintained reconciliation lane, two gate documents and seven receipt paths, unchanged accepted executable tree. Four witnesses passed, Legacy 13/0, pair 16/0, focused 49/2, compiler 107/69/19. Linked receipt covers changed paths, CI, hosting, retained branches, limits and FP-001/002/007/008/009/010/012/016/017/022. Suggested commit `docs: record verified T0-C master integration`.
 

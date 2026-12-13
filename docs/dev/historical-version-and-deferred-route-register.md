@@ -1,6 +1,10 @@
+## 12 December 2026 — T0-C independent master closeout candidate
+
+Scoped T0-C integration acceptance is established by the [independent closeout review](typecheck-t0c-independent-master-closeout-2026-12-12.md). Closeout documentation awaits separate integration. All broader typecheck, gameplay, hosting H0–H3, succession, version and branch lifecycle decisions remain held; no automatic route promotion.
+
 ## 12 December 2026 — T0-C master integration
 
-Master advanced to [verified gate a3a6263a](docs/dev/typecheck-t0c-master-integration-2026-12-12.md) after the isolated readback. This documentation receipt requires its own final master CI and hosting confirmation. Independent Connector master review follows. No active implementation, route selection, retirement or deployment order. Earlier publication instructions are historical.
+Master advanced to [verified gate a3a6263a](typecheck-t0c-master-integration-2026-12-12.md) after the isolated readback. This documentation receipt requires its own final master CI and hosting confirmation. Independent Connector master review follows. No active implementation, route selection, retirement or deployment order. Earlier publication instructions are historical.
 
 
 > **11 December 2026** · Read [current game and design](../design/current-planning-anchor-reconciliation.md) for accepted capabilities and [current instructions](current-codex-prompt.md) for execution. Earlier dates, baselines and route orders below describe their original checkpoints. Focused decisions and deferred conditions still apply unless explicitly superseded.
