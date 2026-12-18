@@ -1,3 +1,7 @@
+## 18 December 2026 — Windows workspace relocation
+
+Use `C:\Codex\Lineage_Reforged` for local work. The repository name, branch assignments and hosted releases are unchanged. Eleven review checkouts were retired locally after preservation. Nine with pending changes remain registered under `.codex-local\worktrees`. The two external checkouts remain registered. No branch was merged or deleted and no PR was closed. Revisit the retained checkouts only after their individual changes and consumers have been reviewed.
+
 ## 13 December 2026 — H1-B-R isolated package ready for review
 
 **H1BR_HOSTED_PACKAGE_READY_FOR_REVIEW**. [Validation](evidence/h1br-2026-12-13/validation.json) for isolated candidate `5f8d987efb02c0e4355aee454a9b7778def43a84` on `codex/h1a-primary-hosted-world-entry-2026-12-13`. Independent Connector review next. No active implementation, integration or publication order.

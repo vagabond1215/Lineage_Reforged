@@ -156,6 +156,8 @@
 
 ## Task-Owned Process Lifetime And Cleanup
 
+The primary Windows checkout is `C:\Codex\Lineage_Reforged`. Use its `.codex-local/process-control.ps1` for long-running task-owned tools. Register each task under a unique session ID and run `StopSession` for that ID after the last dependent check. Preserve shared and persistent sessions.
+
 - For browser, preview, server, or other long-running validation, define the task lifetime and exact owner of every process, listening port, disposable account, browser tab, file, and dependency junction. An individual shell command ending is **not** proof that the validation task has ended.
 - Keep an approved task-owned server and its required dependencies alive through startup, listener and HTTP proof, controlled browser work, restart/readback, and capture of required evidence. Do not call cleanup, StopSession, kill, unregister, close a required tab, or remove a required junction **between dependent task steps**. Inspect local process-control and command-supervisor lifetimes before relying on cross-command persistence.
 - If a server ends unexpectedly, capture its logs, exit status when available, session identity and last observed reachability; classify the environment/lifetime blocker rather than infer a game defect, silently rerun unverified processes, or substitute source tests for browser acceptance.
