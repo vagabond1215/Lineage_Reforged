@@ -1,3 +1,7 @@
+## 20 December 2026 — Local review only
+
+[Governance proposal](current-codex-output.md) awaits independent reconciliation. No active product order or release change. Verify live refs and PRs before relying on historical counts.
+
 ## 12 December 2026 — T0-C closeout published and branches retired
 
 The [closeout review](typecheck-t0c-independent-master-closeout-2026-12-12.md) reached master at `f84b8d097ab87909c48957c21980a80167ad7a7d`. The owner-authorized [Retirement record](branch-disposition-register.md) closes the ten T0-C branch holds. Earlier candidate and pending-integration wording is historical. Use retained commit IDs for historical evidence.

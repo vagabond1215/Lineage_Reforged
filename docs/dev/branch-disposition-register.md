@@ -1,3 +1,7 @@
+## 20 December 2026 — Local governance review
+
+Owner-directed portfolio review on local governance/portfolio-1-3 from master db4329faa13678ae4ae4d6f867cd1544cb87ec7c. Isolate routing review from active development. Preserve until independent reconciliation with current master and verification of local controls. Retire only after verified integration, dependency and recovery checks and authorization. No push, merge or additional checkout authorized by this record.
+
 ## 12 December 2026 — T0-C closeout published and branches retired
 
 The owner authorized retirement after [closeout review](typecheck-t0c-independent-master-closeout-2026-12-12.md) reached master at `f84b8d097ab87909c48957c21980a80167ad7a7d`. This entry supersedes the candidate and retention instructions below for these ten refs only. All were **MERGED_RETIRE**. Each exact tip was its own merge base with master, with zero unique commits or paths. No candidate was checked out, protected, used as an unrelated branch’s upstream or referenced as head or base by any of the 79 open drafts.

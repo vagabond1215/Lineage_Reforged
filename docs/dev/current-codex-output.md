@@ -1,3 +1,7 @@
+## 20 December 2026 — Routing proposal only
+
+See [local branch scope](branch-disposition-register.md). Reconcile per-stage capability checks and verified-success routing across AGENTS.md and the prompt selection policy. Review against the verified master tree only. Require independent diff and owner checks before integration. No product tests, active checkout edits, hosted acceptance or release action. Existing holds remain.
+
 ## 12 December 2026 — T0-C closeout published and branches retired
 
 Unversioned repository maintenance under DEV-0.7.9 — Contextual Interactions and Commitment Journal. Game 0.1.1-prealpha · Early Pre-Alpha / First Playable · INTEGRATED_LOOP. No support parent. Development and game-version impacts none.
