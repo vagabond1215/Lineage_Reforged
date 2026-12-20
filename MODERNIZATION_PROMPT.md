@@ -26,3 +26,7 @@ Use master as the default branch unless live evidence changes it. Preserve linea
 ## Completion
 
 Use bounded coherent documentation/governance changes only when safe and authorized; preserve history and existing process chains. No product implementation, destructive actions, dependency upgrades, external repository changes, release or lifecycle advancement under this assignment. Report exact commits, checks actually run, unresolved decisions, safe-entry classification, deferred items and next bounded work order. Reconcile the local continuation note when completed; do not leave a perpetual modernization gate. If blocked, retain the pending note and precise resumption checkpoint.
+
+## Owner-confirmed project direction (2026-12-20)
+
+Read [the owner decision record](docs/MODERNIZATION_OWNER_DECISION_20261220.md) before implementing modernization. Reconcile it into existing canonical authorities at safe entry; preserve current gates and defer unanswered decisions.
