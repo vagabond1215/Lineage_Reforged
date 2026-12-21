@@ -32,6 +32,8 @@ This protocol does not replace the active Codex prompt or a focused accepted dec
 
 ## 2. Mandatory Authority Reading
 
+For routine continuation only, verify the live root, worktree, HEAD, assignment, gate and relevant owners. Reuse still-current evidence. If anything is unclear, return to full orientation. Architecture, persistence, integration, release and the substantive work in section 3 require full orientation.
+
 Before narrowing to an implementation surface, read the complete current versions of:
 
 1. the root and any nearer `AGENTS.md` files;
