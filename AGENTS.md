@@ -164,3 +164,7 @@
 ## Development Discipline
 
 - Prefer the smallest coherent patch that solves the requested task.
+
+## Pending modernization checkpoint
+
+Before further routine work, review [MODERNIZATION_PROMPT.md](MODERNIZATION_PROMPT.md). Prioritize modernization only when the current status permits it without damaging or interrupting the active process chain. Verify current state and classify SAFE_NOW, SAFE_PARTIAL or DEFERRED. If unsafe, preserve the existing authorized sequence and reach the nearest safe checkpoint, then reassess; do not bypass validation, recovery, integration, migration, publication or owner approval gates. This note does not authorize product implementation or turn inspection-only requests into edits. Remove or mark this checkpoint completed only after modernization is validated and reconciled.
