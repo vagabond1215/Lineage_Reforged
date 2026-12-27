@@ -1,3 +1,11 @@
+## 26 December 2026 - U2 and U3 evidence review
+
+Unversioned branch maintenance under DEV-0.7.9. Game 0.1.1-prealpha, Early Pre-Alpha / First Playable, INTEGRATED_LOOP. No support parent, milestone or game-version impact. The owner released U3 source custody after review. See the [retirement record](branch-disposition-register.md) for 16 exact remote tips, two matching local refs, consumer closure and recovery. Only the register, this output and the GPT handoff changed.
+
+FP-007 preserves the complete prior files. FP-008 covers classification ancestry, exact trees, six independent sibling histories, one checkout, process and upstream checks, 151 hosted branches, 76 local branches and 67 open PRs. FP-009 distinguishes the synced base a794100c from this receipt. FP-002 keeps evidence verification separate from fresh gameplay acceptance.
+
+All four U3 manifests and 315 files matched, including the original 62 browser records. Twelve baseline and candidate diagnostic captures matched the recorded inherited build output. Both W1 patches and the U2/U3 review documents and independent drivers remain reachable. The source verifier reproduced 43 V8 and 50 worker entries. All seven first-world-founder-source tests passed. No browser rerun, build, deployment or new game acceptance. Suggested commit is “Retire merged U2 and U3 branches after evidence verification”. Revisit other holds only at their named triggers.
+
 ## 26 December 2026 - Merged branch dependency review
 
 Unversioned maintenance under DEV-0.7.9, Game 0.1.1-prealpha, Early Pre-Alpha / First Playable, INTEGRATED_LOOP. No support parent or development or game-version impact.

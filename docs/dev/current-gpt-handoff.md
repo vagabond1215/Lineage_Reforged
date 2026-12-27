@@ -1,3 +1,7 @@
+## 26 December 2026 - U2 and U3 evidence review
+
+The owner released the U3 source checkpoint. The [retirement record](branch-disposition-register.md) replaces the older U2/U3 holds with exact recovery commits. Preserve all four local evidence sets and the six distinct downstream branches. Nine other merged heads, the H1-B-R review and broader modernization gates remain open. No new execution order.
+
 ## 26 December 2026 - Merged branch dependency review
 
 The governance and relocation merge reached origin/master at c8101489. See the [individual dispositions](branch-disposition-register.md) for four retired preparation refs and 25 continuing holds. Keep the protected U3 source checkpoint, independent H1-B-R review and remaining modernization gates. No new execution order.

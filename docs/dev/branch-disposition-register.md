@@ -1,3 +1,32 @@
+## 26 December 2026 - U2 and U3 evidence review
+
+**MERGED_RETIRE** for these 16 exact tips only. The owner explicitly released the protected U3 checkpoint subject to the checks below. This decision supersedes the U2/U3 holds in the preceding dependency review. The other nine merged heads retain their existing triggers. Recover any retired name from the full commit in this table.
+
+At synced master `a794100cf26ca32031f1c0aa9499e376157ecc0a`, each tip was its own merge base with zero unique commits or paths. All seven U2 tips reach [DEV-0.7.8](u2-milestone-classification-2026-12-07.md) at `0dbf9e6644dd9f2c70703a6a5801a301cc776657`. All nine U3 tips reach [DEV-0.7.9](u3-milestone-classification-2026-12-08.md) at `0c1756917eae6f55656db61281d2df0e09cc686e`. Neither classification changed the non-documentation tree from its tested checkpoint (U2 `a645e83d`, U3 `dab8068d`).
+
+| Ref | Last commit | Retirement scope | Completed consumer |
+|---|---|---|---|
+| `codex/u2b-character-inventory-2026-12-06` | `abb96d709c911ac0ae1e56ba493cf08cbe7ff1a9` | Local and origin | U2 technical publication classified at 0dbf9e66. |
+| `codex/u3b1-contextual-interactions-2026-12-07` | `2b4e95019d353959a8b66b0c3e1b3ff4f08d161f` | Local and origin | Owner released U3 custody after evidence review. Classification at 0c175691 preserves the technical checkpoint. |
+| `gpt/u2-character-inventory-readiness-2026-12-06` | `d493175242909ba0075ed4727ddbfba3e043c67c` | Origin | Character and Inventory implementation recorded at 5887e241. |
+| `gpt/u2-master-integration-readiness-2026-12-06` | `a3b1a8a54364e07f306f9dae782cd4291582c34a` | Origin | Integration readiness completed at 8676dfc0. |
+| `gpt/u2-master-publication-2026-12-07` | `a46a6e6149904ac7e3cf0ff55aa8e91738a04aa8` | Origin | Publication gate 0c074fe6 and U2 integration completed. |
+| `gpt/u2-milestone-u3-readiness-2026-12-07` | `91d498492738804acf5bc993f4297fb3b96c5622` | Origin | U2 classification consumed the proposal and U3-B1 used the readiness work. |
+| `gpt/u2c-independent-acceptance-2026-12-06` | `57c3930626e21ea7ae91471499ccd902f6a61b33` | Origin | Independent review recorded the label failure at 4076ab7e. |
+| `gpt/u2c-label-repair-readiness-2026-12-06` | `3c14875228e7f447b2a5d3cab1269139b43ed9cc` | Origin | Label repair and retest closed at 4c0679b4. |
+| `gpt/u3-master-publication-2026-12-08` | `eada037084b1fd69634424bcfe6ecf1fb2e8558f` | Origin | U3 publication gate f766489b and technical integration completed. |
+| `gpt/u3-milestone-classification-2026-12-08` | `4864b3545d85a8133300f5741fadbddca171af9e` | Origin | U3 classification consumed the exact proposal at 0c175691. |
+| `gpt/u3-parallel-connector-preflight-2026-12-07` | `d49066c6e792be69ed62357a93fdbe83cd75750d` | Origin | B1 consumed preflight. The six-pass packet remains on master. |
+| `gpt/u3b1-contextual-interaction-readiness-2026-12-07` | `166338f38492a880cecd3cbbf63c312318fc7378` | Origin | B1 interaction checkpoint completed at 6f072ad4. |
+| `gpt/u3b2-journal-readiness-2026-12-07` | `133007be51607167c76cb7610f803860b6c3c978` | Origin | B2 journal checkpoint completed at 43c4fe3d. |
+| `gpt/u3c-independent-acceptance-readiness-2026-12-07` | `612abaa83107c54b75ebef016e1f39471c60c017` | Origin | Independent review preserved the failed C receipt at c4c786ae. |
+| `gpt/u3c-r1-journal-occurrence-repair-2026-12-07` | `c73bdadf0a77dac34263f3364594add3c0c51406` | Origin | Occurrence repair and retest closed at b833fc2c. |
+| `gpt/u3d-integration-readiness-2026-12-08` | `51b801802ab7d588e238e51da62ed51138c8975a` | Origin | D review completed at 435e5794. Six sibling histories retain the base commit. |
+
+The [U2 review](u2c-independent-acceptance-checkpoint-2026-12-06.md), [label retest](u2c-label-repair-and-retest-2026-12-06.md) and [publication evidence](u2e-master-publication-gate-2026-12-07.md) remain on master. The original U3 failure receipt is blob `eb49a19aca3f1a4d003a1ef954046940445ecb78`. The [U3 classification manifest table](u3-milestone-classification-2026-12-08.md) still identifies the four raw evidence sets under the relocated checkout’s ignored `.codex-local` directory. All four manifest hashes and 315 entries matched. The identity probe recorded exit 1 at C, reproduced at R1, then exited 0 at R1, D and E. Preserve these local files independently of branch names.
+
+Achievement, lifecycle, encounter, Starfall W2/W3, typecheck decomposition and V8 succession have separate, unmerged branches. All six share merge base `51b801802ab7d588e238e51da62ed51138c8975a` with master. Each retains its evidence and register delta. The [lifecycle audit](https://github.com/vagabond1215/Lineage_Reforged/blob/754187d16ac7f7bd87c5c165bc90a28f854e3d27/docs/dev/evidence/branch-lifecycle-readiness-2026-12-08.md) and historical remote inventory record names for provenance. No live checkout, script, unrelated tracking branch or open PR requires these names. PRs #49 and #50 still use their native stack. No sibling acceptance or activation follows from retirement.
+
 ## 26 December 2026 - Merged branch dependency review
 
 The four governance and relocation commits advanced master from `83831e4188b074f9e7be55c75ee86121eeb2b439` to `c8101489c9134dc9cac290edb914baf2309c0646`. Local and hosted master matched before this receipt. The local governance branch was retired after its tip became the second parent. This review supersedes the blanket hold below only for the four MERGED_RETIRE rows. Those were origin-only refs. Recover each from its recorded commit on master.
