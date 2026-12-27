@@ -1,3 +1,7 @@
+## 26 December 2026 - Merged branch dependency review
+
+The governance and relocation merge reached origin/master at c8101489. See the [individual dispositions](branch-disposition-register.md) for four retired preparation refs and 25 continuing holds. Keep the protected U3 source checkpoint, independent H1-B-R review and remaining modernization gates. No new execution order.
+
 ## 26 December 2026 - Governance and Windows relocation
 
 Use `C:\Codex\Lineage_Reforged`. The [integration review](current-codex-output.md) reconciles the local governance proposal and H1A relocation. The broader [modernization work order](../../MODERNIZATION_PROMPT.md) remains pending. Review H1-B-R separately on its original branch. Keep the hosted source checkout separate and preserve publication holds.

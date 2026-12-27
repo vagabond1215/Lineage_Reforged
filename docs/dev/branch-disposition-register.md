@@ -1,3 +1,43 @@
+## 26 December 2026 - Merged branch dependency review
+
+The four governance and relocation commits advanced master from `83831e4188b074f9e7be55c75ee86121eeb2b439` to `c8101489c9134dc9cac290edb914baf2309c0646`. Local and hosted master matched before this receipt. The local governance branch was retired after its tip became the second parent. This review supersedes the blanket hold below only for the four MERGED_RETIRE rows. Those were origin-only refs. Recover each from its recorded commit on master.
+
+All 29 tips were their own merge bases with master. None was GitHub-protected or referenced by head, base or branch name in the body of the 67 open PRs. The four retired refs had no unique commits or paths, local branches, tracking consumers, worktrees or matching process references. One primary worktree and the PR #77 stash remain. Other refs and PRs keep their existing triggers.
+
+The [D2 publication](typecheck-d2-master-integration-2026-12-09.md), [T0a review](evidence/typecheck-t0a-connector-review-2026-12-09.md) and [runner review](evidence/typecheck-t0b1-master-connector-review-2026-12-09.md) distinguish completed preparation from continuing baseline use. The [U3 classification](u3-milestone-classification-2026-12-08.md) and [T0-C closeout](typecheck-t0c-independent-master-closeout-2026-12-12.md) preserve the protected checkpoint. Recheck U2 and U3 preparation refs together when that hold closes.
+
+| Branch | Verified tip | Disposition | Dependency or closure evidence |
+|---|---|---|---|
+| `codex/l1-branded-welcome-account-entry-2026-11-11` | `14aa6380a3a6bb4aae35e0712169c302758d97d5` | HOLD_NAMED_CONSUMER | Welcome account-entry acceptance remains open. |
+| `codex/l1-welcome-mode-selection-preview-2026-11-12` | `d0393d4ba89ff7a7c893078123b479fddbdd7719` | HOLD_NAMED_CONSUMER | PR #75 merged the preview. Mode-card browser and Save evidence remain open. |
+| `codex/native-v3-master-integration-2026-11-09` | `eb6ceb1482c604c7092e3560473659f855bc4902` | HOLD_NAMED_CONSUMER | Recheck default activation and selected Save classification against the native PR stack. |
+| `codex/native-v3-pre-admission-recovery-2026-11-10` | `07b87798643f1ecb098697dbcf247e669440e02b` | HOLD_NAMED_CONSUMER | Keep pending recovery and terminal retry provenance until native admission review closes. |
+| `codex/typecheck-d0-d2-2026-12-08` | `b980d7c0ffe7da157580aa0eee1ed28f997e1c33` | HOLD_NAMED_CONSUMER | Keep the accepted compiler comparison and inherited failure baseline for deferred debt work. |
+| `codex/typecheck-t0a-baseline-2026-12-09` | `f290def9ec42e96a06003fa644b7ad0c7b33f8eb` | HOLD_NAMED_CONSUMER | Preserve the baseline for outstanding T0-A and characterization comparisons. |
+| `codex/typecheck-t0b1-projection-runner-2026-12-09` | `a7cb6423e1d83a92404090a8002ae964e1917177` | HOLD_NAMED_CONSUMER | T0-C closed. The independent runner review still names T0-A. |
+| `codex/u2b-character-inventory-2026-12-06` | `abb96d709c911ac0ae1e56ba493cf08cbe7ff1a9` | HOLD_NAMED_CONSUMER | Keep the U2 runtime and publication baseline through protected U3 source review. |
+| `codex/u3b1-contextual-interactions-2026-12-07` | `2b4e95019d353959a8b66b0c3e1b3ff4f08d161f` | HOLD_NAMED_CONSUMER | Protected technical checkpoint. Require explicit release of source custody. |
+| `gpt/gameplay-ui-evolution-plan-2026-12-04` | `df76478e34fd5a3319dba7918af89070ecf971bd` | HOLD_NAMED_CONSUMER | B3 used a subset. Broader design consumers remain open. |
+| `gpt/typecheck-d0-d2-readiness-2026-12-08` | `c3af5433be6bcbbd5b140c21992b520311572d86` | MERGED_RETIRE | D0 checkpoint 996596ab and D2 acceptance de56e538 consumed the preparation. |
+| `gpt/typecheck-d2-integration-readiness-2026-12-09` | `1c2755f0027d7e810c21f73df51f8eca8a6126ab` | MERGED_RETIRE | Readiness e8c7a338 completed the review. The inherited test record remains in master. |
+| `gpt/typecheck-d2-master-publication-2026-12-09` | `aa1b0e9c5423609a817d4344a4c0f6ce168e44f7` | MERGED_RETIRE | Gate c51bcf5a and integration b980d7c0 completed publication and T0a used the baseline. |
+| `gpt/typecheck-t0a-preparation-2026-12-09` | `6fac3557e65507aa0079811c6fc91f91e7116d9c` | MERGED_RETIRE | Receipt f290def9 and independent review ef05bb9b consumed the preparation. |
+| `gpt/typecheck-t0b1-preparation-2026-12-09` | `e9d359572d140a6de00dd5e8ebee77e124ab419b` | HOLD_NAMED_CONSUMER | Retain runner preparation alongside the T0-A comparison per the master review. |
+| `gpt/u2-character-inventory-readiness-2026-12-06` | `d493175242909ba0075ed4727ddbfba3e043c67c` | HOLD_NAMED_CONSUMER | U2-B source input. Recheck with U2 runtime after protected U3 closes. |
+| `gpt/u2-master-integration-readiness-2026-12-06` | `a3b1a8a54364e07f306f9dae782cd4291582c34a` | HOLD_NAMED_CONSUMER | U2-D integration provenance tracks the U2 baseline used by U3. |
+| `gpt/u2-master-publication-2026-12-07` | `a46a6e6149904ac7e3cf0ff55aa8e91738a04aa8` | HOLD_NAMED_CONSUMER | U2-E publication provenance tracks the U2 baseline used by U3. |
+| `gpt/u2-milestone-u3-readiness-2026-12-07` | `91d498492738804acf5bc993f4297fb3b96c5622` | HOLD_NAMED_CONSUMER | U2 classification and U3 readiness link the protected source chain. |
+| `gpt/u2c-independent-acceptance-2026-12-06` | `57c3930626e21ea7ae91471499ccd902f6a61b33` | HOLD_NAMED_CONSUMER | Independent U2-C evidence feeds the label repair and retained U2 baseline. |
+| `gpt/u2c-label-repair-readiness-2026-12-06` | `3c14875228e7f447b2a5d3cab1269139b43ed9cc` | HOLD_NAMED_CONSUMER | U2-C repair and retest lineage supports the retained U2 acceptance evidence. |
+| `gpt/u3-master-publication-2026-12-08` | `eada037084b1fd69634424bcfe6ecf1fb2e8558f` | HOLD_NAMED_CONSUMER | U3-E publication input for the protected checkpoint. |
+| `gpt/u3-milestone-classification-2026-12-08` | `4864b3545d85a8133300f5741fadbddca171af9e` | HOLD_NAMED_CONSUMER | Classification was accepted. Keep its provenance until protected source review closes. |
+| `gpt/u3-parallel-connector-preflight-2026-12-07` | `d49066c6e792be69ed62357a93fdbe83cd75750d` | HOLD_NAMED_CONSUMER | Preserve the parallel evidence links through U3 and sibling packet review. |
+| `gpt/u3b1-contextual-interaction-readiness-2026-12-07` | `166338f38492a880cecd3cbbf63c312318fc7378` | HOLD_NAMED_CONSUMER | U3-B1 interaction source input for the protected runtime. |
+| `gpt/u3b2-journal-readiness-2026-12-07` | `133007be51607167c76cb7610f803860b6c3c978` | HOLD_NAMED_CONSUMER | U3-B2 journal input for the protected runtime. |
+| `gpt/u3c-independent-acceptance-readiness-2026-12-07` | `612abaa83107c54b75ebef016e1f39471c60c017` | HOLD_NAMED_CONSUMER | Keep the failed independent U3-C evidence with the protected repair chain. |
+| `gpt/u3c-r1-journal-occurrence-repair-2026-12-07` | `c73bdadf0a77dac34263f3364594add3c0c51406` | HOLD_NAMED_CONSUMER | Keep the R1 journal repair and retest with the protected U3 checkpoint. |
+| `gpt/u3d-integration-readiness-2026-12-08` | `51b801802ab7d588e238e51da62ed51138c8975a` | HOLD_NAMED_CONSUMER | U3-D integration input also anchors downstream evidence branches. |
+
 ## 26 December 2026 - Governance and Windows relocation
 
 Inspected local and origin master at 83831e4188b074f9e7be55c75ee86121eeb2b439, 77 local branches, 155 origin branches, 67 open PRs and one worktree. These counts precede integration.

@@ -1,3 +1,11 @@
+## 26 December 2026 - Merged branch dependency review
+
+Unversioned maintenance under DEV-0.7.9, Game 0.1.1-prealpha, Early Pre-Alpha / First Playable, INTEGRATED_LOOP. No support parent or development or game-version impact.
+
+Published four commits to master and verified zero divergence at c8101489. The [branch register](branch-disposition-register.md) records the exact inputs, four origin-only retirements and 25 holds. This receipt updates only that register, this output and the GPT handoff. Suggested commit is “Record dependency review and retire four completed preparation refs”.
+
+FP-007 preserves the complete prior documents. FP-008 checks ancestry, policy, named consumers, PRs and custody. FP-009 separates the synced head from the subsequent receipt. Rehashed 607 D0/D2 and T0 entries plus 253 U3 evidence entries across 12 local manifests. No mismatches. No gameplay tests, deployment or product acceptance. Revisit held refs at their recorded triggers.
+
 ## 26 December 2026 - Governance and Windows relocation
 
 Unversioned repository maintenance under DEV-0.7.9. Game 0.1.1-prealpha, Early Pre-Alpha / First Playable, INTEGRATED_LOOP. No parent, milestone impact or game-version change. SAFE_PARTIAL under the [owner decision](../MODERNIZATION_OWNER_DECISION_20261220.md). The remaining modernization work is open.
