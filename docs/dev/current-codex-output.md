@@ -1,3 +1,26 @@
+## 26 December 2026 - T0-A historical source fixtures
+
+Unversioned test maintenance under DEV-0.7.9. Game 0.1.1-prealpha, Early Pre-Alpha / First Playable, INTEGRATED_LOOP. No parent or development or game-version impact. Synced input `3aac4981bef6114bcd310f653ff5211766a5534e`. Test repair `4e141b617f023104bd5f213ba8233acd87094792`. The subsequent documentation commit updates this output, the GPT handoff and [branch register](branch-disposition-register.md).
+
+### Reproduction and fix
+
+On Node 24.14.1, A2a failed during import and the A4 historical subprocess failed before comparison. Both reported ERR_MODULE_NOT_FOUND for firstWorldCreationContract.js from firstWorldDurableRegistry.ts. The bare five-file suite went from 12 passes and two failures to 15 passes because both A2a cases now execute.
+
+[Fixture loader](../../tests/helpers/first-world-fixtures.mjs) delegates to Node first. Only the exact missing registry import can resolve to the canonical TypeScript sibling. The hook deregisters after fixture loading, including on failure. [A2a](../../tests/unit/first-world-a2a-source.test.mjs) and [A4](../../tests/unit/first-world-a4-typescript-source.test.mjs) use the helper without a preload. A4 retains separate processes, forwarded flags, historical load substitution and complete equality assertions. It also checks that the archived contract and economy bytes actually loaded. [Resolver controls](../../tests/unit/first-world-fixtures.test.mjs) cover precedence, context, unrelated errors and redirects.
+
+### Verification
+
+```text
+node --test tests/unit/first-world-founder-source.test.mjs tests/unit/first-world-a1-source-pack.test.mjs tests/unit/first-world-a2a-source.test.mjs tests/unit/first-world-a2b-source.test.mjs tests/unit/first-world-a4-typescript-source.test.mjs
+node --test tests/unit/first-world-fixtures.test.mjs
+node --test tests/unit/projection-relative-ts-resolver.test.mjs
+node --import ./tests/helpers/projection-relative-ts-resolver.mjs --test tests/unit/arcane-compendium-codex.test.mjs tests/unit/legacy-ledger-presentation.test.mjs
+```
+
+Results in order were 15/15, 2/2, 4/4 and 16/16. The coordinate guard found zero new dependencies. Both fresh A4 child outputs matched the [previous evidence](typecheck-t0a-baseline-investigation-receipt-2026-12-09.md) byte for byte. Each contained 20,361,747 bytes with SHA-256 `1cbf049831a725209c07cd0adde582ce05f97c8e7adb291065438f6d5e355b1d`. Recomputing the serialized payload digest reproduced `2cc8f74dc8f13ca435013dacfff0db18d92902859e0fcdde5f06ead0e1397984`. Rehashed 909 entries across the 11 [publication manifests](evidence/typecheck-t0b1-master-publication-validation-2026-12-09.json) and both additional post-publication readbacks. No discrepancies.
+
+FP-001 and FP-010 cover both real importers and the spawned witness. FP-002 limits acceptance to the named fixtures. FP-007 preserves complete prior documents. FP-008 and FP-009 cover consumer review, exact tips and distinct input and fix commits. No production, source pin, global loader, dependency or golden changes. No full workspace build or browser run. T0-B2 and compiler diagnostics remain separate. Suggested receipt commit is “Record T0-A verification and retire completed T0-B1 refs”.
+
 ## 26 December 2026 - Remaining merged branch review
 
 Unversioned maintenance under DEV-0.7.9. Game 0.1.1-prealpha, Early Pre-Alpha / First Playable, INTEGRATED_LOOP. No support parent, development or game-version change. Updated only this output, the GPT handoff and the [branch register](branch-disposition-register.md). Two remote refs and one matching local branch qualified for retirement. Seven holds continue.

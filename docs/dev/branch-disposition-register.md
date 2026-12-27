@@ -1,3 +1,16 @@
+## 26 December 2026 - T0-A historical source fixtures
+
+The [T0-A repair and verification](current-codex-output.md) at `4e141b617f023104bd5f213ba8233acd87094792` closes the last runner dependency named by the [T0-B1 review](evidence/typecheck-t0b1-master-connector-review-2026-12-09.md). [T0-C](typecheck-t0c-independent-master-closeout-2026-12-12.md) already closed. This supersedes only the two T0-B1 holds below. All four exact tips were merge bases with synced master `3aac4981bef6114bcd310f653ff5211766a5534e`, with zero unique commits or paths. Neither retirement affects the unrelated debt decomposition or D4/D1 preflight branches.
+
+| Ref | Exact recovery commit | Disposition and consumer |
+|---|---|---|
+| `codex/typecheck-d0-d2-2026-12-08` | `b980d7c0ffe7da157580aa0eee1ed28f997e1c33` | HOLD_NAMED_CONSUMER for D2 compiler comparison until deferred diagnostic work closes. |
+| `codex/typecheck-t0a-baseline-2026-12-09` | `f290def9ec42e96a06003fa644b7ad0c7b33f8eb` | HOLD_NAMED_CONSUMER for the T0-B2 snapshot characterization baseline. T0-A is fixed. |
+| `codex/typecheck-t0b1-projection-runner-2026-12-09` | `a7cb6423e1d83a92404090a8002ae964e1917177` | MERGED_RETIRE locally and on origin. The original projection controls and supported pair passed unchanged. |
+| `gpt/typecheck-t0b1-preparation-2026-12-09` | `e9d359572d140a6de00dd5e8ebee77e124ab419b` | MERGED_RETIRE on origin. The reviewed preparation reached the accepted runner and both named reviews are complete. |
+
+The inspected checkout had one worktree. Neither retired ref was protected, linked to an open PR, used by another branch as its upstream or required by an active process. Recover either name from its recorded commit on master. Keep the local manifests and publication readbacks in place.
+
 ## 26 December 2026 - Remaining merged branch review
 
 The nine tips below were their own merge bases with synced master `acdb27f435da98bea0f0f4109cd91e30d7477946`, with zero unique commits or paths. Of 103 PRs, only merged #75 referenced any of these names as head or base. None of the 67 open PRs, GitHub protection settings, active processes, other local upstreams or the single master checkout required either retired name. This review supersedes earlier holds only for the two MERGED_RETIRE entries. Their full tips remain available from master.

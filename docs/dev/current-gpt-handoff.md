@@ -1,3 +1,7 @@
+## 26 December 2026 - T0-A historical source fixtures
+
+The [T0-A verification](current-codex-output.md) supersedes the A2a/A4 failure below. Use the ordinary five-file Node command in that record. Keep projection-only flags scoped to their existing callers. The [branch register](branch-disposition-register.md) records the T0-B1 retirements and retained D2 and T0a baselines. T0-B2 still requires field-level comparison before any fixture decision. L1, native recovery, H1-B-R and modernization gates are unchanged. No next implementation order.
+
 ## 26 December 2026 - Remaining merged branch review
 
 The [nine-ref review](branch-disposition-register.md) supersedes two prior holds. Preserve the L1 source and preview, native recovery, D2, T0a and both T0-B1 refs. T0-A still fails in A2a and A4. Browser acceptance, independent H1-B-R review and broader modernization remain separate. No new implementation or publication order.
