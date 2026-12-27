@@ -1,3 +1,11 @@
+## 26 December 2026 - Remaining merged branch review
+
+Unversioned maintenance under DEV-0.7.9. Game 0.1.1-prealpha, Early Pre-Alpha / First Playable, INTEGRATED_LOOP. No support parent, development or game-version change. Updated only this output, the GPT handoff and the [branch register](branch-disposition-register.md). Two remote refs and one matching local branch qualified for retirement. Seven holds continue.
+
+At acdb27f4, six launcher tests, sixteen native entry, recovery, session and terminal tests and four projection controls passed. The Windows junction control needed a rerun outside the sandbox after EPERM. The five-file bare Node T0-A suite reproduced 12 passes and two failures. A2a and the A4 historical subprocess could not resolve firstWorldCreationContract.js. Nine local manifests covering 607 typecheck evidence entries matched their files. No browser or hosted acceptance rerun.
+
+FP-001 checked native callers. FP-002 separates local tests from acceptance. FP-007 preserves complete prior files. FP-008 covers merge parents, PR comparisons, design blobs and consumer review. FP-009 distinguishes the synced input from this receipt. Suggested commit is “Retire native integration and UI planning refs after dependency review”. Revisit the remaining seven at their individual gates.
+
 ## 26 December 2026 - U2 and U3 evidence review
 
 Unversioned branch maintenance under DEV-0.7.9. Game 0.1.1-prealpha, Early Pre-Alpha / First Playable, INTEGRATED_LOOP. No support parent, milestone or game-version impact. The owner released U3 source custody after review. See the [retirement record](branch-disposition-register.md) for 16 exact remote tips, two matching local refs, consumer closure and recovery. Only the register, this output and the GPT handoff changed.

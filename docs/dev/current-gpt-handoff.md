@@ -1,3 +1,7 @@
+## 26 December 2026 - Remaining merged branch review
+
+The [nine-ref review](branch-disposition-register.md) supersedes two prior holds. Preserve the L1 source and preview, native recovery, D2, T0a and both T0-B1 refs. T0-A still fails in A2a and A4. Browser acceptance, independent H1-B-R review and broader modernization remain separate. No new implementation or publication order.
+
 ## 26 December 2026 - U2 and U3 evidence review
 
 The owner released the U3 source checkpoint. The [retirement record](branch-disposition-register.md) replaces the older U2/U3 holds with exact recovery commits. Preserve all four local evidence sets and the six distinct downstream branches. Nine other merged heads, the H1-B-R review and broader modernization gates remain open. No new execution order.
