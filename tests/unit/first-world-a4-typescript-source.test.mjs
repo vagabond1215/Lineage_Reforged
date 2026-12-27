@@ -29,6 +29,7 @@ test('the TypeScript successor pins current and archived inputs without changing
 // Run each pack in its own realm. The engine caches loaded content and
 // derived state. Historical source is loaded at its original module URL.
 const witness = String.raw`
+  import assert from 'node:assert/strict';
   import { registerHooks } from 'node:module';
   import { fileURLToPath } from 'node:url';
   import { relative } from 'node:path';
@@ -38,23 +39,31 @@ const witness = String.raw`
 
   const historical = process.argv[1] === 'historical';
   const source = historical ? verifyWorldSourceV2(historicalWorldSourceReader()) : verifyWorldSourceV4().workerSource;
+  const historicalLoads = new Set();
   if (historical) {
     registerHooks({
       load(url, context, nextLoad) {
         if (url.startsWith('file:') && url.endsWith('.ts')) {
           const path = relative(repository, fileURLToPath(url)).replaceAll('\\', '/');
           const bytes = source.bytes.get(path);
-          if (bytes) return { format: 'module-typescript', source: bytes.toString('utf8'), shortCircuit: true };
+          if (bytes) {
+            historicalLoads.add(path);
+            return { format: 'module-typescript', source: bytes.toString('utf8'), shortCircuit: true };
+          }
         }
         return nextLoad(url, context);
       },
     });
   }
 
-  const { prepareDurableChronicleWorld } = await import('./apps/rpg-ui/src/game-shell/firstWorldDurableRegistry.ts');
-  const { prepareWorldSourceCandidate } = await import('./apps/rpg-ui/src/game-shell/world-source/candidate.mjs');
+  const { loadFirstWorldFixtures } = await import('./tests/helpers/first-world-fixtures.mjs');
+  const { prepareDurableChronicleWorld, prepareWorldSourceCandidate } = await loadFirstWorldFixtures();
   const { createInitialClock } = await import('./packages/shared/time/src/index.js');
   const { buildStarfallBaseEconomyPreview } = await import('./packages/engines/civilization-engine/src/starfall-base-economy.js');
+  if (historical) {
+    assert.ok(historicalLoads.has('apps/rpg-ui/src/game-shell/firstWorldCreationContract.ts'));
+    assert.ok(historicalLoads.has('packages/engines/civilization-engine/src/economy.ts'));
+  }
   const template = source.bytes.get(source.templatePath).toString('utf8');
   const raw = buildStarfallBaseEconomyPreview(createInitialClock());
   const result = [];

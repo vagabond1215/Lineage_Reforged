@@ -4,8 +4,9 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import test from 'node:test';
 import { repository, verifySourcePack, verifyWorldSourceV2 } from '../../apps/rpg-ui/build/first-world-source-pack.mjs';
-import { prepareWorldSourceCandidate } from '../../apps/rpg-ui/src/game-shell/world-source/candidate.mjs';
+import { loadFirstWorldFixtures } from '../helpers/first-world-fixtures.mjs';
 
+const { prepareWorldSourceCandidate } = await loadFirstWorldFixtures();
 const source = verifyWorldSourceV2(historicalWorldSourceReader());
 const template = source.bytes.get(source.templatePath).toString('utf8');
 const input = {
