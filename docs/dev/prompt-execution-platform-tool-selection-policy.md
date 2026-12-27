@@ -34,7 +34,7 @@ This policy supersedes fixed model/version and platform lists in older prompt te
 
 ## 2. Fresh Capability Inventory Is Mandatory
 
-Before creating or revising any executable prompt, inspect the capabilities actually available at that time. Do not rely on a prior session, remembered product list, or model name stored in repository documentation.
+Inventory capabilities at stage entry. Keep unknown quotas marked unknown. Ask before increasing token or subscription use, raising effort or delegating work. Before creating or revising an executable prompt verify that evidence still applies. Refresh on changes to tools, models, access, workspace, validation requirements or uncertainty. Do not rely on a prior session, remembered product list, or model name stored in repository documentation.
 
 Inventory at minimum:
 
@@ -330,12 +330,12 @@ At prompt-generation time:
 
 1. inspect the currently selectable models and modes;
 2. recommend an exact model/version only when it is actually visible or confirmed;
-3. otherwise recommend a capability class and tell the user to select the strongest currently available matching model;
+3. otherwise recommend a capability class and compare authorized matches by expected total cost per verified result including retries;
 4. choose reasoning depth according to task risk and complexity;
 5. do not preserve run-specific model/version names in durable prompt bodies;
 6. do not treat repository workflow versions as model versions.
 
-Use higher reasoning for:
+Consider higher reasoning within owner-approved limits for:
 
 - broad evidence synthesis that cannot safely be moved to a separate research/Connector stage;
 - architecture or owner-boundary decisions;

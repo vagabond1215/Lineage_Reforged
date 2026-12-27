@@ -201,7 +201,7 @@ checkout accumulation without weakening unique-work preservation.
 
 ### Checkout budget
 
-- Keep one primary local checkout (`C:\Codex\EoL`).
+- Keep one primary local checkout (`C:\Codex\Lineage_Reforged`).
 - Use **at most two concurrent persistent task worktrees by default**, beyond
   the primary checkout. A third requires a documented active consumer,
   owner, reason and closeout trigger in the run handoff. The limit is a

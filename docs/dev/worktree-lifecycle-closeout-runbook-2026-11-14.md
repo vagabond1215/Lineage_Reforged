@@ -4,7 +4,7 @@ Date: 2026-11-14
 Status: operational companion to [Branch Lifecycle And Integration Policy](branch-lifecycle-and-integration-policy.md), section 11
 
 Repository: `vagabond1215/Lineage_Reforged`
-Primary Windows checkout: `C:\Codex\EoL`
+Primary Windows checkout: `C:\Codex\Lineage_Reforged`
 
 ## Operating model
 
@@ -27,7 +27,7 @@ or dirty work to reach a target number.
 From PowerShell 7:
 
 ```powershell
-$Repo = 'C:\Codex\EoL'
+$Repo = 'C:\Codex\Lineage_Reforged'
 git -C $Repo rev-parse --show-toplevel
 git -C $Repo status --short --branch
 git -C $Repo fetch --all --prune
@@ -59,7 +59,7 @@ exact-SHA test is required, use a unique path **outside** the primary
 repository and record it in the task handoff. Example:
 
 ```powershell
-$Repo = 'C:\Codex\EoL'
+$Repo = 'C:\Codex\Lineage_Reforged'
 $Sha = '<EXACT_SOURCE_COMMIT>'
 $Wt = Join-Path $env:TEMP ('lr-check-' + $Sha.Substring(0,12))
 if (Test-Path -LiteralPath $Wt) { throw 'Collision: review path exists' }
@@ -83,8 +83,8 @@ Do not use random permanent sibling folders for repeated review attempts.
    valuable ignored content, remove through Git without forcing:
    
    ```powershell
-   git -C 'C:\Codex\EoL' worktree remove '<EXACT_VERIFIED_WORKTREE_PATH>'
-   git -C 'C:\Codex\EoL' worktree list --porcelain
+   git -C 'C:\Codex\Lineage_Reforged' worktree remove '<EXACT_VERIFIED_WORKTREE_PATH>'
+   git -C 'C:\Codex\Lineage_Reforged' worktree list --porcelain
    ```
 
 6. Leave dirty, locked, active, uncertain or unique checkouts untouched.
@@ -129,7 +129,7 @@ Perform a light closeout after **every task** and a full inventory every
 
 - Number of primary/persistent/temporary worktrees.
 - Unfinished retained worktrees with exact owners.
-- Disk usage of `C:\Codex\EoL`, sibling Lineage checkouts and Git objects.
+- Disk usage of `C:\Codex\Lineage_Reforged`, sibling Lineage checkouts and Git objects.
 - Large ignored `dist`, `node_modules`, caches and temporary reports.
 - Actual bytes reclaimed, not theoretical available space.
 - Active/held/draft/retirement branch counts and next review triggers.

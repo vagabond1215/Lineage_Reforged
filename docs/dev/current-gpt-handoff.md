@@ -1,3 +1,7 @@
+## 26 December 2026 - Governance and Windows relocation
+
+Use `C:\Codex\Lineage_Reforged`. The [integration review](current-codex-output.md) reconciles the local governance proposal and H1A relocation. The broader [modernization work order](../../MODERNIZATION_PROMPT.md) remains pending. Review H1-B-R separately on its original branch. Keep the hosted source checkout separate and preserve publication holds.
+
 ## 12 December 2026 — T0-C closeout published and branches retired
 
 The [closeout review](typecheck-t0c-independent-master-closeout-2026-12-12.md) reached master at `f84b8d097ab87909c48957c21980a80167ad7a7d`. The owner-authorized [Retirement record](branch-disposition-register.md) closes the ten T0-C branch holds. Earlier candidate and pending-integration wording is historical. Use retained commit IDs for historical evidence.

@@ -4,7 +4,7 @@
 # arbitrary sibling repositories, backup roots, browser profiles or Sites.
 [CmdletBinding()]
 param(
-    [string]$RepoRoot = 'C:\Codex\EoL',
+    [string]$RepoRoot = ([System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))),
     [switch]$Apply,
     [switch]$DeleteMergedRemoteIntegrationBranch
 )

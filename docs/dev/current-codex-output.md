@@ -1,3 +1,11 @@
+## 26 December 2026 - Governance and Windows relocation
+
+Unversioned repository maintenance under DEV-0.7.9. Game 0.1.1-prealpha, Early Pre-Alpha / First Playable, INTEGRATED_LOOP. No parent, milestone impact or game-version change. SAFE_PARTIAL under the [owner decision](../MODERNIZATION_OWNER_DECISION_20261220.md). The remaining modernization work is open.
+
+Local master started at 83831e4188b074f9e7be55c75ee86121eeb2b439. See the [branch register](branch-disposition-register.md) for inputs and holds. AGENTS.md, the repository-first protocol and prompt selection policy allow targeted routine continuation while preserving full integration review. Updated README.md, branch policy, worktree runbook and the cleanup script default. Refreshed the register, prompt, handoff and this output. Historical paths remain evidence of the original runs.
+
+FP-007 checks complete source blobs and retained document tails. FP-008 separates relocation from hosted code and replaces stale routing. FP-009 distinguishes the fetched base from the local merge. Verify the final local commit against origin before publication. PowerShell parsed the script. A dry run from the docs directory with sibling enumeration suppressed retained the primary checkout and removed zero worktrees. An explicit non-root failed the root guard. No game, CI or hosted acceptance claim. Suggested commit is “Reconcile governance and Windows relocation on master”.
+
 ## 12 December 2026 — T0-C closeout published and branches retired
 
 Unversioned repository maintenance under DEV-0.7.9 — Contextual Interactions and Commitment Journal. Game 0.1.1-prealpha · Early Pre-Alpha / First Playable · INTEGRATED_LOOP. No support parent. Development and game-version impacts none.

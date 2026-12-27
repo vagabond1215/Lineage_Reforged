@@ -1,3 +1,11 @@
+## 26 December 2026 - Governance and Windows relocation
+
+Inspected local and origin master at 83831e4188b074f9e7be55c75ee86121eeb2b439, 77 local branches, 155 origin branches, 67 open PRs and one worktree. These counts precede integration.
+
+- governance/portfolio-1-3 at 7fce853f0bf783ecf52fb290a1c837a563454972 has master as merge base, three unique commits and seven Markdown paths. Local only, no upstream or PR. Reconciled the owner decision and stage inventory rules. Replaced proposal-only routing. MERGED_RETIRE once the exact tip is reachable from local master and validation passes.
+- codex/h1a-primary-hosted-world-entry-2026-12-13 at d27098e4fbc4cda3a86baf21cb8bc902e28d1c39 diverged at db4329faa13678ae4ae4d6f867cd1544cb87ec7c. Eight unique commits and 34 paths. Promoted only relocation guidance and the script default. HOLD_NAMED_CONSUMER until independent H1-B-R review of 5f8d987efb02c0e4355aee454a9b7778def43a84 and hosted recovery dependencies close. Historical checkout counts do not establish current custody.
+- Keep the 29 merged non-default origin heads. Recheck L1 and native v3 after provenance and recovery review, D2 and T0 after independent review and custody verification, and U2/U3 after the protected U3 dependency closes. Reachability alone does not close those holds. Retain the remaining unique branches for their existing reviews below. No PR, remote ref or publication change.
+
 ## 12 December 2026 — T0-C closeout published and branches retired
 
 The owner authorized retirement after [closeout review](typecheck-t0c-independent-master-closeout-2026-12-12.md) reached master at `f84b8d097ab87909c48957c21980a80167ad7a7d`. This entry supersedes the candidate and retention instructions below for these ten refs only. All were **MERGED_RETIRE**. Each exact tip was its own merge base with master, with zero unique commits or paths. No candidate was checked out, protected, used as an unrelated branch’s upstream or referenced as head or base by any of the 79 open drafts.

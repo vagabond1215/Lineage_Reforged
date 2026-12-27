@@ -1,3 +1,7 @@
+## 26 December 2026 - Governance and Windows relocation
+
+No active execution order. The [integration review](current-codex-output.md) covers governance and Windows relocation only. Preserve the pending modernization checkpoint and independent H1-B-R review. No hosted publication or gameplay change is authorized.
+
 ## 12 December 2026 — T0-C closeout published and branches retired
 
 No active execution order. The [closeout review](typecheck-t0c-independent-master-closeout-2026-12-12.md) was published at `f84b8d097ab87909c48957c21980a80167ad7a7d` and the [retirement record](branch-disposition-register.md) confirms completion. Earlier candidate, publication and branch-retention instructions below are historical. No development route, deployment or additional retirement is authorized.

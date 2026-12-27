@@ -32,7 +32,9 @@ This protocol does not replace the active Codex prompt or a focused accepted dec
 
 ## 2. Mandatory Authority Reading
 
-Before narrowing to an implementation surface, read the complete current versions of:
+For routine continuation of an unchanged assignment, verify the live repository, worktree, HEAD, gate and relevant owners. Check the intervening diff before reusing evidence from an earlier head. Read the current handoff and the authorities for the affected paths. If the scope or evidence is uncertain, perform full orientation.
+
+For architecture, persistence, integration, release, acceptance and all substantive work in section 3, perform full orientation. Before narrowing the scope, read the complete current versions of:
 
 1. the root and any nearer `AGENTS.md` files;
 2. `docs/dev/current-codex-prompt.md`;
@@ -77,7 +79,7 @@ If the local head differs from the Connector packet head, inspect the complete i
 
 Before every prompt is created or revised:
 
-- inventory the platforms, modes, models, reasoning levels, connectors, plugins, skills, and tools actually available at that time;
+- verify the current stage inventory of platforms, modes, models, reasoning levels, connectors, plugins, skills and tools. Refresh it when capabilities, access, workspace or validation requirements change or are uncertain;
 - consider regular ChatGPT, Deep Research, ChatGPT via GitHub Connector, Agent Mode, GPT Work or successor workspaces, all current Codex modes, and relevant installed or potentially installable plugins;
 - treat repository, local-worktree, web, application, execution, validation, authentication, commit, and push access as hard gates;
 - identify tools that cannot operate together in the same surface or session;

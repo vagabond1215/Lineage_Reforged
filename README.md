@@ -28,8 +28,8 @@ The **complete current interactive preview** is preserved on `master` as [the st
 
 ## Codex Workspace
 
-- The active local Codex workspace root is `C:\Codex\EoL`.
-- When recreating or updating the Codex project entry, point it at `C:\Codex\EoL` so file explorer, terminal, and workspace permissions resolve to the moved repository.
+- The active local Codex workspace root is `C:\Codex\Lineage_Reforged`.
+- When recreating or updating the Codex project entry, point it at `C:\Codex\Lineage_Reforged` so file explorer, terminal, and workspace permissions resolve to the moved repository.
 - The previous OneDrive checkout path is not the active workspace source of truth.
 
 ## Project Layout
