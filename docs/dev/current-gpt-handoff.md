@@ -1,3 +1,7 @@
+## 27 December 2026 - Modernization M1-G governance reconciliation
+
+[Local candidate and checks](current-codex-output.md) at base `42df34e795993c1a0f1fac622f5c692fa8d48da7` await independent Connector review. The remote tree lacks the candidate. Supply the seven-file patch and its SHA-256 separately. Compare all A-G requirements and the preserved December decisions before any integration decision. Keep H1-B-R independent, hosted work separate and all publication gates closed. This adds no implementation order and does not advance M2 or M3.
+
 ## 26 December 2026 - T0-A historical source fixtures
 
 The [T0-A verification](current-codex-output.md) supersedes the A2a/A4 failure below. Use the ordinary five-file Node command in that record. Keep projection-only flags scoped to their existing callers. The [branch register](branch-disposition-register.md) records the T0-B1 retirements and retained D2 and T0a baselines. T0-B2 still requires field-level comparison before any fixture decision. L1, native recovery, H1-B-R and modernization gates are unchanged. No next implementation order.

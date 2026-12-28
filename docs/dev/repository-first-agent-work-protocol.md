@@ -32,9 +32,18 @@ This protocol does not replace the active Codex prompt or a focused accepted dec
 
 ## 2. Mandatory Authority Reading
 
-For routine continuation of an unchanged assignment, verify the live repository, worktree, HEAD, gate and relevant owners. Check the intervening diff before reusing evidence from an earlier head. Read the current handoff and the authorities for the affected paths. If the scope or evidence is uncertain, perform full orientation.
+Choose the highest applicable class at entry and reassess when conditions change. The class sets discovery depth only. It grants no authority to edit, delegate, integrate, publish or accept work. All applicable approval, validation, independent review and handoff requirements still apply.
 
-For architecture, persistence, integration, release, acceptance and all substantive work in section 3, perform full orientation. Before narrowing the scope, read the complete current versions of:
+| Class | Scope | Required orientation |
+|---|---|---|
+| R0 | Read-only inspection, research or planning | Identify the repository, exact source revision, scope and focused authority. Distinguish local observations from remote evidence and disclose access gaps. Remain read-only. |
+| R1 | Bounded continuation of an unchanged assignment | Verify live root, branch, HEAD, upstream, worktree, assignment and gates. Compare the current prompt, handoff, output and affected authorities with the last verified state. Check relevant owners, callers and required validation. |
+| R2 | Material system or multi-owner change | Add the affected architecture, caller chains, dependencies, contracts, owner boundaries, mirrors and cross-owner regression coverage to R1. |
+| R3 | Material architecture decisions, persistence, integration, release, protected boundaries, independent acceptance or material uncertainty | Read the full authority list below and complete section 3 before narrowing scope, including for read-only audits. |
+
+If evidence is uncertain, the worktree is unexpectedly dirty or the branch has diverged, authority changes materially, ownership is unclear, a protected boundary is affected or required validation is unavailable, pause affected work and escalate to R3. Preserve existing work. Reconcile the evidence, ownership and authorization, then confirm the required checks can run before resuming. If blocked, report the precise gap and request the missing decision or reroute under section 6. Escalating review never authorizes additional spend or a protection override.
+
+For R3, read the complete current versions of:
 
 1. the root and any nearer `AGENTS.md` files;
 2. `docs/dev/current-codex-prompt.md`;
@@ -53,7 +62,7 @@ Use the precedence declared by the current handoff and planning reconciliation. 
 
 ## 3. Complete Repository Orientation And Connector Delta Verification
 
-Every primary implementation, support repair, acceptance audit, multi-owner change, branch integration, or substantial cleanup run must complete a whole-repository orientation before editing. At minimum establish:
+For R3, establish the full inventory below. R0–R2 use section 2 and the relevant parts of this inventory. A routine repair or documentation edit does not by itself require full discovery. Preserve any stricter route-specific checks.
 
 - repository identity, default branch, permissions, live head, recent commits, and worktree cleanliness;
 - all local and remote branches and all open pull requests;
@@ -71,7 +80,9 @@ A complete review does not require rereading every historical line in the reposi
 
 When `docs/dev/codex-resource-budget-and-execution-slicing-policy.md` applies, a current Connector-prepared orientation packet at an exact source head may satisfy the broad read-only inventory portion of this orientation. In that case Codex should perform delta verification rather than repeat broad discovery: verify repository identity, synchronized local head/upstream/worktree, current prompt and changed authority, the complete delta from the packet head, the exact production/test files it will modify or audit, every material Connector claim on which implementation or acceptance depends, local validation commands, and any branch/PR/ref whose state changed. Connector evidence never substitutes for executable proof, and an independent acceptance audit must still independently reproduce every material behavior required for its final disposition.
 
-If the local head differs from the Connector packet head, inspect the complete intervening commit/file delta before relying on the packet. If the delta materially changes an owner, caller, persistence contract, branch disposition, or active route, refresh or discard the packet rather than treating it as current.
+Apply the packet criteria in [resource policy section 5](codex-resource-budget-and-execution-slicing-policy.md). If the local head differs from the Connector packet head, inspect the complete intervening commit and file delta before relying on the packet. Refresh or discard the packet if the delta materially changes an authority, owner, caller, persistence contract, branch disposition, validation surface or active route. If the delta cannot be verified, stop relying on the packet and apply section 2.
+
+Repository packets establish source evidence at a specific commit. The stage inventory in section 4 establishes available capabilities and limits. Verify each independently, even when the other remains current.
 
 ## 4. Platform, Tool, Mode, Model, Plugin, And Resource Routing
 
@@ -79,7 +90,7 @@ If the local head differs from the Connector packet head, inspect the complete i
 
 Before every prompt is created or revised:
 
-- verify the current stage inventory of platforms, modes, models, reasoning levels, connectors, plugins, skills and tools. Refresh it when capabilities, access, workspace or validation requirements change or are uncertain;
+- verify that the stage capability inventory remains current under section 2 of the prompt selection policy, refreshing it on material changes or uncertainty;
 - consider regular ChatGPT, Deep Research, ChatGPT via GitHub Connector, Agent Mode, GPT Work or successor workspaces, all current Codex modes, and relevant installed or potentially installable plugins;
 - treat repository, local-worktree, web, application, execution, validation, authentication, commit, and push access as hard gates;
 - identify tools that cannot operate together in the same surface or session;
@@ -107,14 +118,14 @@ The platform, mode, model/version, reasoning, tool, plugin, token/quota, incompa
 
 ## 5. Agent Use And Delegation
 
-- Use the least-powerful safe execution surface that preserves quality and completion authority.
+- First require access, quality, validation and independent acceptance capability for the assigned stage. Among eligible routes minimize total resources per verified success, including retries, handoffs and repeated discovery. Prefer the least-powerful safe surface when otherwise equivalent.
 - Use ChatGPT Deep Research for source-heavy external research when repository mutation is not required, then transfer its cited output into a repository-aware stage when necessary.
 - Use ChatGPT via GitHub Connector for bounded remote repository inspection, complete-file documentation updates, prompt/handoff maintenance, orientation packets, source maps, acceptance matrices, and isolated evidence passes that do not require local execution.
 - Use GPT Work, Agent Mode, or successor workspaces for connected application or browser workflows when their active tools match the task.
 - Use Codex or another authenticated repository-capable implementation surface for multi-file source/content changes, commands, tests, builds, typechecking, migrations, generated output, and work that requires the real worktree.
 - Use cloud execution only when remote state is synchronized and the required validation, assets, credentials, and dependencies are available there.
 - Use Plan Mode or any read-only successor mode only for non-mutating analysis. Switch to an implementation-capable mode before writing or claiming repository changes.
-- Use repository agents or subagents for independent bounded inspections when the task spans distinct domains, such as branch review, production caller tracing, persistence authority, test coverage, or documentation reconciliation.
+- Use bounded independent inspections when useful. Obtain owner approval before resource-consuming delegation, increased token or subscription use, effort escalation, additional checkouts or third-party installation.
 - Give each delegated agent an exact source head, platform/mode, available tools, scope, required documents, exclusions, and output contract.
 - The coordinating agent must reconcile all delegated findings against the same live repository head. Agent, research, and plugin reports are evidence, not automatically accepted authority.
 - Never allow parallel agents to edit overlapping source or coordination files without an explicit integration plan.
@@ -227,6 +238,8 @@ Evidence bundles may accelerate review but never bypass it.
 
 A Connector orientation/evidence packet is not an implementation bundle. It may reduce repeated discovery under the resource-slicing policy, but its material claims still require local verification at the boundaries named there.
 
-## Current Application
+## Historical Application (September 2026)
+
+Preserved for provenance. Current routing follows section 2.
 
 As of 2026-09-18, accepted persistence, survey and ordinary reachability remain intact; DEV-0.7.0 is accepted and the current band is DEV-0.7.x. Game 0.1.0-prealpha and INTEGRATED_LOOP remain unchanged. Playability prioritization, Soundings authored terms and the turn-in owner contract are complete. The bounded Soundings implementation now returns IMPLEMENTED_PENDING_INDEPENDENT_ACCEPTANCE. Its implementation record and current output own exact tests, browser, quota and publication evidence. Execute only the separately installed Soundings Durable Completion Independent Acceptance Audit next. Do not self-accept, allocate DEV-0.7.1, advance GAME_VERSION or broaden into shell/generic framework work. The current branch register supersedes dated branch snapshots.

@@ -1,3 +1,7 @@
+## 27 December 2026 - Modernization M1-G governance reconciliation
+
+Custody check at `42df34e795993c1a0f1fac622f5c692fa8d48da7` covered 72 local branches, 131 remote branches and 67 open PRs. No lifecycle changes. The divergent H1A branch overlaps governance paths and remains separate pending H1-B-R independent review. Preserve hosted separation and publication holds. Retain both L1 branches for browser account/session/Save evidence, native recovery for independent recovery review, D2 for compiler diagnostics and T0a for T0-B2 characterization. Prior retirements stand, including the released U3 checkpoint. See the [local review record](current-codex-output.md).
+
 ## 26 December 2026 - T0-A historical source fixtures
 
 The [T0-A repair and verification](current-codex-output.md) at `4e141b617f023104bd5f213ba8233acd87094792` closes the last runner dependency named by the [T0-B1 review](evidence/typecheck-t0b1-master-connector-review-2026-12-09.md). [T0-C](typecheck-t0c-independent-master-closeout-2026-12-12.md) already closed. This supersedes only the two T0-B1 holds below. All four exact tips were merge bases with synced master `3aac4981bef6114bcd310f653ff5211766a5534e`, with zero unique commits or paths. Neither retirement affects the unrelated debt decomposition or D4/D1 preflight branches.

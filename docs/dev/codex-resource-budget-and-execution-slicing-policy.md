@@ -32,7 +32,7 @@ It may, however, require an oversized future prompt to be decomposed before exec
 
 ## 3. Fresh Resource Preflight
 
-Before installing or recommending any Codex prompt, record the resource posture that is actually known at that time.
+Before installing or recommending any Codex prompt, record the known resource posture. Verify the stage inventory under [prompt selection policy section 2](prompt-execution-platform-tool-selection-policy.md) and refresh it when required, including on material allowance changes. Section 5 governs repository evidence separately.
 
 At minimum consider:
 
@@ -164,7 +164,7 @@ When the strongest/highest-cost tier is required or recommended:
 - avoid broad subagent discovery that merely repeats an accepted Connector packet;
 - reserve the strongest tier for owner conflicts, persistence/atomicity, complex migration, representative integration, or genuinely adversarial acceptance reasoning.
 
-Use a lighter supported reasoning/model tier for deterministic bounded implementation or mechanical follow-up when quality and safety are preserved.
+Use a lighter supported tier only if it provides the required reasoning, quality and safety. If approved resources cannot meet the assurance required, decompose safely or stop and request owner approval before increasing consumption or effort. Preserve all validation and independent acceptance gates.
 
 Do not split one atomic state transition across runs merely to save quota. When atomicity requires coupled changes, document that reason and keep the smallest coherent atomic package.
 

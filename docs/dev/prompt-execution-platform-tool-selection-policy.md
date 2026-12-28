@@ -34,7 +34,9 @@ This policy supersedes fixed model/version and platform lists in older prompt te
 
 ## 2. Fresh Capability Inventory Is Mandatory
 
-Inventory capabilities at stage entry. Keep unknown quotas marked unknown. Ask before increasing token or subscription use, raising effort or delegating work. Before creating or revising an executable prompt verify that evidence still applies. Refresh on changes to tools, models, access, workspace, validation requirements or uncertainty. Do not rely on a prior session, remembered product list, or model name stored in repository documentation.
+Inventory capabilities once at stage entry. Before creating, revising or presenting each prompt, verify the inventory still applies. Reuse it within the stage unless tools, modes, models, access, workspace, allowance or validation requirements change materially or there is uncertainty. In those cases refresh before routing. A fresh recommendation still accompanies each prompt. Do not rely on remembered capabilities from an earlier session. Repository orientation packets require separate exact-head and delta checks under the [repository-first protocol](repository-first-agent-work-protocol.md).
+
+Keep unknown quotas unknown. Obtain owner approval before increasing token or subscription use, escalating effort, delegating work that consumes resources, creating additional checkouts or installing third-party tools or dependencies. A recommendation does not grant approval.
 
 Inventory at minimum:
 
@@ -93,7 +95,7 @@ Consider for:
 - literature, standards, product, market, historical, scientific, or comparative evidence;
 - source-heavy synthesis where depth matters more than repository mutation.
 
-Deep Research is not automatically repository-aware. The user's currently reported operating constraint is that Deep Research can run without consuming Codex or GPT Work tokens, but cannot be granted private GitHub repository access through that surface. Treat this as a current user-specific observation and re-verify it whenever platform capabilities change.
+Deep Research is not automatically repository-aware. The user previously reported separate token pools and no private GitHub access on that surface. Verify current access and allowance under section 2 before relying on either observation.
 
 When repository evidence is also required, use an explicit staged workflow rather than pretending one surface has both capabilities.
 
@@ -120,7 +122,7 @@ Consider for:
 - tasks requiring interactive navigation or cross-application coordination;
 - work that benefits from workspace-specific plugins or connectors.
 
-Inspect the actual enabled tools before routing. Do not assume Agent Mode, GPT Work, regular ChatGPT, and Codex share plugins, token pools, connectors, repository access, or file state.
+Verify enabled tools against the stage inventory before routing. Do not assume Agent Mode, GPT Work, regular ChatGPT, and Codex share plugins, token pools, connectors, repository access, or file state.
 
 ### Codex
 
@@ -133,7 +135,7 @@ Consider for:
 - branch integration, rebase, conflict resolution, commit, and push workflows;
 - acceptance work that depends on executable proof.
 
-Inspect the available Codex modes, models, environments, reasoning levels, repository state, and current resource constraints at prompt-generation time.
+At prompt time verify that the stage inventory still covers Codex modes, models, environments, reasoning levels and resource limits. Check repository state separately.
 
 Plan or read-only modes must not be given implementation language. Local, cloud, persistent-goal, or successor modes must receive mode-specific scope, validation, stop, resource, and handoff instructions.
 
@@ -196,7 +198,7 @@ Do not ask one stage to repeat another stage's work without a clear independent-
 
 ## 7. Selection Scorecard
 
-Evaluate candidate routes in this order.
+First exclude routes that cannot meet the stage's required access, authority, quality, validation or independent acceptance requirements. Compare eligible routes by total resources per verified success, including retries, coordination, handoffs and repeated discovery. Prefer the least-powerful safe tool among equivalent routes. Preserve privacy and permission boundaries throughout.
 
 ### 7.1 Required access and authority
 
@@ -309,7 +311,7 @@ Include:
 - exact tests and validation;
 - branch, commit, push, and handoff requirements;
 - stop conditions for unauthorized scope or missing evidence;
-- reasoning level appropriate to risk and complexity;
+- required assurance and review boundaries (keep the reasoning-level recommendation outside the prompt);
 - package size/checkpoint posture when constrained resources are known;
 - exact Connector orientation packet and delta-verification rules when one exists.
 
@@ -328,10 +330,10 @@ Include:
 
 At prompt-generation time:
 
-1. inspect the currently selectable models and modes;
+1. verify selectable models and modes against the stage inventory under section 2;
 2. recommend an exact model/version only when it is actually visible or confirmed;
 3. otherwise recommend a capability class and compare authorized matches by expected total cost per verified result including retries;
-4. choose reasoning depth according to task risk and complexity;
+4. require reasoning sufficient for the risk, complexity and assurance needed, including independent acceptance;
 5. do not preserve run-specific model/version names in durable prompt bodies;
 6. do not treat repository workflow versions as model versions.
 
@@ -343,7 +345,7 @@ Consider higher reasoning within owner-approved limits for:
 - adversarial audits;
 - substantial multi-file implementation that cannot safely be decomposed further.
 
-Use a lighter supported level when the task has already been reduced to a narrow deterministic slice and quality is preserved.
+A lighter level is appropriate only when it preserves the required assurance. If the necessary resources exceed approved limits, decompose safely within those limits or stop and request owner approval. Never lower validation or acceptance standards to fit an allowance.
 
 When the strongest/highest-cost reasoning tier is required or recommended, scope should normally get smaller, not larger. Under a known constrained short-window posture, `L` and `XL` prompts must be decomposed first unless the user explicitly approves the cost and an accepted authority documents why the work must remain atomic. `M` prompts should be split by default. Preserve semantic versioning by using internal slices rather than inventing versions merely for resource management.
 
@@ -395,8 +397,8 @@ Before delivering any prompt, confirm:
 - the task and completion authority are classified;
 - all relevant platforms were considered;
 - required repository, web, local, application, and connector access was checked;
-- current modes and models were inspected or uncertainty was disclosed;
-- relevant installed plugins and tools were inspected;
+- the stage inventory was checked for currency and refreshed when required, including modes, models, plugins and tools;
+- uncertain capabilities were disclosed and required tools confirmed;
 - potentially useful uninstalled or inactive plugins were disclosed;
 - incompatible tool combinations were disclosed;
 - token/quota/rate-window tradeoffs were considered without inventing facts;
@@ -451,7 +453,7 @@ Recommended platform: Codex repository implementation mode
 Why this route: Connector preparation has already reconciled exact source head, owners, callers, changed paths, and validation expectations; this slice requires synchronized source edits and local executable proof.
 Package size: S
 Expected first checkpoint: one owner implemented with focused tests green and a durable commit.
-Reasoning/depth: use high reasoning only if this slice retains a persistence/atomicity or owner-conflict problem; otherwise use the lightest supported tier that preserves quality.
+Reasoning/depth: require sufficient assurance for any persistence, atomicity or owner conflict. Among eligible routes compare total resources per verified success.
 Manual preflight: synchronize the authenticated checkout and verify the Connector packet delta.
 ```
 

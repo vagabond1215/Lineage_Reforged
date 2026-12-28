@@ -1,3 +1,19 @@
+## 27 December 2026 - Modernization M1-G governance reconciliation
+
+**M1G_IMPLEMENTED_PENDING_INDEPENDENT_REVIEW**. SAFE_NOW for this local governance candidate only under the December 20 decision. Unversioned maintenance under DEV-0.7.9, no support parent. Development and game-version impact both none. Game 0.1.1-prealpha, Early Pre-Alpha / First Playable, INTEGRATED_LOOP.
+
+Connector inspection, implementation base, local master and origin/master agree at `42df34e795993c1a0f1fac622f5c692fa8d48da7`. No intervening delta. Entry had one clean canonical checkout and no active process conflict. The candidate remains unstaged. The four policy files have combined patch SHA-256 `8cbe1b03714d88c0d149a3a5040dcc92da8adc9e471e364c479ee202c152178f` using `git diff --no-ext-diff --no-textconv --full-index --binary HEAD --` followed by the four paths below. The transfer patch also includes the three coordination records.
+
+- `AGENTS.md` and `docs/dev/repository-first-agent-work-protocol.md` reconcile orientation depth and escalation in sections 2 and 3 (A, B). R1 permits bounded continuation. Material uncertainty requires R3 even for inspection. Neither grants execution authority.
+- `docs/dev/prompt-execution-platform-tool-selection-policy.md` and `docs/dev/codex-resource-budget-and-execution-slicing-policy.md` align stage inventory reuse and prompt-time checks with separate exact-head packet verification (C, D). Eligibility precedes total cost comparison. Reasoning must meet assurance needs within approved limits. Preserve owner approval and independent acceptance when decomposing (E-G).
+- Coordination only in `docs/dev/current-codex-output.md`, `docs/dev/current-gpt-handoff.md` and `docs/dev/branch-disposition-register.md`. No prompt or product route change.
+
+FP-007 compared complete documents and retained prior records. FP-008 checked the full diff against the December decisions, including packet reuse and approval gates. FP-009 distinguishes the unchanged base from the local patch. FP-010 maps A-G above. Checks cover path scope, prior text, patch applicability and `git diff --check`. No product tests, build or CI run. See the [branch review](branch-disposition-register.md) for unchanged custody.
+
+Next step is independent Connector reconciliation of the supplied patch against the exact base. Verify the full intervening delta if master moves. No integration, publication, deployment or Skydive activation. Modernization remains open. M2 authority consolidation and M3 system maturity registration are separate later packages.
+
+Suggested commit message if approved later - Reconcile risk-based orientation and resource decisions for M1-G.
+
 ## 26 December 2026 - T0-A historical source fixtures
 
 Unversioned test maintenance under DEV-0.7.9. Game 0.1.1-prealpha, Early Pre-Alpha / First Playable, INTEGRATED_LOOP. No parent or development or game-version impact. Synced input `3aac4981bef6114bcd310f653ff5211766a5534e`. Test repair `4e141b617f023104bd5f213ba8233acd87094792`. The subsequent documentation commit updates this output, the GPT handoff and [branch register](branch-disposition-register.md).
